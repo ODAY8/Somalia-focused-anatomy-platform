@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Virtual Anatomy Lab — Design Tokens
+   Single source of truth for colors, typography, spacing, elevation & motion.
+   Components must consume semantic tokens via CSS variables or Tailwind theme
+   utilities — never hardcode raw palette hex values inside components.
+   ========================================================================== */
+
+:root {
+  /* Core Medical Palette */
+  --palette-deep-navy: #101c2c;
+  --palette-deep-navy-elevated: #17273d;
+  --palette-deep-navy-border: #243752;
+  --palette-medical-blue: #2563eb;
+  --palette-medical-blue-hover: #1d4ed8;
+  --palette-medical-blue-active: #1e40af;
+  --palette-soft-blue: #eaf2ff;
+  --palette-soft-blue-border: #c7dcff;
+  --palette-background: #f7f9fc;
+  --palette-white: #ffffff;
+  --palette-text-primary: #172033;
+  --palette-text-secondary: #68758a;
+  --palette-text-muted: #8a96aa;
+  --palette-text-inverse: #f8fafc;
+  --palette-text-inverse-muted: #9fb0c7;
+
+  /* Semantic Surfaces */
+  --color-bg-app: var(--palette-background);
+  --color-bg-surface: var(--palette-white);
+  --color-bg-surface-subtle: #f1f5fa;
+  --color-bg-sidebar: var(--palette-deep-navy);
+  --color-bg-sidebar-hover: var(--palette-deep-navy-elevated);
+  --color-bg-accent-soft: var(--palette-soft-blue);
+  --color-bg-viewport: #0d1624;
+  --color-bg-viewport-elevated: #132136;
+
+  /* Semantic Text */
+  --color-text-primary: var(--palette-text-primary);
+  --color-text-secondary: var(--palette-text-secondary);
+  --color-text-muted: var(--palette-text-muted);
+  --color-text-inverse: var(--palette-text-inverse);
+  --color-text-inverse-muted: var(--palette-text-inverse-muted);
+  --color-text-brand: var(--palette-medical-blue);
+
+  /* Semantic Brand & Interactive */
+  --color-brand-primary: var(--palette-medical-blue);
+  --color-brand-primary-hover: var(--palette-medical-blue-hover);
+  --color-brand-primary-active: var(--palette-medical-blue-active);
+  --color-brand-navy: var(--palette-deep-navy);
+
+  /* Semantic Borders */
+  --color-border-subtle: #e4eaf3;
+  --color-border-default: #d3dce9;
+  --color-border-strong: #b6c4d8;
+  --color-border-accent: var(--palette-soft-blue-border);
+  --color-border-sidebar: var(--palette-deep-navy-border);
+
+  /* Clinical Status Tokens */
+  --color-status-info: #2563eb;
+  --color-status-info-soft: #eaf2ff;
+  --color-status-success: #0f766e;
+  --color-status-success-soft: #e6f6f4;
+  --color-status-warning: #b45309;
+  --color-status-warning-soft: #fef3e2;
+  --color-status-danger: #be123c;
+  --color-status-danger-soft: #ffe8ee;
+
+  /* Typography */
+  --font-family-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout Dimensions */
+  --layout-sidebar-width: 16.5rem;
+  --layout-sidebar-collapsed-width: 4.75rem;
+  --layout-topbar-height: 4rem;
+  --layout-content-max-width: 88rem;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 28, 44, 0.04);
+  --shadow-sm: 0 1px 3px rgba(16, 28, 44, 0.06), 0 1px 2px rgba(16, 28, 44, 0.04);
+  --shadow-md: 0 6px 16px -4px rgba(16, 28, 44, 0.08), 0 2px 6px -2px rgba(16, 28, 44, 0.04);
+  --shadow-lg: 0 16px 32px -8px rgba(16, 28, 44, 0.14), 0 4px 12px -4px rgba(16, 28, 44, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.28);
+
+  /* Motion */
+  --transition-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow: 320ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-topbar: 35;
+  --z-backdrop: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+}

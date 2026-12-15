@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* ==========================================================================
+   Tailwind v4 Theme Binding to Design Tokens
+   ========================================================================== */
+@theme inline {
+  --color-navy: var(--color-brand-navy);
+  --color-navy-elevated: var(--color-bg-sidebar-hover);
+  --color-navy-border: var(--color-border-sidebar);
+
+  --color-medical-blue: var(--color-brand-primary);
+  --color-medical-blue-hover: var(--color-brand-primary-hover);
+  --color-medical-blue-active: var(--color-brand-primary-active);
+  --color-soft-blue: var(--color-bg-accent-soft);
+  --color-soft-blue-border: var(--color-border-accent);
+
+  --color-canvas: var(--color-bg-app);
+  --color-surface: var(--color-bg-surface);
+  --color-surface-subtle: var(--color-bg-surface-subtle);
+  --color-viewport: var(--color-bg-viewport);
+  --color-viewport-elevated: var(--color-bg-viewport-elevated);
+
+  --color-ink-primary: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-ink-inverse: var(--color-text-inverse);
+  --color-ink-inverse-muted: var(--color-text-inverse-muted);
+
+  --color-line-subtle: var(--color-border-subtle);
+  --color-line-default: var(--color-border-default);
+  --color-line-strong: var(--color-border-strong);
+
+  --color-status-info: var(--color-status-info);
+  --color-status-info-soft: var(--color-status-info-soft);
+  --color-status-success: var(--color-status-success);
+  --color-status-success-soft: var(--color-status-success-soft);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-warning-soft: var(--color-status-warning-soft);
+  --color-status-danger: var(--color-status-danger);
+  --color-status-danger-soft: var(--color-status-danger-soft);
+
+  --font-sans: var(--font-family-sans);
+  --font-display: var(--font-family-display);
+  --font-mono: var(--font-family-mono);
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-elevated: var(--shadow-md);
+  --shadow-overlay: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   Base Document Styles
+   ========================================================================== */
+@layer base {
+  html {
+    font-family: var(--font-family-sans);
+    background-color: var(--color-bg-app);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg-app);
+    color: var(--color-text-primary);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-family-display);
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/* ==========================================================================
+   Scientific Grid & Utility Surfaces
+   ========================================================================== */
+.scientific-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.viewport-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.14), transparent 62%),
+    linear-gradient(to right, rgba(159, 176, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(159, 176, 199, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
