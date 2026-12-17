@@ -28,6 +28,9 @@ export default defineConfig({
           if (/node_modules[\\/]react-router/.test(id)) {
             return 'vendor-router';
           }
+          if (/marrowStructureIndex/.test(id)) {
+            return 'data-marrow-index';
+          }
           return undefined;
         },
       },

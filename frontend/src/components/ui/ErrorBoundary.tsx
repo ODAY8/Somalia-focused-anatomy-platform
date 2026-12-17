@@ -8,6 +8,7 @@ export interface ErrorBoundaryProps {
   readonly description?: string;
   readonly fallback?: ReactNode;
   readonly onReset?: () => void;
+  readonly onError?: (error: Error) => void;
 }
 
 interface ErrorBoundaryState {
@@ -33,6 +34,7 @@ export class ErrorBoundary extends Component<
 
   public override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.error('[VirtualAnatomyLab] Captured boundary error:', error, errorInfo);
+    this.props.onError?.(error);
   }
 
   private readonly handleReset = (): void => {

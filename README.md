@@ -30,4 +30,8 @@ npm run typecheck
 npm run build
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for architecture decisions, module boundaries, and backend integration plans.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for platform architecture decisions, [docs/MUSCULAR_SYSTEM_ARCHITECTURE.md](docs/MUSCULAR_SYSTEM_ARCHITECTURE.md) for the muscular 3D & metadata architecture, and [docs/ANATOMICAL_REPRESENTATION_ARCHITECTURE.md](docs/ANATOMICAL_REPRESENTATION_ARCHITECTURE.md) for Male, Female, and Comparative Anatomy support.
+
+### 3D Asset Licensing & Attribution
+
+Both the integrated human skeletal model (`frontend/public/models/skeletal.glb`) and human muscular model (`frontend/public/models/muscular.glb`) are derived from **Z-Anatomy** (CC BY-SA 4.0) and **BodyParts3D**, © The Database Center for Life Science (CC BY-SA 2.1 Japan), and distributed under **CC BY-SA 4.0**. See [docs/LICENSING_AND_ATTRIBUTION.md](docs/LICENSING_AND_ATTRIBUTION.md) for full provenance, SHA-256 hashes, and ShareAlike compliance obligations.

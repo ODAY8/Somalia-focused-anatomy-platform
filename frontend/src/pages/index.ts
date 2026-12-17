@@ -2,6 +2,7 @@ export * from './AssessmentsPage';
 export * from './BodySystemDetailPage';
 export * from './BodySystemsPage';
 export * from './DashboardPage';
+export * from './LandingPage';
 export * from './LearningCenterPage';
 export * from './LearningProgressPage';
 export * from './NotFoundPage';

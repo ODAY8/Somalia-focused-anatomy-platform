@@ -6,32 +6,33 @@
    ========================================================================== */
 
 :root {
-  /* Core Medical Palette */
+  /* Core Medical Palette — Aetheris Anatomy Design System */
   --palette-deep-navy: #101c2c;
-  --palette-deep-navy-elevated: #17273d;
-  --palette-deep-navy-border: #243752;
+  --palette-deep-navy-elevated: #253142;
+  --palette-deep-navy-border: #33455e;
   --palette-medical-blue: #2563eb;
   --palette-medical-blue-hover: #1d4ed8;
   --palette-medical-blue-active: #1e40af;
   --palette-soft-blue: #eaf2ff;
-  --palette-soft-blue-border: #c7dcff;
+  --palette-soft-blue-border: #d6e3fb;
+  --palette-on-primary-container: #002a78;
   --palette-background: #f7f9fc;
   --palette-white: #ffffff;
   --palette-text-primary: #172033;
-  --palette-text-secondary: #68758a;
-  --palette-text-muted: #8a96aa;
-  --palette-text-inverse: #f8fafc;
-  --palette-text-inverse-muted: #9fb0c7;
+  --palette-text-secondary: #525f73;
+  --palette-text-muted: #68758a;
+  --palette-text-inverse: #ffffff;
+  --palette-text-inverse-muted: #ebf1ff;
 
   /* Semantic Surfaces */
   --color-bg-app: var(--palette-background);
   --color-bg-surface: var(--palette-white);
-  --color-bg-surface-subtle: #f1f5fa;
+  --color-bg-surface-subtle: #f7f9fc;
   --color-bg-sidebar: var(--palette-deep-navy);
   --color-bg-sidebar-hover: var(--palette-deep-navy-elevated);
   --color-bg-accent-soft: var(--palette-soft-blue);
-  --color-bg-viewport: #0d1624;
-  --color-bg-viewport-elevated: #132136;
+  --color-bg-viewport: #101c2c;
+  --color-bg-viewport-elevated: #253142;
 
   /* Semantic Text */
   --color-text-primary: var(--palette-text-primary);
@@ -48,49 +49,49 @@
   --color-brand-navy: var(--palette-deep-navy);
 
   /* Semantic Borders */
-  --color-border-subtle: #e4eaf3;
-  --color-border-default: #d3dce9;
-  --color-border-strong: #b6c4d8;
+  --color-border-subtle: #e6eefc;
+  --color-border-default: #d6e3fb;
+  --color-border-strong: #bac7df;
   --color-border-accent: var(--palette-soft-blue-border);
   --color-border-sidebar: var(--palette-deep-navy-border);
 
   /* Clinical Status Tokens */
   --color-status-info: #2563eb;
   --color-status-info-soft: #eaf2ff;
-  --color-status-success: #0f766e;
-  --color-status-success-soft: #e6f6f4;
+  --color-status-success: #15803d;
+  --color-status-success-soft: #dcfce7;
   --color-status-warning: #b45309;
-  --color-status-warning-soft: #fef3e2;
-  --color-status-danger: #be123c;
-  --color-status-danger-soft: #ffe8ee;
+  --color-status-warning-soft: #fef3c7;
+  --color-status-danger: #ba1a1a;
+  --color-status-danger-soft: #ffdad6;
 
-  /* Typography */
-  --font-family-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
-  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Typography — Aetheris Anatomy (Alata + Instrument Sans + Spline Sans Mono) */
+  --font-family-sans: 'Instrument Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-display: 'Alata', 'Instrument Sans', system-ui, sans-serif;
+  --font-family-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout Dimensions */
-  --layout-sidebar-width: 16.5rem;
+  --layout-sidebar-width: 17.5rem;
   --layout-sidebar-collapsed-width: 4.75rem;
-  --layout-topbar-height: 4rem;
-  --layout-content-max-width: 88rem;
+  --layout-topbar-height: 3.5rem;
+  --layout-content-max-width: 92rem;
 
   /* Radii */
   --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
   --radius-pill: 9999px;
 
   /* Elevation & Shadows */
   --shadow-xs: 0 1px 2px rgba(16, 28, 44, 0.04);
-  --shadow-sm: 0 1px 3px rgba(16, 28, 44, 0.06), 0 1px 2px rgba(16, 28, 44, 0.04);
-  --shadow-md: 0 6px 16px -4px rgba(16, 28, 44, 0.08), 0 2px 6px -2px rgba(16, 28, 44, 0.04);
-  --shadow-lg: 0 16px 32px -8px rgba(16, 28, 44, 0.14), 0 4px 12px -4px rgba(16, 28, 44, 0.06);
+  --shadow-sm: 0 2px 8px rgba(16, 28, 44, 0.06), 0 1px 2px rgba(16, 28, 44, 0.04);
+  --shadow-md: 0 10px 28px -6px rgba(16, 28, 44, 0.14), 0 4px 10px -4px rgba(16, 28, 44, 0.06);
+  --shadow-lg: 0 20px 44px -10px rgba(16, 28, 44, 0.24), 0 6px 16px -6px rgba(16, 28, 44, 0.1);
   --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.28);
 
   /* Motion */
-  --transition-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 120ms ease-out;
   --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
   --transition-slow: 320ms cubic-bezier(0.2, 0, 0, 1);
 

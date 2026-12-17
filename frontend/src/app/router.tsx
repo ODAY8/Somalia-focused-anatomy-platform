@@ -1,11 +1,12 @@
 import { Suspense, lazy } from 'react';
-import { Navigate, createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom';
 import { AppShell } from '@/components/layout';
 import {
   AssessmentsPage,
   BodySystemsPage,
   CardiovascularSystemPage,
   DashboardPage,
+  LandingPage,
   LearningCenterPage,
   LearningProgressPage,
   MuscularSystemPage,
@@ -16,9 +17,28 @@ import {
   StructureDetailsPage,
 } from '@/pages';
 
+const LazyAnatomyPage = lazy(() => import('@/pages/AnatomyPage'));
 const LazyAnatomyExplorerPage = lazy(
   () => import('@/pages/AnatomyExplorerPage'),
 );
+
+function LabLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-screen flex-col items-center justify-center bg-[#0B121C] p-8 text-center text-white"
+    >
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#3B82F6]" />
+      <p className="mt-3 font-display text-sm font-semibold text-white">
+        Initializing 3D Anatomy Lab
+      </p>
+      <p className="mt-1 text-xs text-white/60">
+        Loading Three.js clinical visualization stage...
+      </p>
+    </div>
+  );
+}
 
 function ExplorerFallback() {
   return (
@@ -41,12 +61,20 @@ function ExplorerFallback() {
 export const appRouter = createBrowserRouter([
   {
     path: '/',
+    element: <LandingPage />,
+  },
+  {
+    path: '/anatomy',
+    element: (
+      <Suspense fallback={<LabLoadingFallback />}>
+        <LazyAnatomyPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/',
     element: <AppShell />,
     children: [
-      {
-        index: true,
-        element: <Navigate to="/dashboard" replace />,
-      },
       {
         path: 'dashboard',
         element: <DashboardPage />,

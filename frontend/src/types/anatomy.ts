@@ -5,6 +5,8 @@ export type Vector3Tuple = readonly [number, number, number];
 export type AnatomicalSystemId =
   | 'skeletal'
   | 'muscular'
+  | 'organs'
+  | 'ligaments'
   | 'cardiovascular'
   | 'respiratory'
   | 'nervous'
