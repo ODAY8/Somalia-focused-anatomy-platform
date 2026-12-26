@@ -4,144 +4,136 @@ import os
 import json
 import math
 import mathutils
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 WORKSPACE = r"c:\src\projects\medical_system"
 SRC_GLB = os.path.join(WORKSPACE, "human_male_muscular_anatomy_model.glb")
+Z_MUSCLES_GLB = r"C:\Users\KIIT\.gemini\antigravity\brain\69ca6e2d-e1f7-4eea-b6b4-bd0773c942b1\scratch\z_anatomy_muscles.glb"
 SKELETON_GLB = os.path.join(WORKSPACE, "public", "models", "male", "skeleton.glb")
 OUT_GLB = os.path.join(WORKSPACE, "public", "models", "male", "muscles.glb")
 DB_PATH = os.path.join(WORKSPACE, "public", "data", "anatomy_data.json")
 
+SKIP_Z_KEYWORDS = ("fascia", "sheath", "bursa", "retinaculum", "aponeurosis", "ligament", "septum")
+
 MUSCLE_INFO = {
-    "Facial Muscles": (
-        "Musculi faciei",
-        "Primary Job: Control facial expressions (smiling, frowning, blinking), close the eyelids and lips, and assist chewing and speech."
-    ),
-    "Cranial & Temporal Muscles": (
-        "Musculus epicranius / temporalis",
-        "Primary Job: Elevate and retract the lower jaw (mandible) during chewing (temporalis) and raise the eyebrows / tense the scalp (occipitofrontalis)."
-    ),
-    "Neck Muscles (Sternocleidomastoid)": (
-        "Musculus sternocleidomastoideus",
-        "Primary Job: Rotate the head to the opposite side, tilt the head laterally, flex the neck forward, and stabilize the cervical spine."
-    ),
-    "Pectoralis Major": (
-        "Musculus pectoralis major",
-        "Primary Job: Adduct (pull inward), flex (raise forward), and medially rotate the upper arm at the shoulder joint; assists pushing movements and deep breathing."
-    ),
-    "Rectus Abdominis": (
-        "Musculus rectus abdominis",
-        "Primary Job: Flex the lumbar spine (bending the trunk forward), stabilize the pelvis during movement, and protect/compress the abdominal organs."
-    ),
-    "Left External Oblique": (
-        "Musculus obliquus externus abdominis sinister",
-        "Primary Job: Rotate the trunk to the opposite side, bend the torso sideways (lateral flexion), and stabilize the core wall."
-    ),
-    "Right External Oblique": (
-        "Musculus obliquus externus abdominis dexter",
-        "Primary Job: Rotate the trunk to the opposite side, bend the torso sideways (lateral flexion), and stabilize the core wall."
-    ),
-    "Trapezius": (
-        "Musculus trapezius",
-        "Primary Job: Elevate (shrug), retract (pull back), and rotate the shoulder blade (scapula), and extend or stabilize the neck."
-    ),
-    "Latissimus Dorsi": (
-        "Musculus latissimus dorsi",
-        "Primary Job: Pull the arm downward and backward (extension and adduction), medially rotate the shoulder, and power pulling/climbing motions."
-    ),
-    "Lower Back (Erector Spinae)": (
-        "Musculus erector spinae",
-        "Primary Job: Extend (straighten) the vertebral column, maintain upright posture, and control forward bending of the lower back."
-    ),
-    "Left Deltoid": (
-        "Musculus deltoideus sinister",
-        "Primary Job: Lift (abduct) the left arm out to the side, raise it forward (anterior fibers), and swing it backward (posterior fibers)."
-    ),
-    "Right Deltoid": (
-        "Musculus deltoideus dexter",
-        "Primary Job: Lift (abduct) the right arm out to the side, raise it forward (anterior fibers), and swing it backward (posterior fibers)."
-    ),
-    "Left Biceps Brachii": (
-        "Musculus biceps brachii sinister",
-        "Primary Job: Bend (flex) the left elbow joint, rotate the forearm palm-up (supination), and assist lifting the arm at the shoulder."
-    ),
-    "Right Biceps Brachii": (
-        "Musculus biceps brachii dexter",
-        "Primary Job: Bend (flex) the right elbow joint, rotate the forearm palm-up (supination), and assist lifting the arm at the shoulder."
-    ),
-    "Left Triceps Brachii": (
-        "Musculus triceps brachii sinister",
-        "Primary Job: Straighten (extend) the left elbow joint and stabilize the shoulder during pushing movements."
-    ),
-    "Right Triceps Brachii": (
-        "Musculus triceps brachii dexter",
-        "Primary Job: Straighten (extend) the right elbow joint and stabilize the shoulder during pushing movements."
-    ),
-    "Left Forearm Muscles": (
-        "Musculi antebrachii sinistri",
-        "Primary Job: Flex and extend the left wrist and fingers, power grip strength, and rotate the forearm (pronation and supination)."
-    ),
-    "Right Forearm Muscles": (
-        "Musculi antebrachii dextri",
-        "Primary Job: Flex and extend the right wrist and fingers, power grip strength, and rotate the forearm (pronation and supination)."
-    ),
-    "Left Hand Muscles": (
-        "Musculi manus sinistrae",
-        "Primary Job: Perform fine precision movements of the left fingers and thumb (pinching, grasping, and spreading digits)."
-    ),
-    "Right Hand Muscles": (
-        "Musculi manus dextrae",
-        "Primary Job: Perform fine precision movements of the right fingers and thumb (pinching, grasping, and spreading digits)."
-    ),
-    "Left Gluteus Maximus": (
-        "Musculus gluteus maximus sinister",
-        "Primary Job: Extend and externally rotate the left hip, power standing up, climbing stairs, and running, and keep the pelvis level."
-    ),
-    "Right Gluteus Maximus": (
-        "Musculus gluteus maximus dexter",
-        "Primary Job: Extend and externally rotate the right hip, power standing up, climbing stairs, and running, and keep the pelvis level."
-    ),
-    "Left Quadriceps Femoris": (
-        "Musculus quadriceps femoris sinister",
-        "Primary Job: Straighten (extend) the left knee joint for walking, running, kicking, and standing up; rectus femoris also flexes the hip."
-    ),
-    "Right Quadriceps Femoris": (
-        "Musculus quadriceps femoris dexter",
-        "Primary Job: Straighten (extend) the right knee joint for walking, running, kicking, and standing up; rectus femoris also flexes the hip."
-    ),
-    "Left Hamstrings": (
-        "Musculi posteriores femoris sinistri",
-        "Primary Job: Bend (flex) the left knee joint, extend the hip backward during walking and sprinting, and decelerate the swinging leg."
-    ),
-    "Right Hamstrings": (
-        "Musculi posteriores femoris dexteri",
-        "Primary Job: Bend (flex) the right knee joint, extend the hip backward during walking and sprinting, and decelerate the swinging leg."
-    ),
-    "Left Tibialis Anterior": (
-        "Musculus tibialis anterior sinister",
-        "Primary Job: Lift the front of the left foot upward (dorsiflexion) to clear the ground while walking and invert the foot."
-    ),
-    "Right Tibialis Anterior": (
-        "Musculus tibialis anterior dexter",
-        "Primary Job: Lift the front of the right foot upward (dorsiflexion) to clear the ground while walking and invert the foot."
-    ),
-    "Left Calf (Gastrocnemius & Soleus)": (
-        "Musculus triceps surae sinister",
-        "Primary Job: Point the left foot downward (plantarflexion) to push off the ground when walking, running, or jumping."
-    ),
-    "Right Calf (Gastrocnemius & Soleus)": (
-        "Musculus triceps surae dexter",
-        "Primary Job: Point the right foot downward (plantarflexion) to push off the ground when walking, running, or jumping."
-    ),
-    "Left Foot Muscles": (
-        "Musculi pedis sinistri",
-        "Primary Job: Support the arches of the left foot, absorb impact, maintain balance, and flex/extend the toes."
-    ),
-    "Right Foot Muscles": (
-        "Musculi pedis dexteri",
-        "Primary Job: Support the arches of the right foot, absorb impact, maintain balance, and flex/extend the toes."
-    ),
+    "Facial Muscles": ("Musculi faciei", "Primary Job: Control facial expressions (smiling, frowning, blinking), close the eyelids and lips, and assist chewing and speech."),
+    "Cranial & Temporal Muscles": ("Musculus epicranius / temporalis", "Primary Job: Elevate and retract the lower jaw during chewing (temporalis) and move the scalp and eyebrows."),
+    "Left Sternocleidomastoid": ("Musculus sternocleidomastoideus sinister", "Primary Job: Rotate the head to the right, tilt the head to the left, and flex the neck forward."),
+    "Right Sternocleidomastoid": ("Musculus sternocleidomastoideus dexter", "Primary Job: Rotate the head to the left, tilt the head to the right, and flex the neck forward."),
+    "Neck Muscles": ("Musculi colli", "Primary Job: Stabilize the cervical spine, assist swallowing and breathing, and support head movement."),
+    "Left Pectoralis Major": ("Musculus pectoralis major sinister", "Primary Job: Pull the left arm inward across the chest (adduction), raise it forward (flexion), and rotate the shoulder medially during pushing movements."),
+    "Right Pectoralis Major": ("Musculus pectoralis major dexter", "Primary Job: Pull the right arm inward across the chest (adduction), raise it forward (flexion), and rotate the shoulder medially during pushing movements."),
+    "Left Serratus Anterior": ("Musculus serratus anterior sinister", "Primary Job: Protract (pull forward) and stabilize the left shoulder blade against the rib cage when punching or reaching."),
+    "Right Serratus Anterior": ("Musculus serratus anterior dexter", "Primary Job: Protract (pull forward) and stabilize the right shoulder blade against the rib cage when punching or reaching."),
+    "Left Rectus Abdominis": ("Musculus rectus abdominis sinister", "Primary Job: Flex the lumbar spine (crunching forward), stabilize the pelvis, and compress/protect the abdominal organs."),
+    "Right Rectus Abdominis": ("Musculus rectus abdominis dexter", "Primary Job: Flex the lumbar spine (crunching forward), stabilize the pelvis, and compress/protect the abdominal organs."),
+    "Left External Oblique": ("Musculus obliquus externus abdominis sinister", "Primary Job: Rotate the trunk to the right, bend the torso to the left, and stabilize the lateral abdominal wall."),
+    "Right External Oblique": ("Musculus obliquus externus abdominis dexter", "Primary Job: Rotate the trunk to the left, bend the torso to the right, and stabilize the lateral abdominal wall."),
+    "Left Trapezius": ("Musculus trapezius sinister", "Primary Job: Elevate (shrug), retract, and rotate the left shoulder blade, and support the neck."),
+    "Right Trapezius": ("Musculus trapezius dexter", "Primary Job: Elevate (shrug), retract, and rotate the right shoulder blade, and support the neck."),
+    "Left Latissimus Dorsi": ("Musculus latissimus dorsi sinister", "Primary Job: Pull the left arm downward and backward (extension and adduction) during pulling and climbing."),
+    "Right Latissimus Dorsi": ("Musculus latissimus dorsi dexter", "Primary Job: Pull the right arm downward and backward (extension and adduction) during pulling and climbing."),
+    "Lower Back (Erector Spinae)": ("Musculus erector spinae", "Primary Job: Extend (straighten) the spine, maintain upright posture, and control forward bending."),
+    "Left Deltoid": ("Musculus deltoideus sinister", "Primary Job: Lift (abduct) the left arm out to the side, raise it forward, and swing it backward."),
+    "Right Deltoid": ("Musculus deltoideus dexter", "Primary Job: Lift (abduct) the right arm out to the side, raise it forward, and swing it backward."),
+    "Left Biceps Brachii": ("Musculus biceps brachii sinister", "Primary Job: Bend (flex) the left elbow joint and rotate the forearm palm-up (supination)."),
+    "Right Biceps Brachii": ("Musculus biceps brachii dexter", "Primary Job: Bend (flex) the right elbow joint and rotate the forearm palm-up (supination)."),
+    "Left Triceps Brachii": ("Musculus triceps brachii sinister", "Primary Job: Straighten (extend) the left elbow joint and stabilize the shoulder during pushing."),
+    "Right Triceps Brachii": ("Musculus triceps brachii dexter", "Primary Job: Straighten (extend) the right elbow joint and stabilize the shoulder during pushing."),
+    "Left Forearm Muscles": ("Musculi antebrachii sinistri", "Primary Job: Flex and extend the left wrist and fingers, generate grip strength, and rotate the forearm."),
+    "Right Forearm Muscles": ("Musculi antebrachii dextri", "Primary Job: Flex and extend the right wrist and fingers, generate grip strength, and rotate the forearm."),
+    "Left Hand Muscles": ("Musculi manus sinistrae", "Primary Job: Control fine precision movements of the left fingers and thumb."),
+    "Right Hand Muscles": ("Musculi manus dextrae", "Primary Job: Control fine precision movements of the right fingers and thumb."),
+    "Left Gluteus Maximus": ("Musculus gluteus maximus sinister", "Primary Job: Extend and externally rotate the left hip during standing, climbing stairs, and running."),
+    "Right Gluteus Maximus": ("Musculus gluteus maximus dexter", "Primary Job: Extend and externally rotate the right hip during standing, climbing stairs, and running."),
+    "Left Quadriceps Femoris": ("Musculus quadriceps femoris sinister", "Primary Job: Straighten (extend) the left knee joint for walking, running, kicking, and standing up."),
+    "Right Quadriceps Femoris": ("Musculus quadriceps femoris dexter", "Primary Job: Straighten (extend) the right knee joint for walking, running, kicking, and standing up."),
+    "Left Sartorius & Hip Flexors": ("Musculus sartorius sinister", "Primary Job: Flex, abduct, and externally rotate the left hip while flexing the knee."),
+    "Right Sartorius & Hip Flexors": ("Musculus sartorius dexter", "Primary Job: Flex, abduct, and externally rotate the right hip while flexing the knee."),
+    "Left Adductors": ("Musculi adductores femoris sinistri", "Primary Job: Pull the left thigh inward toward the midline and stabilize the pelvis while walking."),
+    "Right Adductors": ("Musculi adductores femoris dextri", "Primary Job: Pull the right thigh inward toward the midline and stabilize the pelvis while walking."),
+    "Left Hamstrings": ("Musculi posteriores femoris sinistri", "Primary Job: Bend (flex) the left knee joint and extend the hip backward while walking and sprinting."),
+    "Right Hamstrings": ("Musculi posteriores femoris dexteri", "Primary Job: Bend (flex) the right knee joint and extend the hip backward while walking and sprinting."),
+    "Left Tibialis Anterior": ("Musculus tibialis anterior sinister", "Primary Job: Lift the front of the left foot upward (dorsiflexion) during walking and invert the ankle."),
+    "Right Tibialis Anterior": ("Musculus tibialis anterior dexter", "Primary Job: Lift the front of the right foot upward (dorsiflexion) during walking and invert the ankle."),
+    "Left Calf (Gastrocnemius & Soleus)": ("Musculus triceps surae sinister", "Primary Job: Point the left foot downward (plantarflexion) to push off the ground when walking or jumping."),
+    "Right Calf (Gastrocnemius & Soleus)": ("Musculus triceps surae dexter", "Primary Job: Point the right foot downward (plantarflexion) to push off the ground when walking or jumping."),
+    "Left Foot Muscles": ("Musculi pedis sinistri", "Primary Job: Support the arches of the left foot, absorb shock, and move the toes."),
+    "Right Foot Muscles": ("Musculi pedis dexteri", "Primary Job: Support the arches of the right foot, absorb shock, and move the toes."),
 }
+
+def map_z_muscle_name(zname, x_pos):
+    low = zname.lower()
+    if low.endswith(".l"):
+        side = "Left"
+    elif low.endswith(".r"):
+        side = "Right"
+    else:
+        side = "Left" if x_pos >= 0 else "Right"
+
+    # Chest & Thorax
+    if "pectoralis" in low:
+        return f"{side} Pectoralis Major"
+    if "serratus anterior" in low:
+        return f"{side} Serratus Anterior"
+
+    # Abdomen
+    if "rectus abdominis" in low or "pyramidalis" in low:
+        return f"{side} Rectus Abdominis"
+    if "oblique" in low or "transversus abdominis" in low:
+        return f"{side} External Oblique"
+
+    # Back
+    if "trapezius" in low:
+        return f"{side} Trapezius"
+    if "latissimus" in low or "teres major" in low or "infraspinatus" in low or "rhomboid" in low:
+        return f"{side} Latissimus Dorsi"
+    if any(k in low for k in ("erector", "iliocostalis", "longissimus", "spinalis", "multifidus", "quadratus lumborum")):
+        return "Lower Back (Erector Spinae)"
+
+    # Neck & Head
+    if "sternocleidomastoid" in low:
+        return f"{side} Sternocleidomastoid"
+    if any(k in low for k in ("platysma", "hyoid", "scalene", "splenius", "levator scapulae", "longus colli", "digastric")):
+        return "Neck Muscles"
+    if any(k in low for k in ("temporalis", "occipitofrontalis", "auricular", "epicran")):
+        return "Cranial & Temporal Muscles"
+    if any(k in low for k in ("orbicularis", "zygomatic", "masseter", "buccinator", "nasalis", "mentalis", "depressor", "levator labii", "corrugator", "procerus", "risorius", "pterygoid")):
+        return "Facial Muscles"
+
+    # Shoulder & Upper Limb
+    if "deltoid" in low:
+        return f"{side} Deltoid"
+    if any(k in low for k in ("biceps brachii", "brachialis", "coracobrachialis")):
+        return f"{side} Biceps Brachii"
+    if "triceps" in low or "anconeus" in low:
+        return f"{side} Triceps Brachii"
+    if any(k in low for k in ("brachioradialis", "pronator", "supinator", "carpi", "digitorum", "pollicis longus", "indicis", "palmaris longus")):
+        if "of foot" not in low and "hallucis" not in low:
+            return f"{side} Forearm Muscles"
+    if any(k in low for k in ("thenar", "lumbrical", "interosse", "abductor pollicis brevis", "flexor pollicis brevis", "opponens", "adductor pollicis", "palmaris brevis", "digiti minimi")):
+        if "of foot" not in low:
+            return f"{side} Hand Muscles"
+
+    # Hip & Lower Limb
+    if any(k in low for k in ("gluteus", "piriformis", "gemellus", "obturator", "quadratus femoris", "tensor fasciae")):
+        return f"{side} Gluteus Maximus"
+    if "sartorius" in low or "iliopsoas" in low or "psoas" in low or "iliacus" in low or "pectineus" in low:
+        return f"{side} Sartorius & Hip Flexors"
+    if any(k in low for k in ("adductor", "gracilis")):
+        return f"{side} Adductors"
+    if any(k in low for k in ("rectus femoris", "vastus")):
+        return f"{side} Quadriceps Femoris"
+    if any(k in low for k in ("biceps femoris", "semitendinosus", "semimembranosus")):
+        return f"{side} Hamstrings"
+    if any(k in low for k in ("gastrocnemius", "soleus", "plantaris", "popliteus", "tibialis posterior", "flexor hallucis longus", "flexor digitorum longus")):
+        return f"{side} Calf (Gastrocnemius & Soleus)"
+    if any(k in low for k in ("tibialis anterior", "fibularis", "peroneus", "extensor digitorum longus", "extensor hallucis longus")):
+        return f"{side} Tibialis Anterior"
+    if any(k in low for k in ("of foot", "hallucis", "plantar", "calcane")):
+        return f"{side} Foot Muscles"
+
+    return None
 
 def collect_world_verts(objs):
     dg = bpy.context.evaluated_depsgraph_get()
@@ -169,57 +161,46 @@ def collect_world_verts(objs):
         "center": [(mn[i] + mx[i]) / 2.0 for i in range(3)],
     }
 
-def classify_apose_muscle(fc, fn, torso_y_mid):
-    """Classify each face of the aligned A-pose muscular mesh into a clean, separate anatomical muscle group."""
-    x, y, z = fc.x, fc.y, fc.z
-    ax = abs(x)
-    side = "Left" if x >= 0 else "Right"
-    is_back = (y > torso_y_mid + 0.012) or (fn.y > 0.35)
-
-    # 1. Head & Neck
-    if z >= 1.50:
-        return "Facial Muscles" if y < torso_y_mid - 0.01 else "Cranial & Temporal Muscles"
-    if z >= 1.41 and ax < 0.10:
-        return "Trapezius" if is_back else "Neck Muscles (Sternocleidomastoid)"
-
-    # 2. A-Pose Arms (lateral to torso boundary)
-    # Torso half-width narrows slightly from ~0.18 at shoulders (z=1.38) to ~0.15 at waist (z=1.0)
-    torso_half_w = 0.18 if z >= 1.25 else 0.165
-    if z >= 0.72 and ax > torso_half_w:
-        if z >= 1.28 and ax < 0.28:
-            return f"{side} Deltoid"
-        if z >= 1.07:
-            return f"{side} Triceps Brachii" if is_back else f"{side} Biceps Brachii"
-        if z >= 0.87:
-            return f"{side} Forearm Muscles"
-        return f"{side} Hand Muscles"
-
-    # 3. Trunk
-    if z >= 1.15:
-        if is_back:
-            return "Trapezius" if z >= 1.28 else "Latissimus Dorsi"
-        return "Pectoralis Major"
-    if z >= 0.88:
-        if is_back:
-            return "Latissimus Dorsi" if z >= 1.02 else "Lower Back (Erector Spinae)"
-        if ax < 0.085:
-            return "Rectus Abdominis"
-        return f"{side} External Oblique"
-    if z >= 0.74:
-        if is_back:
-            return f"{side} Gluteus Maximus"
-        return "Rectus Abdominis" if ax < 0.09 else f"{side} Quadriceps Femoris"
-
-    # 4. Lower Limbs
-    if z >= 0.44:
-        return f"{side} Hamstrings" if is_back else f"{side} Quadriceps Femoris"
-    if z >= 0.09:
-        return f"{side} Calf (Gastrocnemius & Soleus)" if is_back else f"{side} Tibialis Anterior"
-    return f"{side} Foot Muscles"
-
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# 1. Import Z-Anatomy skeleton for exact height & torso Y reference
+# 1. Load Z-Anatomy real muscles and build 3D anatomical KDTree
+bpy.ops.import_scene.gltf(filepath=Z_MUSCLES_GLB)
+bpy.context.view_layer.update()
+z_muscle_objs = [
+    o for o in bpy.data.objects
+    if o.type == 'MESH' and not any(k in o.name.lower() for k in SKIP_Z_KEYWORDS)
+]
+
+dg = bpy.context.evaluated_depsgraph_get()
+muscle_pts = []  # (Vector, clean_muscle_group)
+for mo in z_muscle_objs:
+    eo = mo.evaluated_get(dg)
+    me = eo.to_mesh()
+    mw = eo.matrix_world
+    # Quick centroid X
+    verts_w = [mw @ v.co for v in me.vertices]
+    if not verts_w:
+        eo.to_mesh_clear()
+        continue
+    cx = sum(v.x for v in verts_w) / len(verts_w)
+    mgroup = map_z_muscle_name(mo.name, cx)
+    if mgroup:
+        # Subsample slightly if huge mesh for fast balanced KDTree
+        step = max(1, len(verts_w) // 400)
+        for v in verts_w[::step]:
+            muscle_pts.append((v, mgroup))
+    eo.to_mesh_clear()
+
+kd = mathutils.kdtree.KDTree(len(muscle_pts))
+for idx, (pt, _) in enumerate(muscle_pts):
+    kd.insert(pt, idx)
+kd.balance()
+print(f"Built Z-Anatomy muscle KDTree with {len(muscle_pts)} points across {len(set(m for _, m in muscle_pts))} anatomical muscles.")
+
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o, do_unlink=True)
+
+# 2. Load Z-Anatomy skeleton for exact height & torso Y reference
 bpy.ops.import_scene.gltf(filepath=SKELETON_GLB)
 bpy.context.view_layer.update()
 skel_meshes = [o for o in bpy.data.objects if o.type == 'MESH']
@@ -230,15 +211,11 @@ ref_torso_y_mid = (min(torso_skel_y) + max(torso_skel_y)) / 2.0
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 
-# 2. Import human_male_muscular_anatomy_model.glb and join its meshes
+# 3. Load, join, clean, align, and pose human_male_muscular_anatomy_model.glb
 bpy.ops.import_scene.gltf(filepath=SRC_GLB)
 bpy.context.view_layer.update()
 imported_meshes = [o for o in bpy.data.objects if o.type == 'MESH']
-if not imported_meshes:
-    raise RuntimeError("No meshes found in human_male_muscular_anatomy_model.glb")
 
-# Bake world transforms into each mesh and join into one clean object
-bpy.ops.object.select_all(action='DESELECT')
 baked_parts = []
 dg = bpy.context.evaluated_depsgraph_get()
 for src in imported_meshes:
@@ -261,7 +238,6 @@ if len(baked_parts) > 1:
     bpy.ops.object.join()
 body_obj = bpy.context.view_layer.objects.active
 
-# Merge duplicate vertices along the Object_2/Object_3 seam so ARMATURE_AUTO bone-heat weighting succeeds cleanly
 bm_clean = bmesh.new()
 bm_clean.from_mesh(body_obj.data)
 bmesh.ops.remove_doubles(bm_clean, verts=bm_clean.verts, dist=0.0005)
@@ -269,23 +245,16 @@ bm_clean.to_mesh(body_obj.data)
 bm_clean.free()
 body_obj.data.update()
 
-# Auto-detect facing direction from foot vertices (toes stick out in facing direction!)
 pts0, bb0 = collect_world_verts([body_obj])
 foot_z_cutoff = bb0["min"][2] + bb0["size"][2] * 0.06
 foot_ys = [p.y for p in pts0 if p.z <= foot_z_cutoff]
-foot_y_mid = (min(foot_ys) + max(foot_ys)) / 2.0
-print(f"Foot Y range: [{min(foot_ys):.4f}, {max(foot_ys):.4f}], mid={foot_y_mid:.4f}")
-# If feet extend further toward +Y than -Y, model faces +Y -> rotate 180 deg around Z to face -Y!
 if abs(max(foot_ys)) > abs(min(foot_ys)) + 0.02:
-    print("Detected +Y facing direction -> rotating 180 deg around Z to face -Y.")
     body_obj.data.transform(mathutils.Matrix.Rotation(math.pi, 4, 'Z'))
     body_obj.data.update()
     pts0, bb0 = collect_world_verts([body_obj])
 
-# Scale & align to Z-Anatomy skeleton
 target_height = (skel_bb["max"][2] - skel_bb["min"][2]) * 1.008
 scale = target_height / bb0["size"][2]
-
 body_torso_y = [p.y * scale for p in pts0 if 0.9 <= (p.z - bb0["min"][2]) * scale <= 1.45 and abs(p.x * scale) <= 0.18]
 body_torso_y_mid = (min(body_torso_y) + max(body_torso_y)) / 2.0
 
@@ -301,32 +270,14 @@ body_obj.data.transform(xform)
 body_obj.data.update()
 body_obj.matrix_world = mathutils.Matrix.Identity(4)
 
-aligned_pts, aligned_bb = collect_world_verts([body_obj])
-print("Aligned A-pose muscular bbox:", aligned_bb)
-
-# Measure actual A-pose arm endpoints to compute exact bone positions & gentle inward rotation
+aligned_pts, _ = collect_world_verts([body_obj])
 arm_pts_l = [p for p in aligned_pts if p.x > 0.20 and 0.70 <= p.z <= 1.45]
 hand_l = max(arm_pts_l, key=lambda p: p.x) if arm_pts_l else mathutils.Vector((0.65, ref_torso_y_mid, 0.90))
-print(f"Detected Left hand tip: ({hand_l.x:.3f}, {hand_l.y:.3f}, {hand_l.z:.3f})")
 
-# Classify faces BEFORE gentle A-pose arm rotation so arm/torso boundaries are razor-sharp
-face_labels = []
-bm_tmp = bmesh.new()
-bm_tmp.from_mesh(body_obj.data)
-bm_tmp.faces.ensure_lookup_table()
-for f in bm_tmp.faces:
-    face_labels.append(classify_apose_muscle(f.calc_center_median(), f.normal, ref_torso_y_mid))
-bm_tmp.free()
-
-# 3. Gently pose A-pose arms inward to match Z-Anatomy skeleton & realistic skin!
 ym = ref_torso_y_mid
 sh_l = mathutils.Vector((0.175, ym, 1.39))
 arm_vec = hand_l - sh_l
-current_arm_angle_deg = math.degrees(math.atan2(arm_vec.x, -arm_vec.z))
-# Z-Anatomy arms hang at ~9 deg from vertical
-target_arm_angle_deg = 9.0
-arm_rot_deg = max(0.0, current_arm_angle_deg - target_arm_angle_deg)
-print(f"Current A-pose arm angle: {current_arm_angle_deg:.1f} deg -> rotating inward by {arm_rot_deg:.1f} deg")
+arm_rot_deg = max(0.0, math.degrees(math.atan2(arm_vec.x, -arm_vec.z)) - 9.0)
 
 arm_data = bpy.data.armatures.new("AutoPoseArm")
 arm_obj = bpy.data.objects.new("AutoPoseArm", arm_data)
@@ -392,29 +343,45 @@ dg = bpy.context.evaluated_depsgraph_get()
 eo = body_obj.evaluated_get(dg)
 posed_me = bpy.data.meshes.new_from_object(eo, preserve_all_data_layers=True, depsgraph=dg)
 posed_me.transform(eo.matrix_world)
-posed_obj = bpy.data.objects.new("PosedMuscular", posed_me)
-bpy.context.scene.collection.objects.link(posed_obj)
 
-print("FINAL posed muscular bbox:", collect_world_verts([posed_obj])[1])
-
-# 4. Split posed mesh into 32 separate clickable muscle groups
+# 4. Classify every face of the POSED mesh by exact nearest Z-Anatomy 3D muscle in KDTree!
 shared_mats = list(posed_me.materials)
 bm_src = bmesh.new()
 bm_src.from_mesh(posed_me)
 bm_src.faces.ensure_lookup_table()
 uv_layer = bm_src.loops.layers.uv.active
 
+face_labels = []
+for f in bm_src.faces:
+    fc = f.calc_center_median()
+    _, idx, _ = kd.find(fc)
+    face_labels.append(muscle_pts[idx][1])
+
+# Smooth muscle boundaries with 2 passes of neighbor majority voting (removes jagged triangles!)
+for _ in range(2):
+    next_labels = list(face_labels)
+    for f in bm_src.faces:
+        nbr_labels = [face_labels[f.index]]
+        for e in f.edges:
+            for lf in e.link_faces:
+                if lf != f:
+                    nbr_labels.append(face_labels[lf.index])
+        most_common = Counter(nbr_labels).most_common(1)[0][0]
+        next_labels[f.index] = most_common
+    face_labels = next_labels
+
 faces_by_group = defaultdict(list)
 for fi, gname in enumerate(face_labels):
-    if fi < len(bm_src.faces):
-        faces_by_group[gname].append(fi)
+    faces_by_group[gname].append(fi)
 
+print(f"Partitioned posed muscular model into {len(faces_by_group)} exact anatomical muscles:")
 export_objs = []
 muscle_metadata = {}
 
 for gname, face_indices in sorted(faces_by_group.items()):
-    if not face_indices:
+    if len(face_indices) < 5:
         continue
+    print(f"  - {gname}: {len(face_indices)} faces")
     bm_part = bmesh.new()
     uv_part = bm_part.loops.layers.uv.new("UVMap") if uv_layer else None
     vert_map = {}
@@ -451,7 +418,7 @@ for gname, face_indices in sorted(faces_by_group.items()):
 
     _, obb = collect_world_verts([part_obj])
     cx, cy, cz = obb["center"]
-    latin, desc = MUSCLE_INFO.get(gname, (gname, f"Primary Job: Superficial muscular structure ({gname})."))
+    latin, desc = MUSCLE_INFO.get(gname, (gname, f"Primary Job: Anatomical muscle ({gname})."))
     side = "Left" if gname.startswith("Left ") else ("Right" if gname.startswith("Right ") else "Midline")
     muscle_metadata[gname] = {
         "id": gname,
@@ -506,4 +473,4 @@ if os.path.exists(DB_PATH):
     db["stats"]["totalStructures"] = len(db["structures"])
     with open(DB_PATH, "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False)
-    print(f"Indexed {len(muscle_metadata)} muscle groups with Primary Job descriptions in {DB_PATH}")
+    print(f"Indexed {len(muscle_metadata)} anatomical muscles in {DB_PATH}")
