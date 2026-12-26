@@ -191,7 +191,10 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
             .sort((a, b) => (a.key === 'skin' ? 1 : b.key === 'skin' ? -1 : 0))
             .map((cfg) => {
               const isSkinFullyOpaque =
-                layerVisibility.skin && layerOpacity.skin >= 0.99 && isolatedId === null;
+                layerVisibility.skin &&
+                layerOpacity.skin >= 0.99 &&
+                isolatedId === null &&
+                hiddenIds.size === 0;
               const isLayerVisible =
                 layerVisibility[cfg.key] && (cfg.key === 'skin' || !isSkinFullyOpaque);
               if (!layerVisibility[cfg.key]) return null;

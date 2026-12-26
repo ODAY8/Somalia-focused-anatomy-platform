@@ -44,9 +44,14 @@ function normalizeCandidate(name: string): string {
   return name.replace(/_+\d+$/, '').trim();
 }
 
+function sanitizeKey(name: string): string {
+  return name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+}
+
 function resolveStructureId(
   obj: THREE.Object3D,
-  structures: Record<string, AnatomyStructure>
+  structures: Record<string, AnatomyStructure>,
+  sanitizedMap: Map<string, string>
 ): string {
   let curr: THREE.Object3D | null = obj;
   while (curr) {
@@ -54,9 +59,10 @@ function resolveStructureId(
       if (structures[curr.name]) return curr.name;
       const norm = normalizeCandidate(curr.name);
       if (structures[norm]) return norm;
-      // GLTF sometimes converts spaces/dots in primitive names
-      const dotNorm = curr.name.replace(/_([rl])$/i, '.$1');
-      if (structures[dotNorm]) return dotNorm;
+      const exactSanitized = sanitizedMap.get(sanitizeKey(curr.name));
+      if (exactSanitized) return exactSanitized;
+      const normSanitized = sanitizedMap.get(sanitizeKey(norm));
+      if (normSanitized) return normSanitized;
     }
     curr = curr.parent;
   }
@@ -79,6 +85,14 @@ export const LayerModel: React.FC<LayerModelProps> = ({
   const url = `/models/${gender}/${system}.glb`;
   const gltf = useGLTF(url, '/draco/');
 
+  const sanitizedMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const id of Object.keys(structures)) {
+      map.set(sanitizeKey(id), id);
+    }
+    return map;
+  }, [structures]);
+
   // Clone scene once per glTF load so each mesh owns an independent material instance
   const { clonedScene, meshEntries } = useMemo(() => {
     const clone = gltf.scene.clone(true);
@@ -87,7 +101,7 @@ export const LayerModel: React.FC<LayerModelProps> = ({
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        const structureId = resolveStructureId(mesh, structures);
+        const structureId = resolveStructureId(mesh, structures, sanitizedMap);
         mesh.userData.structureId = structureId;
         mesh.castShadow = false;
         mesh.receiveShadow = false;
@@ -126,7 +140,7 @@ export const LayerModel: React.FC<LayerModelProps> = ({
     });
 
     return { clonedScene: clone, meshEntries: entries };
-  }, [gltf.scene, structures]);
+  }, [gltf.scene, structures, sanitizedMap]);
 
   // Dispose cloned materials on unmount
   useEffect(() => {
@@ -193,7 +207,9 @@ export const LayerModel: React.FC<LayerModelProps> = ({
   const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
     if (!visible || passThroughRaycast) return;
     e.stopPropagation();
-    const id = (e.object.userData?.structureId as string) || resolveStructureId(e.object, structures);
+    const id =
+      (e.object.userData?.structureId as string) ||
+      resolveStructureId(e.object, structures, sanitizedMap);
     if (hiddenIds.has(id) || (isolatedId !== null && isolatedId !== id)) return;
     document.body.style.cursor = 'pointer';
     onHover(id);
@@ -209,7 +225,9 @@ export const LayerModel: React.FC<LayerModelProps> = ({
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     if (!visible || passThroughRaycast) return;
     e.stopPropagation();
-    const id = (e.object.userData?.structureId as string) || resolveStructureId(e.object, structures);
+    const id =
+      (e.object.userData?.structureId as string) ||
+      resolveStructureId(e.object, structures, sanitizedMap);
     if (hiddenIds.has(id) || (isolatedId !== null && isolatedId !== id)) return;
     const pt: [number, number, number] = [e.point.x, e.point.y, e.point.z];
     onSelect(id, system, pt);
