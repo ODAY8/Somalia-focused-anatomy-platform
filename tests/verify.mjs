@@ -46,10 +46,10 @@ test('anatomy_data.json is valid and covers all 6 anatomical systems', () => {
   }
 });
 
-test('UI hides Female behind Coming soon, marks unchecked text Not yet reviewed, and credits Z-Anatomy on About page', () => {
+test('UI enables Male/Female switcher, marks unchecked text Not yet reviewed, and credits Z-Anatomy on About page', () => {
   const controls = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerControls.tsx'), 'utf8');
-  assert.match(controls, /Coming soon/i);
-  assert.match(controls, /disabled/);
+  assert.match(controls, /onGenderChange/);
+  assert.match(controls, /'female'/);
 
   const inspector = fs.readFileSync(path.join(ROOT, 'src', 'components', 'ClinicalInspector.tsx'), 'utf8');
   assert.match(inspector, /Not yet reviewed/);

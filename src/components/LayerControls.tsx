@@ -8,12 +8,33 @@ import {
 } from 'lucide-react';
 import {
   AnatomyStructure,
+  Gender,
   SYSTEM_CONFIGS,
   SYSTEM_MAP,
   SystemKey,
 } from '../types/anatomy';
 
+const FEMALE_ONLY_IDS = new Set([
+  'Uterus',
+  'Ovary',
+  'Uterine tube.l',
+  'Uterine tube.r',
+  'Ligament of ovary',
+]);
+
+const MALE_ONLY_KEYWORDS = [
+  'testis',
+  'epididymis',
+  'ductus deferens',
+  'seminal gland',
+  'prostate',
+  'ejaculatory duct',
+  'penis',
+];
+
 interface LayerControlsProps {
+  gender: Gender;
+  onGenderChange: (gender: Gender) => void;
   layerVisibility: Record<SystemKey, boolean>;
   onToggleLayer: (system: SystemKey) => void;
   layerOpacity: Record<SystemKey, number>;
@@ -30,6 +51,8 @@ interface LayerControlsProps {
 }
 
 export const LayerControls: React.FC<LayerControlsProps> = ({
+  gender,
+  onGenderChange,
   layerVisibility,
   onToggleLayer,
   layerOpacity,
@@ -46,16 +69,20 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
 }) => {
   const [query, setQuery] = useState('');
 
-  // Exclude female-only tagged entries from search while Female model is "Coming soon"
+  // Filter search results to match the active anatomical model (Male vs Female)
   const searchableStructures = useMemo(
     () =>
-      Object.values(structures).filter(
-        (s) =>
-          !s.name.includes('(Female)') &&
-          !s.name.includes('Female body surface') &&
-          !['Uterus', 'Ovary', 'Uterine tube.l', 'Uterine tube.r', 'Ligament of ovary'].includes(s.id)
-      ),
-    [structures]
+      Object.values(structures).filter((s) => {
+        const isFemaleOnly =
+          s.name.includes('(Female)') ||
+          s.name.includes('Female body surface') ||
+          FEMALE_ONLY_IDS.has(s.id);
+        if (gender === 'male') return !isFemaleOnly;
+        const low = s.id.toLowerCase();
+        const isMaleOnly = MALE_ONLY_KEYWORDS.some((kw) => low.includes(kw));
+        return !isMaleOnly;
+      }),
+    [structures, gender]
   );
 
   const searchResults = useMemo(() => {
@@ -89,7 +116,9 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
             <h1 className="text-sm font-semibold tracking-tight text-slate-100 leading-tight">
               Z-Anatomy 3D
             </h1>
-            <p className="text-[10px] text-slate-400">Male Clinical Atlas</p>
+            <p className="text-[10px] text-slate-400">
+              {gender === 'male' ? 'Male Clinical Atlas' : 'Female Clinical Atlas'}
+            </p>
           </div>
         </div>
         <button
@@ -105,23 +134,26 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
 
       {/* Main Controls */}
       <div className="flex-1 space-y-4 overflow-y-auto px-3.5 py-3.5">
-        {/* Model Switcher — Male active, Female behind Coming soon */}
+        {/* Model Switcher — Male / Female */}
         <div className="grid grid-cols-2 gap-1 rounded-lg border border-slate-800 bg-slate-900/90 p-1">
-          <div className="flex items-center justify-center rounded-md bg-cyan-500/20 py-1.5 text-xs font-medium text-cyan-200 ring-1 ring-cyan-500/40">
-            Male
-          </div>
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Female model coming soon"
-            className="flex flex-col items-center justify-center rounded-md py-1 text-slate-500 cursor-not-allowed"
-          >
-            <span className="text-[11px] font-medium leading-none">Female</span>
-            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-400/90">
-              Coming soon
-            </span>
-          </button>
+          {(['male', 'female'] as Gender[]).map((g) => {
+            const active = gender === g;
+            return (
+              <button
+                key={g}
+                type="button"
+                onClick={() => onGenderChange(g)}
+                aria-pressed={active}
+                className={`rounded-md py-1.5 text-xs font-medium capitalize transition ${
+                  active
+                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+                }`}
+              >
+                {g}
+              </button>
+            );
+          })}
         </div>
 
         {/* Simple Search */}

@@ -144,20 +144,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onClose }) => {
               </p>
             </div>
 
-            {/* Female Model Placeholder */}
+            {/* Female Anatomical Model */}
             <div className="p-5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-100">
-                  Female Anatomical Model (Coming Soon)
+                  Female Reproductive, Urinary &amp; Outer Skin Model
                 </h3>
-                <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
-                  Coming Soon
+                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-medium text-cyan-200">
+                  User-Supplied Asset
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-slate-300">
-                The Female reproductive and urinary anatomical model is currently disabled in the
-                viewer pending alignment verification, clinical review, and full upstream licence
-                verification before release.
+                The Female outer skin (<code>public/models/female/skin.glb</code>) and Female
+                reproductive &amp; urinary organs (uterus, ovaries, uterine tubes, bladder, kidneys,
+                ureters, and suprarenal glands merged into <code>public/models/female/organs.glb</code>)
+                are aligned from the uploaded <em>Female Reproductive &amp; Urinary Systems</em> 3D
+                model alongside Z-Anatomy&apos;s skeletal, muscular, visceral, nervous, and
+                cardiovascular layers. Verify upstream asset licence terms before redistribution.
               </p>
             </div>
           </div>

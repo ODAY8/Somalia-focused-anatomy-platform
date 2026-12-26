@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   AnatomyDatabase,
   AnatomyStructure,
+  Gender,
   SYSTEM_CONFIGS,
   SystemKey,
 } from './types/anatomy';
@@ -30,6 +31,7 @@ export const App: React.FC = () => {
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [dbError, setDbError] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
+  const [gender, setGender] = useState<Gender>('male');
 
   const [layerVisibility, setLayerVisibility] =
     useState<Record<SystemKey, boolean>>(INITIAL_VISIBILITY);
@@ -66,6 +68,15 @@ export const App: React.FC = () => {
     return () => {
       active = false;
     };
+  }, []);
+
+  const handleGenderChange = useCallback((nextGender: Gender) => {
+    setGender(nextGender);
+    setSelectedId(null);
+    setSelectedSystem(null);
+    setHoveredId(null);
+    setIsolatedId(null);
+    setHiddenIds(new Set());
   }, []);
 
   const handleToggleLayer = useCallback((system: SystemKey) => {
@@ -142,6 +153,8 @@ export const App: React.FC = () => {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
       <LayerControls
+        gender={gender}
+        onGenderChange={handleGenderChange}
         layerVisibility={layerVisibility}
         onToggleLayer={handleToggleLayer}
         layerOpacity={layerOpacity}
@@ -165,7 +178,7 @@ export const App: React.FC = () => {
         )}
 
         <AnatomyCanvas
-          gender="male"
+          gender={gender}
           layerVisibility={layerVisibility}
           layerOpacity={layerOpacity}
           selectedId={selectedId}
