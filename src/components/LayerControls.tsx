@@ -241,7 +241,7 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
                   <div className="flex items-center gap-2 px-3 pb-2">
                     <input
                       type="range"
-                      min={0.05}
+                      min={0}
                       max={1}
                       step={0.01}
                       value={opacity}

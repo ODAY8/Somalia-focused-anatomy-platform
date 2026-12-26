@@ -178,7 +178,7 @@ export const LayerModel: React.FC<LayerModelProps> = ({
       const isHiddenByUser = hiddenIds.has(structureId);
       const isHiddenByIsolation = isolatedId !== null && !isIsolatedTarget;
 
-      const shouldShow = visible && !isHiddenByUser && !isHiddenByIsolation;
+      const shouldShow = visible && opacity > 0.005 && !isHiddenByUser && !isHiddenByIsolation;
       mesh.visible = shouldShow;
 
       const isPassThroughMembrane =
