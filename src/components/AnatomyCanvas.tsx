@@ -38,8 +38,8 @@ const CameraRig: React.FC<{
     initializedRef.current = true;
     const [cx, cy, cz] = bounds.center;
     const height = Math.max(bounds.size[1], 1.2);
-    const dist = height * 1.45;
-    camera.position.set(cx, cy + height * 0.04, cz + dist);
+    const dist = height * 1.62;
+    camera.position.set(cx, cy + height * 0.02, cz + dist);
     camera.lookAt(cx, cy, cz);
     if (controlsRef.current) {
       controlsRef.current.target.set(cx, cy, cz);

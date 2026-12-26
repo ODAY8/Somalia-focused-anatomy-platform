@@ -131,9 +131,14 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
 
         {/* TA2 Terminology Card */}
         <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            <Tag className="h-3.5 w-3.5 text-cyan-400" />
-            TA2 Terminology
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <Tag className="h-3.5 w-3.5 text-cyan-400" />
+              TA2 Terminology
+            </div>
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-200">
+              Not yet reviewed
+            </span>
           </div>
           <div>
             <div className="text-[10px] uppercase tracking-wider text-slate-500">
@@ -171,9 +176,14 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
 
         {/* Clinical Notes / Definition */}
         <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-3.5 space-y-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
-            Anatomical Notes
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
+              Anatomical Notes
+            </div>
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-200">
+              Not yet reviewed
+            </span>
           </div>
           <p className="whitespace-pre-line text-xs leading-relaxed text-slate-300">
             {structure?.definition ||

@@ -2,13 +2,13 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   AnatomyDatabase,
   AnatomyStructure,
-  Gender,
   SYSTEM_CONFIGS,
   SystemKey,
 } from './types/anatomy';
 import { AnatomyCanvas } from './components/AnatomyCanvas';
 import { LayerControls } from './components/LayerControls';
 import { ClinicalInspector } from './components/ClinicalInspector';
+import { AboutPage } from './components/AboutPage';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -29,8 +29,8 @@ const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
 export const App: React.FC = () => {
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [dbError, setDbError] = useState<string | null>(null);
+  const [showAbout, setShowAbout] = useState(false);
 
-  const [gender, setGender] = useState<Gender>('male');
   const [layerVisibility, setLayerVisibility] =
     useState<Record<SystemKey, boolean>>(INITIAL_VISIBILITY);
   const [layerOpacity, setLayerOpacity] =
@@ -58,7 +58,10 @@ export const App: React.FC = () => {
         if (active) setDb(data);
       })
       .catch((err) => {
-        if (active) setDbError(err instanceof Error ? err.message : 'Failed to load anatomy database');
+        if (active)
+          setDbError(
+            err instanceof Error ? err.message : 'Failed to load anatomy database'
+          );
       });
     return () => {
       active = false;
@@ -73,13 +76,10 @@ export const App: React.FC = () => {
     setLayerOpacity((prev) => ({ ...prev, [system]: opacity }));
   }, []);
 
-  const handleSelectMesh = useCallback(
-    (id: string, system: SystemKey) => {
-      setSelectedId(id);
-      setSelectedSystem(system);
-    },
-    []
-  );
+  const handleSelectMesh = useCallback((id: string, system: SystemKey) => {
+    setSelectedId(id);
+    setSelectedSystem(system);
+  }, []);
 
   const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
     setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
@@ -127,7 +127,7 @@ export const App: React.FC = () => {
     if (!db?.bounds) return;
     setCameraFocusTarget({
       target: db.bounds.center,
-      distance: Math.max(db.bounds.size[1] * 1.45, 1.8),
+      distance: Math.max(db.bounds.size[1] * 1.62, 2.2),
       nonce: Date.now(),
     });
   }, [db]);
@@ -138,8 +138,6 @@ export const App: React.FC = () => {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
       <LayerControls
-        gender={gender}
-        onGenderChange={setGender}
         layerVisibility={layerVisibility}
         onToggleLayer={handleToggleLayer}
         layerOpacity={layerOpacity}
@@ -152,6 +150,7 @@ export const App: React.FC = () => {
         onRestoreAllHidden={() => setHiddenIds(new Set())}
         onExitIsolation={() => setIsolatedId(null)}
         onResetCamera={handleResetCamera}
+        onOpenAbout={() => setShowAbout(true)}
       />
 
       <main className="relative flex-1 overflow-hidden">
@@ -162,7 +161,7 @@ export const App: React.FC = () => {
         )}
 
         <AnatomyCanvas
-          gender={gender}
+          gender="male"
           layerVisibility={layerVisibility}
           layerOpacity={layerOpacity}
           selectedId={selectedId}
@@ -189,6 +188,8 @@ export const App: React.FC = () => {
         onToggleIsolate={handleToggleIsolate}
         onFocusStructure={handleFocusStructure}
       />
+
+      {showAbout && <AboutPage onClose={() => setShowAbout(false)} />}
     </div>
   );
 };
