@@ -5,6 +5,7 @@ dist/
 # Large raw source 3D assets (kept locally, not committed)
 Z-Anatomy/
 female_reproductive_and_urinary_systems.glb
+realistic_male_character__survivor.glb
 *.blend
 *.blend1
 
