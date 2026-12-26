@@ -41,7 +41,7 @@ interface MeshEntry {
 }
 
 function normalizeCandidate(name: string): string {
-  return name.replace(/_+\d+$/, '').trim();
+  return name.replace(/(?:_+\d+|\.?\d{3})$/, '').trim();
 }
 
 function sanitizeKey(name: string): string {

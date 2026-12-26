@@ -16,20 +16,141 @@ DB_PATH = os.path.join(WORKSPACE, "public", "data", "anatomy_data.json")
 
 SKIP_REGION_KEYWORDS = ("hair", "eyelash", "nail", "perionyx")
 
+# Clean whole-body part definitions: (Latin TA2 term, description)
+BODY_PART_INFO = {
+    "Nose": ("Nasus", "External nasal structure located centrally on the face, forming the primary entrance to the respiratory tract."),
+    "Left Ear": ("Auris sinistra", "Left external ear (auricle/pinna) responsible for collecting and funneling sound waves into the external acoustic meatus."),
+    "Right Ear": ("Auris dextra", "Right external ear (auricle/pinna) responsible for collecting and funneling sound waves into the external acoustic meatus."),
+    "Left Eye": ("Oculus sinister", "Left orbital region and eye surface, including the eyelids and ocular globe."),
+    "Right Eye": ("Oculus dexter", "Right orbital region and eye surface, including the eyelids and ocular globe."),
+    "Forehead": ("Frons", "Anterior cranial region extending from the eyebrows superiorly to the hairline."),
+    "Head & Scalp": ("Caput / Cranium", "Cranial vault and scalp covering the parietal, temporal, and occipital regions of the head."),
+    "Left Cheek": ("Bucca sinistra", "Left lateral facial region overlying the zygomatic arch, maxilla, and buccinator/masseter muscles."),
+    "Right Cheek": ("Bucca dextra", "Right lateral facial region overlying the zygomatic arch, maxilla, and buccinator/masseter muscles."),
+    "Mouth & Lips": ("Os / Labia oris", "Oral region and upper/lower lips surrounding the oral fissure."),
+    "Chin & Jaw": ("Mentum / Mandibula", "Mental and submandibular region forming the lower anterior contour of the face."),
+    "Neck": ("Collum / Cervix", "Cervical region connecting the head to the thorax, containing the airway, major vessels, and cervical spine."),
+    "Chest": ("Thorax / Pectus", "Anterior thoracic wall overlying the pectoral muscles, sternum, rib cage, heart, and lungs."),
+    "Abdomen": ("Abdomen", "Anterior and lateral abdominal wall between the costal margin and pelvis, enclosing the digestive viscera."),
+    "Pelvis & Groin": ("Pelvis / Regio pubica", "Lower anterior trunk and pelvic/inguinal region bridging the abdomen and lower limbs."),
+    "Upper Back": ("Dorsum superius", "Posterior thoracic region overlying the scapulae, trapezius, and thoracic vertebral column."),
+    "Lower Back": ("Lumbus / Regio lumbalis", "Posterior lumbar and sacral region supporting the lower spine."),
+    "Left Buttock": ("Clunis sinistra", "Left gluteal region overlying the gluteus maximus, medius, and minimus muscles."),
+    "Right Buttock": ("Clunis dextra", "Right gluteal region overlying the gluteus maximus, medius, and minimus muscles."),
+    "Left Shoulder": ("Humerus / Regio deltoidea sinistra", "Left deltoid and shoulder region surrounding the glenohumeral joint."),
+    "Right Shoulder": ("Humerus / Regio deltoidea dextra", "Right deltoid and shoulder region surrounding the glenohumeral joint."),
+    "Left Upper Arm": ("Brachium sinistrum", "Left upper arm between the shoulder and elbow, enclosing the humerus, biceps, and triceps."),
+    "Right Upper Arm": ("Brachium dextrum", "Right upper arm between the shoulder and elbow, enclosing the humerus, biceps, and triceps."),
+    "Left Elbow": ("Cubitus sinister", "Left cubital region surrounding the elbow joint."),
+    "Right Elbow": ("Cubitus dexter", "Right cubital region surrounding the elbow joint."),
+    "Left Forearm": ("Antebrachium sinistrum", "Left forearm between the elbow and wrist, enclosing the radius, ulna, and flexor/extensor muscles."),
+    "Right Forearm": ("Antebrachium dextrum", "Right forearm between the elbow and wrist, enclosing the radius, ulna, and flexor/extensor muscles."),
+    "Left Hand": ("Manus sinistra", "Left wrist, palm, dorsum, and digits of the hand."),
+    "Right Hand": ("Manus dextra", "Right wrist, palm, dorsum, and digits of the hand."),
+    "Left Thigh": ("Femur / Regio femoralis sinistra", "Left upper leg between the hip and knee, enclosing the femur and quadriceps/hamstring muscles."),
+    "Right Thigh": ("Femur / Regio femoralis dextra", "Right upper leg between the hip and knee, enclosing the femur and quadriceps/hamstring muscles."),
+    "Left Knee": ("Genu sinistrum", "Left knee region surrounding the patella and tibiofemoral joint."),
+    "Right Knee": ("Genu dextrum", "Right knee region surrounding the patella and tibiofemoral joint."),
+    "Left Lower Leg": ("Crus sinistrum", "Left lower leg and ankle between the knee and foot, enclosing the tibia, fibula, and calf muscles."),
+    "Right Lower Leg": ("Crus dextrum", "Right lower leg and ankle between the knee and foot, enclosing the tibia, fibula, and calf muscles."),
+    "Left Foot": ("Pes sinister", "Left foot including the dorsum, sole, heel, and toes."),
+    "Right Foot": ("Pes dexter", "Right foot including the dorsum, sole, heel, and toes."),
+}
+
+def map_region_to_body_part(rname, fc):
+    """Map any fine-grained Z-Anatomy region name (+ face center fallback) to a clean whole body part."""
+    low = rname.lower()
+    # Determine anatomical side from suffix or X coordinate (+X is anatomical Left, -X is Right)
+    if low.endswith(".l"):
+        side = "Left"
+    elif low.endswith(".r"):
+        side = "Right"
+    else:
+        side = "Left" if fc.x >= 0 else "Right"
+
+    # Head & Face
+    if any(k in low for k in ("nasal", "nose", "nostril", "naris")):
+        return "Nose"
+    if any(k in low for k in ("auric", "ear", "helix", "tragus", "concha", "lobule", "triangular fossa", "scapha", "cymba", "incisura", "mastoid", "crus of")):
+        return f"{side} Ear"
+    if any(k in low for k in ("orbital", "eyelid", "palpebr", "eyebrow", "canthus")):
+        return f"{side} Eye"
+    if "frontal" in low:
+        return "Forehead"
+    if any(k in low for k in ("oral", "lip", "philtrum", "mouth")):
+        return "Mouth & Lips"
+    if any(k in low for k in ("mental", "submandib", "chin")):
+        return "Chin & Jaw"
+    if any(k in low for k in ("buccal", "zygomat", "parotid", "cheek", "infra-orbital", "infraorbital")):
+        return f"{side} Cheek"
+    if any(k in low for k in ("parietal", "occipital", "temporal", "epicran", "vertex")):
+        return "Head & Scalp"
+
+    # Neck
+    if any(k in low for k in ("neck", "cervic", "sternocleido", "carotid", "supraclavic", "omoclavic", "muscular triangle", "jugular")):
+        return "Neck"
+
+    # Upper Limbs
+    if "deltoid" in low:
+        return f"{side} Shoulder"
+    if any(k in low for k in ("hand", "palm", "wrist", "carpal", "thenar", "hypothenar", "radial foveola", "digit of hand", "digits of hand", "finger", "thumb")):
+        return f"{side} Hand"
+    if any(k in low for k in ("forearm", "antebrach")):
+        return f"{side} Forearm"
+    if any(k in low for k in ("elbow", "cubit")):
+        return f"{side} Elbow"
+    if any(k in low for k in ("arm", "brach")):
+        return f"{side} Upper Arm"
+
+    # Lower Limbs
+    if any(k in low for k in ("foot", "sole", "heel", "calcane", "plantar", "toe", "digits of foot", "arch of foot", "malleol")):
+        return f"{side} Foot"
+    if any(k in low for k in ("knee", "patell", "poplite")):
+        return f"{side} Knee"
+    if any(k in low for k in ("thigh", "femor")):
+        return f"{side} Thigh"
+    if any(k in low for k in ("leg", "sural", "crural", "ankle", "talocrural", "retromalleol")):
+        return f"{side} Lower Leg"
+
+    # Trunk (Chest, Abdomen, Pelvis, Back, Buttocks)
+    if any(k in low for k in ("glute", "buttock", "hip")):
+        return f"{side} Buttock"
+    if any(k in low for k in ("lumbar", "sacral")):
+        return "Lower Back"
+    if any(k in low for k in ("scapul", "vertebr", "auscultation", "back", "dorsal")):
+        return "Upper Back"
+    if any(k in low for k in ("pector", "prestern", "mammar", "infraclavic", "axill", "thorac", "sternal", "chest")):
+        return "Chest"
+    if any(k in low for k in ("pubic", "urogenit", "perine", "anal", "pudend", "inguin")):
+        return "Pelvis & Groin"
+    if any(k in low for k in ("epigast", "umbilic", "hypochondr", "hypogast", "abdom", "flank")):
+        return "Abdomen"
+
+    # Geometric fallback by height/depth
+    if fc.z > 1.50:
+        return "Head & Scalp"
+    if fc.z > 1.38:
+        return "Neck"
+    if fc.z > 1.12:
+        return "Upper Back" if fc.y > 0.02 else "Chest"
+    if fc.z > 0.90:
+        return "Lower Back" if fc.y > 0.02 else "Abdomen"
+    if fc.z > 0.78:
+        return f"{side} Buttock" if fc.y > 0.02 else "Pelvis & Groin"
+    return f"{side} Thigh"
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# 1. Import Z-Anatomy body regions (256 named anatomical surface regions)
+# 1. Import Z-Anatomy body regions as spatial label reference
 bpy.ops.import_scene.gltf(filepath=REGIONS_GLB)
 bpy.context.view_layer.update()
 region_meshes = [
     o for o in bpy.data.objects
     if o.type == 'MESH' and not any(k in o.name.lower() for k in SKIP_REGION_KEYWORDS)
 ]
-print(f"Loaded {len(region_meshes)} Z-Anatomy anatomical body regions.")
 
-# Build KDTree of region vertices (world space) -> region name
 depsgraph = bpy.context.evaluated_depsgraph_get()
-region_points = []  # (Vector, region_name)
+region_points = []
 for ro in region_meshes:
     eo = ro.evaluated_get(depsgraph)
     me = eo.to_mesh()
@@ -43,9 +164,7 @@ kd = mathutils.kdtree.KDTree(len(region_points))
 for idx, (pt, _) in enumerate(region_points):
     kd.insert(pt, idx)
 kd.balance()
-print(f"Built KDTree with {len(region_points)} region reference points.")
 
-# Remove region objects from scene so they don't clutter export
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 
@@ -85,18 +204,17 @@ ref_pts, ref_bb = collect_world_verts(ref_meshes)
 torso_ref_y = [p.y for p in ref_pts if 0.9 <= p.z <= 1.45 and abs(p.x) <= 0.18]
 ref_torso_y_mid = (min(torso_ref_y) + max(torso_ref_y)) / 2.0
 
-# Remove ref meshes
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 
-# 3. Import realistic_male_character__survivor.glb
+# 3. Import & pose realistic_male_character__survivor.glb
 bpy.ops.import_scene.gltf(filepath=SRC_GLB)
 bpy.context.view_layer.update()
 char_objs = list(bpy.data.objects)
 
 armature = next((o for o in char_objs if o.type == 'ARMATURE'), None)
 if not armature:
-    raise RuntimeError("Armature not found in realistic_male_character__survivor.glb")
+    raise RuntimeError("Armature not found")
 
 def rotate_pose_bone_world(arm_obj, bone_name, axis_world, angle_deg):
     pb = arm_obj.pose.bones.get(bone_name)
@@ -110,7 +228,6 @@ def rotate_pose_bone_world(arm_obj, bone_name, axis_world, angle_deg):
     pb.rotation_quaternion = pb.rotation_quaternion @ q_delta
     bpy.context.view_layer.update()
 
-# Pose Mixamo arms & legs into Z-Anatomy anatomical stance
 rotate_pose_bone_world(armature, "mixamorig:LeftArm_016", (0, 1, 0), +16.5)
 rotate_pose_bone_world(armature, "mixamorig:LeftForeArm_017", (0, 1, 0), +3.5)
 rotate_pose_bone_world(armature, "mixamorig:RightArm_043", (0, 1, 0), -16.5)
@@ -121,7 +238,6 @@ rotate_pose_bone_world(armature, "mixamorig:LeftLeg_03", (0, 1, 0), +1.5)
 rotate_pose_bone_world(armature, "mixamorig:RightLeg_08", (0, 1, 0), -1.5)
 bpy.context.view_layer.update()
 
-# Bake posed world-space body & eye meshes
 dg = bpy.context.evaluated_depsgraph_get()
 def bake_mesh(raw_name):
     src = next((o for o in char_objs if o.name == raw_name), None)
@@ -160,7 +276,7 @@ for o in (body_obj, eye_r_obj, eye_l_obj):
         o.data.update()
         o.matrix_world = mathutils.Matrix.Identity(4)
 
-# 4. Partition body_obj into named Z-Anatomy body region meshes while preserving UVs & shared PBR material!
+# 4. Partition body_obj into clean, whole body parts (Nose, Left Ear, Right Ear, Chest, Abdomen, Legs, etc.)
 src_me = body_obj.data
 shared_mats = list(src_me.materials)
 
@@ -169,20 +285,23 @@ bm_src.from_mesh(src_me)
 bm_src.faces.ensure_lookup_table()
 uv_layer = bm_src.loops.layers.uv.active
 
-faces_by_region = defaultdict(list)
+faces_by_part = defaultdict(list)
 for f in bm_src.faces:
     fc = f.calc_center_median()
     _, idx, _ = kd.find(fc)
     rname = region_points[idx][1]
-    faces_by_region[rname].append(f.index)
+    part_name = map_region_to_body_part(rname, fc)
+    faces_by_part[part_name].append(f.index)
 
-print(f"Partitioned realistic male body ({len(bm_src.faces)} faces) into {len(faces_by_region)} named anatomical regions!")
+print(f"Grouped realistic male body ({len(bm_src.faces)} faces) into {len(faces_by_part)} clean whole body parts:")
+for pname, fidx in sorted(faces_by_part.items()):
+    print(f"  - {pname}: {len(fidx)} faces")
 
 export_objs = []
-region_centers = {}
+part_metadata = {}
 
-for rname, face_indices in sorted(faces_by_region.items()):
-    if len(face_indices) == 0:
+for pname, face_indices in sorted(faces_by_part.items()):
+    if not face_indices:
         continue
     bm_part = bmesh.new()
     uv_part = bm_part.loops.layers.uv.new("UVMap") if uv_layer else None
@@ -207,32 +326,45 @@ for rname, face_indices in sorted(faces_by_region.items()):
         except ValueError:
             pass
 
-    part_me = bpy.data.meshes.new(rname)
+    part_me = bpy.data.meshes.new(pname)
     bm_part.to_mesh(part_me)
     bm_part.free()
     for m in shared_mats:
         part_me.materials.append(m)
     part_me.update()
 
-    part_obj = bpy.data.objects.new(rname, part_me)
+    part_obj = bpy.data.objects.new(pname, part_me)
     bpy.context.scene.collection.objects.link(part_obj)
     export_objs.append(part_obj)
 
     _, obb = collect_world_verts([part_obj])
     cx, cy, cz = obb["center"]
-    region_centers[rname] = [round(cx, 4), round(cz, 4), round(-cy, 4)]
+    latin, desc = BODY_PART_INFO.get(pname, (pname, f"{pname} — outer body surface part."))
+    side = "Left" if pname.startswith("Left ") else ("Right" if pname.startswith("Right ") else "Midline")
+    part_metadata[pname] = {
+        "id": pname,
+        "name": pname,
+        "englishName": pname,
+        "latinTerm": latin,
+        "ta2Id": "",
+        "system": "skin",
+        "systemLabel": "Integumentary System (Skin)",
+        "side": side,
+        "definition": desc,
+        "center": [round(cx, 4), round(cz, 4), round(-cy, 4)],
+    }
 
 bm_src.free()
 
-# Include realistic eyes as named surface meshes too
+# Attach realistic eye meshes to "Right Eye" / "Left Eye" names so clicking the eyeball selects Right Eye / Left Eye!
 if eye_r_obj:
-    eye_r_obj.name = "Right eye (Surface)"
+    eye_r_obj.name = "Right Eye"
     export_objs.append(eye_r_obj)
 if eye_l_obj:
-    eye_l_obj.name = "Left eye (Surface)"
+    eye_l_obj.name = "Left Eye"
     export_objs.append(eye_l_obj)
 
-# 5. Export all named realistic skin region meshes + eyes to public/models/male/skin.glb
+# 5. Export clean whole-body-part skin.glb
 bpy.ops.object.select_all(action='DESELECT')
 for o in export_objs:
     o.hide_viewport = False
@@ -240,7 +372,6 @@ for o in export_objs:
     o.hide_set(False)
     o.select_set(True)
 
-print(f"Exporting {len(export_objs)} named realistic body region meshes to {OUT_GLB}...")
 bpy.ops.export_scene.gltf(
     filepath=OUT_GLB,
     export_format='GLB',
@@ -262,17 +393,14 @@ bpy.ops.export_scene.gltf(
 )
 
 size_mb = os.path.getsize(OUT_GLB) / (1024 * 1024)
-print(f"Exported {OUT_GLB} ({size_mb:.2f} MB)")
+print(f"\nExported {OUT_GLB} ({size_mb:.2f} MB)")
 
-# Update centers in anatomy_data.json for all partitioned skin regions so "Center Camera" targets them accurately
+# Replace old male skin entries in anatomy_data.json with our clean whole body parts (keeping female skin & all other systems!)
 if os.path.exists(DB_PATH):
     with open(DB_PATH, "r", encoding="utf-8") as f:
         db = json.load(f)
-    updated = 0
-    for rname, center in region_centers.items():
-        if rname in db["structures"]:
-            db["structures"][rname]["center"] = center
-            updated += 1
+    db["structures"].update(part_metadata)
+    db["stats"]["totalStructures"] = len(db["structures"])
     with open(DB_PATH, "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False)
-    print(f"Updated camera centers for {updated} anatomical skin regions in {DB_PATH}")
+    print(f"Indexed {len(part_metadata)} whole body parts in {DB_PATH} (total: {len(db['structures'])})")
