@@ -2,7 +2,7 @@ import bpy
 import mathutils
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=r"c:\src\projects\medical_system\female_reproductive_and_urinary_systems.glb")
+bpy.ops.import_scene.gltf(filepath=r"c:\src\projects\medical_system\female_muscular_bikini_figure.glb")
 
 def bbox_world(objs):
     mn = [float("inf")] * 3

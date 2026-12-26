@@ -5,6 +5,7 @@ dist/
 # Large raw source 3D assets (kept locally, not committed)
 Z-Anatomy/
 female_reproductive_and_urinary_systems.glb
+female_muscular_bikini_figure.glb
 realistic_male_character__survivor.glb
 male_base_muscular_anatomy.glb
 human_male_muscular_anatomy_model.glb
