@@ -125,21 +125,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onClose }) => {
               </p>
             </div>
 
-            {/* Realistic Male Outer Character Skin */}
+            {/* Realistic Male Outer Character Skin & Muscular Model */}
             <div className="p-5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-100">
-                  Realistic Male Outer Body / Skin Mesh
+                  Male Outer Skin &amp; Muscular Anatomy Models
                 </h3>
                 <span className="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                  User-Supplied Asset
+                  User-Supplied Assets
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-slate-300">
-                The Male outer skin layer (<code>public/models/male/skin.glb</code>) is aligned from
-                the uploaded <em>Realistic Male Character</em> 3D model and scaled to wrap the
-                Z-Anatomy internal anatomical layers. Verify upstream asset licence terms before
-                redistribution.
+                The Male outer skin layer (<code>public/models/male/skin.glb</code>) and Male
+                muscular layer (<code>public/models/male/muscles.glb</code>) are aligned from the
+                uploaded <em>Realistic Male Character</em> and <em>Male Base Muscular Anatomy</em>{' '}
+                3D models to match the Z-Anatomy skeletal, visceral, nervous, and cardiovascular
+                layers. Verify upstream asset licence terms before redistribution.
               </p>
             </div>
 

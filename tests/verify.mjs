@@ -15,7 +15,7 @@ test('Male 3D models exist and are non-empty', () => {
     assert.ok(stat.size > 10_000, `Male model ${layer}.glb unexpectedly small (${stat.size} bytes)`);
   }
   const diff = execSync(
-    'git diff HEAD -- public/models/male/skeleton.glb public/models/male/muscles.glb public/models/male/organs.glb public/models/male/nerves.glb public/models/male/vessels.glb',
+    'git diff HEAD -- public/models/male/skeleton.glb public/models/male/organs.glb public/models/male/nerves.glb public/models/male/vessels.glb',
     { encoding: 'utf8' }
   ).trim();
   assert.equal(diff, '', 'Internal Z-Anatomy male models must remain unchanged');
