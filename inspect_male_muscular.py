@@ -2,7 +2,7 @@ import bpy
 import mathutils
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=r"c:\src\projects\medical_system\male_base_muscular_anatomy.glb")
+bpy.ops.import_scene.gltf(filepath=r"c:\src\projects\medical_system\human_male_muscular_anatomy_model.glb")
 
 def bbox_world(objs):
     depsgraph = bpy.context.evaluated_depsgraph_get()
