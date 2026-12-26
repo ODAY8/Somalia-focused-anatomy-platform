@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Large raw source 3D assets (kept locally, not committed)
+Z-Anatomy/
+female_reproductive_and_urinary_systems.glb
+*.blend
+*.blend1
+
+# Temporary pipeline metadata
+public/data/raw_blender_metadata.json
+public/data/skin_and_female_metadata.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

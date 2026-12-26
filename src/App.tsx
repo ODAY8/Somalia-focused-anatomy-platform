@@ -1,0 +1,196 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  AnatomyDatabase,
+  AnatomyStructure,
+  Gender,
+  SYSTEM_CONFIGS,
+  SystemKey,
+} from './types/anatomy';
+import { AnatomyCanvas } from './components/AnatomyCanvas';
+import { LayerControls } from './components/LayerControls';
+import { ClinicalInspector } from './components/ClinicalInspector';
+
+const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
+  (acc, cfg) => {
+    acc[cfg.key] = cfg.defaultVisible;
+    return acc;
+  },
+  {} as Record<SystemKey, boolean>
+);
+
+const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
+  (acc, cfg) => {
+    acc[cfg.key] = cfg.defaultOpacity;
+    return acc;
+  },
+  {} as Record<SystemKey, number>
+);
+
+export const App: React.FC = () => {
+  const [db, setDb] = useState<AnatomyDatabase | null>(null);
+  const [dbError, setDbError] = useState<string | null>(null);
+
+  const [gender, setGender] = useState<Gender>('male');
+  const [layerVisibility, setLayerVisibility] =
+    useState<Record<SystemKey, boolean>>(INITIAL_VISIBILITY);
+  const [layerOpacity, setLayerOpacity] =
+    useState<Record<SystemKey, number>>(INITIAL_OPACITY);
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedSystem, setSelectedSystem] = useState<SystemKey | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
+  const [isolatedId, setIsolatedId] = useState<string | null>(null);
+  const [cameraFocusTarget, setCameraFocusTarget] = useState<{
+    target: [number, number, number];
+    distance?: number;
+    nonce: number;
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/data/anatomy_data.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data: AnatomyDatabase) => {
+        if (active) setDb(data);
+      })
+      .catch((err) => {
+        if (active) setDbError(err instanceof Error ? err.message : 'Failed to load anatomy database');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleLayer = useCallback((system: SystemKey) => {
+    setLayerVisibility((prev) => ({ ...prev, [system]: !prev[system] }));
+  }, []);
+
+  const handleOpacityChange = useCallback((system: SystemKey, opacity: number) => {
+    setLayerOpacity((prev) => ({ ...prev, [system]: opacity }));
+  }, []);
+
+  const handleSelectMesh = useCallback(
+    (id: string, system: SystemKey) => {
+      setSelectedId(id);
+      setSelectedSystem(system);
+    },
+    []
+  );
+
+  const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
+    setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+    setHiddenIds((prev) => {
+      if (!prev.has(structure.id)) return prev;
+      const next = new Set(prev);
+      next.delete(structure.id);
+      return next;
+    });
+    setIsolatedId(null);
+    setSelectedId(structure.id);
+    setSelectedSystem(structure.system);
+    setCameraFocusTarget({
+      target: structure.center,
+      distance: 0.55,
+      nonce: Date.now(),
+    });
+  }, []);
+
+  const handleToggleHide = useCallback((id: string) => {
+    setHiddenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleToggleIsolate = useCallback((id: string) => {
+    setIsolatedId((prev) => (prev === id ? null : id));
+  }, []);
+
+  const handleFocusStructure = useCallback((structure: AnatomyStructure) => {
+    setCameraFocusTarget({
+      target: structure.center,
+      distance: 0.5,
+      nonce: Date.now(),
+    });
+  }, []);
+
+  const handleResetCamera = useCallback(() => {
+    if (!db?.bounds) return;
+    setCameraFocusTarget({
+      target: db.bounds.center,
+      distance: Math.max(db.bounds.size[1] * 1.45, 1.8),
+      nonce: Date.now(),
+    });
+  }, [db]);
+
+  const structures = db?.structures ?? {};
+  const selectedStructure = selectedId ? structures[selectedId] ?? null : null;
+
+  return (
+    <div className="flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
+      <LayerControls
+        gender={gender}
+        onGenderChange={setGender}
+        layerVisibility={layerVisibility}
+        onToggleLayer={handleToggleLayer}
+        layerOpacity={layerOpacity}
+        onOpacityChange={handleOpacityChange}
+        structures={structures}
+        selectedId={selectedId}
+        hiddenIds={hiddenIds}
+        isolatedId={isolatedId}
+        onSelectFromSearch={handleSelectFromSearch}
+        onRestoreAllHidden={() => setHiddenIds(new Set())}
+        onExitIsolation={() => setIsolatedId(null)}
+        onResetCamera={handleResetCamera}
+      />
+
+      <main className="relative flex-1 overflow-hidden">
+        {dbError && (
+          <div className="absolute left-4 top-4 z-30 rounded-lg border border-red-500/40 bg-red-950/90 px-3 py-2 text-xs text-red-200">
+            Failed to load anatomy terminology database: {dbError}
+          </div>
+        )}
+
+        <AnatomyCanvas
+          gender={gender}
+          layerVisibility={layerVisibility}
+          layerOpacity={layerOpacity}
+          selectedId={selectedId}
+          hoveredId={hoveredId}
+          hiddenIds={hiddenIds}
+          isolatedId={isolatedId}
+          structures={structures}
+          bounds={db?.bounds ?? null}
+          cameraFocusTarget={cameraFocusTarget}
+          onHover={setHoveredId}
+          onSelect={handleSelectMesh}
+          onBackgroundClick={() => setSelectedId(null)}
+        />
+      </main>
+
+      <ClinicalInspector
+        selectedId={selectedId}
+        selectedSystem={selectedSystem}
+        structure={selectedStructure}
+        isHidden={selectedId ? hiddenIds.has(selectedId) : false}
+        isIsolated={selectedId !== null && isolatedId === selectedId}
+        onClose={() => setSelectedId(null)}
+        onToggleHide={handleToggleHide}
+        onToggleIsolate={handleToggleIsolate}
+        onFocusStructure={handleFocusStructure}
+      />
+    </div>
+  );
+};
+
+export default App;
