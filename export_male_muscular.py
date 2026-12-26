@@ -155,10 +155,14 @@ body_torso_y = [p.y * scale for p in body_pts if 0.9 <= (p.z - body_bb["min"][2]
 body_torso_y_mid = (min(body_torso_y) + max(body_torso_y)) / 2.0
 
 dx = skel_bb["center"][0] - body_bb["center"][0] * scale
-dy = (ref_torso_y_mid - body_torso_y_mid) + 0.004
+dy = (ref_torso_y_mid - body_torso_y_mid) - 0.016
 dz = skel_bb["min"][2] - body_bb["min"][2] * scale
 
-xform = mathutils.Matrix.Translation((dx, dy, dz)) @ mathutils.Matrix.Scale(scale, 4)
+# Slight Y-depth envelope (1.16) so ribcage and sternum sit cleanly inside the muscular chest
+xform = (
+    mathutils.Matrix.Translation((dx, dy, dz))
+    @ mathutils.Matrix.Diagonal((scale * 1.02, scale * 1.16, scale, 1.0))
+)
 body_obj.data.transform(xform)
 body_obj.data.update()
 body_obj.matrix_world = mathutils.Matrix.Identity(4)
@@ -219,15 +223,15 @@ def rotate_bone_world(bone_name, axis_world, angle_deg):
     pb.rotation_quaternion = pb.rotation_quaternion @ mathutils.Quaternion(local_axis, math.radians(angle_deg))
     bpy.context.view_layer.update()
 
-# Rotate horizontal T-pose arms down into anatomical stance (~76 deg) & legs inward (~6 deg)
-rotate_bone_world("LeftArm", (0, 1, 0), +75.0)
-rotate_bone_world("LeftForeArm", (0, 1, 0), +4.0)
-rotate_bone_world("RightArm", (0, 1, 0), -75.0)
-rotate_bone_world("RightForeArm", (0, 1, 0), -4.0)
-rotate_bone_world("LeftLeg", (0, 1, 0), +5.5)
-rotate_bone_world("LeftShin", (0, 1, 0), +1.5)
-rotate_bone_world("RightLeg", (0, 1, 0), -5.5)
-rotate_bone_world("RightShin", (0, 1, 0), -1.5)
+# Rotate horizontal T-pose arms down into anatomical stance & legs cleanly around femur/tibia
+rotate_bone_world("LeftArm", (0, 1, 0), +74.0)
+rotate_bone_world("LeftForeArm", (0, 1, 0), +3.0)
+rotate_bone_world("RightArm", (0, 1, 0), -74.0)
+rotate_bone_world("RightForeArm", (0, 1, 0), -3.0)
+rotate_bone_world("LeftLeg", (0, 1, 0), +4.0)
+rotate_bone_world("LeftShin", (0, 1, 0), +1.0)
+rotate_bone_world("RightLeg", (0, 1, 0), -4.0)
+rotate_bone_world("RightShin", (0, 1, 0), -1.0)
 bpy.context.view_layer.update()
 
 # Bake posed mesh

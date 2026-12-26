@@ -159,9 +159,9 @@ export const LayerModel: React.FC<LayerModelProps> = ({
     };
   }, [meshEntries]);
 
-  // Outer Skin (< 85% X-Ray) or heavily translucent Muscles (< 45% X-Ray) let clicks pass through to deeper organs/bones
-  const passThroughLayer =
-    (system === 'skin' && opacity < 0.85) || (system === 'muscles' && opacity < 0.45);
+  // Only outer Skin in X-Ray mode (< 50%) lets clicks pass through to deeper systems;
+  // all other visible systems (Muscles, Skeleton, Organs, Nerves, Vessels) are ALWAYS clickable whenever > 0%.
+  const passThroughLayer = system === 'skin' && opacity < 0.5;
 
   // Update per-mesh visibility, raycast eligibility, X-ray opacity, hover & selection highlights
   useEffect(() => {
