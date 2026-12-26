@@ -183,13 +183,18 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
         )}
 
         {/* Dynamic GLB Anatomy Layers mounted at world origin (0, 0, 0).
-            Render opaque/inner layers first and outer semi-transparent Skin last for clean alpha compositing. */}
+            When outer Skin is at 100% opacity (and not isolating an internal part), hide internal layers
+            so the outer realistic body is completely clean with zero poke-through.
+            When Skin is < 100% (X-Ray) or Off, render all enabled internal layers cleanly underneath. */}
         <group position={[0, 0, 0]}>
           {[...SYSTEM_CONFIGS]
             .sort((a, b) => (a.key === 'skin' ? 1 : b.key === 'skin' ? -1 : 0))
             .map((cfg) => {
-              const isLayerVisible = layerVisibility[cfg.key];
-              if (!isLayerVisible) return null;
+              const isSkinFullyOpaque =
+                layerVisibility.skin && layerOpacity.skin >= 0.99 && isolatedId === null;
+              const isLayerVisible =
+                layerVisibility[cfg.key] && (cfg.key === 'skin' || !isSkinFullyOpaque);
+              if (!layerVisibility[cfg.key]) return null;
               return (
                 <Suspense key={`${gender}-${cfg.key}`} fallback={<LayerLoaderFallback label={cfg.shortLabel} />}>
                   <LayerModel

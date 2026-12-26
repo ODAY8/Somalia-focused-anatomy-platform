@@ -22,6 +22,15 @@ const HOVER_EMISSIVE = new THREE.Color('#0ea5e9');
 const SELECT_COLOR = new THREE.Color('#22d3ee');
 const SELECT_EMISSIVE = new THREE.Color('#0891b2');
 
+const SYSTEM_RENDER_ORDER: Record<SystemKey, number> = {
+  skeleton: 1,
+  organs: 2,
+  vessels: 3,
+  nerves: 4,
+  muscles: 5,
+  skin: 10,
+};
+
 interface MeshEntry {
   mesh: THREE.Mesh;
   structureId: string;
@@ -100,8 +109,9 @@ export const LayerModel: React.FC<LayerModelProps> = ({
           });
         }
 
-        // Ensure good clinical visibility & double-sided rendering for thin membranes/vessels
-        clonedMat.side = THREE.DoubleSide;
+        // Use FrontSide on outer skin to avoid muddy back-face double-ghosting during X-Ray
+        clonedMat.side = system === 'skin' ? THREE.FrontSide : THREE.DoubleSide;
+        mesh.renderOrder = SYSTEM_RENDER_ORDER[system];
         mesh.material = clonedMat;
 
         entries.push({
@@ -170,15 +180,18 @@ export const LayerModel: React.FC<LayerModelProps> = ({
         mat.emissiveIntensity = 0;
         mat.transparent = isTransparentLayer;
         mat.opacity = opacity;
-        mat.depthWrite = !isTransparentLayer || opacity > 0.85;
+        mat.depthWrite = !isTransparentLayer;
       }
 
       mat.needsUpdate = true;
     }
   }, [meshEntries, visible, opacity, selectedId, hoveredId, hiddenIds, isolatedId]);
 
+  // When outer Skin is in X-Ray mode (< 85% opacity), let raycasts pass through to internal structures
+  const passThroughRaycast = system === 'skin' && opacity < 0.85;
+
   const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
-    if (!visible) return;
+    if (!visible || passThroughRaycast) return;
     e.stopPropagation();
     const id = (e.object.userData?.structureId as string) || resolveStructureId(e.object, structures);
     if (hiddenIds.has(id) || (isolatedId !== null && isolatedId !== id)) return;
@@ -187,13 +200,14 @@ export const LayerModel: React.FC<LayerModelProps> = ({
   };
 
   const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
+    if (passThroughRaycast) return;
     e.stopPropagation();
     document.body.style.cursor = 'auto';
     onHover(null);
   };
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
-    if (!visible) return;
+    if (!visible || passThroughRaycast) return;
     e.stopPropagation();
     const id = (e.object.userData?.structureId as string) || resolveStructureId(e.object, structures);
     if (hiddenIds.has(id) || (isolatedId !== null && isolatedId !== id)) return;

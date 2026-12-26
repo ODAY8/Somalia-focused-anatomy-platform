@@ -74,7 +74,7 @@ export const SYSTEM_CONFIGS: SystemConfig[] = [
     badgeBg: 'bg-red-500/15 border-red-500/30',
     badgeText: 'text-red-300',
     defaultVisible: true,
-    defaultOpacity: 0.85,
+    defaultOpacity: 1,
   },
   {
     key: 'organs',

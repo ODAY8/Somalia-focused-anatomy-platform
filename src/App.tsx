@@ -83,6 +83,10 @@ export const App: React.FC = () => {
 
   const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
     setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+    // If selecting an internal structure while Skin is at 100%, switch Skin to 25% X-Ray so it's visible
+    if (structure.system !== 'skin') {
+      setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
+    }
     setHiddenIds((prev) => {
       if (!prev.has(structure.id)) return prev;
       const next = new Set(prev);
