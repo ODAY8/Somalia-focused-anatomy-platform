@@ -21,6 +21,10 @@ interface LayerModelProps {
 const HOVER_EMISSIVE = new THREE.Color('#0ea5e9');
 const SELECT_COLOR = new THREE.Color('#22d3ee');
 const SELECT_EMISSIVE = new THREE.Color('#0891b2');
+const NOOP_RAYCAST: THREE.Object3D['raycast'] = () => {};
+
+// Thin serous membrane sacs that wrap organs tightly (render translucent & pass-through unless directly selected/isolated)
+const PASS_THROUGH_MEMBRANES = new Set(['Pleura']);
 
 const SYSTEM_RENDER_ORDER: Record<SystemKey, number> = {
   skeleton: 1,
@@ -155,7 +159,11 @@ export const LayerModel: React.FC<LayerModelProps> = ({
     };
   }, [meshEntries]);
 
-  // Update per-mesh visibility, X-ray opacity, hover & selection highlights
+  // Outer Skin (< 85% X-Ray) or heavily translucent Muscles (< 45% X-Ray) let clicks pass through to deeper organs/bones
+  const passThroughLayer =
+    (system === 'skin' && opacity < 0.85) || (system === 'muscles' && opacity < 0.45);
+
+  // Update per-mesh visibility, raycast eligibility, X-ray opacity, hover & selection highlights
   useEffect(() => {
     const isTransparentLayer = opacity < 0.99;
 
@@ -166,21 +174,45 @@ export const LayerModel: React.FC<LayerModelProps> = ({
 
       const isSelected = selectedId === structureId;
       const isHovered = hoveredId === structureId;
+      const isIsolatedTarget = isolatedId === structureId;
       const isHiddenByUser = hiddenIds.has(structureId);
-      const isHiddenByIsolation = isolatedId !== null && isolatedId !== structureId;
+      const isHiddenByIsolation = isolatedId !== null && !isIsolatedTarget;
 
       const shouldShow = visible && !isHiddenByUser && !isHiddenByIsolation;
       mesh.visible = shouldShow;
 
+      const isPassThroughMembrane =
+        PASS_THROUGH_MEMBRANES.has(structureId) && !isSelected && !isIsolatedTarget;
+
+      // Disable Three.js raycast completely on hidden, invisible, or pass-through meshes
+      // so clicks and hovers ALWAYS hit the exact visible structure behind them.
+      const isPickable = shouldShow && !passThroughLayer && !isPassThroughMembrane;
+      mesh.raycast = isPickable ? THREE.Mesh.prototype.raycast : NOOP_RAYCAST;
+
       if (!shouldShow) continue;
 
-      if (isSelected) {
+      if (isIsolatedTarget) {
+        // When isolated, preserve natural anatomical color/texture with a subtle highlight
+        mat.color.copy(baseColor);
+        mat.emissive.copy(SELECT_EMISSIVE);
+        mat.emissiveIntensity = 0.16;
+        mat.transparent = false;
+        mat.opacity = 1;
+        mat.depthWrite = true;
+      } else if (isSelected) {
         mat.color.copy(SELECT_COLOR);
         mat.emissive.copy(SELECT_EMISSIVE);
         mat.emissiveIntensity = 0.65;
         mat.transparent = false;
         mat.opacity = 1;
         mat.depthWrite = true;
+      } else if (isPassThroughMembrane) {
+        mat.color.copy(baseColor);
+        mat.emissive.copy(baseEmissive);
+        mat.emissiveIntensity = 0;
+        mat.transparent = true;
+        mat.opacity = Math.min(opacity, 0.14);
+        mat.depthWrite = false;
       } else if (isHovered) {
         mat.color.copy(baseColor).lerp(SELECT_COLOR, 0.35);
         mat.emissive.copy(HOVER_EMISSIVE);
@@ -199,36 +231,45 @@ export const LayerModel: React.FC<LayerModelProps> = ({
 
       mat.needsUpdate = true;
     }
-  }, [meshEntries, visible, opacity, selectedId, hoveredId, hiddenIds, isolatedId]);
-
-  // When outer Skin is in X-Ray mode (< 85% opacity), let raycasts pass through to internal structures
-  const passThroughRaycast = system === 'skin' && opacity < 0.85;
+  }, [meshEntries, visible, opacity, passThroughLayer, selectedId, hoveredId, hiddenIds, isolatedId]);
 
   const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
-    if (!visible || passThroughRaycast) return;
-    e.stopPropagation();
+    if (!visible || passThroughLayer || !e.object.visible) return;
     const id =
       (e.object.userData?.structureId as string) ||
       resolveStructureId(e.object, structures, sanitizedMap);
-    if (hiddenIds.has(id) || (isolatedId !== null && isolatedId !== id)) return;
+    if (
+      hiddenIds.has(id) ||
+      (isolatedId !== null && isolatedId !== id) ||
+      (PASS_THROUGH_MEMBRANES.has(id) && selectedId !== id && isolatedId !== id)
+    ) {
+      return;
+    }
+    e.stopPropagation();
     document.body.style.cursor = 'pointer';
     onHover(id);
   };
 
   const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
-    if (passThroughRaycast) return;
+    if (passThroughLayer) return;
     e.stopPropagation();
     document.body.style.cursor = 'auto';
     onHover(null);
   };
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
-    if (!visible || passThroughRaycast) return;
-    e.stopPropagation();
+    if (!visible || passThroughLayer || !e.object.visible) return;
     const id =
       (e.object.userData?.structureId as string) ||
       resolveStructureId(e.object, structures, sanitizedMap);
-    if (hiddenIds.has(id) || (isolatedId !== null && isolatedId !== id)) return;
+    if (
+      hiddenIds.has(id) ||
+      (isolatedId !== null && isolatedId !== id) ||
+      (PASS_THROUGH_MEMBRANES.has(id) && selectedId !== id && isolatedId !== id)
+    ) {
+      return;
+    }
+    e.stopPropagation();
     const pt: [number, number, number] = [e.point.x, e.point.y, e.point.z];
     onSelect(id, system, pt);
   };
