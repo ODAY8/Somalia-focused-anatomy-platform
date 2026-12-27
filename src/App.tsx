@@ -29,6 +29,8 @@ import { AnatomyExamMode } from './components/AnatomyExamMode';
 import { AnatomyCurriculumDashboard } from './components/AnatomyCurriculumDashboard';
 import { AnatomyCourseDetail } from './components/AnatomyCourseDetail';
 import { AnatomyLessonView } from './components/AnatomyLessonView';
+import { AnatomyRevisionDashboard } from './components/AnatomyRevisionDashboard';
+import type { RecallRating } from './types/anatomyRevision';
 import type {
   AnatomyCurriculumDatabase,
   CurriculumCourse,
@@ -55,6 +57,7 @@ import {
   recordExamAttempt,
   recordKnowledgeCheckAttempt,
   recordLessonVisited,
+  recordRevisionReview,
   recordStudySessionStart,
   saveLearningProgress,
   toggleLessonCompleted,
@@ -62,7 +65,7 @@ import {
   type AnatomyLearningProgress,
   type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { BarChart3, BookMarked, BookOpen, EyeOff, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
+import { BarChart3, BookMarked, BookOpen, Brain, EyeOff, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -97,6 +100,8 @@ export const App: React.FC = () => {
   const [activeModule, setActiveModule] = useState<CurriculumModule | null>(null);
   const [activeLesson, setActiveLesson] = useState<CurriculumLesson | null>(null);
   const [examModeOpen, setExamModeOpen] = useState<boolean>(false);
+  const [revisionOpen, setRevisionOpen] = useState<boolean>(false);
+  const [revisionFocusConcepts, setRevisionFocusConcepts] = useState<string[] | null>(null);
   const [examBlindfoldActive, setExamBlindfoldActive] = useState<boolean>(false);
   const [learningPanelMode, setLearningPanelMode] = useState<'study' | 'dashboard'>('study');
   const [learningProgress, setLearningProgress] = useState<AnatomyLearningProgress>(() =>
@@ -444,6 +449,21 @@ export const App: React.FC = () => {
     setLearningProgress((prev) => toggleLessonCompleted(prev, lessonId));
   }, []);
 
+  const handleRateRevisionConcept = useCallback(
+    (canonicalConceptId: string, rating: RecallRating) => {
+      setLearningProgress((prev) => recordRevisionReview(prev, canonicalConceptId, rating));
+    },
+    []
+  );
+
+  const questionIdToConceptId = React.useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const [qid, q] of Object.entries(questionsById)) {
+      map[qid] = q.canonicalConceptId;
+    }
+    return map;
+  }, [questionsById]);
+
   // Canonical concepts that have an active 3D mesh bound for the current gender
   const availableCanonicalIdsForGender = React.useMemo(() => {
     const set = new Set<string>();
@@ -469,6 +489,39 @@ export const App: React.FC = () => {
       if (!meshId) return;
       const structure = structures[meshId];
       setExamBlindfoldActive(true);
+      setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+      if (structure.system === 'muscles') {
+        const cat = classifyMuscularStructure(structure.id);
+        setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
+      }
+      if (structure.system !== 'skin') {
+        setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
+      }
+      setIsolatedId(null);
+      setSelectedId(structure.id);
+      setSelectedSystem(structure.system);
+      setSelectedAnchorWorld(null);
+      setCameraFocusTarget({
+        target: structure.center,
+        distance: 0.55,
+        nonce: Date.now(),
+      });
+    },
+    [registryConcepts, gender, structures]
+  );
+
+  const handleFocusRevisionStructure = useCallback(
+    (canonicalConceptId: string | null, blindfolded: boolean) => {
+      if (!canonicalConceptId) {
+        setExamBlindfoldActive(false);
+        return;
+      }
+      const concept = registryConcepts[canonicalConceptId];
+      const bindings = concept?.meshBindings?.[gender] ?? [];
+      const meshId = bindings.find((id) => Boolean(structures[id]));
+      if (!meshId) return;
+      const structure = structures[meshId];
+      setExamBlindfoldActive(blindfolded);
       setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
       if (structure.system === 'muscles') {
         const cat = classifyMuscularStructure(structure.id);
@@ -638,6 +691,7 @@ export const App: React.FC = () => {
             data-testid="open-curriculum-btn"
             onClick={() => {
               setExamModeOpen(false);
+              setRevisionOpen(false);
               setExamBlindfoldActive(false);
               setCurriculumOpen((prev) => !prev);
             }}
@@ -652,10 +706,33 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
+            data-testid="open-revision-btn"
+            onClick={() => {
+              setCurriculumOpen(false);
+              setExamModeOpen(false);
+              setRevisionFocusConcepts(null);
+              setRevisionOpen((prev) => {
+                const next = !prev;
+                if (!next) setExamBlindfoldActive(false);
+                return next;
+              });
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              revisionOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <Brain className="h-3 w-3" />
+            Revision
+          </button>
+          <button
+            type="button"
             data-testid="open-study-dashboard-btn"
             onClick={() => {
               setCurriculumOpen(false);
               setExamModeOpen(false);
+              setRevisionOpen(false);
               setExamBlindfoldActive(false);
               setLearningPanelMode('dashboard');
               setShowExplanation(true);
@@ -674,6 +751,7 @@ export const App: React.FC = () => {
             data-testid="open-exam-mode-btn"
             onClick={() => {
               setCurriculumOpen(false);
+              setRevisionOpen(false);
               setExamModeOpen((prev) => {
                 const next = !prev;
                 if (!next) setExamBlindfoldActive(false);
@@ -794,6 +872,11 @@ export const App: React.FC = () => {
                         setCurriculumOpen(false);
                         handleNavigateToConcept(cid);
                       }}
+                      onStartLessonRevision={(cids) => {
+                        setCurriculumOpen(false);
+                        setRevisionFocusConcepts(cids);
+                        setRevisionOpen(true);
+                      }}
                       onToggleLessonCompleted={handleToggleLessonCompleted}
                       onRecordAttempt={handleRecordAttempt}
                     />
@@ -829,6 +912,33 @@ export const App: React.FC = () => {
               )}
             </div>
           </section>
+        ) : revisionOpen ? (
+          <AnatomyRevisionDashboard
+            progress={learningProgress}
+            explanations={explanationsMap}
+            curriculum={curriculumDb}
+            questionIdToConceptId={questionIdToConceptId}
+            gender={gender}
+            availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+            initialFocusConceptIds={revisionFocusConcepts}
+            onRateConcept={handleRateRevisionConcept}
+            onFocusRevisionStructure={handleFocusRevisionStructure}
+            onOpenIn3DModel={(cid) => {
+              setRevisionOpen(false);
+              setExamBlindfoldActive(false);
+              handleNavigateToConcept(cid);
+            }}
+            onOpenLessonRef={(ref) => {
+              setRevisionOpen(false);
+              setExamBlindfoldActive(false);
+              handleContinueLearning(ref);
+              setCurriculumOpen(true);
+            }}
+            onClose={() => {
+              setRevisionOpen(false);
+              setExamBlindfoldActive(false);
+            }}
+          />
         ) : examModeOpen ? (
           <AnatomyExamMode
             questionsBank={assessmentBank}

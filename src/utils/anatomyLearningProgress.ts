@@ -1,3 +1,6 @@
+import type { AnatomyRevisionRecord, RecallRating } from '../types/anatomyRevision';
+import { scheduleNextRevision } from './anatomyRevisionEngine';
+
 export interface KnowledgeCheckAttemptRecord {
   attempts: number;
   correctCount: number;
@@ -40,6 +43,7 @@ export interface AnatomyLearningProgress {
   completedLessonIds: string[];
   lessonCompletedAt: Record<string, string>;
   lastVisitedLesson: LastVisitedLessonRef | null;
+  revisionRecords: Record<string, AnatomyRevisionRecord>;
   lastUpdated: string;
 }
 
@@ -58,7 +62,7 @@ const MAX_RECENT = 10;
 
 export function createEmptyLearningProgress(): AnatomyLearningProgress {
   return {
-    version: '1.2.0-stage5b13',
+    version: '1.3.0-stage5b14',
     exploredConceptIds: [],
     completedSectionsByConcept: {},
     attemptsByQuestionId: {},
@@ -71,20 +75,23 @@ export function createEmptyLearningProgress(): AnatomyLearningProgress {
     completedLessonIds: [],
     lessonCompletedAt: {},
     lastVisitedLesson: null,
+    revisionRecords: {},
     lastUpdated: new Date().toISOString(),
   };
 }
 
-export function loadLearningProgress(): AnatomyLearningProgress {
+/**
+ * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, v1.3)
+ * without overwriting existing explored structures, quiz attempts, exam history,
+ * or curriculum progress. Corrupted JSON falls back cleanly to an empty record.
+ */
+export function parseLearningProgressSafe(raw: string | null | undefined): AnatomyLearningProgress {
+  if (!raw) return createEmptyLearningProgress();
   try {
-    if (typeof window === 'undefined' || !window.localStorage) {
-      return createEmptyLearningProgress();
-    }
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createEmptyLearningProgress();
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
+    if (!parsed || typeof parsed !== 'object') return createEmptyLearningProgress();
     return {
-      version: '1.2.0-stage5b13',
+      version: '1.3.0-stage5b14',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -115,8 +122,23 @@ export function loadLearningProgress(): AnatomyLearningProgress {
         parsed.lastVisitedLesson && typeof parsed.lastVisitedLesson === 'object'
           ? parsed.lastVisitedLesson
           : null,
+      revisionRecords:
+        parsed.revisionRecords && typeof parsed.revisionRecords === 'object'
+          ? parsed.revisionRecords
+          : {},
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
+  } catch {
+    return createEmptyLearningProgress();
+  }
+}
+
+export function loadLearningProgress(): AnatomyLearningProgress {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return createEmptyLearningProgress();
+    }
+    return parseLearningProgressSafe(window.localStorage.getItem(STORAGE_KEY));
   } catch {
     return createEmptyLearningProgress();
   }
@@ -271,6 +293,24 @@ export function computeCourseProgress(
   const total = lessonIds.length;
   const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
   return { completed, total, percent };
+}
+
+export function recordRevisionReview(
+  progress: AnatomyLearningProgress,
+  canonicalConceptId: string,
+  rating: RecallRating,
+  nowIso: string = new Date().toISOString()
+): AnatomyLearningProgress {
+  const existing = progress.revisionRecords?.[canonicalConceptId] ?? null;
+  const updated = scheduleNextRevision(existing, canonicalConceptId, rating, nowIso);
+  return {
+    ...progress,
+    revisionRecords: {
+      ...(progress.revisionRecords ?? {}),
+      [canonicalConceptId]: updated,
+    },
+    lastUpdated: nowIso,
+  };
 }
 
 export function computeLearningMetrics(

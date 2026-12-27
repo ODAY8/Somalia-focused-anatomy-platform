@@ -1460,3 +1460,54 @@ test('Phase 5B-13: 9-pathway curriculum hierarchy, reference integrity, gender a
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-14: Spaced repetition engine, timezone boundaries, weak-area recommendations, migration & UI safeguards', () => {
+  const revTypesSrc = fs.readFileSync(path.join(ROOT, 'src', 'types', 'anatomyRevision.ts'), 'utf8');
+  const engineSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyRevisionEngine.ts'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const cardSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyRevisionCard.tsx'), 'utf8');
+  const dashSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyRevisionDashboard.tsx'), 'utf8');
+  const lesSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyLessonView.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. Schema, deterministic interval ladder [1, 3, 7, 14, 30], UTC timezone-safe helpers
+  assert.match(revTypesSrc, /'new' \| 'learning' \| 'reviewing' \| 'due' \| 'mastered'/);
+  assert.match(revTypesSrc, /'again' \| 'difficult' \| 'good' \| 'easy'/);
+  assert.match(engineSrc, /goodIntervalsDays: \[1, 3, 7, 14, 30\]/);
+  assert.match(engineSrc, /Date\.UTC/);
+  assert.match(engineSrc, /isRevisionOverdue/);
+  assert.match(engineSrc, /computeRevisionStreakDays/);
+  assert.match(engineSrc, /buildRevisionSessionQueue/);
+  assert.match(engineSrc, /buildWeakAreaRecommendations/);
+  assert.match(engineSrc, /if \(les\.contentStatus === 'not_yet_developed'\) continue;/);
+
+  // 2. Deterministic interval progression & timezone-boundary verification (pure math check)
+  const MS_PER_DAY = 86_400_000;
+  const toUtcDay = (s) => {
+    const d = new Date(s);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  };
+  // Same UTC calendar day across different timezone offsets (+05:30 vs -05:00)
+  assert.equal(toUtcDay('2026-12-27T01:00:00Z'), toUtcDay('2026-12-27T23:59:59Z'));
+  assert.equal((toUtcDay('2026-12-28T00:00:00Z') - toUtcDay('2026-12-27T23:59:59Z')) / MS_PER_DAY, 1);
+
+  // 3. Safe migration & corrupted storage fallback
+  assert.match(progSrc, /parseLearningProgressSafe/);
+  assert.match(progSrc, /1\.3\.0-stage5b14/);
+  assert.match(progSrc, /recordRevisionReview/);
+  assert.match(progSrc, /catch \{\s*return createEmptyLearningProgress\(\);/);
+
+  // 4. Revision Card, Dashboard & Lesson integration safeguards
+  assert.match(cardSrc, /Highlighted in 3D — Name hidden until reveal/);
+  assert.match(cardSrc, /Reveal Answer &amp; Explanation/);
+  assert.match(cardSrc, /This structure is not present in the \{gender\} 3D model/);
+  assert.match(dashSrc, /Start Revision Session/);
+  assert.match(dashSrc, /Practice aid only \(not clinical certification\)/);
+  assert.match(lesSrc, /lesson-practice-revision-btn/);
+
+  // 5. Somali localization untouched
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

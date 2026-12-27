@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Box,
+  Brain,
   CheckSquare,
   Square,
 } from 'lucide-react';
@@ -34,6 +35,7 @@ interface AnatomyLessonViewProps {
   onBackToCourse: () => void;
   onSelectLesson: (mod: CurriculumModule, lesson: CurriculumLesson) => void;
   onOpenIn3DModel: (canonicalConceptId: string) => void;
+  onStartLessonRevision?: (conceptIds: string[]) => void;
   onToggleLessonCompleted: (lessonId: string) => void;
   onRecordAttempt: (questionId: string, isCorrect: boolean) => void;
 }
@@ -53,6 +55,7 @@ export const AnatomyLessonView: React.FC<AnatomyLessonViewProps> = React.memo(
     onBackToCourse,
     onSelectLesson,
     onOpenIn3DModel,
+    onStartLessonRevision,
     onToggleLessonCompleted,
     onRecordAttempt,
   }) => {
@@ -76,19 +79,34 @@ export const AnatomyLessonView: React.FC<AnatomyLessonViewProps> = React.memo(
             Back to {course.title}
           </button>
 
-          <button
-            type="button"
-            data-testid="lesson-complete-toggle"
-            onClick={() => onToggleLessonCompleted(lesson.lessonId)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              isCompleted
-                ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50'
-            }`}
-          >
-            {isCompleted ? <CheckSquare className="h-3.5 w-3.5" /> : <Square className="h-3.5 w-3.5" />}
-            {isCompleted ? 'Lesson Completed' : 'Mark Lesson Complete'}
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {onStartLessonRevision && linkedExplanations.length > 0 && (
+              <button
+                type="button"
+                data-testid="lesson-practice-revision-btn"
+                onClick={() =>
+                  onStartLessonRevision(linkedExplanations.map((e) => e.canonicalConceptId))
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/45 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-medium text-cyan-100 hover:bg-cyan-500/25"
+              >
+                <Brain className="h-3.5 w-3.5" />
+                Practice Revision
+              </button>
+            )}
+            <button
+              type="button"
+              data-testid="lesson-complete-toggle"
+              onClick={() => onToggleLessonCompleted(lesson.lessonId)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                isCompleted
+                  ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-200'
+                  : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50'
+              }`}
+            >
+              {isCompleted ? <CheckSquare className="h-3.5 w-3.5" /> : <Square className="h-3.5 w-3.5" />}
+              {isCompleted ? 'Lesson Completed' : 'Mark Lesson Complete'}
+            </button>
+          </div>
         </div>
 
         {/* Lesson Header */}
