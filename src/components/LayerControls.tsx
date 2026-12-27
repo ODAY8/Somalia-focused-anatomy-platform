@@ -56,7 +56,7 @@ interface LayerControlsProps {
   onOpenAbout: () => void;
 }
 
-export const LayerControls: React.FC<LayerControlsProps> = ({
+export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   gender,
   onGenderChange,
   layerVisibility,
@@ -382,4 +382,6 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
       </div>
     </aside>
   );
-};
+});
+
+LayerControls.displayName = 'LayerControls';

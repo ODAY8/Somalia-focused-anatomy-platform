@@ -14,6 +14,26 @@ if (!proto.disposeBoundsTree) {
   proto.disposeBoundsTree = disposeBoundsTree;
 }
 
+export interface BvhMetrics {
+  builtCount: number;
+  disposedCount: number;
+  activeCount: number;
+  totalBuildMs: number;
+  maxBuildMs: number;
+}
+
+const metrics: BvhMetrics = {
+  builtCount: 0,
+  disposedCount: 0,
+  activeCount: 0,
+  totalBuildMs: 0,
+  maxBuildMs: 0,
+};
+
+if (typeof window !== 'undefined') {
+  (window as unknown as { __BVH_METRICS__?: BvhMetrics }).__BVH_METRICS__ = metrics;
+}
+
 // Track active consumers per shared BufferGeometry so BVHs are built once
 // and disposed cleanly when all consumers unmount.
 const bvhRefCounts = new WeakMap<THREE.BufferGeometry, number>();
@@ -27,7 +47,13 @@ export function acquireGeometryBVH(geometry: THREE.BufferGeometry): void {
     computeBoundsTree?: (options?: { maxLeafTris?: number }) => unknown;
   };
   if (!g.boundsTree && g.computeBoundsTree && geometry.attributes.position) {
+    const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
     g.computeBoundsTree({ maxLeafTris: 10 });
+    const dt = typeof performance !== 'undefined' ? performance.now() - t0 : 0;
+    metrics.builtCount++;
+    metrics.activeCount++;
+    metrics.totalBuildMs = +(metrics.totalBuildMs + dt).toFixed(2);
+    if (dt > metrics.maxBuildMs) metrics.maxBuildMs = +dt.toFixed(2);
   }
 }
 
@@ -41,6 +67,8 @@ export function releaseGeometryBVH(geometry: THREE.BufferGeometry): void {
     };
     if (g.boundsTree && g.disposeBoundsTree) {
       g.disposeBoundsTree();
+      metrics.disposedCount++;
+      metrics.activeCount = Math.max(0, metrics.activeCount - 1);
     }
   } else {
     bvhRefCounts.set(geometry, count - 1);

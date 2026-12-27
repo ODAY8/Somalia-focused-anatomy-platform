@@ -27,7 +27,7 @@ interface ClinicalInspectorProps {
   onFocusStructure: (structure: AnatomyStructure) => void;
 }
 
-export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
+export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
   gender,
   selectedId,
   selectedSystem,
@@ -49,7 +49,7 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
       : null;
 
   return (
-    <aside className="z-20 flex h-full w-84 shrink-0 flex-col border-l border-slate-800/90 bg-slate-950/92 backdrop-blur-xl">
+    <aside className="fixed right-0 top-0 bottom-0 z-30 flex h-full w-84 max-w-[90vw] shrink-0 flex-col border-l border-slate-800/90 bg-slate-950/92 shadow-2xl backdrop-blur-xl">
       {/* Header */}
       <div className="flex items-start justify-between gap-2 border-b border-slate-800/80 px-4 py-3.5">
         <div className="min-w-0">
@@ -218,4 +218,6 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
       </div>
     </aside>
   );
-};
+});
+
+ClinicalInspector.displayName = 'ClinicalInspector';

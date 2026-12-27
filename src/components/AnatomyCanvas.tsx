@@ -30,7 +30,7 @@ const CameraRig: React.FC<{
   hoverStore: HoverStore;
 }> = ({ bounds, focusTarget, isOrbitingRef, hoverStore }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const { camera, invalidate } = useThree();
+  const { camera, invalidate, setEvents } = useThree();
   const initializedRef = useRef(false);
   const desiredTarget = useRef<THREE.Vector3 | null>(null);
   const desiredPos = useRef<THREE.Vector3 | null>(null);
@@ -104,6 +104,7 @@ const CameraRig: React.FC<{
       onChange={() => invalidate()}
       onStart={() => {
         isOrbitingRef.current = true;
+        setEvents({ enabled: false });
         hoverStore.set(null);
         document.body.style.cursor = 'grabbing';
         desiredTarget.current = null;
@@ -112,6 +113,7 @@ const CameraRig: React.FC<{
       }}
       onEnd={() => {
         isOrbitingRef.current = false;
+        setEvents({ enabled: true });
         document.body.style.cursor = 'auto';
         invalidate();
       }}
@@ -220,11 +222,16 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
     []
   );
 
+  const canvasDpr = useMemo<[number, number]>(
+    () => (typeof window !== 'undefined' && window.innerWidth < 768 ? [1, 1.5] : [1, 2]),
+    []
+  );
+
   return (
     <div className="relative h-full w-full bg-[radial-gradient(ellipse_at_center,_#0f172a_0%,_#020617_75%)]">
       <Canvas
         frameloop="demand"
-        dpr={[1, 2]}
+        dpr={canvasDpr}
         camera={{ fov: 38, near: 0.01, far: 100, position: [0, 0.9, 2.5] }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.08 }}
         onPointerMissed={() => onBackgroundClick()}

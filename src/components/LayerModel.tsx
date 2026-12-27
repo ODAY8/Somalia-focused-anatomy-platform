@@ -309,7 +309,8 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     [pickableRaycast]
   );
 
-  // Full layer update when visibility, opacity, category filters, selection, or dissection state changes
+  // Full layer update when visibility, opacity, category filters, or dissection state changes
+  // (selectedId is intentionally handled in O(1) below so clicking never loops over all 1,090+ meshes)
   useEffect(() => {
     const currentHovered = hoverStore.get();
     for (let i = 0; i < meshEntries.length; i++) {
@@ -321,7 +322,6 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     visible,
     opacity,
     passThroughLayer,
-    selectedId,
     hiddenIds,
     isolatedId,
     muscleSubcategoryVisibility,
@@ -329,6 +329,32 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     applyEntryStyle,
     invalidate,
   ]);
+
+  // O(1) selection update: only restyle the previous & next selected structureId
+  const prevSelectedRef = useRef<string | null>(selectedId);
+  useEffect(() => {
+    const prevSelected = prevSelectedRef.current;
+    prevSelectedRef.current = selectedId;
+    if (prevSelected === selectedId) return;
+
+    const currentHovered = hoverStore.get();
+    let touched = false;
+    if (prevSelected) {
+      const prevList = entriesById.get(prevSelected);
+      if (prevList) {
+        for (let i = 0; i < prevList.length; i++) applyEntryStyle(prevList[i], currentHovered);
+        touched = true;
+      }
+    }
+    if (selectedId) {
+      const nextList = entriesById.get(selectedId);
+      if (nextList) {
+        for (let i = 0; i < nextList.length; i++) applyEntryStyle(nextList[i], currentHovered);
+        touched = true;
+      }
+    }
+    if (touched) invalidate();
+  }, [selectedId, entriesById, hoverStore, applyEntryStyle, invalidate]);
 
   // O(1) hover update: only restyle the previous & next hovered structureId without React re-render
   useEffect(() => {
