@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0-stage5b1",
+  "generatedAt": "2026-12-27T03:18:09Z",
+  "fallbackLabel": "Translation under review",
+  "lateralityLabelsReviewed": false,
+  "lateralityLabels": {
+    "Left": null,
+    "Right": null,
+    "Midline": null
+  },
+  "entries": {}
+}

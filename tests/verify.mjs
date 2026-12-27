@@ -214,3 +214,69 @@ test('Stage 4 performance architecture: BVH raycasting, OrbitControls drag gatin
   const app = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
   assert.doesNotMatch(app, /hoveredId/, 'App.tsx must not hold hoveredId state (avoids global re-renders on hover)');
 });
+
+test('Stage 5B-1 modular registry: exact 2382/44/2426 accounting, immutable IDs, valid citations, zero guessed ontologies/Somali, and lazy Somali loading', () => {
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8'));
+  const citationsDb = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'citations.json'), 'utf8'));
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8'));
+  const somali = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8'));
+
+  // 1. Exact accounting
+  assert.deepEqual(registry.accounting, {
+    totalAuditedRecords: 2426,
+    productionActiveRecords: 2382,
+    archivedRollbackRecords: 44,
+  });
+
+  // 2. 100% immutable mesh-ID preservation (1:1 key parity with anatomy_data.json)
+  const dbKeys = Object.keys(db.structures).sort();
+  const regKeys = Object.keys(registry.records).sort();
+  assert.deepEqual(regKeys, dbKeys, 'Registry record keys must match anatomy_data.json keys 1:1 without renaming');
+
+  // 3. Validate every reference (concept, parentConcept, citations, governance rules)
+  const validCitations = new Set(Object.keys(citationsDb.citations));
+  assert.ok(validCitations.size >= 8, 'Expected normalized citations registry');
+
+  let activeCount = 0;
+  let archivedCount = 0;
+  for (const [id, rec] of Object.entries(registry.records)) {
+    assert.equal(rec.id, id);
+    assert.ok(registry.concepts[rec.canonicalConceptId], `Dangling canonicalConceptId for ${id}`);
+    assert.ok(validCitations.has(rec.licenceCitationId), `Invalid licenceCitationId '${rec.licenceCitationId}' for ${id}`);
+    assert.ok(Array.isArray(rec.terminologyCitationIds) && rec.terminologyCitationIds.length > 0, `Missing terminologyCitationIds for ${id}`);
+    for (const cid of rec.terminologyCitationIds) {
+      assert.ok(validCitations.has(cid), `Invalid terminology citation '${cid}' for ${id}`);
+    }
+    assert.ok(Array.isArray(rec.clinicalCitationIds) && rec.clinicalCitationIds.length > 0, `Missing clinicalCitationIds for ${id}`);
+    for (const cid of rec.clinicalCitationIds) {
+      assert.ok(validCitations.has(cid), `Invalid clinical citation '${cid}' for ${id}`);
+    }
+    // Strict governance: never clinically_reviewed without reviewer + date + citations
+    if (rec.clinicalReviewStatus === 'clinically_reviewed') {
+      assert.ok(rec.clinicalReviewedBy && rec.clinicalReviewedAt && rec.clinicalCitationIds.length > 0, `Invalid clinically_reviewed record: ${id}`);
+    }
+    // Phase 5B-1 must not bulk-populate guessed TA2/FMA IDs
+    assert.equal(rec.ta2Id, null, `Unexpected unverified ta2Id in Phase 5B-1 for ${id}`);
+    assert.equal(rec.fmaId, null, `Unexpected unverified fmaId in Phase 5B-1 for ${id}`);
+
+    if (rec.lifecycleStatus === 'active') activeCount++;
+    else if (rec.lifecycleStatus === 'archived_rollback') archivedCount++;
+    else assert.fail(`Unknown lifecycleStatus '${rec.lifecycleStatus}' for ${id}`);
+  }
+  assert.equal(activeCount, 2382);
+  assert.equal(archivedCount, 44);
+
+  // Verify no dangling parentConceptId
+  for (const [cid, concept] of Object.entries(registry.concepts)) {
+    if (concept.parentConceptId !== null) {
+      assert.ok(registry.concepts[concept.parentConceptId], `Dangling parentConceptId '${concept.parentConceptId}' on ${cid}`);
+    }
+  }
+
+  // 4. Somali skeleton: zero invented terms, explicit fallback label, not eagerly fetched in App.tsx
+  assert.equal(somali.fallbackLabel, 'Translation under review');
+  assert.equal(somali.lateralityLabelsReviewed, false);
+  assert.equal(Object.keys(somali.entries).length, 0);
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  assert.doesNotMatch(appSrc, /localization_so\.json/, 'localization_so.json must remain lazy-loaded');
+});

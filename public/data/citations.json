@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0-stage5b1",
+  "generatedAt": "2026-12-27T03:18:09Z",
+  "citations": {
+    "zanatomy-cc-by-sa-4": {
+      "citationId": "zanatomy-cc-by-sa-4",
+      "title": "Z-Anatomy Open-Source 3D Human Anatomy Atlas",
+      "authorOrOrg": "Gauthier Kervyn & Z-Anatomy Community",
+      "url": "https://www.z-anatomy.com/",
+      "licence": "CC BY-SA 4.0",
+      "contentType": "geometry_asset",
+      "notes": "Primary source for Skeleton, Male & Female Muscles, Organs, Nerves, and Vessels."
+    },
+    "bodyparts3d-cc-by-sa-2.1-jp": {
+      "citationId": "bodyparts3d-cc-by-sa-2.1-jp",
+      "title": "BodyParts3D / Anatomography",
+      "authorOrOrg": "Database Center for Life Science (DBCLS), University of Tokyo",
+      "url": "https://lifesciencedb.jp/bp3d/",
+      "licence": "CC BY-SA 2.1 JP",
+      "contentType": "geometry_asset",
+      "notes": "Upstream anatomical mesh dataset underlying Z-Anatomy."
+    },
+    "wikipedia-zanatomy-extract": {
+      "citationId": "wikipedia-zanatomy-extract",
+      "title": "Z-Anatomy Embedded Anatomical Text Datablocks (Wikipedia-Derived)",
+      "authorOrOrg": "Wikipedia Contributors via Z-Anatomy",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence": "CC BY-SA 3.0 / 4.0",
+      "contentType": "fallback",
+      "notes": "Automated unreviewed text extracted from Z-Anatomy; requires clinical editorial review."
+    },
+    "ta2-fipat-2019": {
+      "citationId": "ta2-fipat-2019",
+      "title": "Terminologia Anatomica, Second Edition (TA2)",
+      "authorOrOrg": "Federative International Programme for Anatomical Terminology (FIPAT)",
+      "url": "https://ta2viewer.openanatomy.org/",
+      "licence": "Reference Terminology Standard",
+      "contentType": "terminology",
+      "notes": "Authoritative Tier-1 standard for English & Latin anatomical terms and TA2 identifiers."
+    },
+    "fma-uw": {
+      "citationId": "fma-uw",
+      "title": "Foundational Model of Anatomy (FMA) Ontology",
+      "authorOrOrg": "Structural Informatics Group, University of Washington",
+      "url": "https://si.washington.edu/projects/fma",
+      "licence": "CC BY 3.0",
+      "contentType": "terminology",
+      "notes": "Authoritative Tier-1 structural anatomy ontology for FMA identifiers."
+    },
+    "ecorche-chenzoss-cc-by-4": {
+      "citationId": "ecorche-chenzoss-cc-by-4",
+      "title": "human male muscular anatomy model (Archived Rollback Asset)",
+      "authorOrOrg": "Chenzoss (Sketchfab)",
+      "url": "https://sketchfab.com/3d-models/human-male-muscular-anatomy-model-cbcec316d70f49f69b9032682f80b05d",
+      "licence": "CC BY 4.0",
+      "contentType": "geometry_asset",
+      "notes": "Source for 44 archived rollback muscle records preserved for \u00c9corch\u00e9 rollback compatibility."
+    },
+    "user-supplied-male-skin": {
+      "citationId": "user-supplied-male-skin",
+      "title": "Realistic Male Character (Outer Skin Asset)",
+      "authorOrOrg": "User-Supplied Workspace Asset",
+      "licence": "User-Supplied (Verify upstream licence before redistribution)",
+      "contentType": "geometry_asset"
+    },
+    "user-supplied-female-reproductive-urinary": {
+      "citationId": "user-supplied-female-reproductive-urinary",
+      "title": "Female Reproductive & Urinary Systems (Female Pelvis & Organs Asset)",
+      "authorOrOrg": "User-Supplied Workspace Asset",
+      "licence": "User-Supplied (Verify upstream licence before redistribution)",
+      "contentType": "geometry_asset"
+    },
+    "user-supplied-female-skin": {
+      "citationId": "user-supplied-female-skin",
+      "title": "Female Muscular Bikini Figure (Female Outer Skin Asset)",
+      "authorOrOrg": "User-Supplied Workspace Asset",
+      "licence": "User-Supplied (Verify upstream licence before redistribution)",
+      "contentType": "geometry_asset"
+    },
+    "legacy-ecorche-primary-job-note": {
+      "citationId": "legacy-ecorche-primary-job-note",
+      "title": "Legacy \u00c9corch\u00e9 Regional Muscle Summary (Unreviewed Rollback Text)",
+      "authorOrOrg": "Virtual Anatomy Lab Legacy Pipeline",
+      "licence": "Internal Unreviewed Fallback",
+      "contentType": "fallback",
+      "notes": "Preserved exclusively for archived_rollback records; not clinically reviewed."
+    }
+  }
+}
