@@ -7,12 +7,15 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  GitFork,
   Info,
   ShieldCheck,
   Square,
   X,
 } from 'lucide-react';
-import { AnatomyStructure, SYSTEM_MAP, SystemKey } from '../types/anatomy';
+import { AnatomyStructure, Gender, SYSTEM_MAP, SystemKey } from '../types/anatomy';
+import type { IndexedRelationshipGraph } from '../utils/anatomyRelationshipGraph';
+import { AnatomyRelationshipsPanel } from './AnatomyRelationshipsPanel';
 import type {
   LanguageMode,
   SomaliLocalizationDatabase,
@@ -33,10 +36,11 @@ import {
 } from '../utils/anatomyLearningProgress';
 
 interface AnatomyLearningPanelProps {
-  mode: 'study' | 'dashboard';
-  onModeChange: (mode: 'study' | 'dashboard') => void;
+  mode: 'study' | 'relationships' | 'dashboard';
+  onModeChange: (mode: 'study' | 'relationships' | 'dashboard') => void;
   visible: boolean;
   onClose: () => void;
+  gender: Gender;
   selectedId: string | null;
   selectedSystem: SystemKey | null;
   structure: AnatomyStructure | null;
@@ -44,6 +48,14 @@ interface AnatomyLearningPanelProps {
   explanationRecord: AnatomyExplanationRecord | null;
   questionForConcept: AnatomyKnowledgeCheckQuestion | null;
   allExplanations: Record<string, AnatomyExplanationRecord>;
+  relationshipGraph: IndexedRelationshipGraph;
+  availableCanonicalIdsForGender: Set<string>;
+  highlightedRelatedConceptId: string | null;
+  originConceptId: string | null;
+  resolveConceptLabel: (cid: string) => string;
+  onHighlightRelatedConcept: (cid: string | null) => void;
+  onFocusAndInspectRelated: (cid: string) => void;
+  onReturnToOriginal: () => void;
   totalActiveConcepts: number;
   totalQuestionsCount: number;
   languageMode: LanguageMode;
@@ -117,6 +129,7 @@ export const AnatomyLearningPanel: React.FC<AnatomyLearningPanelProps> = React.m
     onModeChange,
     visible,
     onClose,
+    gender,
     selectedId,
     selectedSystem,
     structure,
@@ -124,6 +137,14 @@ export const AnatomyLearningPanel: React.FC<AnatomyLearningPanelProps> = React.m
     explanationRecord,
     questionForConcept,
     allExplanations,
+    relationshipGraph,
+    availableCanonicalIdsForGender,
+    highlightedRelatedConceptId,
+    originConceptId,
+    resolveConceptLabel,
+    onHighlightRelatedConcept,
+    onFocusAndInspectRelated,
+    onReturnToOriginal,
     totalActiveConcepts,
     totalQuestionsCount,
     languageMode,
@@ -218,21 +239,38 @@ export const AnatomyLearningPanel: React.FC<AnatomyLearningPanelProps> = React.m
         <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
           <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-0.5 text-[11px]" role="tablist">
             {selectedId && (
-              <button
-                type="button"
-                role="tab"
-                data-testid="learning-tab-study"
-                aria-selected={mode === 'study'}
-                onClick={() => onModeChange('study')}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
-                  mode === 'study'
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <BookOpen className="h-3 w-3" />
-                Study Guide
-              </button>
+              <>
+                <button
+                  type="button"
+                  role="tab"
+                  data-testid="learning-tab-study"
+                  aria-selected={mode === 'study'}
+                  onClick={() => onModeChange('study')}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                    mode === 'study'
+                      ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <BookOpen className="h-3 w-3" />
+                  Study Guide
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-testid="learning-tab-relationships"
+                  aria-selected={mode === 'relationships'}
+                  onClick={() => onModeChange('relationships')}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium transition ${
+                    mode === 'relationships'
+                      ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <GitFork className="h-3 w-3" />
+                  Relationships
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -261,7 +299,23 @@ export const AnatomyLearningPanel: React.FC<AnatomyLearningPanelProps> = React.m
           </button>
         </div>
 
-        {mode === 'dashboard' ? (
+        {mode === 'relationships' ? (
+          <div className="mt-3">
+            <AnatomyRelationshipsPanel
+              canonicalConceptId={canonicalConceptId}
+              selectedLabel={displayName}
+              graph={relationshipGraph}
+              gender={gender}
+              availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+              highlightedRelatedConceptId={highlightedRelatedConceptId}
+              originConceptId={originConceptId}
+              resolveConceptLabel={resolveConceptLabel}
+              onHighlightRelatedConcept={onHighlightRelatedConcept}
+              onFocusAndInspectRelated={onFocusAndInspectRelated}
+              onReturnToOriginal={onReturnToOriginal}
+            />
+          </div>
+        ) : mode === 'dashboard' ? (
           <div data-testid="learning-dashboard-view" className="mt-3 space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">

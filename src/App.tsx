@@ -37,6 +37,8 @@ import {
 } from './components/AnatomyViewControls';
 import { AnatomySectionalControls } from './components/AnatomySectionalControls';
 import { INITIAL_CLIPPING_STATE, type ClippingState } from './utils/anatomyClipping';
+import type { AnatomyRelationshipsDatabase } from './types/anatomyRelationship';
+import { buildRelationshipGraphIndex } from './utils/anatomyRelationshipGraph';
 import type { RecallRating } from './types/anatomyRevision';
 import type {
   AnatomyCurriculumDatabase,
@@ -110,7 +112,10 @@ export const App: React.FC = () => {
   const [revisionOpen, setRevisionOpen] = useState<boolean>(false);
   const [revisionFocusConcepts, setRevisionFocusConcepts] = useState<string[] | null>(null);
   const [examBlindfoldActive, setExamBlindfoldActive] = useState<boolean>(false);
-  const [learningPanelMode, setLearningPanelMode] = useState<'study' | 'dashboard'>('study');
+  const [learningPanelMode, setLearningPanelMode] = useState<'study' | 'relationships' | 'dashboard'>('study');
+  const [relationshipsDb, setRelationshipsDb] = useState<AnatomyRelationshipsDatabase | null>(null);
+  const [highlightedRelatedConceptId, setHighlightedRelatedConceptId] = useState<string | null>(null);
+  const [originConceptId, setOriginConceptId] = useState<string | null>(null);
   const [learningProgress, setLearningProgress] = useState<AnatomyLearningProgress>(() =>
     recordStudySessionStart(loadLearningProgress())
   );
@@ -240,6 +245,16 @@ export const App: React.FC = () => {
       .catch(() => {
         // Non-fatal fallback
       });
+
+    fetch('/data/anatomy_relationships.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((relDb: AnatomyRelationshipsDatabase | null) => {
+        if (!active || !relDb?.relationships) return;
+        setRelationshipsDb(relDb);
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
     return () => {
       active = false;
     };
@@ -311,6 +326,8 @@ export const App: React.FC = () => {
     setSelectedId(null);
     setSelectedSystem(null);
     setSelectedAnchorWorld(null);
+    setHighlightedRelatedConceptId(null);
+    setOriginConceptId(null);
   }, []);
 
   const handleRestoreCompleteModel = useCallback(() => {
@@ -670,6 +687,68 @@ export const App: React.FC = () => {
     return count || 1343;
   }, [registryConcepts, registryRecords]);
 
+  // Build O(1) indexed relationship graph once on load
+  const relationshipGraph = React.useMemo(
+    () => buildRelationshipGraphIndex(relationshipsDb),
+    [relationshipsDb]
+  );
+
+  const resolveConceptLabel = useCallback(
+    (cid: string) =>
+      explanationsMap[cid]?.preferredName ??
+      registryConcepts[cid]?.preferredEnglishName ??
+      cid.split(':').slice(1).join(' ').replace(/_/g, ' '),
+    [explanationsMap, registryConcepts]
+  );
+
+  // Resolve exact active-gender mesh IDs for the currently highlighted related concept
+  const relatedHighlightIds = React.useMemo(() => {
+    const set = new Set<string>();
+    if (!highlightedRelatedConceptId) return set;
+    const bindings = registryConcepts[highlightedRelatedConceptId]?.meshBindings?.[gender] ?? [];
+    for (const id of bindings) {
+      if (structures[id]) set.add(id);
+    }
+    return set;
+  }, [highlightedRelatedConceptId, registryConcepts, gender, structures]);
+
+  const handleHighlightRelatedConcept = useCallback(
+    (cid: string | null) => {
+      setHighlightedRelatedConceptId(cid);
+      if (!cid) return;
+      const bindings = registryConcepts[cid]?.meshBindings?.[gender] ?? [];
+      const meshId = bindings.find((id) => Boolean(structures[id]));
+      if (!meshId) return;
+      const st = structures[meshId];
+      setLayerVisibility((prev) => (prev[st.system] ? prev : { ...prev, [st.system]: true }));
+      if (st.system !== 'skin') {
+        setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
+      }
+    },
+    [registryConcepts, gender, structures]
+  );
+
+  const handleFocusAndInspectRelated = useCallback(
+    (cid: string) => {
+      if (!originConceptId && selectedCanonicalId) {
+        setOriginConceptId(selectedCanonicalId);
+      }
+      setHighlightedRelatedConceptId(null);
+      handleNavigateToConcept(cid);
+      setLearningPanelMode('relationships');
+    },
+    [originConceptId, selectedCanonicalId, handleNavigateToConcept]
+  );
+
+  const handleReturnToOriginalStructure = useCallback(() => {
+    if (!originConceptId) return;
+    const target = originConceptId;
+    setOriginConceptId(null);
+    setHighlightedRelatedConceptId(null);
+    handleNavigateToConcept(target);
+    setLearningPanelMode('relationships');
+  }, [originConceptId, handleNavigateToConcept]);
+
   // Compute callout display name respecting strict Somali approval rules (only reviewed_somali)
   const calloutDisplayName = (() => {
     if (!selectedId) return '';
@@ -739,6 +818,7 @@ export const App: React.FC = () => {
           hideNamesForExam={examBlindfoldActive}
           clippingState={clippingState}
           dimSurrounding={dimSurrounding}
+          relatedHighlightIds={relatedHighlightIds}
           hiddenIds={hiddenIds}
           isolatedId={isolatedId}
           structures={structures}
@@ -1046,6 +1126,7 @@ export const App: React.FC = () => {
             onModeChange={setLearningPanelMode}
             visible={showExplanation && (learningPanelMode === 'dashboard' || selectedId !== null)}
             onClose={() => setShowExplanation(false)}
+            gender={gender}
             selectedId={selectedId}
             selectedSystem={selectedSystem}
             structure={selectedStructure}
@@ -1053,6 +1134,14 @@ export const App: React.FC = () => {
             explanationRecord={selectedExplanationRecord}
             questionForConcept={selectedQuestion}
             allExplanations={explanationsMap}
+            relationshipGraph={relationshipGraph}
+            availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+            highlightedRelatedConceptId={highlightedRelatedConceptId}
+            originConceptId={originConceptId}
+            resolveConceptLabel={resolveConceptLabel}
+            onHighlightRelatedConcept={handleHighlightRelatedConcept}
+            onFocusAndInspectRelated={handleFocusAndInspectRelated}
+            onReturnToOriginal={handleReturnToOriginalStructure}
             totalActiveConcepts={totalActiveConcepts}
             totalQuestionsCount={totalQuestionsCount}
             languageMode={languageMode}

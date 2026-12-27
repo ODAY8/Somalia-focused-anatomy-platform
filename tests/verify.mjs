@@ -1564,3 +1564,85 @@ test('Phase 5B-15: Advanced 3D visualisation, verified sectional planes, camera 
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-16: Evidence-based anatomical relationships, O(1) graph, 3D connectivity & single-callout preservation', () => {
+  const relDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_relationships.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // Build active canonical concept set (excluding archived rollback concepts)
+  const activeConcepts = new Set();
+  for (const [cid, c] of Object.entries(registry.concepts || {})) {
+    if (c.lifecycleStatus !== 'archived_rollback' && !cid.startsWith('legacy_ecorche:')) {
+      activeConcepts.add(cid);
+    }
+  }
+
+  // 1. Dataset integrity: exact 100 unique relationships, 0 self-loops, 0 duplicates, 0 archived concepts
+  assert.equal(relDb.totalRelationships, 100);
+  assert.equal(relDb.relationships.length, 100);
+  assert.equal(relDb.clinicallyReviewedCount, 0);
+
+  const seenIds = new Set();
+  const seenTriples = new Set();
+  const coveredSystems = new Set();
+
+  for (const r of relDb.relationships) {
+    assert.ok(!seenIds.has(r.relationshipId), `Duplicate relationshipId: ${r.relationshipId}`);
+    seenIds.add(r.relationshipId);
+
+    assert.ok(activeConcepts.has(r.sourceConceptId), `Inactive/missing sourceConceptId: ${r.sourceConceptId}`);
+    assert.ok(activeConcepts.has(r.targetConceptId), `Inactive/missing targetConceptId: ${r.targetConceptId}`);
+    assert.ok(!r.sourceConceptId.startsWith('legacy_ecorche:'), `Archived source: ${r.sourceConceptId}`);
+    assert.ok(!r.targetConceptId.startsWith('legacy_ecorche:'), `Archived target: ${r.targetConceptId}`);
+    assert.notEqual(r.sourceConceptId, r.targetConceptId, `Self-loop on ${r.sourceConceptId}`);
+
+    const triple = `${r.sourceConceptId}|${r.relationshipType}|${r.targetConceptId}`;
+    assert.ok(!seenTriples.has(triple), `Duplicate relationship triple: ${triple}`);
+    seenTriples.add(triple);
+
+    assert.equal(r.reviewStatus, 'pending_clinical_review');
+    assert.ok(Array.isArray(r.evidenceReferences) && r.evidenceReferences.length >= 1);
+    for (const ref of r.evidenceReferences) {
+      assert.ok(ref.title && ref.authorOrOrganization && ref.relevantSection && ref.supportedRelationship);
+      assert.match(ref.directUrl, /^https:\/\//);
+      assert.match(ref.accessDate, /^\d{4}-\d{2}-\d{2}$/);
+    }
+    coveredSystems.add(r.anatomicalSystem);
+  }
+
+  for (const sys of ['skeletal', 'muscular', 'cardiovascular', 'nervous', 'respiratory', 'digestive', 'urinary', 'reproductive']) {
+    assert.ok(coveredSystems.has(sys), `Missing system coverage: ${sys}`);
+  }
+
+  // 2. Source code & architectural safeguards
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyRelationshipGraph.ts'), 'utf8');
+  const panelSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyRelationshipsPanel.tsx'), 'utf8');
+  const diagSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyRelationshipGraph.tsx'), 'utf8');
+  const layerSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerModel.tsx'), 'utf8');
+  const canvasSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCanvas.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  assert.match(graphSrc, /buildRelationshipGraphIndex/);
+  assert.match(graphSrc, /getRelationshipsForConcept/);
+  assert.match(graphSrc, /legacy_ecorche:/);
+  assert.match(panelSrc, /anatomy-relationships-panel/);
+  assert.match(panelSrc, /clear-related-highlight-btn/);
+  assert.match(panelSrc, /return-origin-structure-btn/);
+  assert.match(panelSrc, /Not available in \{gender\} 3D model/);
+  assert.match(panelSrc, /Highlight in 3D/);
+  assert.match(diagSrc, /anatomy-relationship-graph/);
+  assert.match(diagSrc, /graph-level2-panel/);
+  assert.match(layerSrc, /relatedHighlightIds/);
+  assert.match(layerSrc, /RELATED_COLOR/);
+  assert.match(canvasSrc, /relatedHighlightIds=\{hideNamesForExam \? undefined : relatedHighlightIds\}/);
+  assert.match(appSrc, /anatomy_relationships\.json/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

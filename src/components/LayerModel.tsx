@@ -29,6 +29,7 @@ interface LayerModelProps {
   clippingPlane?: THREE.Plane | null;
   clippingRevision?: number;
   dimSurrounding?: boolean;
+  relatedHighlightIds?: Set<string>;
   structures: Record<string, AnatomyStructure>;
   hoverStore: HoverStore;
   isOrbitingRef: React.MutableRefObject<boolean>;
@@ -38,6 +39,8 @@ interface LayerModelProps {
 const HOVER_EMISSIVE = new THREE.Color('#0ea5e9');
 const SELECT_COLOR = new THREE.Color('#22d3ee');
 const SELECT_EMISSIVE = new THREE.Color('#0891b2');
+const RELATED_COLOR = new THREE.Color('#f59e0b');
+const RELATED_EMISSIVE = new THREE.Color('#d97706');
 const NOOP_RAYCAST: THREE.Object3D['raycast'] = () => {};
 
 // Thin serous membrane sacs that wrap organs tightly (render translucent & pass-through unless directly selected/isolated)
@@ -109,6 +112,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
   clippingPlane = null,
   clippingRevision = 0,
   dimSurrounding = false,
+  relatedHighlightIds,
   structures,
   hoverStore,
   isOrbitingRef,
@@ -245,6 +249,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     isolatedId,
     muscleSubcategoryVisibility,
     dimSurrounding,
+    relatedHighlightIds,
   });
   stateRef.current = {
     visible,
@@ -255,6 +260,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     isolatedId,
     muscleSubcategoryVisibility,
     dimSurrounding,
+    relatedHighlightIds,
   };
 
   const applyEntryStyle = useCallback(
@@ -264,6 +270,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
       const mat = mesh.material as THREE.MeshStandardMaterial;
 
       const isSelected = s.selectedId === structureId;
+      const isRelatedHighlight = Boolean(s.relatedHighlightIds?.has(structureId)) && !isSelected;
       const isHovered = hoveredId === structureId;
       const isIsolatedTarget = s.isolatedId === structureId;
       const isHiddenByUser = s.hiddenIds.has(structureId);
@@ -305,6 +312,13 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
         mat.color.copy(SELECT_COLOR);
         mat.emissive.copy(SELECT_EMISSIVE);
         mat.emissiveIntensity = 0.65;
+        setMaterialTransparent(mat, false);
+        mat.opacity = 1;
+        mat.depthWrite = true;
+      } else if (isRelatedHighlight) {
+        mat.color.copy(baseColor).lerp(RELATED_COLOR, 0.55);
+        mat.emissive.copy(RELATED_EMISSIVE);
+        mat.emissiveIntensity = 0.42;
         setMaterialTransparent(mat, false);
         mat.opacity = 1;
         mat.depthWrite = true;
@@ -358,6 +372,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     isolatedId,
     muscleSubcategoryVisibility,
     dimSurrounding,
+    relatedHighlightIds,
     selectedId,
     hoverStore,
     applyEntryStyle,

@@ -1,0 +1,2749 @@
+{
+  "version": "1.0.0-stage5b16",
+  "generatedAt": "2026-12-27T13:45:00Z",
+  "policyNote": "Phase 5B-16 evidence-backed anatomical relationship pilot (100 relationships across all 8 anatomical systems). Every sourceConceptId and targetConceptId maps to an active canonical concept. Zero clinically reviewed claims; zero fabricated connections.",
+  "totalRelationships": 100,
+  "clinicallyReviewedCount": 0,
+  "countsByType": {
+    "articulates_with": 16,
+    "medial_to": 1,
+    "lateral_to": 2,
+    "muscle_origin": 10,
+    "muscle_insertion": 9,
+    "tendon_attachment": 3,
+    "connects_to": 12,
+    "passes_through": 2,
+    "arterial_branch_of": 5,
+    "supplies_blood_to": 2,
+    "drains_blood_from": 1,
+    "venous_tributary_of": 2,
+    "anterior_to": 2,
+    "adjacent_to": 8,
+    "superior_to": 9,
+    "inferior_to": 2,
+    "branch_of_nerve": 2,
+    "innervates": 4,
+    "posterior_to": 5,
+    "surrounds": 3
+  },
+  "countsByCategory": {
+    "attachments": 38,
+    "blood_supply": 10,
+    "nerve_supply": 6,
+    "spatial": 29,
+    "organ": 17,
+    "other": 0
+  },
+  "countsBySystem": {
+    "skeletal": 18,
+    "muscular": 22,
+    "cardiovascular": 16,
+    "nervous": 14,
+    "respiratory": 10,
+    "digestive": 10,
+    "urinary": 5,
+    "reproductive": 5
+  },
+  "relationships": [
+    {
+      "relationshipId": "rel-001-articulates_with",
+      "sourceConceptId": "skeleton:femur",
+      "targetConceptId": "skeleton:hip_bone",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Femoral head articulates with the acetabulum of the hip bone.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Femur-acetabulum hip articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Hip (coxal) joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-002-articulates_with",
+      "sourceConceptId": "skeleton:femur",
+      "targetConceptId": "skeleton:tibia",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Distal femoral condyles articulate with the proximal tibial condyles.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Femur-tibia knee articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Tibiofemoral (knee) joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-003-articulates_with",
+      "sourceConceptId": "skeleton:femur",
+      "targetConceptId": "skeleton:patella",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Patellar surface of the distal femur articulates anteriorly with the patella.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Femur-patella articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Patellofemoral joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-004-articulates_with",
+      "sourceConceptId": "skeleton:tibia",
+      "targetConceptId": "skeleton:fibula",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Tibia articulates laterally with the fibula proximally and distally.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Tibia-fibula articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Proximal & distal tibiofibular joints",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-005-articulates_with",
+      "sourceConceptId": "skeleton:tibia",
+      "targetConceptId": "skeleton:talus",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Distal tibia and medial malleolus articulate superiorly with the talus.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Tibia-talus ankle articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Talocrural (ankle) joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-006-articulates_with",
+      "sourceConceptId": "skeleton:fibula",
+      "targetConceptId": "skeleton:talus",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Lateral malleolus of the fibula stabilizes and articulates with the lateral talus.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Fibula-talus lateral mortise"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Lateral ankle mortise",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-007-articulates_with",
+      "sourceConceptId": "skeleton:talus",
+      "targetConceptId": "skeleton:calcaneus",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Talus rests on and articulates inferiorly with the calcaneus.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Talus-calcaneus subtalar articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Subtalar joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-008-articulates_with",
+      "sourceConceptId": "skeleton:humerus",
+      "targetConceptId": "skeleton:scapula",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Humeral head articulates with the glenoid cavity of the scapula.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Humerus-scapula shoulder articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Glenohumeral (shoulder) joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-009-articulates_with",
+      "sourceConceptId": "skeleton:humerus",
+      "targetConceptId": "skeleton:radius",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Capitulum of the distal humerus articulates with the radial head.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Humerus-radius elbow articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Humeroradial (elbow) joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-010-articulates_with",
+      "sourceConceptId": "skeleton:humerus",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Trochlea of the distal humerus articulates with the trochlear notch of the ulna.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Humerus-ulna elbow hinge"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Humeroulnar (elbow) joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-011-articulates_with",
+      "sourceConceptId": "skeleton:radius",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Radius pivots around the ulna for forearm pronation and supination.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Radius-ulna pivot joints"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Proximal & distal radioulnar joints",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-012-articulates_with",
+      "sourceConceptId": "skeleton:clavicle",
+      "targetConceptId": "skeleton:manubrium_of_sternum",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Medial (sternal) end of the clavicle articulates with the manubrium of the sternum.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Clavicle-manubrium articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Sternoclavicular joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-013-articulates_with",
+      "sourceConceptId": "skeleton:clavicle",
+      "targetConceptId": "skeleton:scapula",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Lateral (acromial) end of the clavicle articulates with the acromion of the scapula.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Clavicle-scapula articulation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Acromioclavicular joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-014-articulates_with",
+      "sourceConceptId": "skeleton:hip_bone",
+      "targetConceptId": "skeleton:sacrum",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Auricular surface of the ilium (hip bone) articulates with the sacrum.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Hip bone-sacrum sacroiliac joint"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Sacroiliac joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-015-articulates_with",
+      "sourceConceptId": "skeleton:manubrium_of_sternum",
+      "targetConceptId": "skeleton:body_of_sternum",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Manubrium joins the body of the sternum at the manubriosternal joint.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Manubrium-sternal body junction"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Sternal angle",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-016-articulates_with",
+      "sourceConceptId": "skeleton:body_of_sternum",
+      "targetConceptId": "skeleton:xiphoid_process",
+      "relationshipType": "articulates_with",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Inferior body of the sternum joins the xiphoid process.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Sternal body-xiphoid junction"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Xiphisternal joint",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-017-medial_to",
+      "sourceConceptId": "skeleton:tibia",
+      "targetConceptId": "skeleton:fibula",
+      "relationshipType": "medial_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Tibia lies medial to the slender fibula in anatomical position.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Tibia medial to fibula"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Lower leg compartment",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-018-lateral_to",
+      "sourceConceptId": "skeleton:radius",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "lateral_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Radius lies lateral (thumb side) to the ulna in anatomical position.",
+      "anatomicalSystem": "skeletal",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Radius lateral to ulna"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Forearm compartment",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-019-muscle_origin",
+      "sourceConceptId": "muscles:long_head_of_biceps_brachii",
+      "targetConceptId": "skeleton:scapula",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Long head of biceps brachii originates from the supraglenoid tubercle of the scapula.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Biceps brachii long head scapular origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Superior shoulder / glenoid",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-020-muscle_origin",
+      "sourceConceptId": "muscles:short_head_of_biceps_brachii",
+      "targetConceptId": "skeleton:scapula",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Short head of biceps brachii originates from the coracoid process of the scapula.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Biceps brachii short head coracoid origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior shoulder / coracoid",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-021-muscle_insertion",
+      "sourceConceptId": "muscles:long_head_of_biceps_brachii",
+      "targetConceptId": "skeleton:radius",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Biceps brachii inserts distally onto the radial tuberosity of the radius.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Biceps brachii radial tuberosity insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Proximal forearm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-022-muscle_insertion",
+      "sourceConceptId": "muscles:short_head_of_biceps_brachii",
+      "targetConceptId": "skeleton:radius",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Short head merges into the distal biceps tendon inserting on the radial tuberosity.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Biceps brachii short head radial insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Proximal forearm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-023-muscle_origin",
+      "sourceConceptId": "muscles:long_head_of_triceps_brachii",
+      "targetConceptId": "skeleton:scapula",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Long head of triceps brachii originates from the infraglenoid tubercle of the scapula.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Triceps brachii long head scapular origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Inferior glenoid",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-024-muscle_origin",
+      "sourceConceptId": "muscles:lateral_head_of_triceps_brachii",
+      "targetConceptId": "skeleton:humerus",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Lateral head of triceps brachii originates from the posterior surface of the humerus superior to the radial groove.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Triceps brachii lateral head humeral origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior humerus",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-025-muscle_origin",
+      "sourceConceptId": "muscles:medial_head_of_triceps_brachii",
+      "targetConceptId": "skeleton:humerus",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Medial head of triceps brachii originates from the posterior humerus inferior to the radial groove.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Triceps brachii medial head humeral origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior humerus",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-026-muscle_insertion",
+      "sourceConceptId": "muscles:long_head_of_triceps_brachii",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Long head of triceps brachii inserts via the common triceps tendon onto the olecranon of the ulna.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Triceps brachii olecranon insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior elbow",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-027-muscle_insertion",
+      "sourceConceptId": "muscles:lateral_head_of_triceps_brachii",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Lateral head of triceps brachii inserts onto the olecranon of the ulna.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Triceps lateral head olecranon insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior elbow",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-028-muscle_insertion",
+      "sourceConceptId": "muscles:medial_head_of_triceps_brachii",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Medial head of triceps brachii inserts onto the olecranon of the ulna.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Triceps medial head olecranon insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior elbow",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-029-muscle_origin",
+      "sourceConceptId": "muscles:brachialis_muscle",
+      "targetConceptId": "skeleton:humerus",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Brachialis originates from the distal anterior shaft of the humerus.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Brachialis humeral origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior distal arm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-030-muscle_insertion",
+      "sourceConceptId": "muscles:brachialis_muscle",
+      "targetConceptId": "skeleton:ulna",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Brachialis inserts onto the coronoid process and tuberosity of the ulna.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Brachialis ulnar insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior elbow",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-031-muscle_origin",
+      "sourceConceptId": "muscles:rectus_femoris_muscle",
+      "targetConceptId": "skeleton:hip_bone",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Rectus femoris originates from the anterior inferior iliac spine and acetabular rim of the hip bone.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Rectus femoris pelvic origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior hip",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-032-muscle_insertion",
+      "sourceConceptId": "muscles:rectus_femoris_muscle",
+      "targetConceptId": "skeleton:patella",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Rectus femoris inserts via the quadriceps tendon onto the superior base of the patella.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Rectus femoris patellar insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior knee",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-033-muscle_origin",
+      "sourceConceptId": "muscles:sartorius_muscle",
+      "targetConceptId": "skeleton:hip_bone",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Sartorius originates from the anterior superior iliac spine of the hip bone.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Sartorius ASIS origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior hip",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-034-muscle_insertion",
+      "sourceConceptId": "muscles:sartorius_muscle",
+      "targetConceptId": "skeleton:tibia",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Sartorius inserts onto the medial proximal tibia at the pes anserinus.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Sartorius medial tibial insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Medial proximal leg",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-035-muscle_insertion",
+      "sourceConceptId": "muscles:gluteus_maximus_muscle",
+      "targetConceptId": "skeleton:femur",
+      "relationshipType": "muscle_insertion",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Deep fibres of gluteus maximus insert into the gluteal tuberosity of the femur.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Gluteus maximus femoral insertion"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior proximal thigh",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-036-tendon_attachment",
+      "sourceConceptId": "muscles:soleus_muscle",
+      "targetConceptId": "muscles:calcaneal_tendon",
+      "relationshipType": "tendon_attachment",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Soleus converges inferiorly into the calcaneal (Achilles) tendon.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Soleus calcaneal tendon attachment"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior ankle",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-037-tendon_attachment",
+      "sourceConceptId": "muscles:medial_head_of_gastrocnemius",
+      "targetConceptId": "muscles:calcaneal_tendon",
+      "relationshipType": "tendon_attachment",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Medial head of gastrocnemius joins the calcaneal tendon.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Gastrocnemius calcaneal tendon attachment"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior leg",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-038-tendon_attachment",
+      "sourceConceptId": "muscles:calcaneal_tendon",
+      "targetConceptId": "skeleton:calcaneus",
+      "relationshipType": "tendon_attachment",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Calcaneal (Achilles) tendon inserts onto the posterior tuberosity of the calcaneus.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Calcaneal tendon insertion on calcaneus"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior heel",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-039-muscle_origin",
+      "sourceConceptId": "muscles:sternocleidomastoid_muscle",
+      "targetConceptId": "skeleton:clavicle",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Clavicular head of sternocleidomastoid originates from the medial clavicle.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Sternocleidomastoid clavicular origin"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterolateral neck base",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-040-muscle_origin",
+      "sourceConceptId": "muscles:diaphragm",
+      "targetConceptId": "skeleton:xiphoid_process",
+      "relationshipType": "muscle_origin",
+      "category": "attachments",
+      "isDirectConnection": true,
+      "relationshipDescription": "Sternal fibres of the diaphragm attach anteriorly to the posterior xiphoid process.",
+      "anatomicalSystem": "muscular",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk470471",
+          "title": "StatPearls: Anatomy, Thorax: Diaphragm",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK470471/",
+          "relevantSection": "Anatomy, Thorax: Diaphragm",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Diaphragm xiphoid attachment"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Thoracoabdominal junction",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-041-connects_to",
+      "sourceConceptId": "vessels:thoracic_aorta",
+      "targetConceptId": "vessels:ascending_aorta",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Thoracic aorta continues the systemic aortic pathway downstream of the ascending aorta and aortic arch.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Systemic aortic continuity"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Thoracic mediastinum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-042-connects_to",
+      "sourceConceptId": "vessels:abdominal_aorta",
+      "targetConceptId": "vessels:thoracic_aorta",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Abdominal aorta is the direct continuation of the thoracic aorta below the diaphragm.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Thoracic to abdominal aorta continuation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Aortic hiatus of diaphragm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-043-passes_through",
+      "sourceConceptId": "vessels:abdominal_aorta",
+      "targetConceptId": "muscles:diaphragm",
+      "relationshipType": "passes_through",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Descending aorta passes through the aortic hiatus of the diaphragm to become the abdominal aorta.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk470471",
+          "title": "StatPearls: Anatomy, Thorax: Diaphragm",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK470471/",
+          "relevantSection": "Anatomy, Thorax: Diaphragm",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Aorta passing through aortic hiatus"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Aortic hiatus (T12)",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-044-arterial_branch_of",
+      "sourceConceptId": "vessels:renal_artery",
+      "targetConceptId": "vessels:abdominal_aorta",
+      "relationshipType": "arterial_branch_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Paired renal arteries arise laterally from the abdominal aorta.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Renal artery branching from abdominal aorta"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Retroperitoneum (L1–L2)",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-045-supplies_blood_to",
+      "sourceConceptId": "vessels:renal_artery",
+      "targetConceptId": "organs:kidney",
+      "relationshipType": "supplies_blood_to",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Renal artery enters the renal hilum to supply oxygenated blood to the kidney.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk537035",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537035/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Kidneys",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Renal artery blood supply to kidney"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Renal hilum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-046-drains_blood_from",
+      "sourceConceptId": "vessels:renal_vein",
+      "targetConceptId": "organs:kidney",
+      "relationshipType": "drains_blood_from",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Renal vein drains filtered venous blood out of the kidney toward the inferior vena cava.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk537035",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537035/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Kidneys",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Renal vein venous drainage of kidney"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Renal hilum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-047-arterial_branch_of",
+      "sourceConceptId": "vessels:common_iliac_artery",
+      "targetConceptId": "vessels:abdominal_aorta",
+      "relationshipType": "arterial_branch_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Abdominal aorta bifurcates into the right and left common iliac arteries.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Common iliac bifurcation of abdominal aorta"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Lower abdomen (L4)",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-048-arterial_branch_of",
+      "sourceConceptId": "vessels:radial_artery",
+      "targetConceptId": "vessels:brachial_artery",
+      "relationshipType": "arterial_branch_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Radial artery is the lateral terminal branch of the brachial artery in the cubital fossa.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Radial artery branch of brachial artery"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Cubital fossa / lateral forearm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-049-arterial_branch_of",
+      "sourceConceptId": "vessels:ulnar_artery",
+      "targetConceptId": "vessels:brachial_artery",
+      "relationshipType": "arterial_branch_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Ulnar artery is the medial terminal branch of the brachial artery in the cubital fossa.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Ulnar artery branch of brachial artery"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Cubital fossa / medial forearm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-050-arterial_branch_of",
+      "sourceConceptId": "vessels:brachial_artery",
+      "targetConceptId": "vessels:subclavian_artery",
+      "relationshipType": "arterial_branch_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Brachial artery continues the upper-limb arterial trunk downstream from the subclavian and axillary arteries.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Subclavian-axillary-brachial continuity"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Upper limb arterial axis",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-051-supplies_blood_to",
+      "sourceConceptId": "vessels:hepatic_portal_vein",
+      "targetConceptId": "organs:liver",
+      "relationshipType": "supplies_blood_to",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Hepatic portal vein delivers nutrient-rich venous blood from the GI tract to the liver.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk500014",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Liver",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK500014/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Liver",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Hepatic portal vein supply to liver"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Porta hepatis",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-052-venous_tributary_of",
+      "sourceConceptId": "vessels:internal_jugular_vein",
+      "targetConceptId": "vessels:superior_vena_cava",
+      "relationshipType": "venous_tributary_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Internal jugular vein unites with the subclavian vein to form the brachiocephalic vein draining into the superior vena cava.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "IJV drainage to brachiocephalic/SVC"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Neck to superior mediastinum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-053-venous_tributary_of",
+      "sourceConceptId": "vessels:subclavian_vein",
+      "targetConceptId": "vessels:superior_vena_cava",
+      "relationshipType": "venous_tributary_of",
+      "category": "blood_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Subclavian vein joins the internal jugular vein to drain upper-limb blood toward the superior vena cava.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Subclavian vein drainage toward SVC"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Root of neck",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-054-lateral_to",
+      "sourceConceptId": "vessels:superior_vena_cava",
+      "targetConceptId": "vessels:ascending_aorta",
+      "relationshipType": "lateral_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Superior vena cava descends immediately to the right of the ascending aorta.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "SVC lateral/right to ascending aorta"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Superior mediastinum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-055-anterior_to",
+      "sourceConceptId": "vessels:pulmonary_trunk",
+      "targetConceptId": "vessels:ascending_aorta",
+      "relationshipType": "anterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Pulmonary trunk arises anteriorly from the right ventricle and ascends anterolateral to the ascending aorta.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch19",
+          "title": "Anatomy and Physiology 2e — Chapter 19: The Cardiovascular System: The Heart",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction",
+          "relevantSection": "Chapter 19: The Cardiovascular System: The Heart",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Pulmonary trunk anterior to ascending aorta"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Middle mediastinum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-056-adjacent_to",
+      "sourceConceptId": "vessels:femoral_artery",
+      "targetConceptId": "vessels:femoral_vein",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Femoral artery travels immediately lateral and adjacent to the femoral vein within the femoral sheath.",
+      "anatomicalSystem": "cardiovascular",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Femoral artery adjacent to femoral vein"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Femoral triangle",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-057-superior_to",
+      "sourceConceptId": "nerves:midbrain",
+      "targetConceptId": "nerves:pons",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Midbrain sits directly superior to the pons at the upper brainstem.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Midbrain superior to pons"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Brainstem",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-058-superior_to",
+      "sourceConceptId": "nerves:pons",
+      "targetConceptId": "nerves:medulla_oblongata",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Pons lies directly superior to the medulla oblongata.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Pons superior to medulla oblongata"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Posterior cranial fossa",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-059-inferior_to",
+      "sourceConceptId": "nerves:medulla_oblongata",
+      "targetConceptId": "nerves:pons",
+      "relationshipType": "inferior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Medulla oblongata sits inferior to the pons and continues into the spinal cord.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Medulla inferior to pons"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Posterior cranial fossa",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-060-branch_of_nerve",
+      "sourceConceptId": "nerves:tibial_nerve",
+      "targetConceptId": "nerves:sciatic_nerve",
+      "relationshipType": "branch_of_nerve",
+      "category": "nerve_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Tibial nerve is the larger medial terminal division of the sciatic nerve.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Tibial nerve division of sciatic nerve"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Popliteal fossa / posterior leg",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-061-branch_of_nerve",
+      "sourceConceptId": "nerves:common_fibular_nerve",
+      "targetConceptId": "nerves:sciatic_nerve",
+      "relationshipType": "branch_of_nerve",
+      "category": "nerve_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Common fibular (peroneal) nerve is the lateral terminal division of the sciatic nerve.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Common fibular division of sciatic nerve"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Popliteal fossa / fibular neck",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-062-innervates",
+      "sourceConceptId": "nerves:tibial_nerve",
+      "targetConceptId": "muscles:soleus_muscle",
+      "relationshipType": "innervates",
+      "category": "nerve_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Tibial nerve supplies motor innervation to the soleus and posterior calf muscles.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Tibial nerve innervation of soleus"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior compartment of leg",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-063-innervates",
+      "sourceConceptId": "nerves:femoral_nerve",
+      "targetConceptId": "muscles:rectus_femoris_muscle",
+      "relationshipType": "innervates",
+      "category": "nerve_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Femoral nerve supplies motor innervation to rectus femoris and the quadriceps femoris group.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Femoral nerve innervation of rectus femoris"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior thigh",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-064-innervates",
+      "sourceConceptId": "nerves:femoral_nerve",
+      "targetConceptId": "muscles:sartorius_muscle",
+      "relationshipType": "innervates",
+      "category": "nerve_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Femoral nerve provides motor innervation to the sartorius muscle.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Femoral nerve innervation of sartorius"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Anterior thigh",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-065-innervates",
+      "sourceConceptId": "nerves:radial_nerve",
+      "targetConceptId": "muscles:long_head_of_triceps_brachii",
+      "relationshipType": "innervates",
+      "category": "nerve_supply",
+      "isDirectConnection": true,
+      "relationshipDescription": "Radial nerve innervates all three heads of triceps brachii in the posterior arm.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Radial nerve innervation of triceps brachii"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior arm",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-066-adjacent_to",
+      "sourceConceptId": "nerves:radial_nerve",
+      "targetConceptId": "skeleton:humerus",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Radial nerve courses closely along the posterior radial groove of the humeral shaft.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Radial nerve along humeral radial groove"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Radial groove of humerus",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-067-adjacent_to",
+      "sourceConceptId": "nerves:common_fibular_nerve",
+      "targetConceptId": "skeleton:fibula",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Common fibular nerve wraps superficially around the neck of the fibula.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Common fibular nerve at fibular neck"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Lateral fibular neck",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-068-adjacent_to",
+      "sourceConceptId": "nerves:median_nerve",
+      "targetConceptId": "vessels:brachial_artery",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Median nerve travels closely alongside the brachial artery through the arm.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Median nerve accompanying brachial artery"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Medial arm & cubital fossa",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-069-adjacent_to",
+      "sourceConceptId": "nerves:vagus_nerve_x",
+      "targetConceptId": "vessels:internal_jugular_vein",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Vagus nerve (CN X) descends within the carotid sheath adjacent to the internal jugular vein.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk537171",
+          "title": "StatPearls: Neuroanatomy, Cranial Nerve 10 (Vagus Nerve)",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537171/",
+          "relevantSection": "Neuroanatomy, Cranial Nerve 10 (Vagus Nerve)",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Vagus nerve in carotid sheath"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Carotid sheath of neck",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-070-posterior_to",
+      "sourceConceptId": "nerves:sciatic_nerve",
+      "targetConceptId": "muscles:gluteus_maximus_muscle",
+      "relationshipType": "posterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Sciatic nerve lies deep (anterior) to gluteus maximus, which covers it posteriorly.",
+      "anatomicalSystem": "nervous",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Gluteus maximus overlying sciatic nerve"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Gluteal region",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-071-superior_to",
+      "sourceConceptId": "organs:nasopharynx",
+      "targetConceptId": "organs:oropharynx",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Nasopharynx lies directly superior to the oropharynx above the soft palate.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Nasopharynx superior to oropharynx"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Pharynx",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-072-superior_to",
+      "sourceConceptId": "organs:oropharynx",
+      "targetConceptId": "organs:laryngopharynx",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Oropharynx continues inferiorly into the laryngopharynx.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Oropharynx superior to laryngopharynx"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Pharynx",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-073-superior_to",
+      "sourceConceptId": "organs:epiglottis",
+      "targetConceptId": "organs:trachea",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Epiglottis sits superior to the laryngeal opening and trachea, folding posteriorly during swallowing.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Epiglottis superior to trachea"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Laryngeal inlet",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-074-anterior_to",
+      "sourceConceptId": "organs:trachea",
+      "targetConceptId": "organs:oesophagus",
+      "relationshipType": "anterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Trachea descends directly anterior to the oesophagus.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk538497",
+          "title": "StatPearls: Anatomy, Airway (Trachea)",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK538497/",
+          "relevantSection": "Anatomy, Airway (Trachea)",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Trachea anterior to oesophagus"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Neck & superior mediastinum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-075-connects_to",
+      "sourceConceptId": "organs:trachea",
+      "targetConceptId": "organs:main_bronchus",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Trachea bifurcates at the carina into the right and left main bronchi.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk538497",
+          "title": "StatPearls: Anatomy, Airway (Trachea)",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK538497/",
+          "relevantSection": "Anatomy, Airway (Trachea)",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Trachea bifurcation into main bronchi"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Carina (T4–T5)",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-076-connects_to",
+      "sourceConceptId": "organs:main_bronchus",
+      "targetConceptId": "organs:superior_lobe_of_left_lung",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Left main bronchus conducts air into the lobar airways of the left lung.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Main bronchus conducting air to lung lobes"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Left",
+      "spatialContext": "Pulmonary hilum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-077-surrounds",
+      "sourceConceptId": "organs:pleura",
+      "targetConceptId": "organs:superior_lobe_of_right_lung",
+      "relationshipType": "surrounds",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Pleural membranes envelop the lobes of the right lung within the pleural cavity.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Pleura surrounding lung lobes"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Right pleural cavity",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-078-surrounds",
+      "sourceConceptId": "organs:pleura",
+      "targetConceptId": "organs:inferior_lobe_of_left_lung",
+      "relationshipType": "surrounds",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Pleural membranes envelop the inferior lobe of the left lung.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Pleura surrounding left lung"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Left",
+      "spatialContext": "Left pleural cavity",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-079-superior_to",
+      "sourceConceptId": "organs:inferior_lobe_of_right_lung",
+      "targetConceptId": "muscles:diaphragm",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Base of the right lung rests directly superior to the right dome of the diaphragm.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Lung base superior to diaphragm"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Inferior thoracic cavity",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-080-superior_to",
+      "sourceConceptId": "organs:middle_lobe_of_right_lung",
+      "targetConceptId": "organs:inferior_lobe_of_right_lung",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Middle lobe of the right lung lies superior and anterior to the inferior lobe.",
+      "anatomicalSystem": "respiratory",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Right lung lobar orientation"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Right hemithorax",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-081-posterior_to",
+      "sourceConceptId": "organs:oesophagus",
+      "targetConceptId": "organs:trachea",
+      "relationshipType": "posterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Oesophagus descends directly posterior to the trachea.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Oesophagus posterior to trachea"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Posterior mediastinum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-082-passes_through",
+      "sourceConceptId": "organs:oesophagus",
+      "targetConceptId": "muscles:diaphragm",
+      "relationshipType": "passes_through",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Oesophagus pierces the diaphragm through the oesophageal hiatus to enter the abdomen.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk470471",
+          "title": "StatPearls: Anatomy, Thorax: Diaphragm",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK470471/",
+          "relevantSection": "Anatomy, Thorax: Diaphragm",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Oesophagus passing through oesophageal hiatus"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Oesophageal hiatus (T10)",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-083-connects_to",
+      "sourceConceptId": "organs:oesophagus",
+      "targetConceptId": "organs:stomach",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Oesophagus empties swallowed food boluses into the cardia of the stomach.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Oesophagus-stomach junction"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Cardia / lower oesophageal sphincter",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-084-connects_to",
+      "sourceConceptId": "organs:stomach",
+      "targetConceptId": "organs:duodenum",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Stomach empties chyme across the pyloric sphincter into the duodenum.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Stomach-duodenum pyloric junction"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Pyloric sphincter",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-085-connects_to",
+      "sourceConceptId": "organs:duodenum",
+      "targetConceptId": "organs:jejunum",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Duodenum continues directly into the jejunum at the duodenojejunal flexure.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Duodenum-jejunum continuity"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Duodenojejunal flexure",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-086-adjacent_to",
+      "sourceConceptId": "organs:pancreas",
+      "targetConceptId": "organs:duodenum",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Head of the pancreas nestles within the C-shaped curve of the duodenum and drains into it.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Pancreatic head within duodenal C-loop"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Upper retroperitoneum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-087-posterior_to",
+      "sourceConceptId": "organs:pancreas",
+      "targetConceptId": "organs:stomach",
+      "relationshipType": "posterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Pancreas extends transversely posterior to the stomach.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Pancreas posterior to stomach"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Lesser sac / retroperitoneum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-088-inferior_to",
+      "sourceConceptId": "organs:liver",
+      "targetConceptId": "muscles:diaphragm",
+      "relationshipType": "inferior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Liver sits immediately inferior to the right dome of the diaphragm.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk500014",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Liver",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK500014/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Liver",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Liver beneath right diaphragm"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Right upper quadrant",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-089-superior_to",
+      "sourceConceptId": "organs:liver",
+      "targetConceptId": "organs:gallbladder",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Gallbladder rests in a fossa on the inferior visceral surface of the liver.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Liver superior to gallbladder"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Visceral surface of liver",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-090-connects_to",
+      "sourceConceptId": "organs:ascending_colon",
+      "targetConceptId": "organs:transverse_colon",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Ascending colon turns medially at the hepatic flexure to continue as the transverse colon.",
+      "anatomicalSystem": "digestive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Ascending to transverse colon continuity"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Right colic (hepatic) flexure",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-091-connects_to",
+      "sourceConceptId": "organs:kidney",
+      "targetConceptId": "organs:ureter",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Each kidney drains urine via the renal pelvis into the proximal ureter.",
+      "anatomicalSystem": "urinary",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk537035",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537035/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Kidneys",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Kidney draining into ureter"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Renal pelvis / hilum",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-092-connects_to",
+      "sourceConceptId": "organs:ureter",
+      "targetConceptId": "organs:urinary_bladder",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Paired ureters enter the posterolateral base of the urinary bladder obliquely.",
+      "anatomicalSystem": "urinary",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Ureters entering urinary bladder"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Posterior bladder trigone",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-093-connects_to",
+      "sourceConceptId": "organs:urinary_bladder",
+      "targetConceptId": "organs:urethra",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Urinary bladder empties urine inferiorly into the urethra.",
+      "anatomicalSystem": "urinary",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Bladder emptying into urethra"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Internal urethral orifice",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-094-superior_to",
+      "sourceConceptId": "organs:liver",
+      "targetConceptId": "organs:kidney",
+      "relationshipType": "superior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Right lobe of the liver lies superior and anterior to the right kidney, positioning it slightly lower than the left.",
+      "anatomicalSystem": "urinary",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk537035",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537035/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Kidneys",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Liver superior to right kidney"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Right",
+      "spatialContext": "Right upper abdomen",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-095-posterior_to",
+      "sourceConceptId": "organs:urinary_bladder",
+      "targetConceptId": "skeleton:hip_bone",
+      "relationshipType": "posterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Urinary bladder rests directly posterior to the pubic symphysis of the pelvic girdle.",
+      "anatomicalSystem": "urinary",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Bladder posterior to pubic symphysis"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Anterior pelvic cavity",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-096-posterior_to",
+      "sourceConceptId": "organs:uterus",
+      "targetConceptId": "organs:urinary_bladder",
+      "relationshipType": "posterior_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Uterus sits centrally in the female pelvis posterior and superior to the urinary bladder.",
+      "anatomicalSystem": "reproductive",
+      "evidenceReferences": [
+        {
+          "sourceId": "ncbi-statpearls-nbk526084",
+          "title": "StatPearls: Anatomy, Pelvis, Uterus",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK526084/",
+          "relevantSection": "Anatomy, Pelvis, Uterus",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Uterus posterior to urinary bladder"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Female pelvic cavity",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-097-connects_to",
+      "sourceConceptId": "organs:uterine_tube",
+      "targetConceptId": "organs:uterus",
+      "relationshipType": "connects_to",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Paired uterine tubes open into the superolateral aspect of the uterine cavity.",
+      "anatomicalSystem": "reproductive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Uterine tubes connecting to uterus"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Superolateral uterine cornua",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-098-adjacent_to",
+      "sourceConceptId": "organs:uterine_tube",
+      "targetConceptId": "organs:ovary",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Fimbriated distal ends of the uterine tubes lie adjacent to each ovary to capture ovulated oocytes.",
+      "anatomicalSystem": "reproductive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Uterine tube fimbriae adjacent to ovary"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Female lateral pelvis",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-099-surrounds",
+      "sourceConceptId": "organs:prostate",
+      "targetConceptId": "organs:urethra",
+      "relationshipType": "surrounds",
+      "category": "organ",
+      "isDirectConnection": true,
+      "relationshipDescription": "Prostate gland encircles the proximal (prostatic) portion of the male urethra.",
+      "anatomicalSystem": "reproductive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Prostate surrounding prostatic urethra"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Midline",
+      "spatialContext": "Male pelvic floor",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    },
+    {
+      "relationshipId": "rel-100-adjacent_to",
+      "sourceConceptId": "organs:testis",
+      "targetConceptId": "organs:epididymis",
+      "relationshipType": "adjacent_to",
+      "category": "spatial",
+      "isDirectConnection": false,
+      "relationshipDescription": "Epididymis sits closely along the posterior border of each testis receiving spermatozoa.",
+      "anatomicalSystem": "reproductive",
+      "evidenceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "supportedRelationship": "Epididymis posterior/adjacent to testis"
+        }
+      ],
+      "evidenceStatus": "evidence_available",
+      "reviewStatus": "pending_clinical_review",
+      "laterality": "Bilateral",
+      "spatialContext": "Scrotal compartment",
+      "sourceNotes": "Evidence-backed relationship authored from inspected open educational sources; awaits qualified human clinical review."
+    }
+  ]
+}

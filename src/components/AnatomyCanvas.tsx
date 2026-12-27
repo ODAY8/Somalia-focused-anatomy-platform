@@ -27,6 +27,7 @@ interface AnatomyCanvasProps {
   hideNamesForExam?: boolean;
   clippingState?: ClippingState;
   dimSurrounding?: boolean;
+  relatedHighlightIds?: Set<string>;
   hiddenIds: Set<string>;
   isolatedId: string | null;
   structures: Record<string, AnatomyStructure>;
@@ -306,6 +307,7 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   hideNamesForExam = false,
   clippingState = INITIAL_CLIPPING_STATE,
   dimSurrounding = false,
+  relatedHighlightIds,
   hiddenIds,
   isolatedId,
   structures,
@@ -472,6 +474,7 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
                   clippingPlane={activeClippingPlane}
                   clippingRevision={clippingRevision}
                   dimSurrounding={dimSurrounding}
+                  relatedHighlightIds={hideNamesForExam ? undefined : relatedHighlightIds}
                   structures={structures}
                   hoverStore={hoverStore}
                   isOrbitingRef={isOrbitingRef}
