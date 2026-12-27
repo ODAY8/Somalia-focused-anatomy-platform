@@ -48,7 +48,6 @@ export const App: React.FC = () => {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedSystem, setSelectedSystem] = useState<SystemKey | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
   const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [cameraFocusTarget, setCameraFocusTarget] = useState<{
@@ -82,7 +81,6 @@ export const App: React.FC = () => {
     setGender(nextGender);
     setSelectedId(null);
     setSelectedSystem(null);
-    setHoveredId(null);
     setIsolatedId(null);
     setHiddenIds(new Set());
   }, []);
@@ -204,13 +202,11 @@ export const App: React.FC = () => {
           layerOpacity={layerOpacity}
           muscleSubcategoryVisibility={muscleSubcategoryVisibility}
           selectedId={selectedId}
-          hoveredId={hoveredId}
           hiddenIds={hiddenIds}
           isolatedId={isolatedId}
           structures={structures}
           bounds={db?.bounds ?? null}
           cameraFocusTarget={cameraFocusTarget}
-          onHover={setHoveredId}
           onSelect={handleSelectMesh}
           onBackgroundClick={() => setSelectedId(null)}
         />

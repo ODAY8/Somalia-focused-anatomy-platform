@@ -192,3 +192,25 @@ test('Stage 3 production promotion: male/muscles.glb matches promoted Z-Anatomy 
   assert.ok(fs.existsSync(path.join(ROOT, d6Backup)), 'Missing d6edc72 historical backup');
   assert.equal(sha256(ecoBackup).slice(0, 16), 'dea8686f84b4662e', 'Écorché rollback backup checksum mismatch');
 });
+
+test('Stage 4 performance architecture: BVH raycasting, OrbitControls drag gating, isolated hover store, demand rendering, and mount retention', () => {
+  const bvh = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'bvh.ts'), 'utf8');
+  assert.match(bvh, /three-mesh-bvh/);
+  assert.match(bvh, /acquireGeometryBVH/);
+  assert.match(bvh, /releaseGeometryBVH/);
+  assert.match(bvh, /disposeBoundsTree/);
+
+  const layer = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerModel.tsx'), 'utf8');
+  assert.match(layer, /acceleratedRaycast/);
+  assert.match(layer, /isOrbitingRef/);
+  assert.match(layer, /entriesById/);
+  assert.match(layer, /releaseGeometryBVH/);
+
+  const canvas = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCanvas.tsx'), 'utf8');
+  assert.match(canvas, /frameloop="demand"/);
+  assert.match(canvas, /HoverHud/);
+  assert.match(canvas, /mountedByGender/);
+
+  const app = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  assert.doesNotMatch(app, /hoveredId/, 'App.tsx must not hold hoveredId state (avoids global re-renders on hover)');
+});

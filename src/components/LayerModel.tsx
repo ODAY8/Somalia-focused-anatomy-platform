@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
-import { ThreeEvent } from '@react-three/fiber';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { ThreeEvent, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { AnatomyStructure, Gender, SystemKey } from '../types/anatomy';
@@ -7,6 +7,12 @@ import {
   classifyMuscularStructure,
   MuscleSubcategory,
 } from '../utils/muscleCategories';
+import {
+  acceleratedRaycast,
+  acquireGeometryBVH,
+  releaseGeometryBVH,
+} from '../utils/bvh';
+import { HoverStore } from '../utils/hoverStore';
 
 interface LayerModelProps {
   gender: Gender;
@@ -14,12 +20,12 @@ interface LayerModelProps {
   visible: boolean;
   opacity: number;
   selectedId: string | null;
-  hoveredId: string | null;
   hiddenIds: Set<string>;
   isolatedId: string | null;
   muscleSubcategoryVisibility?: Record<MuscleSubcategory, boolean>;
   structures: Record<string, AnatomyStructure>;
-  onHover: (id: string | null) => void;
+  hoverStore: HoverStore;
+  isOrbitingRef: React.MutableRefObject<boolean>;
   onSelect: (id: string, system: SystemKey, worldPoint?: [number, number, number]) => void;
 }
 
@@ -46,8 +52,6 @@ interface MeshEntry {
   muscleSubcategory: MuscleSubcategory | null;
   baseColor: THREE.Color;
   baseEmissive: THREE.Color;
-  baseRoughness: number;
-  baseMetalness: number;
 }
 
 function normalizeCandidate(name: string): string {
@@ -79,20 +83,29 @@ function resolveStructureId(
   return obj.name || obj.parent?.name || 'Unknown structure';
 }
 
-export const LayerModel: React.FC<LayerModelProps> = ({
+function setMaterialTransparent(mat: THREE.MeshStandardMaterial, nextTransparent: boolean): void {
+  if (mat.transparent !== nextTransparent) {
+    mat.transparent = nextTransparent;
+    // Only trigger shader program re-check when transparency blend state actually flips
+    mat.needsUpdate = true;
+  }
+}
+
+export const LayerModel: React.FC<LayerModelProps> = React.memo(({
   gender,
   system,
   visible,
   opacity,
   selectedId,
-  hoveredId,
   hiddenIds,
   isolatedId,
   muscleSubcategoryVisibility,
   structures,
-  onHover,
+  hoverStore,
+  isOrbitingRef,
   onSelect,
 }) => {
+  const { invalidate } = useThree();
   const url = `/models/${gender}/${system}.glb`;
   const gltf = useGLTF(url, '/draco/');
 
@@ -104,10 +117,21 @@ export const LayerModel: React.FC<LayerModelProps> = ({
     return map;
   }, [structures]);
 
-  // Clone scene once per glTF load so each mesh owns an independent material instance
-  const { clonedScene, meshEntries } = useMemo(() => {
+  // Accelerated BVH raycast that short-circuits cleanly while OrbitControls is dragging
+  const pickableRaycast = useMemo<THREE.Object3D['raycast']>(() => {
+    return function (this: THREE.Mesh, raycaster: THREE.Raycaster, intersects: THREE.Intersection[]) {
+      if (isOrbitingRef.current) return;
+      acceleratedRaycast.call(this, raycaster, intersects);
+    };
+  }, [isOrbitingRef]);
+
+  // Clone scene once per glTF load so each mesh owns an independent material instance,
+  // and build per-geometry BVH once (ref-counted for clean disposal on unmount).
+  const { clonedScene, meshEntries, entriesById, acquiredGeometries } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const entries: MeshEntry[] = [];
+    const byId = new Map<string, MeshEntry[]>();
+    const geoms = new Set<THREE.BufferGeometry>();
 
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
@@ -116,6 +140,11 @@ export const LayerModel: React.FC<LayerModelProps> = ({
         mesh.userData.structureId = structureId;
         mesh.castShadow = false;
         mesh.receiveShadow = false;
+
+        if (mesh.geometry && !geoms.has(mesh.geometry)) {
+          geoms.add(mesh.geometry);
+          acquireGeometryBVH(mesh.geometry);
+        }
 
         const srcMat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
         let clonedMat: THREE.MeshStandardMaterial;
@@ -139,7 +168,7 @@ export const LayerModel: React.FC<LayerModelProps> = ({
         mesh.renderOrder = SYSTEM_RENDER_ORDER[system];
         mesh.material = clonedMat;
 
-        entries.push({
+        const entry: MeshEntry = {
           mesh,
           structureId,
           muscleSubcategory:
@@ -148,55 +177,81 @@ export const LayerModel: React.FC<LayerModelProps> = ({
               : null,
           baseColor: clonedMat.color.clone(),
           baseEmissive: clonedMat.emissive ? clonedMat.emissive.clone() : new THREE.Color('#000000'),
-          baseRoughness: clonedMat.roughness ?? 0.55,
-          baseMetalness: clonedMat.metalness ?? 0.05,
-        });
+        };
+
+        entries.push(entry);
+        const list = byId.get(structureId);
+        if (list) list.push(entry);
+        else byId.set(structureId, [entry]);
       }
     });
 
-    return { clonedScene: clone, meshEntries: entries };
-  }, [gltf.scene, structures, sanitizedMap]);
+    return {
+      clonedScene: clone,
+      meshEntries: entries,
+      entriesById: byId,
+      acquiredGeometries: Array.from(geoms),
+    };
+  }, [gltf.scene, structures, sanitizedMap, gender, system]);
 
-  // Dispose cloned materials on unmount
+  // Dispose cloned materials & release BVH ref-counts cleanly on unmount
   useEffect(() => {
     return () => {
-      meshEntries.forEach(({ mesh }) => {
-        if (Array.isArray(mesh.material)) {
-          mesh.material.forEach((m) => m.dispose());
-        } else if (mesh.material) {
-          mesh.material.dispose();
-        }
-      });
+      for (let i = 0; i < meshEntries.length; i++) {
+        const m = meshEntries[i].mesh.material;
+        if (Array.isArray(m)) m.forEach((mat) => mat.dispose());
+        else if (m) m.dispose();
+      }
+      for (let i = 0; i < acquiredGeometries.length; i++) {
+        releaseGeometryBVH(acquiredGeometries[i]);
+      }
     };
-  }, [meshEntries]);
+  }, [meshEntries, acquiredGeometries]);
 
   // Only outer Skin in X-Ray mode (< 50%) lets clicks pass through to deeper systems;
   // all other visible systems (Muscles, Skeleton, Organs, Nerves, Vessels) are ALWAYS clickable whenever > 0%.
   const passThroughLayer = system === 'skin' && opacity < 0.5;
 
-  // Update per-mesh visibility, raycast eligibility, X-ray opacity, hover & selection highlights
-  useEffect(() => {
-    const isTransparentLayer = opacity < 0.99;
+  // Keep latest render-state flags in a ref so hover subscription can restyle ONLY 1-2 meshes in O(1)
+  const stateRef = useRef({
+    visible,
+    opacity,
+    passThroughLayer,
+    selectedId,
+    hiddenIds,
+    isolatedId,
+    muscleSubcategoryVisibility,
+  });
+  stateRef.current = {
+    visible,
+    opacity,
+    passThroughLayer,
+    selectedId,
+    hiddenIds,
+    isolatedId,
+    muscleSubcategoryVisibility,
+  };
 
-    for (let i = 0; i < meshEntries.length; i++) {
-      const entry = meshEntries[i];
+  const applyEntryStyle = useCallback(
+    (entry: MeshEntry, hoveredId: string | null) => {
+      const s = stateRef.current;
       const { mesh, structureId, muscleSubcategory, baseColor, baseEmissive } = entry;
       const mat = mesh.material as THREE.MeshStandardMaterial;
 
-      const isSelected = selectedId === structureId;
+      const isSelected = s.selectedId === structureId;
       const isHovered = hoveredId === structureId;
-      const isIsolatedTarget = isolatedId === structureId;
-      const isHiddenByUser = hiddenIds.has(structureId);
-      const isHiddenByIsolation = isolatedId !== null && !isIsolatedTarget;
+      const isIsolatedTarget = s.isolatedId === structureId;
+      const isHiddenByUser = s.hiddenIds.has(structureId);
+      const isHiddenByIsolation = s.isolatedId !== null && !isIsolatedTarget;
       const isHiddenBySubcategory =
         muscleSubcategory !== null &&
-        muscleSubcategoryVisibility !== undefined &&
-        !muscleSubcategoryVisibility[muscleSubcategory] &&
+        s.muscleSubcategoryVisibility !== undefined &&
+        !s.muscleSubcategoryVisibility[muscleSubcategory] &&
         !isIsolatedTarget;
 
       const shouldShow =
-        visible &&
-        opacity > 0.005 &&
+        s.visible &&
+        s.opacity > 0.005 &&
         !isHiddenByUser &&
         !isHiddenByIsolation &&
         !isHiddenBySubcategory;
@@ -205,105 +260,170 @@ export const LayerModel: React.FC<LayerModelProps> = ({
       const isPassThroughMembrane =
         PASS_THROUGH_MEMBRANES.has(structureId) && !isSelected && !isIsolatedTarget;
 
-      // Disable Three.js raycast completely on hidden, invisible, or pass-through meshes
-      // so clicks and hovers ALWAYS hit the exact visible structure behind them.
-      const isPickable = shouldShow && !passThroughLayer && !isPassThroughMembrane;
-      mesh.raycast = isPickable ? THREE.Mesh.prototype.raycast : NOOP_RAYCAST;
+      // Disable raycast completely on hidden, invisible, or pass-through meshes;
+      // pickable meshes use BVH-accelerated raycast gated by OrbitControls drag state.
+      const isPickable = shouldShow && !s.passThroughLayer && !isPassThroughMembrane;
+      mesh.raycast = isPickable ? pickableRaycast : NOOP_RAYCAST;
 
-      if (!shouldShow) continue;
+      if (!shouldShow) return;
+
+      const isTransparentLayer = s.opacity < 0.99;
 
       if (isIsolatedTarget) {
-        // When isolated, preserve natural anatomical color/texture with a subtle highlight
         mat.color.copy(baseColor);
         mat.emissive.copy(SELECT_EMISSIVE);
         mat.emissiveIntensity = 0.16;
-        mat.transparent = false;
+        setMaterialTransparent(mat, false);
         mat.opacity = 1;
         mat.depthWrite = true;
       } else if (isSelected) {
         mat.color.copy(SELECT_COLOR);
         mat.emissive.copy(SELECT_EMISSIVE);
         mat.emissiveIntensity = 0.65;
-        mat.transparent = false;
+        setMaterialTransparent(mat, false);
         mat.opacity = 1;
         mat.depthWrite = true;
       } else if (isPassThroughMembrane) {
         mat.color.copy(baseColor);
         mat.emissive.copy(baseEmissive);
         mat.emissiveIntensity = 0;
-        mat.transparent = true;
-        mat.opacity = Math.min(opacity, 0.14);
+        setMaterialTransparent(mat, true);
+        mat.opacity = Math.min(s.opacity, 0.14);
         mat.depthWrite = false;
       } else if (isHovered) {
         mat.color.copy(baseColor).lerp(SELECT_COLOR, 0.35);
         mat.emissive.copy(HOVER_EMISSIVE);
         mat.emissiveIntensity = 0.4;
-        mat.transparent = isTransparentLayer;
-        mat.opacity = Math.min(1, opacity + 0.15);
-        mat.depthWrite = !isTransparentLayer || opacity > 0.85;
+        setMaterialTransparent(mat, isTransparentLayer);
+        mat.opacity = Math.min(1, s.opacity + 0.15);
+        mat.depthWrite = !isTransparentLayer || s.opacity > 0.85;
       } else {
         mat.color.copy(baseColor);
         mat.emissive.copy(baseEmissive);
         mat.emissiveIntensity = 0;
-        mat.transparent = isTransparentLayer;
-        mat.opacity = opacity;
+        setMaterialTransparent(mat, isTransparentLayer);
+        mat.opacity = s.opacity;
         mat.depthWrite = !isTransparentLayer;
       }
+    },
+    [pickableRaycast]
+  );
 
-      mat.needsUpdate = true;
+  // Full layer update when visibility, opacity, category filters, selection, or dissection state changes
+  useEffect(() => {
+    const currentHovered = hoverStore.get();
+    for (let i = 0; i < meshEntries.length; i++) {
+      applyEntryStyle(meshEntries[i], currentHovered);
     }
+    invalidate();
   }, [
     meshEntries,
     visible,
     opacity,
     passThroughLayer,
     selectedId,
-    hoveredId,
     hiddenIds,
     isolatedId,
     muscleSubcategoryVisibility,
+    hoverStore,
+    applyEntryStyle,
+    invalidate,
   ]);
 
-  const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
-    if (!visible || passThroughLayer || !e.object.visible) return;
-    const id =
-      (e.object.userData?.structureId as string) ||
-      resolveStructureId(e.object, structures, sanitizedMap);
-    if (
-      hiddenIds.has(id) ||
-      (isolatedId !== null && isolatedId !== id) ||
-      (PASS_THROUGH_MEMBRANES.has(id) && selectedId !== id && isolatedId !== id)
-    ) {
-      return;
-    }
-    e.stopPropagation();
-    document.body.style.cursor = 'pointer';
-    onHover(id);
-  };
+  // O(1) hover update: only restyle the previous & next hovered structureId without React re-render
+  useEffect(() => {
+    let prevHovered: string | null = hoverStore.get();
+    return hoverStore.subscribe((nextHovered) => {
+      let touched = false;
+      if (prevHovered && prevHovered !== nextHovered) {
+        const prevList = entriesById.get(prevHovered);
+        if (prevList) {
+          for (let i = 0; i < prevList.length; i++) applyEntryStyle(prevList[i], nextHovered);
+          touched = true;
+        }
+      }
+      if (nextHovered) {
+        const nextList = entriesById.get(nextHovered);
+        if (nextList) {
+          for (let i = 0; i < nextList.length; i++) applyEntryStyle(nextList[i], nextHovered);
+          touched = true;
+        }
+      }
+      prevHovered = nextHovered;
+      if (touched) invalidate();
+    });
+  }, [hoverStore, entriesById, applyEntryStyle, invalidate]);
 
-  const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
-    if (passThroughLayer) return;
-    e.stopPropagation();
-    document.body.style.cursor = 'auto';
-    onHover(null);
-  };
+  const handlePointerOver = useCallback(
+    (e: ThreeEvent<PointerEvent>) => {
+      if (isOrbitingRef.current || !visible || passThroughLayer || !e.object.visible) return;
+      const id =
+        (e.object.userData?.structureId as string) ||
+        resolveStructureId(e.object, structures, sanitizedMap);
+      if (
+        hiddenIds.has(id) ||
+        (isolatedId !== null && isolatedId !== id) ||
+        (PASS_THROUGH_MEMBRANES.has(id) && selectedId !== id && isolatedId !== id)
+      ) {
+        return;
+      }
+      e.stopPropagation();
+      document.body.style.cursor = 'pointer';
+      hoverStore.set(id);
+    },
+    [
+      isOrbitingRef,
+      visible,
+      passThroughLayer,
+      structures,
+      sanitizedMap,
+      hiddenIds,
+      isolatedId,
+      selectedId,
+      hoverStore,
+    ]
+  );
 
-  const handleClick = (e: ThreeEvent<MouseEvent>) => {
-    if (!visible || passThroughLayer || !e.object.visible) return;
-    const id =
-      (e.object.userData?.structureId as string) ||
-      resolveStructureId(e.object, structures, sanitizedMap);
-    if (
-      hiddenIds.has(id) ||
-      (isolatedId !== null && isolatedId !== id) ||
-      (PASS_THROUGH_MEMBRANES.has(id) && selectedId !== id && isolatedId !== id)
-    ) {
-      return;
-    }
-    e.stopPropagation();
-    const pt: [number, number, number] = [e.point.x, e.point.y, e.point.z];
-    onSelect(id, system, pt);
-  };
+  const handlePointerOut = useCallback(
+    (e: ThreeEvent<PointerEvent>) => {
+      if (passThroughLayer) return;
+      e.stopPropagation();
+      document.body.style.cursor = 'auto';
+      hoverStore.set(null);
+    },
+    [passThroughLayer, hoverStore]
+  );
+
+  const handleClick = useCallback(
+    (e: ThreeEvent<MouseEvent>) => {
+      if (isOrbitingRef.current || !visible || passThroughLayer || !e.object.visible) return;
+      const id =
+        (e.object.userData?.structureId as string) ||
+        resolveStructureId(e.object, structures, sanitizedMap);
+      if (
+        hiddenIds.has(id) ||
+        (isolatedId !== null && isolatedId !== id) ||
+        (PASS_THROUGH_MEMBRANES.has(id) && selectedId !== id && isolatedId !== id)
+      ) {
+        return;
+      }
+      e.stopPropagation();
+      const pt: [number, number, number] = [e.point.x, e.point.y, e.point.z];
+      onSelect(id, system, pt);
+    },
+    [
+      isOrbitingRef,
+      visible,
+      passThroughLayer,
+      structures,
+      sanitizedMap,
+      hiddenIds,
+      isolatedId,
+      selectedId,
+      onSelect,
+      system,
+    ]
+  );
 
   return (
     <primitive
@@ -314,4 +434,6 @@ export const LayerModel: React.FC<LayerModelProps> = ({
       onClick={handleClick}
     />
   );
-};
+});
+
+LayerModel.displayName = 'LayerModel';

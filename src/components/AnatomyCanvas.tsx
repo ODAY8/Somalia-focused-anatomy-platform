@@ -1,10 +1,11 @@
-import React, { Suspense, useEffect, useRef } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { AnatomyBounds, AnatomyStructure, Gender, SYSTEM_CONFIGS, SYSTEM_MAP, SystemKey } from '../types/anatomy';
 import { MuscleSubcategory } from '../utils/muscleCategories';
+import { createHoverStore, HoverStore } from '../utils/hoverStore';
 import { LayerModel } from './LayerModel';
 
 interface AnatomyCanvasProps {
@@ -13,13 +14,11 @@ interface AnatomyCanvasProps {
   layerOpacity: Record<SystemKey, number>;
   muscleSubcategoryVisibility: Record<MuscleSubcategory, boolean>;
   selectedId: string | null;
-  hoveredId: string | null;
   hiddenIds: Set<string>;
   isolatedId: string | null;
   structures: Record<string, AnatomyStructure>;
   bounds: AnatomyBounds | null;
   cameraFocusTarget: { target: [number, number, number]; distance?: number; nonce: number } | null;
-  onHover: (id: string | null) => void;
   onSelect: (id: string, system: SystemKey, worldPoint?: [number, number, number]) => void;
   onBackgroundClick: () => void;
 }
@@ -27,9 +26,11 @@ interface AnatomyCanvasProps {
 const CameraRig: React.FC<{
   bounds: AnatomyBounds | null;
   focusTarget: { target: [number, number, number]; distance?: number; nonce: number } | null;
-}> = ({ bounds, focusTarget }) => {
+  isOrbitingRef: React.MutableRefObject<boolean>;
+  hoverStore: HoverStore;
+}> = ({ bounds, focusTarget, isOrbitingRef, hoverStore }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const { camera } = useThree();
+  const { camera, invalidate } = useThree();
   const initializedRef = useRef(false);
   const desiredTarget = useRef<THREE.Vector3 | null>(null);
   const desiredPos = useRef<THREE.Vector3 | null>(null);
@@ -47,7 +48,8 @@ const CameraRig: React.FC<{
       controlsRef.current.target.set(cx, cy, cz);
       controlsRef.current.update();
     }
-  }, [bounds, camera]);
+    invalidate();
+  }, [bounds, camera, invalidate]);
 
   // Smoothly animate camera when focusing on a selected structure or resetting view
   useEffect(() => {
@@ -65,7 +67,8 @@ const CameraRig: React.FC<{
     const dist = focusTarget.distance ?? (bounds ? Math.max(bounds.size[1] * 0.45, 0.5) : 1.0);
     desiredTarget.current = nextTarget;
     desiredPos.current = nextTarget.clone().add(currentDir.multiplyScalar(dist));
-  }, [focusTarget, bounds, camera]);
+    invalidate();
+  }, [focusTarget, bounds, camera, invalidate]);
 
   useFrame((_, delta) => {
     if (!controlsRef.current) return;
@@ -81,6 +84,8 @@ const CameraRig: React.FC<{
       ) {
         desiredTarget.current = null;
         desiredPos.current = null;
+      } else {
+        invalidate();
       }
     }
   });
@@ -96,10 +101,19 @@ const CameraRig: React.FC<{
       panSpeed={0.8}
       minDistance={0.12}
       maxDistance={8}
+      onChange={() => invalidate()}
       onStart={() => {
-        // Cancel animated focus immediately if user grabs the camera
+        isOrbitingRef.current = true;
+        hoverStore.set(null);
+        document.body.style.cursor = 'grabbing';
         desiredTarget.current = null;
         desiredPos.current = null;
+        invalidate();
+      }}
+      onEnd={() => {
+        isOrbitingRef.current = false;
+        document.body.style.cursor = 'auto';
+        invalidate();
       }}
     />
   );
@@ -114,28 +128,102 @@ const LayerLoaderFallback: React.FC<{ label: string }> = ({ label }) => (
   </Html>
 );
 
+const HoverHud: React.FC<{
+  hoverStore: HoverStore;
+  structures: Record<string, AnatomyStructure>;
+}> = React.memo(({ hoverStore, structures }) => {
+  const [hoveredId, setHoveredId] = useState<string | null>(() => hoverStore.get());
+
+  useEffect(() => hoverStore.subscribe(setHoveredId), [hoverStore]);
+
+  if (!hoveredId) return null;
+  const hoveredStructure = structures[hoveredId] ?? null;
+  const hoveredSys = hoveredStructure ? SYSTEM_MAP[hoveredStructure.system] : null;
+
+  return (
+    <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2">
+      <div className="flex items-center gap-2.5 rounded-full border border-slate-700/80 bg-slate-900/90 px-4 py-1.5 shadow-xl backdrop-blur-md">
+        <span
+          className="h-2.5 w-2.5 rounded-full"
+          style={{ backgroundColor: hoveredSys?.color ?? '#22d3ee' }}
+        />
+        <span className="text-sm font-medium text-slate-100">
+          {hoveredStructure ? hoveredStructure.name : hoveredId}
+        </span>
+        {hoveredSys && (
+          <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-medium text-slate-400">
+            {hoveredSys.shortLabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+});
+
+HoverHud.displayName = 'HoverHud';
+
 export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   gender,
   layerVisibility,
   layerOpacity,
   muscleSubcategoryVisibility,
   selectedId,
-  hoveredId,
   hiddenIds,
   isolatedId,
   structures,
   bounds,
   cameraFocusTarget,
-  onHover,
   onSelect,
   onBackgroundClick,
 }) => {
-  const hoveredStructure = hoveredId ? structures[hoveredId] : null;
-  const hoveredSys = hoveredStructure ? SYSTEM_MAP[hoveredStructure.system] : null;
+  const hoverStore = useMemo(() => createHoverStore(), []);
+  const isOrbitingRef = useRef(false);
+
+  // Retain mounted layers within the active gender so toggling visibility OFF/ON
+  // hides via mesh.visible instead of unmounting and re-cloning 659+ meshes/materials.
+  // Switching Male <-> Female resets the set so the previous gender disposes cleanly.
+  const [mountedByGender, setMountedByGender] = useState<{
+    gender: Gender;
+    keys: Set<SystemKey>;
+  }>(() => ({
+    gender,
+    keys: new Set(SYSTEM_CONFIGS.filter((c) => layerVisibility[c.key]).map((c) => c.key)),
+  }));
+
+  useEffect(() => {
+    hoverStore.set(null);
+    setMountedByGender((prev) => {
+      if (prev.gender !== gender) {
+        return {
+          gender,
+          keys: new Set(SYSTEM_CONFIGS.filter((c) => layerVisibility[c.key]).map((c) => c.key)),
+        };
+      }
+      let changed = false;
+      const next = new Set(prev.keys);
+      for (let i = 0; i < SYSTEM_CONFIGS.length; i++) {
+        const k = SYSTEM_CONFIGS[i].key;
+        if (layerVisibility[k] && !next.has(k)) {
+          next.add(k);
+          changed = true;
+        }
+      }
+      return changed ? { gender, keys: next } : prev;
+    });
+  }, [gender, layerVisibility, hoverStore]);
+
+  const sortedConfigs = useMemo(
+    () =>
+      [...SYSTEM_CONFIGS].sort((a, b) =>
+        a.key === 'skin' ? 1 : b.key === 'skin' ? -1 : 0
+      ),
+    []
+  );
 
   return (
     <div className="relative h-full w-full bg-[radial-gradient(ellipse_at_center,_#0f172a_0%,_#020617_75%)]">
       <Canvas
+        frameloop="demand"
         dpr={[1, 2]}
         camera={{ fov: 38, near: 0.01, far: 100, position: [0, 0.9, 2.5] }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.08 }}
@@ -186,68 +274,59 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
         )}
 
         {/* Dynamic GLB Anatomy Layers mounted at world origin (0, 0, 0).
-            When outer Skin is at 100% opacity (and not isolating an internal part), hide internal layers
-            so the outer realistic body is completely clean with zero poke-through.
-            When Skin is < 100% (X-Ray) or Off, render all enabled internal layers cleanly underneath. */}
+            Already-loaded layers stay mounted within the active gender so toggling visibility
+            does not re-clone geometries/materials or rebuild BVHs. */}
         <group position={[0, 0, 0]}>
-          {[...SYSTEM_CONFIGS]
-            .sort((a, b) => (a.key === 'skin' ? 1 : b.key === 'skin' ? -1 : 0))
-            .map((cfg) => {
-              const isSkinFullyOpaque =
-                layerVisibility.skin &&
-                layerOpacity.skin >= 0.99 &&
-                isolatedId === null &&
-                hiddenIds.size === 0;
-              const isLayerVisible =
-                layerVisibility[cfg.key] && (cfg.key === 'skin' || !isSkinFullyOpaque);
-              if (!layerVisibility[cfg.key]) return null;
-              return (
-                <Suspense key={`${gender}-${cfg.key}`} fallback={<LayerLoaderFallback label={cfg.shortLabel} />}>
-                  <LayerModel
-                    gender={gender}
-                    system={cfg.key}
-                    visible={isLayerVisible}
-                    opacity={layerOpacity[cfg.key]}
-                    selectedId={selectedId}
-                    hoveredId={hoveredId}
-                    hiddenIds={hiddenIds}
-                    isolatedId={isolatedId}
-                    muscleSubcategoryVisibility={
-                      gender === 'male' && cfg.key === 'muscles'
-                        ? muscleSubcategoryVisibility
-                        : undefined
-                    }
-                    structures={structures}
-                    onHover={onHover}
-                    onSelect={onSelect}
-                  />
-                </Suspense>
-              );
-            })}
+          {sortedConfigs.map((cfg) => {
+            const isMounted =
+              mountedByGender.gender === gender
+                ? mountedByGender.keys.has(cfg.key) || layerVisibility[cfg.key]
+                : layerVisibility[cfg.key];
+            if (!isMounted) return null;
+
+            const isSkinFullyOpaque =
+              layerVisibility.skin &&
+              layerOpacity.skin >= 0.99 &&
+              isolatedId === null &&
+              hiddenIds.size === 0;
+            const isLayerVisible =
+              layerVisibility[cfg.key] && (cfg.key === 'skin' || !isSkinFullyOpaque);
+
+            return (
+              <Suspense key={`${gender}-${cfg.key}`} fallback={<LayerLoaderFallback label={cfg.shortLabel} />}>
+                <LayerModel
+                  gender={gender}
+                  system={cfg.key}
+                  visible={isLayerVisible}
+                  opacity={layerOpacity[cfg.key]}
+                  selectedId={selectedId}
+                  hiddenIds={hiddenIds}
+                  isolatedId={isolatedId}
+                  muscleSubcategoryVisibility={
+                    gender === 'male' && cfg.key === 'muscles'
+                      ? muscleSubcategoryVisibility
+                      : undefined
+                  }
+                  structures={structures}
+                  hoverStore={hoverStore}
+                  isOrbitingRef={isOrbitingRef}
+                  onSelect={onSelect}
+                />
+              </Suspense>
+            );
+          })}
         </group>
 
-        <CameraRig bounds={bounds} focusTarget={cameraFocusTarget} />
+        <CameraRig
+          bounds={bounds}
+          focusTarget={cameraFocusTarget}
+          isOrbitingRef={isOrbitingRef}
+          hoverStore={hoverStore}
+        />
       </Canvas>
 
-      {/* Live Hover HUD Pill */}
-      {hoveredId && (
-        <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2">
-          <div className="flex items-center gap-2.5 rounded-full border border-slate-700/80 bg-slate-900/90 px-4 py-1.5 shadow-xl backdrop-blur-md">
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: hoveredSys?.color ?? '#22d3ee' }}
-            />
-            <span className="text-sm font-medium text-slate-100">
-              {hoveredStructure ? hoveredStructure.name : hoveredId}
-            </span>
-            {hoveredSys && (
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-medium text-slate-400">
-                {hoveredSys.shortLabel}
-              </span>
-            )}
-          </div>
-        </div>
-      )}
+      {/* Isolated Hover HUD Pill (re-renders only itself on hover) */}
+      <HoverHud hoverStore={hoverStore} structures={structures} />
 
       {/* Subtle Controls Hint */}
       <div className="pointer-events-none absolute bottom-4 right-4 z-10 hidden rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-[11px] text-slate-400 backdrop-blur-sm md:block">
