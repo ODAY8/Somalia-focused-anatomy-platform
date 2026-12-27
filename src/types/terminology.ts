@@ -160,6 +160,8 @@ export interface TerminologyRegistryDatabase {
   records: Record<string, TerminologyRegistryRecord>;
 }
 
+export type LanguageMode = 'en' | 'en_so' | 'so';
+
 export interface SomaliRegionalAlternative {
   term: string;
   regionNote?: string;
@@ -172,7 +174,7 @@ export interface SomaliConceptEntry {
   status: LocalizationStatus;
   regionalAlternatives?: SomaliRegionalAlternative[];
   translatorNotes?: string;
-  citationIds: string[];
+  evidenceRef?: string;
   translatedBy?: string;
   reviewedBy?: string;
   reviewedAt?: string;
@@ -181,6 +183,7 @@ export interface SomaliConceptEntry {
 export interface SomaliLocalizationDatabase {
   version: string;
   generatedAt: string;
+  supportedCanonicalConcepts: number;
   fallbackLabel: string;
   lateralityLabelsReviewed: boolean;
   lateralityLabels: {

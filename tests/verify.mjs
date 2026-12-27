@@ -273,12 +273,12 @@ test('Stage 5B-1 modular registry: exact 2382/44/2426 accounting, immutable IDs,
     }
   }
 
-  // 4. Somali skeleton: zero invented terms, explicit fallback label, not eagerly fetched in App.tsx
+  // 4. Somali skeleton: zero invented terms, explicit fallback label, gated lazy load in App.tsx
   assert.equal(somali.fallbackLabel, 'Translation under review');
   assert.equal(somali.lateralityLabelsReviewed, false);
   assert.equal(Object.keys(somali.entries).length, 0);
   const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
-  assert.doesNotMatch(appSrc, /localization_so\.json/, 'localization_so.json must remain lazy-loaded');
+  assert.match(appSrc, /if \(languageMode === 'en' \|\| somaliRequestedRef\.current\) return;/, 'localization_so.json must remain lazy-loaded only for Somali modes');
 });
 
 test('Stage 5B-2 legacy Écorché rollback lifecycle: 44-record manifest, rollback GLB resolution, search exclusion, and active Male/Female discovery', () => {
@@ -440,9 +440,60 @@ test('Stage 5B-3 terminology quality & evidence governance: corrupted Latin dete
   assert.ok(validateRecord({ ...sample, ta2Id: '9999', ta2Provenance: null }).length > 0);
   assert.ok(validateRecord({ ...sample, terminologyCitationIds: ['nonexistent-citation'] }).length > 0);
 
-  // 5. Verify ClinicalInspector displays neutral fallback and collapsible citations without adding Somali UI
+  // 5. Verify ClinicalInspector displays neutral Latin fallback and collapsible citations
   const inspectorSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'ClinicalInspector.tsx'), 'utf8');
   assert.match(inspectorSrc, /Latin terminology under review/);
   assert.match(inspectorSrc, /Sources &amp; Citations/);
-  assert.doesNotMatch(inspectorSrc, /localization_so|somali/i, 'Phase 5B-3 must not introduce Somali UI');
+});
+
+test('Stage 5B-4 Somali localization: schema validation, zero invented terms, reviewed-status enforcement, lazy-load guard, and UI wiring', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8'));
+  const citationsDb = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'citations.json'), 'utf8'));
+  const somali = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8'));
+
+  const conceptCount = Object.keys(registry.concepts).length;
+  assert.equal(somali.supportedCanonicalConcepts, conceptCount);
+  assert.equal(somali.fallbackLabel, 'Translation under review');
+  assert.equal(somali.lateralityLabelsReviewed, false);
+  assert.deepEqual(somali.lateralityLabels, { Left: null, Right: null, Midline: null });
+
+  const validCitations = new Set(Object.keys(citationsDb.citations));
+  const validStatuses = new Set(['untranslated', 'draft_community', 'reviewed_somali']);
+
+  const validateSomaliEntry = (entry) => {
+    const errs = [];
+    if (!registry.concepts[entry.canonicalConceptId]) errs.push('unknown canonicalConceptId');
+    if (!validStatuses.has(entry.status)) errs.push('invalid Somali status');
+    if (entry.evidenceRef && !validCitations.has(entry.evidenceRef)) errs.push('invalid evidenceRef');
+    if (entry.status === 'reviewed_somali') {
+      if (!entry.reviewedBy || !entry.reviewedAt) errs.push('reviewed_somali missing reviewer identity or date');
+      if (!entry.evidenceRef || !validCitations.has(entry.evidenceRef)) errs.push('reviewed_somali missing valid evidenceRef');
+    }
+    return errs;
+  };
+
+  let reviewedCount = 0;
+  let draftCount = 0;
+  for (const [cid, entry] of Object.entries(somali.entries)) {
+    assert.equal(entry.canonicalConceptId, cid);
+    assert.equal(validateSomaliEntry(entry).length, 0);
+    if (entry.status === 'reviewed_somali') reviewedCount++;
+    if (entry.status === 'draft_community') draftCount++;
+  }
+  assert.equal(reviewedCount, 0, 'Phase 5B-4 must start with 0 reviewed translations (no invented Somali terms)');
+  assert.equal(draftCount, 0, 'Phase 5B-4 must start with 0 unverified draft entries');
+
+  // Negative governance tests
+  const sampleConcept = Object.keys(registry.concepts)[0];
+  assert.ok(validateSomaliEntry({ canonicalConceptId: sampleConcept, status: 'reviewed_somali', somaliDisplayName: 'Test', somaliExplanation: null }).length > 0);
+  assert.ok(validateSomaliEntry({ canonicalConceptId: sampleConcept, status: 'reviewed_somali', reviewedBy: 'Dr. X', reviewedAt: '2026-12-27', evidenceRef: 'missing-ref' }).length > 0);
+  assert.ok(validateSomaliEntry({ canonicalConceptId: 'nonexistent:concept', status: 'draft_community' }).length > 0);
+
+  // Verify UI & helper wiring
+  const controlsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerControls.tsx'), 'utf8');
+  assert.match(controlsSrc, /EN \+ SO/);
+  assert.match(controlsSrc, /matchesLocalizedSearch/);
+  const helperSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'somaliLocalization.ts'), 'utf8');
+  assert.match(helperSrc, /isValidReviewedSomaliEntry/);
+  assert.match(helperSrc, /lateralityLabelsReviewed/);
 });

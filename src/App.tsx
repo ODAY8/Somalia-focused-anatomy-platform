@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AnatomyDatabase,
   AnatomyStructure,
@@ -8,6 +8,8 @@ import {
 } from './types/anatomy';
 import type {
   CitationsDatabase,
+  LanguageMode,
+  SomaliLocalizationDatabase,
   SourceCitation,
   TerminologyRegistryDatabase,
   TerminologyRegistryRecord,
@@ -43,6 +45,10 @@ export const App: React.FC = () => {
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
   const [citations, setCitations] = useState<Record<string, SourceCitation>>({});
+  const [languageMode, setLanguageMode] = useState<LanguageMode>('en');
+  const [somaliDb, setSomaliDb] = useState<SomaliLocalizationDatabase | null>(null);
+  const [somaliLoadError, setSomaliLoadError] = useState<boolean>(false);
+  const somaliRequestedRef = useRef(false);
   const [dbError, setDbError] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [gender, setGender] = useState<Gender>('male');
@@ -112,6 +118,33 @@ export const App: React.FC = () => {
       active = false;
     };
   }, []);
+
+  // Lazy-load Somali localization ONLY when a Somali-containing mode (EN+SO or SO) is selected;
+  // EN mode never fetches localization_so.json, and subsequent switches reuse cached data.
+  useEffect(() => {
+    if (languageMode === 'en' || somaliRequestedRef.current) return;
+    somaliRequestedRef.current = true;
+    let active = true;
+    fetch('/data/localization_so.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data: SomaliLocalizationDatabase) => {
+        if (active) {
+          setSomaliDb(data);
+          setSomaliLoadError(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setSomaliLoadError(true);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [languageMode]);
 
   const handleGenderChange = useCallback((nextGender: Gender) => {
     setGender(nextGender);
@@ -208,6 +241,8 @@ export const App: React.FC = () => {
       <LayerControls
         gender={gender}
         onGenderChange={handleGenderChange}
+        languageMode={languageMode}
+        onLanguageModeChange={setLanguageMode}
         layerVisibility={layerVisibility}
         onToggleLayer={handleToggleLayer}
         layerOpacity={layerOpacity}
@@ -216,6 +251,9 @@ export const App: React.FC = () => {
         onToggleMuscleSubcategory={handleToggleMuscleSubcategory}
         structures={structures}
         archivedIds={archivedIds}
+        registryRecords={registryRecords}
+        somaliDb={somaliDb}
+        citations={citations}
         selectedId={selectedId}
         hiddenIds={hiddenIds}
         isolatedId={isolatedId}
@@ -251,10 +289,13 @@ export const App: React.FC = () => {
 
       <ClinicalInspector
         gender={gender}
+        languageMode={languageMode}
         selectedId={selectedId}
         selectedSystem={selectedSystem}
         structure={selectedStructure}
         registryRecord={selectedId ? registryRecords[selectedId] ?? null : null}
+        somaliDb={somaliDb}
+        somaliLoadError={somaliLoadError}
         citations={citations}
         isHidden={selectedId ? hiddenIds.has(selectedId) : false}
         isIsolated={selectedId !== null && isolatedId === selectedId}

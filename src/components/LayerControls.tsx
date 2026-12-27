@@ -18,10 +18,25 @@ import {
   MuscleSubcategory,
 } from '../utils/muscleCategories';
 import { filterDiscoverableStructures } from '../utils/structureDiscovery';
+import { matchesLocalizedSearch } from '../utils/somaliLocalization';
+import type {
+  LanguageMode,
+  SomaliLocalizationDatabase,
+  SourceCitation,
+  TerminologyRegistryRecord,
+} from '../types/terminology';
+
+const LANGUAGE_OPTIONS: { mode: LanguageMode; label: string; title: string }[] = [
+  { mode: 'en', label: 'EN', title: 'English & verified Latin terminology' },
+  { mode: 'en_so', label: 'EN + SO', title: 'English with reviewed Somali localization' },
+  { mode: 'so', label: 'SO', title: 'Somali-primary with English & Latin fallback' },
+];
 
 interface LayerControlsProps {
   gender: Gender;
   onGenderChange: (gender: Gender) => void;
+  languageMode: LanguageMode;
+  onLanguageModeChange: (mode: LanguageMode) => void;
   layerVisibility: Record<SystemKey, boolean>;
   onToggleLayer: (system: SystemKey) => void;
   layerOpacity: Record<SystemKey, number>;
@@ -30,6 +45,9 @@ interface LayerControlsProps {
   onToggleMuscleSubcategory: (category: MuscleSubcategory) => void;
   structures: Record<string, AnatomyStructure>;
   archivedIds?: ReadonlySet<string>;
+  registryRecords?: Record<string, TerminologyRegistryRecord>;
+  somaliDb?: SomaliLocalizationDatabase | null;
+  citations?: Record<string, SourceCitation>;
   selectedId: string | null;
   hiddenIds: Set<string>;
   isolatedId: string | null;
@@ -43,6 +61,8 @@ interface LayerControlsProps {
 export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   gender,
   onGenderChange,
+  languageMode,
+  onLanguageModeChange,
   layerVisibility,
   onToggleLayer,
   layerOpacity,
@@ -51,6 +71,9 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   onToggleMuscleSubcategory,
   structures,
   archivedIds,
+  registryRecords,
+  somaliDb,
+  citations,
   selectedId,
   hiddenIds,
   isolatedId,
@@ -76,17 +99,20 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
     for (let i = 0; i < searchableStructures.length; i++) {
       const s = searchableStructures[i];
       if (
-        s.name.toLowerCase().includes(q) ||
-        s.englishName.toLowerCase().includes(q) ||
-        s.latinTerm.toLowerCase().includes(q) ||
-        s.systemLabel.toLowerCase().includes(q)
+        matchesLocalizedSearch(
+          s,
+          q,
+          registryRecords?.[s.id],
+          languageMode === 'en' ? null : somaliDb ?? null,
+          citations
+        )
       ) {
         matches.push(s);
         if (matches.length >= 30) break;
       }
     }
     return matches;
-  }, [query, searchableStructures]);
+  }, [query, searchableStructures, registryRecords, somaliDb, citations, languageMode]);
 
   return (
     <aside className="z-20 flex h-full w-64 shrink-0 flex-col border-r border-slate-800/80 bg-slate-950/92 backdrop-blur-xl">
@@ -135,6 +161,33 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
                 }`}
               >
                 {g}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Language Mode Selector — EN / EN + SO / SO */}
+        <div
+          className="grid grid-cols-3 gap-1 rounded-lg border border-slate-800 bg-slate-900/90 p-1"
+          role="group"
+          aria-label="Language mode"
+        >
+          {LANGUAGE_OPTIONS.map((opt) => {
+            const active = languageMode === opt.mode;
+            return (
+              <button
+                key={opt.mode}
+                type="button"
+                onClick={() => onLanguageModeChange(opt.mode)}
+                aria-pressed={active}
+                title={opt.title}
+                className={`rounded-md py-1 text-[11px] font-medium transition ${
+                  active
+                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+                }`}
+              >
+                {opt.label}
               </button>
             );
           })}

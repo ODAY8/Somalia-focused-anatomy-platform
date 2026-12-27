@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { AnatomyStructure, Gender, SYSTEM_MAP, SystemKey } from '../types/anatomy';
 import type {
+  LanguageMode,
+  SomaliLocalizationDatabase,
   SourceCitation,
   TerminologyRegistryRecord,
   VerificationStatus,
@@ -18,13 +20,17 @@ import {
   classifyMuscularStructure,
   MUSCLE_SUBCATEGORY_MAP,
 } from '../utils/muscleCategories';
+import { resolveLocalizedPresentation } from '../utils/somaliLocalization';
 
 interface ClinicalInspectorProps {
   gender: Gender;
+  languageMode: LanguageMode;
   selectedId: string | null;
   selectedSystem: SystemKey | null;
   structure: AnatomyStructure | null;
   registryRecord?: TerminologyRegistryRecord | null;
+  somaliDb?: SomaliLocalizationDatabase | null;
+  somaliLoadError?: boolean;
   citations?: Record<string, SourceCitation>;
   isHidden: boolean;
   isIsolated: boolean;
@@ -61,10 +67,13 @@ function formatStatusBadge(status: VerificationStatus): { label: string; cls: st
 
 export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
   gender,
+  languageMode,
   selectedId,
   selectedSystem,
   structure,
   registryRecord,
+  somaliDb,
+  somaliLoadError,
   citations,
   isHidden,
   isIsolated,
@@ -88,6 +97,15 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
     registryRecord?.clinicalReviewStatus ?? 'unreviewed_auto';
   const termBadge = formatStatusBadge(terminologyStatus);
   const clinBadge = formatStatusBadge(clinicalStatus);
+
+  const localized = resolveLocalizedPresentation(
+    structure,
+    selectedId,
+    registryRecord,
+    somaliDb ?? null,
+    citations,
+    languageMode
+  );
 
   // Only show Latin as authoritative when explicitly verified with an accepted citation
   const hasVerifiedLatin =
@@ -138,8 +156,32 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
             )}
           </div>
           <h2 className="text-base font-semibold leading-snug text-slate-100">
-            {structure?.name ?? selectedId}
+            {localized.primaryTitle}
           </h2>
+          {localized.secondarySomaliTitle && (
+            <div className="mt-0.5 text-xs font-medium text-cyan-200/90">
+              {localized.secondarySomaliTitle}
+            </div>
+          )}
+          {localized.somaliBadgeLabel && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                  localized.isReviewedSomali
+                    ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-200'
+                    : 'border-slate-700 bg-slate-900 text-slate-300'
+                }`}
+                title="Somali localization status (independent of clinical & terminology review)"
+              >
+                {localized.somaliBadgeLabel}
+              </span>
+              {somaliLoadError && (
+                <span className="text-[10px] text-amber-300/90">
+                  English fallback active
+                </span>
+              )}
+            </div>
+          )}
         </div>
         <button
           type="button"
@@ -284,7 +326,8 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
             </span>
           </div>
           <p className="whitespace-pre-line text-xs leading-relaxed text-slate-300">
-            {structure?.definition ||
+            {(languageMode !== 'en' && localized.somaliExplanation) ||
+              structure?.definition ||
               'No detailed anatomical definition available for this structure.'}
           </p>
         </section>
