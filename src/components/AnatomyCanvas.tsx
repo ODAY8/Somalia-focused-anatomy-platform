@@ -8,6 +8,11 @@ import { MuscleSubcategory } from '../utils/muscleCategories';
 import { createHoverStore, HoverStore } from '../utils/hoverStore';
 import { LayerModel } from './LayerModel';
 import { AnatomyCalloutLayer, ProjectedCalloutPoint } from './AnatomyCalloutLayer';
+import {
+  type ClippingState,
+  INITIAL_CLIPPING_STATE,
+  updateClippingPlaneInPlace,
+} from '../utils/anatomyClipping';
 
 interface AnatomyCanvasProps {
   gender: Gender;
@@ -20,18 +25,30 @@ interface AnatomyCanvasProps {
   calloutDisplayName: string;
   showCallout: boolean;
   hideNamesForExam?: boolean;
+  clippingState?: ClippingState;
+  dimSurrounding?: boolean;
   hiddenIds: Set<string>;
   isolatedId: string | null;
   structures: Record<string, AnatomyStructure>;
   bounds: AnatomyBounds | null;
-  cameraFocusTarget: { target: [number, number, number]; distance?: number; nonce: number } | null;
+  cameraFocusTarget: {
+    target: [number, number, number];
+    distance?: number;
+    direction?: [number, number, number];
+    nonce: number;
+  } | null;
   onSelect: (id: string, system: SystemKey, worldPoint?: [number, number, number]) => void;
   onBackgroundClick: () => void;
 }
 
 const CameraRig: React.FC<{
   bounds: AnatomyBounds | null;
-  focusTarget: { target: [number, number, number]; distance?: number; nonce: number } | null;
+  focusTarget: {
+    target: [number, number, number];
+    distance?: number;
+    direction?: [number, number, number];
+    nonce: number;
+  } | null;
   isOrbitingRef: React.MutableRefObject<boolean>;
   hoverStore: HoverStore;
   onCameraMoved: () => void;
@@ -59,14 +76,20 @@ const CameraRig: React.FC<{
     onCameraMoved();
   }, [bounds, camera, invalidate, onCameraMoved]);
 
-  // Smoothly animate camera when focusing on a selected structure or resetting view
+  // Smoothly animate camera when focusing on a selected structure, applying a view preset, or resetting view
   useEffect(() => {
     if (!focusTarget) return;
     const [tx, ty, tz] = focusTarget.target;
     const nextTarget = new THREE.Vector3(tx, ty, tz);
-    const currentDir = new THREE.Vector3()
-      .subVectors(camera.position, controlsRef.current ? controlsRef.current.target : nextTarget)
-      .normalize();
+    const currentDir = focusTarget.direction
+      ? new THREE.Vector3(
+          focusTarget.direction[0],
+          focusTarget.direction[1],
+          focusTarget.direction[2]
+        ).normalize()
+      : new THREE.Vector3()
+          .subVectors(camera.position, controlsRef.current ? controlsRef.current.target : nextTarget)
+          .normalize();
 
     if (currentDir.lengthSq() < 0.001) {
       currentDir.set(0, 0, 1);
@@ -281,6 +304,8 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   calloutDisplayName,
   showCallout,
   hideNamesForExam = false,
+  clippingState = INITIAL_CLIPPING_STATE,
+  dimSurrounding = false,
   hiddenIds,
   isolatedId,
   structures,
@@ -296,6 +321,17 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   const handleCameraMoved = React.useCallback(() => {
     setCameraRevision((r) => r + 1);
   }, []);
+
+  // Single reusable THREE.Plane updated in place for zero-allocation clipping
+  const sharedClippingPlane = useMemo(() => new THREE.Plane(), []);
+  const [clippingRevision, setClippingRevision] = useState(0);
+  useEffect(() => {
+    if (clippingState.enabled) {
+      updateClippingPlaneInPlace(clippingState, bounds, sharedClippingPlane);
+      setClippingRevision((r) => r + 1);
+    }
+  }, [clippingState, bounds, sharedClippingPlane]);
+  const activeClippingPlane = clippingState.enabled ? sharedClippingPlane : null;
 
   // Retain mounted layers within the active gender so toggling visibility OFF/ON
   // hides via mesh.visible instead of unmounting and re-cloning 659+ meshes/materials.
@@ -350,6 +386,9 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
         dpr={canvasDpr}
         camera={{ fov: 38, near: 0.01, far: 100, position: [0, 0.9, 2.5] }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.08 }}
+        onCreated={({ gl }) => {
+          gl.localClippingEnabled = true;
+        }}
         onPointerMissed={() => onBackgroundClick()}
       >
         <color attach="background" args={['#060d1f']} />
@@ -430,6 +469,9 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
                       ? muscleSubcategoryVisibility
                       : undefined
                   }
+                  clippingPlane={activeClippingPlane}
+                  clippingRevision={clippingRevision}
+                  dimSurrounding={dimSurrounding}
                   structures={structures}
                   hoverStore={hoverStore}
                   isOrbitingRef={isOrbitingRef}

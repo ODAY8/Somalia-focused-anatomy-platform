@@ -30,6 +30,13 @@ import { AnatomyCurriculumDashboard } from './components/AnatomyCurriculumDashbo
 import { AnatomyCourseDetail } from './components/AnatomyCourseDetail';
 import { AnatomyLessonView } from './components/AnatomyLessonView';
 import { AnatomyRevisionDashboard } from './components/AnatomyRevisionDashboard';
+import {
+  AnatomyViewControls,
+  type CameraViewPreset,
+  type SpatialExplorationPreset,
+} from './components/AnatomyViewControls';
+import { AnatomySectionalControls } from './components/AnatomySectionalControls';
+import { INITIAL_CLIPPING_STATE, type ClippingState } from './utils/anatomyClipping';
 import type { RecallRating } from './types/anatomyRevision';
 import type {
   AnatomyCurriculumDatabase,
@@ -130,11 +137,14 @@ export const App: React.FC = () => {
   const [selectedAnchorWorld, setSelectedAnchorWorld] = useState<[number, number, number] | null>(null);
   const [showCallout, setShowCallout] = useState<boolean>(true);
   const [showExplanation, setShowExplanation] = useState<boolean>(true);
+  const [clippingState, setClippingState] = useState<ClippingState>(INITIAL_CLIPPING_STATE);
+  const [dimSurrounding, setDimSurrounding] = useState<boolean>(false);
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
   const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [cameraFocusTarget, setCameraFocusTarget] = useState<{
     target: [number, number, number];
     distance?: number;
+    direction?: [number, number, number];
     nonce: number;
   } | null>(null);
 
@@ -307,16 +317,71 @@ export const App: React.FC = () => {
     setLayerVisibility(INITIAL_VISIBILITY);
     setLayerOpacity(INITIAL_OPACITY);
     setMuscleSubcategoryVisibility(INITIAL_MUSCLE_SUBCATEGORY_VISIBILITY);
+    setClippingState(INITIAL_CLIPPING_STATE);
+    setDimSurrounding(false);
     setHiddenIds(new Set());
     setIsolatedId(null);
     if (db?.bounds) {
       setCameraFocusTarget({
         target: db.bounds.center,
         distance: Math.max(db.bounds.size[1] * 1.62, 2.2),
+        direction: [0, 0.02, 1],
         nonce: Date.now(),
       });
     }
   }, [db]);
+
+  const handleSelectCameraPreset = useCallback(
+    (preset: CameraViewPreset) => {
+      if (!db?.bounds) return;
+      const directions: Record<CameraViewPreset, [number, number, number]> = {
+        front: [0, 0.02, 1],
+        back: [0, 0.02, -1],
+        left: [1, 0.02, 0],
+        right: [-1, 0.02, 0],
+        superior: [0, 1, 0.08],
+        inferior: [0, -1, 0.08],
+      };
+      setCameraFocusTarget({
+        target: db.bounds.center,
+        distance: Math.max(db.bounds.size[1] * 1.62, 2.2),
+        direction: directions[preset],
+        nonce: Date.now(),
+      });
+    },
+    [db]
+  );
+
+  const handleApplySpatialPreset = useCallback((preset: SpatialExplorationPreset) => {
+    setIsolatedId(null);
+    setHiddenIds(new Set());
+    if (preset === 'full_body') {
+      setLayerVisibility(INITIAL_VISIBILITY);
+      setLayerOpacity(INITIAL_OPACITY);
+      return;
+    }
+    const vis: Record<SystemKey, boolean> = {
+      skin: false,
+      skeleton: preset === 'skeletal',
+      muscles: preset === 'muscular',
+      organs: preset === 'organs',
+      vessels: preset === 'cardiovascular',
+      nerves: preset === 'nervous',
+    };
+    // Keep subtle transparent skeleton context for deep vessels/nerves/organs orientation
+    if (preset === 'cardiovascular' || preset === 'nervous' || preset === 'organs') {
+      vis.skeleton = true;
+    }
+    setLayerVisibility(vis);
+    setLayerOpacity({
+      ...INITIAL_OPACITY,
+      skeleton: preset === 'skeletal' ? 1 : 0.22,
+      muscles: preset === 'muscular' ? 1 : INITIAL_OPACITY.muscles,
+      organs: 1,
+      vessels: 1,
+      nerves: 1,
+    });
+  }, []);
 
   const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
     setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
@@ -672,6 +737,8 @@ export const App: React.FC = () => {
           calloutDisplayName={calloutDisplayName}
           showCallout={showCallout}
           hideNamesForExam={examBlindfoldActive}
+          clippingState={clippingState}
+          dimSurrounding={dimSurrounding}
           hiddenIds={hiddenIds}
           isolatedId={isolatedId}
           structures={structures}
@@ -767,6 +834,24 @@ export const App: React.FC = () => {
             <GraduationCap className="h-3 w-3" />
             Exam Mode
           </button>
+          <AnatomyViewControls
+            onSelectCameraPreset={handleSelectCameraPreset}
+            onResetCamera={handleResetCamera}
+            onApplySpatialPreset={handleApplySpatialPreset}
+            dimSurrounding={dimSurrounding}
+            onToggleDimSurrounding={() => setDimSurrounding((v) => !v)}
+            onRestoreOriginalOpacity={() => setLayerOpacity(INITIAL_OPACITY)}
+            onRestoreAllLayers={() => {
+              setLayerVisibility(INITIAL_VISIBILITY);
+              setHiddenIds(new Set());
+              setIsolatedId(null);
+            }}
+            hasSelection={selectedId !== null}
+          />
+          <AnatomySectionalControls
+            clipping={clippingState}
+            onChangeClipping={setClippingState}
+          />
           {selectedId && (
             <>
               <button

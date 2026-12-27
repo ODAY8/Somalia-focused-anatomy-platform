@@ -1511,3 +1511,56 @@ test('Phase 5B-14: Spaced repetition engine, timezone boundaries, weak-area reco
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-15: Advanced 3D visualisation, verified sectional planes, camera presets, depth dimming & BVH clipping', () => {
+  const anatomyDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8')
+  );
+  const s = anatomyDb.structures;
+
+  // 1. Verify actual anatomical coordinate frame from live landmarks in anatomy_data.json
+  assert.ok(s['Femur.l'].center[0] > 0 && s['Femur.r'].center[0] < 0, '+X must be Anatomical Left');
+  assert.ok(s['Frontal bone'].center[1] > s['Calcaneus.l'].center[1], '+Y must be Superior');
+  assert.ok(s['Frontal bone'].center[2] > s['Occipital bone'].center[2], '+Z must be Anterior');
+
+  const clipSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyClipping.ts'), 'utf8');
+  const viewSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyViewControls.tsx'), 'utf8');
+  const secSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomySectionalControls.tsx'), 'utf8');
+  const canvasSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCanvas.tsx'), 'utf8');
+  const layerSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerModel.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 2. Clipping utility: Sagittal=X(0), Coronal=Z(2), Transverse=Y(1), in-place plane update & raycast filter
+  assert.match(clipSrc, /sagittal:[\s\S]*axisIndex: 0/);
+  assert.match(clipSrc, /coronal:[\s\S]*axisIndex: 2/);
+  assert.match(clipSrc, /transverse:[\s\S]*axisIndex: 1/);
+  assert.match(clipSrc, /updateClippingPlaneInPlace/);
+  assert.match(clipSrc, /isPointClippedByPlane/);
+
+  // 3. View & Spatial controls: all 6 camera views, reset, 6 spatial presets, dim surrounding, restore
+  for (const preset of ['front', 'back', 'left', 'right', 'superior', 'inferior']) {
+    assert.match(viewSrc, new RegExp(`id: '${preset}'`));
+  }
+  assert.match(viewSrc, /camera-reset-btn/);
+  assert.match(viewSrc, /toggle-dim-surrounding-btn/);
+  assert.match(viewSrc, /restore-opacity-btn/);
+  assert.match(viewSrc, /restore-all-layers-btn/);
+
+  // 4. Sectional controls: enable, planes, slider, reverse, reset
+  assert.match(secSrc, /sectional-enable-toggle/);
+  assert.match(secSrc, /section-position-slider/);
+  assert.match(secSrc, /section-reverse-btn/);
+  assert.match(secSrc, /section-reset-btn/);
+
+  // 5. Demand rendering, localClippingEnabled, BVH raycast clipping filter, disposal & blindfold preserved
+  assert.match(canvasSrc, /frameloop="demand"/);
+  assert.match(canvasSrc, /gl\.localClippingEnabled = true/);
+  assert.match(canvasSrc, /hideNamesForExam/);
+  assert.match(layerSrc, /isPointClippedByPlane/);
+  assert.match(layerSrc, /acceleratedRaycast/);
+  assert.match(layerSrc, /releaseGeometryBVH/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

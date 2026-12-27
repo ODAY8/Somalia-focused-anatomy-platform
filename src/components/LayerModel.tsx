@@ -12,7 +12,10 @@ import {
   acquireGeometryBVH,
   releaseGeometryBVH,
 } from '../utils/bvh';
+import { isPointClippedByPlane } from '../utils/anatomyClipping';
 import { HoverStore } from '../utils/hoverStore';
+
+const EMPTY_CLIPPING_PLANES: THREE.Plane[] = [];
 
 interface LayerModelProps {
   gender: Gender;
@@ -23,6 +26,9 @@ interface LayerModelProps {
   hiddenIds: Set<string>;
   isolatedId: string | null;
   muscleSubcategoryVisibility?: Record<MuscleSubcategory, boolean>;
+  clippingPlane?: THREE.Plane | null;
+  clippingRevision?: number;
+  dimSurrounding?: boolean;
   structures: Record<string, AnatomyStructure>;
   hoverStore: HoverStore;
   isOrbitingRef: React.MutableRefObject<boolean>;
@@ -100,6 +106,9 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
   hiddenIds,
   isolatedId,
   muscleSubcategoryVisibility,
+  clippingPlane = null,
+  clippingRevision = 0,
+  dimSurrounding = false,
   structures,
   hoverStore,
   isOrbitingRef,
@@ -108,6 +117,8 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
   const { invalidate } = useThree();
   const url = `/models/${gender}/${system}.glb`;
   const gltf = useGLTF(url, '/draco/');
+  const clippingPlaneRef = useRef<THREE.Plane | null>(clippingPlane);
+  clippingPlaneRef.current = clippingPlane;
 
   const sanitizedMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -117,11 +128,23 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     return map;
   }, [structures]);
 
-  // Accelerated BVH raycast that short-circuits cleanly while OrbitControls is dragging
+  // Accelerated BVH raycast that short-circuits during OrbitControls drag
+  // and excludes intersections on the clipped-away side of an active sectional plane.
   const pickableRaycast = useMemo<THREE.Object3D['raycast']>(() => {
     return function (this: THREE.Mesh, raycaster: THREE.Raycaster, intersects: THREE.Intersection[]) {
       if (isOrbitingRef.current) return;
+      const beforeLen = intersects.length;
       acceleratedRaycast.call(this, raycaster, intersects);
+      const activePlane = clippingPlaneRef.current;
+      if (activePlane && intersects.length > beforeLen) {
+        let write = beforeLen;
+        for (let i = beforeLen; i < intersects.length; i++) {
+          if (!isPointClippedByPlane(intersects[i].point, activePlane)) {
+            intersects[write++] = intersects[i];
+          }
+        }
+        intersects.length = write;
+      }
     };
   }, [isOrbitingRef]);
 
@@ -221,6 +244,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     hiddenIds,
     isolatedId,
     muscleSubcategoryVisibility,
+    dimSurrounding,
   });
   stateRef.current = {
     visible,
@@ -230,6 +254,7 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     hiddenIds,
     isolatedId,
     muscleSubcategoryVisibility,
+    dimSurrounding,
   };
 
   const applyEntryStyle = useCallback(
@@ -297,6 +322,13 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
         setMaterialTransparent(mat, isTransparentLayer);
         mat.opacity = Math.min(1, s.opacity + 0.15);
         mat.depthWrite = !isTransparentLayer || s.opacity > 0.85;
+      } else if (s.dimSurrounding && s.selectedId !== null) {
+        mat.color.copy(baseColor);
+        mat.emissive.copy(baseEmissive);
+        mat.emissiveIntensity = 0;
+        setMaterialTransparent(mat, true);
+        mat.opacity = Math.min(s.opacity, 0.22);
+        mat.depthWrite = false;
       } else {
         mat.color.copy(baseColor);
         mat.emissive.copy(baseEmissive);
@@ -325,10 +357,31 @@ export const LayerModel: React.FC<LayerModelProps> = React.memo(({
     hiddenIds,
     isolatedId,
     muscleSubcategoryVisibility,
+    dimSurrounding,
+    selectedId,
     hoverStore,
     applyEntryStyle,
     invalidate,
   ]);
+
+  // Attach/detach reusable clipping plane on cloned materials without cloning or rebuilding BVH
+  const clippingEnabled = clippingPlane !== null;
+  useEffect(() => {
+    const planes = clippingPlane ? [clippingPlane] : EMPTY_CLIPPING_PLANES;
+    for (let i = 0; i < meshEntries.length; i++) {
+      const mat = meshEntries[i].mesh.material as THREE.MeshStandardMaterial;
+      mat.clippingPlanes = planes;
+      mat.clipShadows = false;
+    }
+    invalidate();
+  }, [meshEntries, clippingEnabled, clippingPlane, invalidate]);
+
+  // Request demand re-render when the shared clipping plane position/direction updates
+  useEffect(() => {
+    if (clippingEnabled) {
+      invalidate();
+    }
+  }, [clippingEnabled, clippingRevision, invalidate]);
 
   // O(1) selection update: only restyle the previous & next selected structureId
   const prevSelectedRef = useRef<string | null>(selectedId);
