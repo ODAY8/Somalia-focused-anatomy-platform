@@ -1,0 +1,2306 @@
+{
+  "version": "1.0.0-stage5b10",
+  "generatedAt": "2026-12-27T12:35:00Z",
+  "policyNote": "Phase 5B-10 structured anatomical explanation pilot covering 50 high-priority active canonical concepts across 8 anatomical systems. Original concise educational summaries sourced from OpenStax Anatomy and Physiology 2e (CC BY 4.0) and NCBI StatPearls. Zero records are marked clinically_reviewed; zero fabricated reviewers; zero Somali translations added.",
+  "totalExplanationRecords": 50,
+  "clinicallyReviewedCount": 0,
+  "pendingClinicalReviewCount": 50,
+  "countsByEducationalDomain": {
+    "skeletal": 8,
+    "muscular": 8,
+    "cardiovascular": 7,
+    "nervous": 7,
+    "respiratory": 5,
+    "digestive": 6,
+    "urinary": 4,
+    "reproductive": 5
+  },
+  "countsByContentReviewStatus": {
+    "not_started": 0,
+    "research_in_progress": 0,
+    "evidence_available": 0,
+    "pending_clinical_review": 50,
+    "clinically_reviewed": 0
+  },
+  "countsByClinicalReviewStatus": {
+    "not_started": 50,
+    "research_in_progress": 0,
+    "evidence_available": 0,
+    "pending_clinical_review": 0,
+    "clinically_reviewed": 0
+  },
+  "records": {
+    "skeleton:femur": {
+      "canonicalConceptId": "skeleton:femur",
+      "preferredName": "Femur",
+      "alternativeNames": [
+        "Thigh bone"
+      ],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Lower limb (thigh)",
+      "anatomicalDescription": "The longest and strongest tubular long bone of the human skeleton, forming the structural axis of the thigh.",
+      "primaryFunction": "Transmits body weight from the pelvis to the tibia during standing and locomotion and provides broad attachment surfaces for thigh and gluteal musculature.",
+      "anatomicalLocation": "Situated in the thigh between the hip joint proximally and the knee joint distally.",
+      "anatomicalRelationships": "Articulates proximally with the acetabulum of the hip bone and distally with the tibia and patella.",
+      "clinicalRelevance": "Femoral neck and shaft fractures are major orthopaedic injuries associated with trauma and osteoporosis.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:humerus": {
+      "canonicalConceptId": "skeleton:humerus",
+      "preferredName": "Humerus",
+      "alternativeNames": [
+        "Upper arm bone"
+      ],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Upper limb (arm)",
+      "anatomicalDescription": "The single long bone of the upper arm, featuring a rounded proximal head, elongated shaft, and flared distal condyles.",
+      "primaryFunction": "Provides the rigid lever arm for shoulder and elbow movements and anchors muscles of the shoulder girdle, arm, and forearm.",
+      "anatomicalLocation": "Extends through the arm from the glenohumeral (shoulder) joint to the elbow joint.",
+      "anatomicalRelationships": "Articulates proximally with the glenoid cavity of the scapula and distally with the radius and ulna.",
+      "clinicalRelevance": "Fractures of the humeral shaft can endanger the radial nerve travelling along the radial groove.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:tibia": {
+      "canonicalConceptId": "skeleton:tibia",
+      "preferredName": "Tibia",
+      "alternativeNames": [
+        "Shinbone"
+      ],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Lower limb (leg)",
+      "anatomicalDescription": "The larger, medial weight-bearing long bone of the lower leg, with broad proximal condyles and a subcutaneous anterior border.",
+      "primaryFunction": "Bears the primary axial load of the lower leg between the knee and ankle joints.",
+      "anatomicalLocation": "Positioned medially in the leg between the knee and ankle.",
+      "anatomicalRelationships": "Articulates superiorly with the femoral condyles, laterally with the fibula, and inferiorly with the talus.",
+      "clinicalRelevance": "The subcutaneous anterior shaft makes the tibia the most commonly fractured long bone in high-energy trauma.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:fibula": {
+      "canonicalConceptId": "skeleton:fibula",
+      "preferredName": "Fibula",
+      "alternativeNames": [
+        "Calf bone"
+      ],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Lower limb (leg)",
+      "anatomicalDescription": "The slender lateral long bone of the lower leg running parallel to the tibia.",
+      "primaryFunction": "Stabilizes the ankle mortise laterally and serves as an attachment site for leg muscles rather than bearing primary axial weight.",
+      "anatomicalLocation": "Located along the lateral aspect of the lower leg.",
+      "anatomicalRelationships": "Articulates with the tibia proximally and distally and forms the lateral malleolus flanking the talus.",
+      "clinicalRelevance": "Fractures near the fibular neck can injure the common fibular (peroneal) nerve.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:radius": {
+      "canonicalConceptId": "skeleton:radius",
+      "preferredName": "Radius",
+      "alternativeNames": [],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Upper limb (forearm)",
+      "anatomicalDescription": "The lateral long bone of the forearm in anatomical position, widening distally toward the wrist.",
+      "primaryFunction": "Pivots around the ulna to enable forearm pronation and supination and transmits forces from the hand to the elbow.",
+      "anatomicalLocation": "Positioned on the thumb (lateral) side of the forearm.",
+      "anatomicalRelationships": "Articulates with the capitulum of the humerus, the ulna at proximal and distal radioulnar joints, and the proximal carpal bones.",
+      "clinicalRelevance": "Distal radial fractures (such as Colles fractures) frequently occur after falling onto an outstretched hand.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:ulna": {
+      "canonicalConceptId": "skeleton:ulna",
+      "preferredName": "Ulna",
+      "alternativeNames": [],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Upper limb (forearm)",
+      "anatomicalDescription": "The medial long bone of the forearm featuring a prominent proximal olecranon and trochlear notch.",
+      "primaryFunction": "Forms the primary stabilizing hinge of the elbow joint and anchors forearm flexor and extensor muscles.",
+      "anatomicalLocation": "Located along the medial (little-finger) side of the forearm.",
+      "anatomicalRelationships": "Articulates proximally with the humeral trochlea and radially with the radius via proximal and distal radioulnar joints.",
+      "clinicalRelevance": "Olecranon fractures directly disrupt the extensor mechanism of the elbow.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:clavicle": {
+      "canonicalConceptId": "skeleton:clavicle",
+      "preferredName": "Clavicle",
+      "alternativeNames": [
+        "Collarbone"
+      ],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Long bone",
+      "bodyRegion": "Upper limb (pectoral girdle)",
+      "anatomicalDescription": "An S-shaped horizontal bone forming the anterior strut of the pectoral girdle.",
+      "primaryFunction": "Holds the shoulder laterally away from the thorax, transmits upper-limb forces to the axial skeleton, and protects underlying subclavian vessels and brachial plexus.",
+      "anatomicalLocation": "Positioned horizontally across the anterior base of the neck above the first rib.",
+      "anatomicalRelationships": "Articulates medially with the manubrium of the sternum and laterally with the acromion of the scapula.",
+      "clinicalRelevance": "The midshaft of the clavicle is among the most frequently fractured bones in falls onto the shoulder.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "skeleton:scapula": {
+      "canonicalConceptId": "skeleton:scapula",
+      "preferredName": "Scapula",
+      "alternativeNames": [
+        "Shoulder blade"
+      ],
+      "anatomicalSystem": "skeleton",
+      "educationalDomain": "skeletal",
+      "anatomicalCategory": "Flat bone",
+      "bodyRegion": "Upper limb (pectoral girdle)",
+      "anatomicalDescription": "A flat triangular bone on the posterior thoracic wall bearing a prominent posterior spine, acromion, coracoid process, and lateral glenoid cavity.",
+      "primaryFunction": "Provides mobile muscular anchorage for the upper limb and forms the socket of the glenohumeral joint.",
+      "anatomicalLocation": "Lies over the posterolateral aspect of the upper rib cage.",
+      "anatomicalRelationships": "Articulates with the clavicle at the acromioclavicular joint and the humeral head at the glenohumeral joint.",
+      "clinicalRelevance": "Scapular winging can indicate weakness or nerve injury affecting the serratus anterior or trapezius.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch8",
+          "title": "Anatomy and Physiology 2e — Chapter 8: The Appendicular Skeleton",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "relevantSection": "Chapter 8: The Appendicular Skeleton",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:diaphragm": {
+      "canonicalConceptId": "muscles:diaphragm",
+      "preferredName": "Diaphragm",
+      "alternativeNames": [
+        "Thoracic diaphragm"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Thorax & abdomen boundary",
+      "anatomicalDescription": "A dome-shaped fibromuscular sheet with a central tendon that separates the thoracic cavity from the abdominal cavity.",
+      "primaryFunction": "Serves as the primary muscle of inspiration; contraction flattens the dome, expanding thoracic volume and drawing air into the lungs.",
+      "anatomicalLocation": "Forms the muscular floor of the thorax and roof of the abdominal cavity, attaching to the xiphoid process, lower ribs, and lumbar vertebrae.",
+      "anatomicalRelationships": "Contains major openings (hiatuses) transmitting the inferior vena cava, oesophagus, and descending aorta.",
+      "clinicalRelevance": "Phrenic nerve injury causes unilateral or bilateral diaphragmatic paralysis and impaired ventilation; hiatal hernias occur through the oesophageal hiatus.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "ncbi-statpearls-nbk470471",
+          "title": "StatPearls: Anatomy, Thorax: Diaphragm",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK470471/",
+          "relevantSection": "Anatomy, Thorax: Diaphragm",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "relationships",
+            "nerveSupply"
+          ],
+          "licenceOrPermittedUse": "CC BY-NC-ND 4.0 / Reference-only summary (no verbatim passage copying)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z",
+      "nerveSupply": "Phrenic nerves (C3–C5)."
+    },
+    "muscles:rectus_abdominis_muscle": {
+      "canonicalConceptId": "muscles:rectus_abdominis_muscle",
+      "preferredName": "Rectus abdominis muscle",
+      "alternativeNames": [
+        "Rectus abdominis"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Abdomen",
+      "anatomicalDescription": "A paired, vertically oriented strap muscle of the anterior abdominal wall segmented by tendinous intersections and enclosed within the rectus sheath.",
+      "primaryFunction": "Flexes the lumbar vertebral column, compresses abdominal viscera, and stabilizes the pelvis.",
+      "anatomicalLocation": "Extends vertically on either side of the midline linea alba from the pubic crest to the xiphoid process and costal cartilages.",
+      "anatomicalRelationships": "Medial to the external oblique, internal oblique, and transversus abdominis aponeuroses.",
+      "clinicalRelevance": "Separation of the two rectus bellies along the linea alba (diastasis recti) commonly occurs during or after pregnancy.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:rectus_femoris_muscle": {
+      "canonicalConceptId": "muscles:rectus_femoris_muscle",
+      "preferredName": "Rectus femoris muscle",
+      "alternativeNames": [
+        "Rectus femoris"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Lower limb (anterior thigh)",
+      "anatomicalDescription": "The superficial, centrally located biarticular muscle of the quadriceps femoris group.",
+      "primaryFunction": "Extends the leg at the knee joint and assists in flexing the thigh at the hip joint.",
+      "anatomicalLocation": "Runs straight down the anterior thigh superficial to the vastus intermedius.",
+      "anatomicalRelationships": "Originates from the anterior inferior iliac spine and acetabular rim and inserts into the quadriceps tendon and patella.",
+      "clinicalRelevance": "Biarticular stretching across hip and knee makes rectus femoris susceptible to proximal tendon strains in sprinting and kicking sports.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:gluteus_maximus_muscle": {
+      "canonicalConceptId": "muscles:gluteus_maximus_muscle",
+      "preferredName": "Gluteus maximus muscle",
+      "alternativeNames": [
+        "Gluteus maximus"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Lower limb (gluteal region)",
+      "anatomicalDescription": "The largest and most superficial skeletal muscle of the gluteal region.",
+      "primaryFunction": "Powerfully extends and laterally rotates the thigh at the hip joint, particularly when rising from sitting or climbing.",
+      "anatomicalLocation": "Covers the posterior aspect of the pelvis and hip.",
+      "anatomicalRelationships": "Superficial to the gluteus medius, piriformis, and sciatic nerve; inserts into the iliotibial tract and gluteal tuberosity of the femur.",
+      "clinicalRelevance": "Intramuscular injections in the gluteal region must avoid the inferomedial quadrant to protect the underlying sciatic nerve.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:soleus_muscle": {
+      "canonicalConceptId": "muscles:soleus_muscle",
+      "preferredName": "Soleus muscle",
+      "alternativeNames": [
+        "Soleus"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Lower limb (posterior leg)",
+      "anatomicalDescription": "A broad, flat multipennate muscle situated deep to the gastrocnemius in the superficial posterior compartment of the leg.",
+      "primaryFunction": "Plantarflexes the foot at the ankle joint and maintains upright standing posture regardless of knee flexion angle.",
+      "anatomicalLocation": "Lies deep to the gastrocnemius along the posterior tibia and fibula.",
+      "anatomicalRelationships": "Joins the gastrocnemius to form the calcaneal (Achilles) tendon inserting onto the posterior calcaneus.",
+      "clinicalRelevance": "Soleal venous sinuses contribute to the calf muscle pump returning venous blood from the lower limb.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:sternocleidomastoid_muscle": {
+      "canonicalConceptId": "muscles:sternocleidomastoid_muscle",
+      "preferredName": "Sternocleidomastoid muscle",
+      "alternativeNames": [
+        "Sternocleidomastoid"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Head & neck",
+      "anatomicalDescription": "A prominent two-headed superficial muscle running obliquely across the anterolateral neck.",
+      "primaryFunction": "Unilaterally tilts the head to the same side and rotates the face to the opposite side; bilaterally flexes the neck.",
+      "anatomicalLocation": "Extends from the manubrium of the sternum and medial clavicle superiorly to the mastoid process of the temporal bone.",
+      "anatomicalRelationships": "Divides the neck into anterior and posterior triangles and overlies the carotid sheath.",
+      "clinicalRelevance": "Serves as a key surface landmark for locating the internal jugular vein and carotid pulse; congenital shortening produces torticollis.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:sartorius_muscle": {
+      "canonicalConceptId": "muscles:sartorius_muscle",
+      "preferredName": "Sartorius muscle",
+      "alternativeNames": [
+        "Sartorius"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Lower limb (anterior thigh)",
+      "anatomicalDescription": "The longest strap-like skeletal muscle in the human body, crossing obliquely from the lateral hip to the medial knee.",
+      "primaryFunction": "Flexes, abducts, and laterally rotates the thigh at the hip and flexes the leg at the knee.",
+      "anatomicalLocation": "Runs diagonally across the anterior thigh from the anterior superior iliac spine to the medial proximal tibia (pes anserinus).",
+      "anatomicalRelationships": "Forms the lateral boundary of the femoral triangle and roof of the adductor canal.",
+      "clinicalRelevance": "Used as an anatomical landmark for identifying the femoral vessels in the femoral triangle.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "muscles:latissimus_dorsi_muscle": {
+      "canonicalConceptId": "muscles:latissimus_dorsi_muscle",
+      "preferredName": "Latissimus dorsi muscle",
+      "alternativeNames": [
+        "Latissimus dorsi"
+      ],
+      "anatomicalSystem": "muscles",
+      "educationalDomain": "muscular",
+      "anatomicalCategory": "Skeletal muscle",
+      "bodyRegion": "Back & upper limb",
+      "anatomicalDescription": "A broad, triangular superficial muscle spanning the lower posterior thorax and lumbar back.",
+      "primaryFunction": "Extends, adducts, and medially rotates the humerus at the shoulder joint.",
+      "anatomicalLocation": "Originates across the thoracolumbar fascia, lower thoracic spinous processes, and iliac crest, converging toward the intertubercular sulcus of the humerus.",
+      "anatomicalRelationships": "Forms the posterior axillary fold along with teres major.",
+      "clinicalRelevance": "Frequently utilized in reconstructive surgery as a versatile pedicled or free musculocutaneous flap.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch11",
+          "title": "Anatomy and Physiology 2e — Chapter 11: The Muscular System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction",
+          "relevantSection": "Chapter 11: The Muscular System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:ascending_aorta": {
+      "canonicalConceptId": "vessels:ascending_aorta",
+      "preferredName": "Ascending aorta",
+      "alternativeNames": [],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Elastic artery",
+      "bodyRegion": "Thorax (mediastinum)",
+      "anatomicalDescription": "The initial short segment of the systemic aorta arising directly from the left ventricle of the heart.",
+      "primaryFunction": "Conducts oxygenated blood from the left ventricle into the aortic arch and gives rise to the left and right coronary arteries.",
+      "anatomicalLocation": "Located within the middle mediastinum enclosed inside the fibrous pericardium.",
+      "anatomicalRelationships": "Originates at the aortic valve and continues superiorly into the arch of the aorta, positioned adjacent to the pulmonary trunk and superior vena cava.",
+      "clinicalRelevance": "Aneurysms or dissections of the ascending aorta (Type A dissection) represent life-threatening surgical emergencies.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch19",
+          "title": "Anatomy and Physiology 2e — Chapter 19: The Cardiovascular System: The Heart",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction",
+          "relevantSection": "Chapter 19: The Cardiovascular System: The Heart",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "location",
+            "function"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:thoracic_aorta": {
+      "canonicalConceptId": "vessels:thoracic_aorta",
+      "preferredName": "Thoracic aorta",
+      "alternativeNames": [
+        "Descending thoracic aorta"
+      ],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Elastic artery",
+      "bodyRegion": "Thorax (posterior mediastinum)",
+      "anatomicalDescription": "The thoracic portion of the descending aorta extending from the end of the aortic arch to the aortic hiatus of the diaphragm.",
+      "primaryFunction": "Supplies oxygenated blood to the thoracic wall, bronchi, oesophagus, and mediastinal structures while conducting blood toward the abdomen.",
+      "anatomicalLocation": "Descends through the posterior mediastinum along the anterior-left aspect of the thoracic vertebral column.",
+      "anatomicalRelationships": "Posterior to the left main bronchus and pericardium; continues inferiorly through the diaphragm as the abdominal aorta.",
+      "clinicalRelevance": "Thoracic aortic aneurysms and traumatic aortic injuries are evaluated using contrast chest CT angiography.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:abdominal_aorta": {
+      "canonicalConceptId": "vessels:abdominal_aorta",
+      "preferredName": "Abdominal aorta",
+      "alternativeNames": [],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Elastic artery",
+      "bodyRegion": "Abdomen (retroperitoneum)",
+      "anatomicalDescription": "The abdominal continuation of the descending aorta running retroperitoneally to its bifurcation into the common iliac arteries.",
+      "primaryFunction": "Distributes oxygenated blood to abdominal viscera, retroperitoneal organs (including the kidneys), abdominal wall, pelvis, and lower limbs.",
+      "anatomicalLocation": "Descends anterior to the lumbar vertebral bodies slightly left of the midline from the diaphragm to approximately L4.",
+      "anatomicalRelationships": "Lies immediately to the left of the inferior vena cava and gives off unpaired visceral branches (coeliac, superior and inferior mesenteric) and paired renal arteries.",
+      "clinicalRelevance": "Abdominal aortic aneurysm (AAA) screening via ultrasound is critical because rupture carries high mortality.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:superior_vena_cava": {
+      "canonicalConceptId": "vessels:superior_vena_cava",
+      "preferredName": "Superior vena cava",
+      "alternativeNames": [
+        "SVC"
+      ],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Large vein",
+      "bodyRegion": "Thorax (mediastinum)",
+      "anatomicalDescription": "A short, wide valveless systemic vein formed by the confluence of the right and left brachiocephalic veins.",
+      "primaryFunction": "Returns deoxygenated venous blood from the head, neck, upper limbs, and superior thoracic wall directly to the right atrium.",
+      "anatomicalLocation": "Positioned in the superior and middle mediastinum to the right of the ascending aorta.",
+      "anatomicalRelationships": "Receives the azygos vein posteriorly and terminates in the superior aspect of the right atrium.",
+      "clinicalRelevance": "External compression or thrombosis causes superior vena cava syndrome with upper-body venous congestion; commonly accessed for central venous catheter tips.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:pulmonary_trunk": {
+      "canonicalConceptId": "vessels:pulmonary_trunk",
+      "preferredName": "Pulmonary trunk",
+      "alternativeNames": [
+        "Main pulmonary artery"
+      ],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Great artery",
+      "bodyRegion": "Thorax (mediastinum)",
+      "anatomicalDescription": "The short wide arterial trunk emerging from the right ventricle and bifurcating into the right and left pulmonary arteries.",
+      "primaryFunction": "Carries deoxygenated blood from the right ventricle toward the lungs for gas exchange.",
+      "anatomicalLocation": "Arises anteriorly from the right ventricular outflow tract within the pericardial sac.",
+      "anatomicalRelationships": "Ascends anterolateral to the ascending aorta and divides beneath the aortic arch into the right and left pulmonary arteries.",
+      "clinicalRelevance": "Saddle pulmonary emboli can lodge at the bifurcation of the pulmonary trunk, causing acute right ventricular strain.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch19",
+          "title": "Anatomy and Physiology 2e — Chapter 19: The Cardiovascular System: The Heart",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction",
+          "relevantSection": "Chapter 19: The Cardiovascular System: The Heart",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:internal_jugular_vein": {
+      "canonicalConceptId": "vessels:internal_jugular_vein",
+      "preferredName": "Internal jugular vein",
+      "alternativeNames": [
+        "IJV"
+      ],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Large vein",
+      "bodyRegion": "Head & neck",
+      "anatomicalDescription": "The principal deep venous channel draining blood from the brain, face, and neck.",
+      "primaryFunction": "Collects venous outflow from the cranial dural venous sinuses and deep neck structures, uniting with the subclavian vein to form the brachiocephalic vein.",
+      "anatomicalLocation": "Descends vertically through the neck inside the carotid sheath lateral to the carotid arteries.",
+      "anatomicalRelationships": "Accompanied within the carotid sheath by the common/internal carotid artery and vagus nerve, deep to the sternocleidomastoid muscle.",
+      "clinicalRelevance": "Visual estimation of jugular venous pressure reflects right atrial pressure; widely used for ultrasound-guided central venous cannulation.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "vessels:brachial_artery": {
+      "canonicalConceptId": "vessels:brachial_artery",
+      "preferredName": "Brachial artery",
+      "alternativeNames": [],
+      "anatomicalSystem": "vessels",
+      "educationalDomain": "cardiovascular",
+      "anatomicalCategory": "Muscular artery",
+      "bodyRegion": "Upper limb (arm)",
+      "anatomicalDescription": "The major arterial continuation of the axillary artery supplying the arm and dividing in the cubital fossa into the radial and ulnar arteries.",
+      "primaryFunction": "Provides the primary oxygenated blood supply to the muscles and tissues of the arm and feeds the forearm arterial tree.",
+      "anatomicalLocation": "Travels along the medial aspect of the humerus into the anterior cubital fossa.",
+      "anatomicalRelationships": "Closely associated with the median nerve along its course through the arm.",
+      "clinicalRelevance": "Standard site for auscultatory blood pressure measurement using a sphygmomanometer cuff and stethoscope.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch20",
+          "title": "Anatomy and Physiology 2e — Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-introduction",
+          "relevantSection": "Chapter 20: The Cardiovascular System: Blood Vessels and Circulation",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:midbrain": {
+      "canonicalConceptId": "nerves:midbrain",
+      "preferredName": "Midbrain",
+      "alternativeNames": [
+        "Mesencephalon"
+      ],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Brainstem segment",
+      "bodyRegion": "Head & neck (cranium)",
+      "anatomicalDescription": "The most superior segment of the brainstem connecting the pons and cerebellum to the diencephalon.",
+      "primaryFunction": "Relays ascending sensory and descending motor tracts, coordinates visual and auditory orienting reflexes, and houses cranial nerve III and IV nuclei.",
+      "anatomicalLocation": "Situated within the cranial cavity at the tentorial notch between the diencephalon above and the pons below.",
+      "anatomicalRelationships": "Contains the cerebral aqueduct connecting the third and fourth ventricles, flanked by cerebral peduncles and tectal colliculi.",
+      "clinicalRelevance": "Lesions of the midbrain can impair oculomotor function, consciousness pathways, or dopaminergic substantia nigra circuits.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:pons": {
+      "canonicalConceptId": "nerves:pons",
+      "preferredName": "Pons",
+      "alternativeNames": [],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Brainstem segment",
+      "bodyRegion": "Head & neck (posterior cranial fossa)",
+      "anatomicalDescription": "The prominent anterior bulge of the brainstem lying between the midbrain superiorly and the medulla oblongata inferiorly.",
+      "primaryFunction": "Serves as a major relay bridge between the cerebral cortex and cerebellum, participates in respiratory rhythm modulation, and houses cranial nerve V–VIII nuclei.",
+      "anatomicalLocation": "Positioned in the posterior cranial fossa anterior to the cerebellum and fourth ventricle.",
+      "anatomicalRelationships": "Connected posteriorly to the cerebellum via the middle cerebellar peduncles and bordered anteriorly by the basilar artery.",
+      "clinicalRelevance": "Pontine strokes or demyelination can disrupt motor tracts and cranial nerve nuclei simultaneously.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:medulla_oblongata": {
+      "canonicalConceptId": "nerves:medulla_oblongata",
+      "preferredName": "Medulla oblongata",
+      "alternativeNames": [
+        "Medulla"
+      ],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Brainstem segment",
+      "bodyRegion": "Head & neck (posterior cranial fossa)",
+      "anatomicalDescription": "The inferior-most conical portion of the brainstem continuous distally with the spinal cord at the foramen magnum.",
+      "primaryFunction": "Regulates vital autonomic functions including heart rate, blood pressure, and respiratory rhythm, and serves as the site of corticospinal tract decussation.",
+      "anatomicalLocation": "Occupies the inferior posterior cranial fossa resting against the clivus.",
+      "anatomicalRelationships": "Continuous superiorly with the pons and inferiorly with the cervical spinal cord; associated with cranial nerves IX–XII.",
+      "clinicalRelevance": "Injury or compression of the medulla oblongata is rapidly life-threatening due to central cardiorespiratory control centres.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:optic_nerve_ii": {
+      "canonicalConceptId": "nerves:optic_nerve_ii",
+      "preferredName": "Optic nerve (II)",
+      "alternativeNames": [
+        "Cranial nerve II",
+        "Optic nerve"
+      ],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Cranial nerve",
+      "bodyRegion": "Head & neck (orbit & cranium)",
+      "anatomicalDescription": "The second cranial nerve, composed of retinal ganglion cell axons myelinated by oligodendrocytes as a central nervous system tract.",
+      "primaryFunction": "Transmits visual sensory information from the retina to the optic chiasm and central visual pathways.",
+      "anatomicalLocation": "Exits the posterior globe of the eye and passes through the optic canal into the middle cranial fossa.",
+      "anatomicalRelationships": "Unites with its contralateral counterpart at the optic chiasm superior to the pituitary gland.",
+      "clinicalRelevance": "Elevated intracranial pressure causes optic disc swelling (papilloedema); optic neuritis causes acute visual loss.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:vagus_nerve_x": {
+      "canonicalConceptId": "nerves:vagus_nerve_x",
+      "preferredName": "Vagus nerve (X)",
+      "alternativeNames": [
+        "Cranial nerve X",
+        "Vagus nerve"
+      ],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Cranial nerve",
+      "bodyRegion": "Head, neck, thorax & abdomen",
+      "anatomicalDescription": "The tenth and longest cranial nerve, carrying mixed sensory, motor, and extensive parasympathetic fibres beyond the head and neck.",
+      "primaryFunction": "Provides parasympathetic regulation of the heart, lungs, and digestive tract, plus motor and sensory innervation to the pharynx and larynx.",
+      "anatomicalLocation": "Exits the skull through the jugular foramen and descends through the carotid sheath into the thorax and abdomen.",
+      "anatomicalRelationships": "Travels with the internal jugular vein and carotid artery in the neck and forms oesophageal plexuses in the thorax.",
+      "clinicalRelevance": "Recurrent laryngeal branch injury causes hoarseness; vagal stimulation slows heart rate.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "ncbi-statpearls-nbk537171",
+          "title": "StatPearls: Neuroanatomy, Cranial Nerve 10 (Vagus Nerve)",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537171/",
+          "relevantSection": "Neuroanatomy, Cranial Nerve 10 (Vagus Nerve)",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY-NC-ND 4.0 / Reference-only summary (no verbatim passage copying)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:sciatic_nerve": {
+      "canonicalConceptId": "nerves:sciatic_nerve",
+      "preferredName": "Sciatic nerve",
+      "alternativeNames": [],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Peripheral nerve",
+      "bodyRegion": "Lower limb (gluteal & posterior thigh)",
+      "anatomicalDescription": "The largest and thickest peripheral nerve in the human body, arising from the lumbosacral plexus (L4–S3).",
+      "primaryFunction": "Provides motor innervation to the posterior thigh muscles and, via its tibial and common fibular divisions, supplies all muscles and most skin of the leg and foot.",
+      "anatomicalLocation": "Exits the pelvis through the greater sciatic foramen inferior to the piriformis and descends through the posterior thigh.",
+      "anatomicalRelationships": "Lies deep to the gluteus maximus and typically bifurcates near the popliteal fossa into the tibial and common fibular nerves.",
+      "clinicalRelevance": "Lumbar disc herniation or piriformis compression produces radiating posterior lower-limb pain known as sciatica.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "nerves:median_nerve": {
+      "canonicalConceptId": "nerves:median_nerve",
+      "preferredName": "Median nerve",
+      "alternativeNames": [],
+      "anatomicalSystem": "nerves",
+      "educationalDomain": "nervous",
+      "anatomicalCategory": "Peripheral nerve",
+      "bodyRegion": "Upper limb",
+      "anatomicalDescription": "A major mixed peripheral nerve of the upper limb formed from the medial and lateral cords of the brachial plexus.",
+      "primaryFunction": "Innervates most anterior forearm flexor muscles, thenar muscles of the thumb, and sensory skin over the palmar lateral hand.",
+      "anatomicalLocation": "Descends through the arm, crosses the cubital fossa, runs down the central forearm, and passes through the carpal tunnel into the hand.",
+      "anatomicalRelationships": "Accompanies the brachial artery in the arm and passes deep to the flexor retinaculum at the wrist.",
+      "clinicalRelevance": "Compression within the carpal tunnel causes carpal tunnel syndrome with palmar thumb/index/middle finger paraesthesia and thenar weakness.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch13",
+          "title": "Anatomy and Physiology 2e — Chapter 13: Anatomy of the Nervous System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-introduction",
+          "relevantSection": "Chapter 13: Anatomy of the Nervous System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:trachea": {
+      "canonicalConceptId": "organs:trachea",
+      "preferredName": "Trachea",
+      "alternativeNames": [
+        "Windpipe"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "respiratory",
+      "anatomicalCategory": "Airway organ",
+      "bodyRegion": "Neck & superior mediastinum",
+      "anatomicalDescription": "A flexible cartilaginous and fibromuscular airway tube reinforced by C-shaped hyaline cartilage rings and lined by ciliated respiratory epithelium.",
+      "primaryFunction": "Maintains an open, patent conduit conducting inhaled and exhaled air between the larynx and the primary bronchi while clearing mucus via mucociliary transport.",
+      "anatomicalLocation": "Descends in the midline from the cricoid cartilage of the larynx into the superior mediastinum.",
+      "anatomicalRelationships": "Positioned directly anterior to the oesophagus and bifurcates at the carina into the right and left main bronchi.",
+      "clinicalRelevance": "Endotracheal intubation and tracheostomy secure ventilation through the trachea during airway obstruction or respiratory failure.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "ncbi-statpearls-nbk538497",
+          "title": "StatPearls: Anatomy, Airway (Trachea)",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK538497/",
+          "relevantSection": "Anatomy, Airway (Trachea)",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY-NC-ND 4.0 / Reference-only summary (no verbatim passage copying)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:epiglottis": {
+      "canonicalConceptId": "organs:epiglottis",
+      "preferredName": "Epiglottis",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "respiratory",
+      "anatomicalCategory": "Laryngeal cartilage",
+      "bodyRegion": "Head & neck (larynx)",
+      "anatomicalDescription": "A leaf-shaped flap of elastic cartilage covered by mucosa attached to the interior thyroid cartilage.",
+      "primaryFunction": "Folds posteriorly over the laryngeal inlet during swallowing to prevent food and liquids from entering the trachea.",
+      "anatomicalLocation": "Projects superiorly behind the root of the tongue and anterior to the laryngeal opening.",
+      "anatomicalRelationships": "Separates the oropharynx from the laryngeal vestibule during deglutition.",
+      "clinicalRelevance": "Acute inflammation (epiglottitis) can rapidly narrow the upper airway and is a medical emergency.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:pleura": {
+      "canonicalConceptId": "organs:pleura",
+      "preferredName": "Pleura",
+      "alternativeNames": [
+        "Pleural membranes"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "respiratory",
+      "anatomicalCategory": "Serous membrane",
+      "bodyRegion": "Thorax",
+      "anatomicalDescription": "A double-layered serous membrane system consisting of visceral pleura adhering to each lung and parietal pleura lining the thoracic wall.",
+      "primaryFunction": "Produces lubricating serous fluid and maintains negative intrapleural pressure so the lungs expand smoothly with thoracic wall movement.",
+      "anatomicalLocation": "Envelops each lung within the right and left pleural cavities of the thorax.",
+      "anatomicalRelationships": "The potential space between parietal and visceral layers forms the pleural cavity.",
+      "clinicalRelevance": "Air entering the pleural cavity causes pneumothorax; excess fluid accumulation produces pleural effusion.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:main_bronchus": {
+      "canonicalConceptId": "organs:main_bronchus",
+      "preferredName": "Left main bronchus",
+      "alternativeNames": [
+        "Primary bronchus"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "respiratory",
+      "anatomicalCategory": "Airway conduit",
+      "bodyRegion": "Thorax",
+      "anatomicalDescription": "Primary conducting airway branching from the tracheal bifurcation (carina) into the hilum of the lung.",
+      "primaryFunction": "Conducts inhaled and exhaled air between the trachea and the lobar (secondary) bronchi of the lung.",
+      "anatomicalLocation": "Extends inferolaterally from the carina in the mediastinum to the pulmonary hilum.",
+      "anatomicalRelationships": "The left main bronchus is longer, narrower, and more horizontal beneath the aortic arch than the right main bronchus.",
+      "clinicalRelevance": "Differences in bronchial angle explain why aspirated foreign bodies more frequently enter the right main bronchus than the left.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:nasopharynx": {
+      "canonicalConceptId": "organs:nasopharynx",
+      "preferredName": "Nasopharynx",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "respiratory",
+      "anatomicalCategory": "Pharyngeal region",
+      "bodyRegion": "Head & neck",
+      "anatomicalDescription": "The uppermost respiratory portion of the pharynx situated posterior to the nasal cavity and superior to the soft palate.",
+      "primaryFunction": "Serves exclusively as an airway passage for inhaled air and equalizes middle-ear pressure via the openings of the auditory (Eustachian) tubes.",
+      "anatomicalLocation": "Lies behind the posterior nasal apertures (choanae) beneath the base of the skull.",
+      "anatomicalRelationships": "Continuous inferiorly with the oropharynx and houses the pharyngeal tonsil (adenoid) in its posterior roof.",
+      "clinicalRelevance": "Enlarged pharyngeal tonsils (adenoid hypertrophy) can obstruct nasal airflow and Eustachian tube drainage in children.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch22",
+          "title": "Anatomy and Physiology 2e — Chapter 22: The Respiratory System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction",
+          "relevantSection": "Chapter 22: The Respiratory System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:stomach": {
+      "canonicalConceptId": "organs:stomach",
+      "preferredName": "Stomach",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "digestive",
+      "anatomicalCategory": "Hollow visceral organ",
+      "bodyRegion": "Abdomen (left upper quadrant)",
+      "anatomicalDescription": "A J-shaped muscular dilatation of the gastrointestinal tract with cardia, fundus, body, and pyloric regions.",
+      "primaryFunction": "Temporarily stores ingested food, mixes it mechanically into chyme, and initiates chemical digestion via hydrochloric acid and pepsin.",
+      "anatomicalLocation": "Situated primarily in the left upper quadrant and epigastric region of the abdomen inferior to the diaphragm.",
+      "anatomicalRelationships": "Receives food from the oesophagus at the lower oesophageal sphincter and empties into the duodenum across the pyloric sphincter.",
+      "clinicalRelevance": "Gastritis, peptic ulcer disease, and gastro-oesophageal reflux involve mucosal injury or sphincter dysfunction.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:liver": {
+      "canonicalConceptId": "organs:liver",
+      "preferredName": "Liver",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "digestive",
+      "anatomicalCategory": "Solid visceral organ",
+      "bodyRegion": "Abdomen (right upper quadrant)",
+      "anatomicalDescription": "The largest internal visceral organ and metabolic gland of the human body, organized into anatomical lobes and functional lobules.",
+      "primaryFunction": "Produces bile for lipid emulsification, processes nutrients arriving via the hepatic portal vein, detoxifies drugs/metabolites, and synthesizes plasma proteins.",
+      "anatomicalLocation": "Occupies the right upper quadrant of the abdomen immediately beneath the right dome of the diaphragm.",
+      "anatomicalRelationships": "Superior to the gallbladder, stomach, and right hepatic flexure; receives dual blood supply from the hepatic artery and portal vein.",
+      "clinicalRelevance": "Viral hepatitis, fatty liver disease, and cirrhosis impair hepatic synthetic and detoxification functions.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "ncbi-statpearls-nbk500014",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Liver",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK500014/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Liver",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "bloodSupply"
+          ],
+          "licenceOrPermittedUse": "CC BY-NC-ND 4.0 / Reference-only summary (no verbatim passage copying)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z",
+      "bloodSupply": "Dual supply via the proper hepatic artery and hepatic portal vein; drains via hepatic veins to the inferior vena cava."
+    },
+    "organs:pancreas": {
+      "canonicalConceptId": "organs:pancreas",
+      "preferredName": "Pancreas",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "digestive",
+      "anatomicalCategory": "Mixed exocrine-endocrine gland",
+      "bodyRegion": "Abdomen (retroperitoneum)",
+      "anatomicalDescription": "An elongated retroperitoneal gland possessing both exocrine acinar tissue and endocrine pancreatic islets (of Langerhans).",
+      "primaryFunction": "Secretes alkaline digestive enzyme-rich pancreatic juice into the duodenum (exocrine) and releases insulin and glucagon to regulate blood glucose (endocrine).",
+      "anatomicalLocation": "Extends transversely across the posterior abdominal wall from the duodenal C-loop to the hilum of the spleen.",
+      "anatomicalRelationships": "Head nestles within the curvature of the duodenum; posterior to the stomach.",
+      "clinicalRelevance": "Islet beta-cell dysfunction causes diabetes mellitus; acute inflammation produces pancreatitis.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:oesophagus": {
+      "canonicalConceptId": "organs:oesophagus",
+      "preferredName": "Oesophagus",
+      "alternativeNames": [
+        "Esophagus"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "digestive",
+      "anatomicalCategory": "Muscular tube",
+      "bodyRegion": "Neck & thorax (posterior mediastinum)",
+      "anatomicalDescription": "A collapsible fibromuscular tube lined by stratified squamous epithelium connecting the pharynx to the stomach.",
+      "primaryFunction": "Propels swallowed food and liquid boluses downward into the stomach via coordinated peristalsis.",
+      "anatomicalLocation": "Descends through the lower neck and posterior mediastinum and pierces the diaphragm at the oesophageal hiatus.",
+      "anatomicalRelationships": "Positioned directly posterior to the trachea and left atrium.",
+      "clinicalRelevance": "Chronic acid reflux can injure the distal oesophageal mucosa (oesophagitis or Barrett oesophagus); swallowing difficulty is dysphagia.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:duodenum": {
+      "canonicalConceptId": "organs:duodenum",
+      "preferredName": "Duodenum",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "digestive",
+      "anatomicalCategory": "Small intestine segment",
+      "bodyRegion": "Abdomen",
+      "anatomicalDescription": "The shortest, first C-shaped segment of the small intestine, largely retroperitoneal.",
+      "primaryFunction": "Neutralizes acidic gastric chyme and mixes it with bile and pancreatic enzymes to perform key chemical digestion.",
+      "anatomicalLocation": "Curves around the head of the pancreas in the upper central abdomen.",
+      "anatomicalRelationships": "Begins at the pyloric sphincter of the stomach, receives the common bile and pancreatic ducts, and continues into the jejunum.",
+      "clinicalRelevance": "Duodenal ulcers are a major form of peptic ulcer disease frequently associated with Helicobacter pylori or NSAID use.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:jejunum": {
+      "canonicalConceptId": "organs:jejunum",
+      "preferredName": "Jejunum",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "digestive",
+      "anatomicalCategory": "Small intestine segment",
+      "bodyRegion": "Abdomen",
+      "anatomicalDescription": "The middle intraperitoneal segment of the small intestine characterized by prominent circular mucosal folds (plicae circulares) and tall villi.",
+      "primaryFunction": "Serves as the primary site of enzymatic breakdown and absorption of carbohydrates, amino acids, lipids, and water-soluble nutrients.",
+      "anatomicalLocation": "Occupies the central and left upper-to-mid abdominal cavity suspended by the mesentery.",
+      "anatomicalRelationships": "Continuous proximally with the duodenum at the duodenojejunal flexure and distally with the ileum.",
+      "clinicalRelevance": "Mucosal atrophy of the jejunum (as in coeliac disease) leads to nutrient malabsorption.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch23",
+          "title": "Anatomy and Physiology 2e — Chapter 23: The Digestive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+          "relevantSection": "Chapter 23: The Digestive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:kidney": {
+      "canonicalConceptId": "organs:kidney",
+      "preferredName": "Kidney",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "urinary",
+      "anatomicalCategory": "Solid retroperitoneal organ",
+      "bodyRegion": "Abdomen (retroperitoneum)",
+      "anatomicalDescription": "Paired bean-shaped retroperitoneal organs containing millions of functional filtration units called nephrons.",
+      "primaryFunction": "Filters metabolic wastes from blood plasma to form urine, regulates fluid and electrolyte balance, maintains acid-base homeostasis, and contributes to blood pressure and erythropoiesis regulation.",
+      "anatomicalLocation": "Positioned on the posterior abdominal wall on either side of the vertebral column (approximately T12–L3), with the right kidney slightly lower due to the liver.",
+      "anatomicalRelationships": "Capped superiorly by the adrenal glands; drains via the renal pelvis into the ureter.",
+      "clinicalRelevance": "Acute kidney injury, chronic kidney disease, and renal calculi (kidney stones) directly affect renal filtration and outflow.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "ncbi-statpearls-nbk537035",
+          "title": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537035/",
+          "relevantSection": "Anatomy, Abdomen and Pelvis: Kidneys",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "bloodSupply"
+          ],
+          "licenceOrPermittedUse": "CC BY-NC-ND 4.0 / Reference-only summary (no verbatim passage copying)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z",
+      "bloodSupply": "Renal arteries branching from the abdominal aorta; venous drainage via renal veins into the inferior vena cava."
+    },
+    "organs:ureter": {
+      "canonicalConceptId": "organs:ureter",
+      "preferredName": "Ureter",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "urinary",
+      "anatomicalCategory": "Muscular duct",
+      "bodyRegion": "Abdomen & pelvis (retroperitoneum)",
+      "anatomicalDescription": "Paired slender retroperitoneal muscular tubes lined by transitional epithelium (urothelium).",
+      "primaryFunction": "Propels urine continuously from each renal pelvis down into the urinary bladder via peristaltic contractions.",
+      "anatomicalLocation": "Descends along the posterior abdominal wall anterior to the psoas major muscle and enters the pelvis.",
+      "anatomicalRelationships": "Crosses anterior to the common iliac bifurcation and enters the posterior base of the urinary bladder obliquely.",
+      "clinicalRelevance": "Kidney stones lodged at natural ureteric narrowings cause severe flank-to-groin pain (renal colic) and hydronephrosis.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:urinary_bladder": {
+      "canonicalConceptId": "organs:urinary_bladder",
+      "preferredName": "Urinary bladder",
+      "alternativeNames": [
+        "Bladder"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "urinary",
+      "anatomicalCategory": "Hollow muscular organ",
+      "bodyRegion": "Pelvis & perineum",
+      "anatomicalDescription": "A collapsible, distensible hollow organ whose wall consists of smooth detrusor muscle lined internally by transitional urothelium.",
+      "primaryFunction": "Stores urine safely at low pressure and contracts during micturition to expel urine through the urethra.",
+      "anatomicalLocation": "Lies in the anterior pelvic cavity directly posterior to the pubic symphysis.",
+      "anatomicalRelationships": "Receives the two ureters posterolaterally and empties inferiorly into the urethra; positioned anterior to the uterus/vagina in females and superior to the prostate in males.",
+      "clinicalRelevance": "Urinary tract infections (cystitis), urinary retention, and bladder outlet obstruction are common clinical presentations.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:urethra": {
+      "canonicalConceptId": "organs:urethra",
+      "preferredName": "Urethra",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "urinary",
+      "anatomicalCategory": "Tubular conduit",
+      "bodyRegion": "Pelvis & perineum",
+      "anatomicalDescription": "The terminal fibromuscular tube conveying urine from the internal urethral orifice of the bladder to the external body surface.",
+      "primaryFunction": "Provides the outflow pathway for urination (and, in males, also conducts semen during ejaculation).",
+      "anatomicalLocation": "Extends inferiorly from the base of the urinary bladder through the pelvic floor.",
+      "anatomicalRelationships": "Significantly shorter in females (opening anterior to the vagina) and longer in males (passing through the prostate and penis).",
+      "clinicalRelevance": "The shorter female urethra contributes to higher susceptibility to ascending lower urinary tract infections.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch25",
+          "title": "Anatomy and Physiology 2e — Chapter 25: The Urinary System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+          "relevantSection": "Chapter 25: The Urinary System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:uterus": {
+      "canonicalConceptId": "organs:uterus",
+      "preferredName": "Uterus",
+      "alternativeNames": [
+        "Womb"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "reproductive",
+      "anatomicalCategory": "Hollow muscular organ",
+      "bodyRegion": "Pelvis & perineum (female)",
+      "anatomicalDescription": "A hollow, thick-walled pear-shaped muscular pelvic organ composed of outer perimetrium, muscular myometrium, and inner endometrium.",
+      "primaryFunction": "Supports implantation, nourishes and protects a developing embryo and fetus during pregnancy, and contracts during labour.",
+      "anatomicalLocation": "Located centrally in the female pelvic cavity between the urinary bladder anteriorly and the rectum posteriorly.",
+      "anatomicalRelationships": "Receives the left and right uterine tubes superolaterally and opens inferiorly via the cervix into the vagina.",
+      "clinicalRelevance": "Common gynaecological conditions include uterine fibroids (leiomyomas), endometriosis, and obstetric monitoring during pregnancy.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        },
+        {
+          "sourceId": "ncbi-statpearls-nbk526084",
+          "title": "StatPearls: Anatomy, Pelvis, Uterus",
+          "authorOrOrganization": "StatPearls Publishing / NCBI Bookshelf (NIH/NLM)",
+          "publicationOrEdition": "NCBI Bookshelf (continuously updated)",
+          "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK526084/",
+          "relevantSection": "Anatomy, Pelvis, Uterus",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location"
+          ],
+          "licenceOrPermittedUse": "CC BY-NC-ND 4.0 / Reference-only summary (no verbatim passage copying)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:ovary": {
+      "canonicalConceptId": "organs:ovary",
+      "preferredName": "Ovary",
+      "alternativeNames": [],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "reproductive",
+      "anatomicalCategory": "Female gonad",
+      "bodyRegion": "Pelvis & perineum (female)",
+      "anatomicalDescription": "Paired oval female gonads suspended in the pelvic cavity by peritoneal ligaments.",
+      "primaryFunction": "Produces and releases mature oocytes (oogenesis/ovulation) and secretes female sex hormones (oestrogens and progesterone).",
+      "anatomicalLocation": "Situated laterally within the female pelvic cavity on either side of the uterus.",
+      "anatomicalRelationships": "Positioned adjacent to the fimbriated distal ends of the uterine tubes.",
+      "clinicalRelevance": "Ovarian cysts, polycystic ovary syndrome (PCOS), and ovarian torsion are important gynaecological conditions.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:uterine_tube": {
+      "canonicalConceptId": "organs:uterine_tube",
+      "preferredName": "Uterine tube",
+      "alternativeNames": [
+        "Fallopian tube",
+        "Oviduct"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "reproductive",
+      "anatomicalCategory": "Muscular duct",
+      "bodyRegion": "Pelvis & perineum (female)",
+      "anatomicalDescription": "Paired ciliated muscular tubes extending laterally from the superior uterus toward each ovary, terminating in finger-like fimbriae.",
+      "primaryFunction": "Captures the ovulated oocyte, provides the typical site of fertilization (ampulla), and transports the early embryo to the uterine cavity.",
+      "anatomicalLocation": "Runs within the superior margin of the broad ligament in the female pelvis.",
+      "anatomicalRelationships": "Connects the peritoneal region near the ovary to the superolateral uterine wall.",
+      "clinicalRelevance": "Implantation of a fertilized ovum within the uterine tube causes an ectopic pregnancy, a potentially life-threatening emergency.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:prostate": {
+      "canonicalConceptId": "organs:prostate",
+      "preferredName": "Prostate",
+      "alternativeNames": [
+        "Prostate gland"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "reproductive",
+      "anatomicalCategory": "Accessory reproductive gland",
+      "bodyRegion": "Pelvis & perineum (male)",
+      "anatomicalDescription": "A walnut-sized fibromuscular and glandular organ encircling the proximal male urethra.",
+      "primaryFunction": "Secretes slightly alkaline prostatic fluid that nourishes and protects spermatozoa as a major component of semen.",
+      "anatomicalLocation": "Positioned in the male pelvis directly inferior to the urinary bladder and anterior to the rectum.",
+      "anatomicalRelationships": "Traversed centrally by the prostatic urethra and ejaculatory ducts.",
+      "clinicalRelevance": "Benign prostatic hyperplasia (BPH) compresses the prostatic urethra causing urinary symptoms; prostate cancer is evaluated via clinical screening.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    },
+    "organs:testis": {
+      "canonicalConceptId": "organs:testis",
+      "preferredName": "Testis",
+      "alternativeNames": [
+        "Testicle"
+      ],
+      "anatomicalSystem": "organs",
+      "educationalDomain": "reproductive",
+      "anatomicalCategory": "Male gonad",
+      "bodyRegion": "Pelvis & perineum (male)",
+      "anatomicalDescription": "Paired ovoid male gonads containing coiled seminiferous tubules and interstitial Leydig cells.",
+      "primaryFunction": "Produces spermatozoa (spermatogenesis) and secretes primary male sex hormones, chiefly testosterone.",
+      "anatomicalLocation": "Suspended within the scrotum outside the pelvic cavity to maintain optimal temperature for spermatogenesis.",
+      "anatomicalRelationships": "Closely bordered posteriorly by the epididymis and suspended by the spermatic cord.",
+      "clinicalRelevance": "Testicular torsion compromises gonadal blood supply and requires urgent surgical intervention.",
+      "sourceReferences": [
+        {
+          "sourceId": "openstax-ap2e-ch27",
+          "title": "Anatomy and Physiology 2e — Chapter 27: The Reproductive System",
+          "authorOrOrganization": "OpenStax / Rice University (J. Gordon Betts et al.)",
+          "publicationOrEdition": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+          "relevantSection": "Chapter 27: The Reproductive System",
+          "accessDate": "2026-12-27",
+          "evidenceSupportedClaims": [
+            "description",
+            "function",
+            "location",
+            "relationships"
+          ],
+          "licenceOrPermittedUse": "CC BY 4.0 (original concise educational summary written with attribution)"
+        }
+      ],
+      "researchStatus": "evidence_available",
+      "contentReviewStatus": "pending_clinical_review",
+      "clinicalReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "reviewerNotes": "Original educational summary authored from inspected open educational sources; awaits qualified human clinical review before any clinical validation claim.",
+      "evidenceGaps": [
+        "Clinical review by a qualified anatomist/clinician has not yet been performed.",
+        "Detailed arterial/venous/neural sub-branching omitted unless directly verified in inspected open sources."
+      ],
+      "lastUpdated": "2026-12-27T12:35:00Z"
+    }
+  }
+}

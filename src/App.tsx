@@ -25,6 +25,10 @@ import { ClinicalInspector } from './components/ClinicalInspector';
 import { AboutPage } from './components/AboutPage';
 import { SomaliReviewModal } from './components/SomaliReviewModal';
 import { AnatomyExplanationPanel } from './components/AnatomyExplanationPanel';
+import type {
+  AnatomyExplanationRecord,
+  AnatomyExplanationsDatabase,
+} from './types/anatomyExplanation';
 import { BookOpen, EyeOff, RotateCcw, Tag } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
@@ -47,6 +51,7 @@ export const App: React.FC = () => {
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
+  const [explanationsMap, setExplanationsMap] = useState<Record<string, AnatomyExplanationRecord>>({});
   const [citations, setCitations] = useState<Record<string, SourceCitation>>({});
   const [languageMode, setLanguageMode] = useState<LanguageMode>('en');
   const [somaliDb, setSomaliDb] = useState<SomaliLocalizationDatabase | null>(null);
@@ -120,6 +125,16 @@ export const App: React.FC = () => {
       })
       .catch(() => {
         // Non-fatal fallback
+      });
+
+    fetch('/data/anatomy_explanations.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((expDb: AnatomyExplanationsDatabase | null) => {
+        if (!active || !expDb?.records) return;
+        setExplanationsMap(expDb.records);
+      })
+      .catch(() => {
+        // Non-fatal fallback: panel displays "Anatomical explanation not yet available."
       });
     return () => {
       active = false;
@@ -272,6 +287,9 @@ export const App: React.FC = () => {
   const structures = db?.structures ?? {};
   const selectedStructure = selectedId ? structures[selectedId] ?? null : null;
   const selectedRegistryRecord = selectedId ? registryRecords[selectedId] ?? null : null;
+  const selectedExplanationRecord = selectedRegistryRecord?.canonicalConceptId
+    ? explanationsMap[selectedRegistryRecord.canonicalConceptId] ?? null
+    : null;
 
   // Compute callout display name respecting strict Somali approval rules (only reviewed_somali)
   const calloutDisplayName = (() => {
@@ -401,6 +419,7 @@ export const App: React.FC = () => {
           selectedSystem={selectedSystem}
           structure={selectedStructure}
           registryRecord={selectedRegistryRecord}
+          explanationRecord={selectedExplanationRecord}
           languageMode={languageMode}
           somaliDb={somaliDb}
           visible={showExplanation}

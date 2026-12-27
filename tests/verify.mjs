@@ -1104,11 +1104,12 @@ test('Phase 5B-9: Interactive single-structure anatomical callout, explanation p
 
   // 2. Explanation panel: required fields, honest fallback, independent badges, strict Somali gate
   assert.match(explanationSrc, /data-testid="anatomy-explanation-panel"/);
-  assert.match(explanationSrc, /Explanation under development\./);
-  assert.match(explanationSrc, /Short Description/);
+  assert.match(explanationSrc, /Information under development\./);
+  assert.match(explanationSrc, /Anatomical explanation not yet available\./);
+  assert.match(explanationSrc, /Anatomical Description/);
   assert.match(explanationSrc, /Primary Function/);
   assert.match(explanationSrc, /Anatomical Location/);
-  assert.match(explanationSrc, /Clinical Information/);
+  assert.match(explanationSrc, /Clinical Relevance/);
   assert.match(explanationSrc, /data-testid="explanation-terminology-badge"/);
   assert.match(explanationSrc, /data-testid="explanation-clinical-badge"/);
   assert.match(explanationSrc, /reviewed_somali/);
@@ -1124,4 +1125,97 @@ test('Phase 5B-9: Interactive single-structure anatomical callout, explanation p
   assert.match(appSrc, /toggle-explanation-btn/);
   assert.match(appSrc, /restore-model-btn/);
   assert.match(appSrc, /AnatomyExplanationPanel/);
+});
+
+test('Phase 5B-10: 50-structure anatomical explanation database, source integrity, independent governance & collapsible citations', () => {
+  const expDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_explanations.json'), 'utf8')
+  );
+  const audit = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'asset_evaluation', 'stage5b10', 'STAGE5B10_CONTENT_DATA_AUDIT.json'),
+      'utf8'
+    )
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const records = Object.values(expDb.records);
+  assert.equal(expDb.totalExplanationRecords, 50);
+  assert.equal(records.length, 50);
+  assert.equal(expDb.clinicallyReviewedCount, 0);
+  assert.equal(audit.clinicallyReviewedCount, 0);
+  assert.equal(audit.fabricatedReviewersCount, 0);
+
+  const validStates = new Set([
+    'not_started',
+    'research_in_progress',
+    'evidence_available',
+    'pending_clinical_review',
+    'clinically_reviewed',
+  ]);
+  const requiredDomains = [
+    'skeletal',
+    'muscular',
+    'cardiovascular',
+    'nervous',
+    'respiratory',
+    'digestive',
+    'urinary',
+    'reproductive',
+  ];
+  for (const dom of requiredDomains) {
+    assert.ok((expDb.countsByEducationalDomain[dom] || 0) >= 4, `Insufficient coverage for domain: ${dom}`);
+  }
+
+  const seenIds = new Set();
+  for (const rec of records) {
+    // 1-3. Valid active canonical IDs, no duplicates, no nonexistent concepts
+    assert.ok(!seenIds.has(rec.canonicalConceptId), `Duplicate explanation record: ${rec.canonicalConceptId}`);
+    seenIds.add(rec.canonicalConceptId);
+    const concept = registry.concepts[rec.canonicalConceptId];
+    assert.ok(concept, `Nonexistent canonicalConceptId: ${rec.canonicalConceptId}`);
+    const boundMeshes = [...concept.meshBindings.male, ...concept.meshBindings.female];
+    assert.ok(
+      boundMeshes.some((mid) => registry.records[mid]?.lifecycleStatus === 'active'),
+      `Archived concept in explanations: ${rec.canonicalConceptId}`
+    );
+
+    // 4-5. Required fields & source reference integrity
+    assert.ok(rec.preferredName && rec.anatomicalCategory && rec.bodyRegion);
+    assert.ok(rec.anatomicalDescription && rec.primaryFunction && rec.anatomicalLocation && rec.clinicalRelevance);
+    assert.ok(Array.isArray(rec.sourceReferences) && rec.sourceReferences.length >= 1);
+    for (const s of rec.sourceReferences) {
+      assert.ok(s.sourceId && s.title && s.authorOrOrganization && s.publicationOrEdition);
+      assert.ok(s.directUrl.startsWith('https://'), `Invalid directUrl on ${rec.canonicalConceptId}`);
+      assert.ok(s.relevantSection && /^\d{4}-\d{2}-\d{2}$/.test(s.accessDate));
+      assert.ok(Array.isArray(s.evidenceSupportedClaims) && s.evidenceSupportedClaims.length > 0);
+      assert.ok(s.licenceOrPermittedUse);
+    }
+
+    // 8-10. Independent statuses & zero fabricated reviewers / zero false clinical approval
+    assert.ok(validStates.has(rec.researchStatus));
+    assert.ok(validStates.has(rec.contentReviewStatus));
+    assert.ok(validStates.has(rec.clinicalReviewStatus));
+    assert.notEqual(rec.clinicalReviewStatus, 'clinically_reviewed');
+    assert.equal(rec.reviewerIdentity, null);
+  }
+
+  // 11. Somali localization untouched
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+
+  // 6-7. Collapsible Sources & References + App fetch wiring
+  const explanationSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'components', 'AnatomyExplanationPanel.tsx'),
+    'utf8'
+  );
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  assert.match(explanationSrc, /data-testid="explanation-sources-toggle"/);
+  assert.match(explanationSrc, /data-testid="explanation-content-badge"/);
+  assert.match(appSrc, /anatomy_explanations\.json/);
 });
