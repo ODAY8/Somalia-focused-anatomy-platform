@@ -38,6 +38,9 @@ import { AnatomyCaseDashboard } from './components/AnatomyCaseDashboard';
 import { AnatomyCaseWorkspace } from './components/AnatomyCaseWorkspace';
 import type { AnatomyCaseDefinition, AnatomyCasesDatabase } from './types/anatomyCase';
 import { AnatomyAssessmentDashboard } from './components/AnatomyAssessmentDashboard';
+import { AccountBackupPanel } from './components/AccountBackupPanel';
+import { storageAdapter, type StorageDiagnostics } from './services/storageAdapter';
+import { getCurrentAppRoute, navigateToRoute, type AppRouteKey } from './utils/appRouter';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -93,7 +96,7 @@ import {
   type AnatomyLearningProgress,
   type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { Activity, Award, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
+import { Activity, Award, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, RotateCcw, Tag, User, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -124,6 +127,14 @@ export const App: React.FC = () => {
   const [structuredAssessments, setStructuredAssessments] = useState<StructuredAssessmentDefinition[]>([]);
   const [questionBankDb, setQuestionBankDb] = useState<AnatomyQuestionBankDatabase | null>(null);
   const [assessmentCentreOpen, setAssessmentCentreOpen] = useState<boolean>(false);
+  const [appRoute, setAppRoute] = useState<AppRouteKey>(() => getCurrentAppRoute());
+  const [accountPanelOpen, setAccountPanelOpen] = useState<boolean>(() => {
+    const r = getCurrentAppRoute();
+    return r === 'account' || r === 'sign_in' || r === 'register';
+  });
+  const [storageDiagnostics, setStorageDiagnostics] = useState<StorageDiagnostics>(() =>
+    storageAdapter.getDiagnostics()
+  );
   const [curriculumDb, setCurriculumDb] = useState<AnatomyCurriculumDatabase | null>(null);
   const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
   const [activePathway, setActivePathway] = useState<LearningPathway | null>(null);
@@ -330,6 +341,52 @@ export const App: React.FC = () => {
     return () => {
       active = false;
     };
+  }, []);
+
+  // Phase 5B-22: Initialize IndexedDB & run idempotent lossless migration from localStorage
+  useEffect(() => {
+    let active = true;
+    storageAdapter.initializeAndMigrate().then(({ progress, diagnostics }) => {
+      if (!active) return;
+      setStorageDiagnostics(diagnostics);
+      setLearningProgress((prev) =>
+        prev.lastUpdated > progress.lastUpdated ? prev : progress
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Mirror progress updates asynchronously into IndexedDB via StorageAdapter
+  useEffect(() => {
+    void storageAdapter.writeProgress(learningProgress);
+  }, [learningProgress]);
+
+  // Lightweight History API routing (supports direct URL load + browser back/forward)
+  useEffect(() => {
+    const applyRoute = (r: AppRouteKey) => {
+      setAppRoute(r);
+      if (r === 'learning') {
+        setCurriculumOpen(true);
+        setAssessmentCentreOpen(false);
+        setAccountPanelOpen(false);
+      } else if (r === 'assessments') {
+        setAssessmentCentreOpen(true);
+        setCurriculumOpen(false);
+        setAccountPanelOpen(false);
+      } else if (r === 'account' || r === 'sign_in' || r === 'register') {
+        setAccountPanelOpen(true);
+        setCurriculumOpen(false);
+        setAssessmentCentreOpen(false);
+      } else {
+        setAccountPanelOpen(false);
+      }
+    };
+    applyRoute(getCurrentAppRoute());
+    const onPopState = () => applyRoute(getCurrentAppRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   // Lazy-load Somali localization ONLY when a Somali-containing mode (EN+SO or SO) is selected;
@@ -1062,7 +1119,13 @@ export const App: React.FC = () => {
               setDissectionOpen(false);
               setSimulationsOpen(false);
               setCasesOpen(false);
-              setAssessmentCentreOpen((prev) => !prev);
+              setAccountPanelOpen(false);
+              setAssessmentCentreOpen((prev) => {
+                const next = !prev;
+                navigateToRoute(next ? 'assessments' : 'anatomy_lab');
+                setAppRoute(next ? 'assessments' : 'anatomy_lab');
+                return next;
+              });
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
               assessmentCentreOpen
@@ -1072,6 +1135,34 @@ export const App: React.FC = () => {
           >
             <Award className="h-3 w-3" />
             Assessments
+          </button>
+          <button
+            type="button"
+            data-testid="toggle-account-panel-btn"
+            onClick={() => {
+              setCurriculumOpen(false);
+              setRevisionOpen(false);
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+              setDissectionOpen(false);
+              setSimulationsOpen(false);
+              setCasesOpen(false);
+              setAssessmentCentreOpen(false);
+              setAccountPanelOpen((prev) => {
+                const next = !prev;
+                navigateToRoute(next ? 'account' : 'anatomy_lab');
+                setAppRoute(next ? 'account' : 'anatomy_lab');
+                return next;
+              });
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              accountPanelOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <User className="h-3 w-3" />
+            Account
           </button>
           <AnatomyViewControls
             onSelectCameraPreset={handleSelectCameraPreset}
@@ -1560,7 +1651,49 @@ export const App: React.FC = () => {
         />
       )}
 
-      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && (
+      {appRoute === 'not_found' && (
+        <div
+          data-testid="unknown-route-banner"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-lg border border-amber-500/40 bg-slate-950/95 px-4 py-2 text-xs text-amber-100 shadow-xl flex items-center gap-3"
+        >
+          <span>Unknown route — showing anonymous 3D Anatomy Lab.</span>
+          <button
+            type="button"
+            onClick={() => {
+              navigateToRoute('anatomy_lab');
+              setAppRoute('anatomy_lab');
+            }}
+            className="rounded border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 text-[11px] text-cyan-200 hover:bg-cyan-500/25"
+          >
+            Go to Anatomy Lab
+          </button>
+        </div>
+      )}
+
+      {accountPanelOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && (
+        <AccountBackupPanel
+          route={appRoute === 'sign_in' || appRoute === 'register' ? appRoute : 'account'}
+          progress={learningProgress}
+          diagnostics={storageDiagnostics}
+          onNavigateRoute={(r) => {
+            navigateToRoute(r);
+            setAppRoute(r);
+            if (r === 'anatomy_lab') setAccountPanelOpen(false);
+          }}
+          onApplyImportedProgress={(merged) => {
+            setLearningProgress(merged);
+            saveLearningProgress(merged);
+            void storageAdapter.writeProgress(merged);
+          }}
+          onClose={() => {
+            setAccountPanelOpen(false);
+            navigateToRoute('anatomy_lab');
+            setAppRoute('anatomy_lab');
+          }}
+        />
+      )}
+
+      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && (
         <ClinicalInspector
           gender={gender}
           languageMode={languageMode}

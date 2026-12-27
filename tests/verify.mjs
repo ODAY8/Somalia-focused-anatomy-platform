@@ -2032,3 +2032,70 @@ test('Phase 5B-20: Unified 64-Q bank, structured assessments, adaptive learning,
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-22: Local-first IndexedDB storage adapter, lossless migration, backup merge, portable SQL/RLS & routing', () => {
+  const idbSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'indexedDbStore.ts'), 'utf8');
+  const adapterSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'storageAdapter.ts'), 'utf8');
+  const backupSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'progressBackup.ts'), 'utf8');
+  const routerSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'appRouter.ts'), 'utf8');
+  const accountSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AccountBackupPanel.tsx'), 'utf8');
+  const schemaSql = fs.readFileSync(
+    path.join(ROOT, 'supabase', 'migrations', '202612270001_initial_platform_schema.sql'),
+    'utf8'
+  );
+  const rlsSql = fs.readFileSync(
+    path.join(ROOT, 'supabase', 'migrations', '202612270002_rls_security_policies.sql'),
+    'utf8'
+  );
+  const rlsTestSql = fs.readFileSync(
+    path.join(ROOT, 'supabase', 'tests', 'rls_security_tests.sql'),
+    'utf8'
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. IndexedDB database & 4 object stores (no service worker introduced)
+  assert.match(idbSrc, /virtual_anatomy_lab_db/);
+  for (const store of ['learning_progress', 'progress_metadata', 'assessment_records', 'sync_outbox']) {
+    assert.match(idbSrc, new RegExp(store));
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'sw.js')), 'Must not introduce a service worker in Phase 5B-22');
+
+  // 2. Lossless migration: immutable backup snapshot, equivalence verification before verified, never deletes legacy key
+  assert.match(adapterSrc, /virtual_anatomy_lab_study_progress_v1_backup_pre_idb/);
+  assert.match(adapterSrc, /verifyProgressEquivalence/);
+  assert.match(adapterSrc, /failed_recovered_to_legacy/);
+  assert.ok(!adapterSrc.includes('removeItem(LEGACY_STORAGE_KEY)'), 'Migration must never delete original localStorage key');
+
+  // 3. Backup export/import validation, preview & non-destructive merge
+  assert.match(backupSrc, /virtual_anatomy_lab_progress_backup/);
+  assert.match(backupSrc, /containsSecrets: false/);
+  assert.match(backupSrc, /parseAndPreviewBackup/);
+  assert.match(backupSrc, /mergeProgressBackup/);
+
+  // 4. Portable PostgreSQL schema (all 9 tables) & default-deny RLS policies
+  const tables = [
+    'institutions', 'profiles', 'departments', 'classes', 'class_memberships',
+    'teacher_assignments', 'learning_progress', 'assessment_attempts', 'audit_events',
+  ];
+  for (const tbl of tables) {
+    assert.match(schemaSql, new RegExp(`CREATE TABLE IF NOT EXISTS public\\.${tbl}`));
+    assert.match(rlsSql, new RegExp(`ALTER TABLE public\\.${tbl} ENABLE ROW LEVEL SECURITY`));
+  }
+  assert.match(rlsSql, /is_active_institution_admin/);
+  assert.match(rlsSql, /is_authorized_teacher_for_student/);
+  assert.match(rlsSql, /profiles_update_own_safe/);
+  assert.match(rlsTestSql, /Student A1 CANNOT self-escalate role/);
+  assert.match(rlsTestSql, /Unauthenticated access denied/);
+
+  // 5. URL routing & honest UI auth placeholders (no live auth or public registration)
+  for (const r of ['/anatomy-lab', '/learning', '/assessments', '/account', '/sign-in', '/register']) {
+    assert.match(routerSrc, new RegExp(r));
+  }
+  assert.match(accountSrc, /Sign-In UI Foundation \(Placeholder\)/);
+  assert.match(accountSrc, /Public Registration Disabled/);
+  assert.match(accountSrc, /Cloud Sync:/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

@@ -1,0 +1,138 @@
+import type { AnatomyLearningProgress } from '../utils/anatomyLearningProgress';
+import type { StructuredAssessmentAttemptRecord } from '../types/anatomyAssessment';
+
+export const IDB_DATABASE_NAME = 'virtual_anatomy_lab_db';
+export const IDB_DATABASE_VERSION = 1;
+
+export const IDB_STORES = {
+  LEARNING_PROGRESS: 'learning_progress',
+  PROGRESS_METADATA: 'progress_metadata',
+  ASSESSMENT_RECORDS: 'assessment_records',
+  SYNC_OUTBOX: 'sync_outbox',
+} as const;
+
+export interface StoredProgressRecord {
+  userScopeId: string;
+  schemaVersion: string;
+  updatedAt: string;
+  progress: AnatomyLearningProgress;
+}
+
+export interface StoredMetadataRecord {
+  key: string;
+  value: Record<string, unknown>;
+  updatedAt: string;
+}
+
+export interface StoredAssessmentRecord extends StructuredAssessmentAttemptRecord {
+  userScopeId: string;
+}
+
+export interface SyncOutboxRecord {
+  outboxId: string;
+  userScopeId: string;
+  clientRecordId: string;
+  entityType: 'learning_progress' | 'assessment_attempt';
+  payload: unknown;
+  schemaVersion: string;
+  createdAt: string;
+  retryCount: number;
+  status: 'pending' | 'needs_attention';
+}
+
+export function isIndexedDbAvailable(): boolean {
+  try {
+    return typeof window !== 'undefined' && typeof window.indexedDB !== 'undefined' && window.indexedDB !== null;
+  } catch {
+    return false;
+  }
+}
+
+export function openAnatomyDatabase(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    if (!isIndexedDbAvailable()) {
+      reject(new Error('IndexedDB is not available in this environment.'));
+      return;
+    }
+
+    const request = window.indexedDB.open(IDB_DATABASE_NAME, IDB_DATABASE_VERSION);
+
+    request.onupgradeneeded = () => {
+      const db = request.result;
+
+      if (!db.objectStoreNames.contains(IDB_STORES.LEARNING_PROGRESS)) {
+        db.createObjectStore(IDB_STORES.LEARNING_PROGRESS, { keyPath: 'userScopeId' });
+      }
+      if (!db.objectStoreNames.contains(IDB_STORES.PROGRESS_METADATA)) {
+        db.createObjectStore(IDB_STORES.PROGRESS_METADATA, { keyPath: 'key' });
+      }
+      if (!db.objectStoreNames.contains(IDB_STORES.ASSESSMENT_RECORDS)) {
+        const asmtStore = db.createObjectStore(IDB_STORES.ASSESSMENT_RECORDS, {
+          keyPath: 'attemptId',
+        });
+        asmtStore.createIndex('by_userScopeId', 'userScopeId', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(IDB_STORES.SYNC_OUTBOX)) {
+        const outboxStore = db.createObjectStore(IDB_STORES.SYNC_OUTBOX, {
+          keyPath: 'outboxId',
+        });
+        outboxStore.createIndex('by_status', 'status', { unique: false });
+        outboxStore.createIndex('by_clientRecordId', 'clientRecordId', { unique: true });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error('Failed to open IndexedDB.'));
+    request.onblocked = () => reject(new Error('IndexedDB open request was blocked.'));
+  });
+}
+
+export async function idbGet<T>(storeName: string, key: IDBValidKey): Promise<T | null> {
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const req = store.get(key);
+    req.onsuccess = () => resolve((req.result as T | undefined) ?? null);
+    req.onerror = () => reject(req.error ?? new Error(`IndexedDB get failed on ${storeName}`));
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => db.close();
+  });
+}
+
+export async function idbPut<T>(storeName: string, value: T): Promise<void> {
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    store.put(value);
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error(`IndexedDB put failed on ${storeName}`));
+    };
+  });
+}
+
+export async function idbPutBatch<T>(storeName: string, values: T[]): Promise<void> {
+  if (values.length === 0) return;
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    for (const v of values) {
+      store.put(v);
+    }
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error(`IndexedDB batch put failed on ${storeName}`));
+    };
+  });
+}
