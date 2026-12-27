@@ -76,10 +76,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onClose }) => {
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-slate-300">
-                The male 3D anatomical layers (Integumentary / Skin, Skeletal, Muscular, Visceral
-                Organs, Nervous System &amp; Sense Organs, and Cardiovascular System) are derived
-                from <strong>Z-Anatomy</strong>, created by <strong>Gauthier Kervyn</strong> and
-                the Z-Anatomy open-source community.
+                The male 3D anatomical layers (Skeletal, Muscular, Visceral Organs, Nervous System
+                &amp; Sense Organs, and Cardiovascular System) are derived from{' '}
+                <strong>Z-Anatomy</strong>, created by <strong>Gauthier Kervyn</strong> and the
+                Z-Anatomy open-source community. The restored Male Muscular layer (
+                <code>public/models/male/muscles.glb</code>, 659 anatomical structures) was
+                processed from Z-Anatomy&apos;s <code>4: Muscular system</code> with clinical
+                crimson/ivory Principled BSDF materials and 24 opaque outer enveloping fascia
+                sleeves omitted for direct superficial muscle inspection.
               </p>
               <p className="text-xs leading-relaxed text-slate-400">
                 3D meshes and anatomical scene data are licensed under the{' '}
@@ -125,22 +129,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onClose }) => {
               </p>
             </div>
 
-            {/* Realistic Male Outer Character Skin & Muscular Model */}
+            {/* Realistic Male Outer Character Skin */}
             <div className="p-5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-100">
-                  Male Outer Skin &amp; Muscular Anatomy Models
+                  Male Outer Skin Model
                 </h3>
                 <span className="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                  User-Supplied Assets
+                  User-Supplied Asset
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-slate-300">
-                The Male outer skin layer (<code>public/models/male/skin.glb</code>) and Male
-                muscular layer (<code>public/models/male/muscles.glb</code>) are aligned from the
-                uploaded <em>Realistic Male Character</em> and <em>Male Base Muscular Anatomy</em>{' '}
-                3D models to match the Z-Anatomy skeletal, visceral, nervous, and cardiovascular
-                layers. Verify upstream asset licence terms before redistribution.
+                The Male outer skin layer (<code>public/models/male/skin.glb</code>) is aligned
+                from the uploaded <em>Realistic Male Character</em> 3D model to match the
+                Z-Anatomy skeletal, muscular, visceral, nervous, and cardiovascular layers. Verify
+                upstream asset licence terms before redistribution.
               </p>
             </div>
 

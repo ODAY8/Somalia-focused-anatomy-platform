@@ -6,6 +6,11 @@ import {
   SYSTEM_CONFIGS,
   SystemKey,
 } from './types/anatomy';
+import {
+  classifyMuscularStructure,
+  INITIAL_MUSCLE_SUBCATEGORY_VISIBILITY,
+  MuscleSubcategory,
+} from './utils/muscleCategories';
 import { AnatomyCanvas } from './components/AnatomyCanvas';
 import { LayerControls } from './components/LayerControls';
 import { ClinicalInspector } from './components/ClinicalInspector';
@@ -37,6 +42,9 @@ export const App: React.FC = () => {
     useState<Record<SystemKey, boolean>>(INITIAL_VISIBILITY);
   const [layerOpacity, setLayerOpacity] =
     useState<Record<SystemKey, number>>(INITIAL_OPACITY);
+  const [muscleSubcategoryVisibility, setMuscleSubcategoryVisibility] = useState<
+    Record<MuscleSubcategory, boolean>
+  >(INITIAL_MUSCLE_SUBCATEGORY_VISIBILITY);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedSystem, setSelectedSystem] = useState<SystemKey | null>(null);
@@ -87,6 +95,13 @@ export const App: React.FC = () => {
     setLayerOpacity((prev) => ({ ...prev, [system]: opacity }));
   }, []);
 
+  const handleToggleMuscleSubcategory = useCallback((category: MuscleSubcategory) => {
+    setMuscleSubcategoryVisibility((prev) => ({
+      ...prev,
+      [category]: !prev[category],
+    }));
+  }, []);
+
   const handleSelectMesh = useCallback((id: string, system: SystemKey) => {
     setSelectedId(id);
     setSelectedSystem(system);
@@ -94,6 +109,10 @@ export const App: React.FC = () => {
 
   const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
     setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+    if (structure.system === 'muscles') {
+      const cat = classifyMuscularStructure(structure.id);
+      setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
+    }
     // If selecting an internal structure while Skin is at 100%, switch Skin to 25% X-Ray so it's visible
     if (structure.system !== 'skin') {
       setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
@@ -159,6 +178,8 @@ export const App: React.FC = () => {
         onToggleLayer={handleToggleLayer}
         layerOpacity={layerOpacity}
         onOpacityChange={handleOpacityChange}
+        muscleSubcategoryVisibility={muscleSubcategoryVisibility}
+        onToggleMuscleSubcategory={handleToggleMuscleSubcategory}
         structures={structures}
         selectedId={selectedId}
         hiddenIds={hiddenIds}
@@ -181,6 +202,7 @@ export const App: React.FC = () => {
           gender={gender}
           layerVisibility={layerVisibility}
           layerOpacity={layerOpacity}
+          muscleSubcategoryVisibility={muscleSubcategoryVisibility}
           selectedId={selectedId}
           hoveredId={hoveredId}
           hiddenIds={hiddenIds}
@@ -195,6 +217,7 @@ export const App: React.FC = () => {
       </main>
 
       <ClinicalInspector
+        gender={gender}
         selectedId={selectedId}
         selectedSystem={selectedSystem}
         structure={selectedStructure}

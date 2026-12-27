@@ -4,12 +4,14 @@ import { Environment, Lightformer, OrbitControls, Html } from '@react-three/drei
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { AnatomyBounds, AnatomyStructure, Gender, SYSTEM_CONFIGS, SYSTEM_MAP, SystemKey } from '../types/anatomy';
+import { MuscleSubcategory } from '../utils/muscleCategories';
 import { LayerModel } from './LayerModel';
 
 interface AnatomyCanvasProps {
   gender: Gender;
   layerVisibility: Record<SystemKey, boolean>;
   layerOpacity: Record<SystemKey, number>;
+  muscleSubcategoryVisibility: Record<MuscleSubcategory, boolean>;
   selectedId: string | null;
   hoveredId: string | null;
   hiddenIds: Set<string>;
@@ -116,6 +118,7 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   gender,
   layerVisibility,
   layerOpacity,
+  muscleSubcategoryVisibility,
   selectedId,
   hoveredId,
   hiddenIds,
@@ -209,6 +212,11 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
                     hoveredId={hoveredId}
                     hiddenIds={hiddenIds}
                     isolatedId={isolatedId}
+                    muscleSubcategoryVisibility={
+                      gender === 'male' && cfg.key === 'muscles'
+                        ? muscleSubcategoryVisibility
+                        : undefined
+                    }
                     structures={structures}
                     onHover={onHover}
                     onSelect={onSelect}

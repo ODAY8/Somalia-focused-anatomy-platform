@@ -13,6 +13,10 @@ import {
   SYSTEM_MAP,
   SystemKey,
 } from '../types/anatomy';
+import {
+  MUSCLE_SUBCATEGORIES,
+  MuscleSubcategory,
+} from '../utils/muscleCategories';
 
 const FEMALE_ONLY_IDS = new Set([
   'Uterus',
@@ -39,6 +43,8 @@ interface LayerControlsProps {
   onToggleLayer: (system: SystemKey) => void;
   layerOpacity: Record<SystemKey, number>;
   onOpacityChange: (system: SystemKey, opacity: number) => void;
+  muscleSubcategoryVisibility: Record<MuscleSubcategory, boolean>;
+  onToggleMuscleSubcategory: (category: MuscleSubcategory) => void;
   structures: Record<string, AnatomyStructure>;
   selectedId: string | null;
   hiddenIds: Set<string>;
@@ -57,6 +63,8 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
   onToggleLayer,
   layerOpacity,
   onOpacityChange,
+  muscleSubcategoryVisibility,
+  onToggleMuscleSubcategory,
   structures,
   selectedId,
   hiddenIds,
@@ -270,22 +278,54 @@ export const LayerControls: React.FC<LayerControlsProps> = ({
                 </button>
 
                 {isVisible && (
-                  <div className="flex items-center gap-2 px-3 pb-2">
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.01}
-                      value={opacity}
-                      aria-label={`${cfg.shortLabel} opacity`}
-                      onChange={(e) =>
-                        onOpacityChange(cfg.key, parseFloat(e.target.value))
-                      }
-                      className="clinical-slider flex-1"
-                    />
-                    <span className="w-7 text-right font-mono text-[10px] text-slate-400">
-                      {pct}%
-                    </span>
+                  <div className="space-y-2 px-3 pb-2">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.01}
+                        value={opacity}
+                        aria-label={`${cfg.shortLabel} opacity`}
+                        onChange={(e) =>
+                          onOpacityChange(cfg.key, parseFloat(e.target.value))
+                        }
+                        className="clinical-slider flex-1"
+                      />
+                      <span className="w-7 text-right font-mono text-[10px] text-slate-400">
+                        {pct}%
+                      </span>
+                    </div>
+
+                    {gender === 'male' && cfg.key === 'muscles' && (
+                      <div
+                        className="flex flex-wrap gap-1 pt-0.5"
+                        aria-label="Male muscular structure categories"
+                      >
+                        {MUSCLE_SUBCATEGORIES.map((sub) => {
+                          const subOn = muscleSubcategoryVisibility[sub.key];
+                          return (
+                            <button
+                              key={sub.key}
+                              type="button"
+                              onClick={() => onToggleMuscleSubcategory(sub.key)}
+                              aria-pressed={subOn}
+                              title={`${sub.label} (${sub.count})`}
+                              className={`rounded border px-1.5 py-0.5 text-[10px] font-medium transition ${
+                                subOn
+                                  ? 'border-rose-500/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25'
+                                  : 'border-slate-800 bg-slate-950/60 text-slate-500 hover:text-slate-300'
+                              }`}
+                            >
+                              {sub.shortLabel}{' '}
+                              <span className="font-mono text-[9px] opacity-75">
+                                {sub.count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

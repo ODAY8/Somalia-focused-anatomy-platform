@@ -2,10 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const LAYERS = ['skin', 'skeleton', 'muscles', 'organs', 'nerves', 'vessels'];
+
+function sha256(relPath) {
+  const buf = fs.readFileSync(path.join(ROOT, relPath));
+  return crypto.createHash('sha256').update(buf).digest('hex');
+}
 
 test('Male 3D models exist and are non-empty', () => {
   for (const layer of LAYERS) {
@@ -14,36 +19,84 @@ test('Male 3D models exist and are non-empty', () => {
     const stat = fs.statSync(p);
     assert.ok(stat.size > 10_000, `Male model ${layer}.glb unexpectedly small (${stat.size} bytes)`);
   }
-  const diff = execSync(
-    'git diff HEAD -- public/models/male/skeleton.glb public/models/male/organs.glb public/models/male/nerves.glb public/models/male/vessels.glb',
-    { encoding: 'utf8' }
-  ).trim();
-  assert.equal(diff, '', 'Internal Z-Anatomy male models must remain unchanged');
 });
 
-test('Female 3D model files are preserved on disk', () => {
+test('Stage 1 & 3 Female + Unrelated Male protection: untouched GLBs and anatomy_data.json match post-Stage-1 checksums', () => {
+  const postS1Path = path.join(ROOT, 'asset_evaluation', 'stage1_backups', 'post_stage1_checksums.json');
+  assert.ok(fs.existsSync(postS1Path), 'Missing post_stage1_checksums.json');
+  const postS1 = JSON.parse(fs.readFileSync(postS1Path, 'utf8'));
+  const mustBeUnchanged = [
+    'public/models/male/skin.glb',
+    'public/models/male/skeleton.glb',
+    'public/models/male/organs.glb',
+    'public/models/male/nerves.glb',
+    'public/models/male/vessels.glb',
+    'public/models/female/skin.glb',
+    'public/models/female/skeleton.glb',
+    'public/models/female/muscles.glb',
+    'public/models/female/organs.glb',
+    'public/models/female/nerves.glb',
+    'public/models/female/vessels.glb',
+    'public/data/anatomy_data.json',
+  ];
+  for (const rel of mustBeUnchanged) {
+    assert.equal(sha256(rel), postS1[rel].sha256, `Unexpected modification to protected asset: ${rel}`);
+  }
+});
+
+test('Stage 1 Female Skeleton: female/skeleton.glb uses dedicated Female Pelvis/Sacrum/Coccyx (differs from male)', () => {
+  const maleHash = sha256('public/models/male/skeleton.glb');
+  const femaleHash = sha256('public/models/female/skeleton.glb');
+  assert.notEqual(femaleHash, maleHash, 'female/skeleton.glb must not be an unmodified copy of male/skeleton.glb');
+  assert.ok(fs.statSync(path.join(ROOT, 'public/models/female/skeleton.glb')).size > 1_000_000);
+});
+
+test('Stage 1 Female Muscles: contains zero verified male-specific muscle structures in catalog', () => {
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8'));
+  const maleOnlyMuscleTerms = ['cremaster', 'dartos', 'suspensory ligament of penis', 'fundiform ligament of penis'];
+  for (const s of Object.values(db.structures)) {
+    if (s.system !== 'muscles') continue;
+    const low = s.id.toLowerCase();
+    for (const term of maleOnlyMuscleTerms) {
+      assert.ok(!low.includes(term), `Unexpected male-only muscle '${s.id}' found in catalog`);
+    }
+  }
+});
+
+test('Stage 1 Metadata Cleanup: zero .i helper pointer entries and valid core structures preserved', () => {
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8'));
+  assert.ok(db.bounds && Array.isArray(db.bounds.center), 'Missing bounds.center');
+  const entries = Object.values(db.structures);
+  assert.ok(entries.length > 2000, `Expected >2000 active structures, got ${entries.length}`);
+
+  const dotI = entries.filter((s) => s.id.endsWith('.i') || s.name.endsWith('.i'));
+  assert.equal(dotI.length, 0, `Found ${dotI.length} invalid .i helper entries`);
+
+  const systems = new Set(entries.map((s) => s.system));
   for (const layer of LAYERS) {
-    const p = path.join(ROOT, 'public', 'models', 'female', `${layer}.glb`);
-    assert.ok(fs.existsSync(p), `Missing preserved female model: ${layer}.glb`);
-    assert.ok(fs.statSync(p).size > 10_000, `Female model ${layer}.glb unexpectedly small`);
+    assert.ok(systems.has(layer), `Missing system '${layer}' in anatomy_data.json`);
+  }
+
+  for (const requiredId of [
+    'Hip bone.l',
+    'Hip bone.r',
+    'Sacrum',
+    'Coccyx',
+    'Uterus',
+    'Ovary',
+    'Uterine tube.l',
+    'Uterine tube.r',
+    'Liver',
+    'Nose',
+    'Left Pectoralis Major',
+  ]) {
+    assert.ok(db.structures[requiredId], `Valid anatomical structure '${requiredId}' was lost during cleanup`);
   }
 });
 
 test('Local Draco decoder files are present', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'draco', 'draco_decoder.wasm')));
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'draco', 'draco_wasm_wrapper.js')));
-});
-
-test('anatomy_data.json is valid and covers all 6 anatomical systems', () => {
-  const raw = fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8');
-  const db = JSON.parse(raw);
-  assert.ok(db.bounds && Array.isArray(db.bounds.center), 'Missing bounds.center');
-  const entries = Object.values(db.structures);
-  assert.ok(entries.length > 2500, `Expected >2500 structures, got ${entries.length}`);
-  const systems = new Set(entries.map((s) => s.system));
-  for (const layer of LAYERS) {
-    assert.ok(systems.has(layer), `Missing system '${layer}' in anatomy_data.json`);
-  }
 });
 
 test('UI enables Male/Female switcher, marks unchecked text Not yet reviewed, and credits Z-Anatomy on About page', () => {
@@ -60,4 +113,82 @@ test('UI enables Male/Female switcher, marks unchecked text Not yet reviewed, an
   assert.match(about, /CC BY-SA 4\.0/);
   assert.match(about, /BodyParts3D/);
   assert.match(about, /Terminologia Anatomica/);
+});
+
+test('Stage 3 production promotion: male/muscles.glb matches promoted Z-Anatomy candidate, resolves 659/659 structures, classifies 5 categories, and preserves rollback backups', () => {
+  const prodRel = 'public/models/male/muscles.glb';
+  const candRel = 'public/models/male/muscles_zanatomy_candidate.glb';
+  const manifestPath = path.join(ROOT, 'asset_evaluation', 'system_audit', 'data', 'stage2_candidate_manifest.json');
+  assert.ok(fs.existsSync(path.join(ROOT, prodRel)), 'Missing promoted male/muscles.glb');
+  assert.ok(fs.existsSync(path.join(ROOT, candRel)), 'Missing preserved candidate GLB');
+  assert.ok(fs.existsSync(manifestPath), 'Missing stage2_candidate_manifest.json');
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  assert.equal(sha256(prodRel), manifest.sha256, 'Production male/muscles.glb SHA-256 must match promoted candidate');
+  assert.equal(sha256(candRel), manifest.sha256, 'Preserved candidate GLB SHA-256 mismatch');
+
+  // Verify all 659 mesh nodes resolve in anatomy_data.json and classify into exact 5 categories
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8'));
+  const structs = db.structures;
+  const sanitized = new Map(Object.keys(structs).map((k) => [k.replace(/[^a-zA-Z0-9]/g, '').toLowerCase(), k]));
+  const resolves = (name) => {
+    if (structs[name]) return true;
+    const norm = name.replace(/(?:_+\d+|\.?\d{3})$/, '').trim();
+    if (structs[norm]) return true;
+    if (sanitized.has(name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase())) return true;
+    if (sanitized.has(norm.replace(/[^a-zA-Z0-9]/g, '').toLowerCase())) return true;
+    return false;
+  };
+  const classify = (name) => {
+    const low = name.toLowerCase();
+    if (low.includes('tensor fasciae latae')) return 'muscle';
+    if (low.includes('bursa') || low.includes('bursae')) return 'bursa';
+    if (low.includes('synovial sheath') || low.includes('fibrous sheath') || low.includes('tendon sheath') || low.includes('sheath of')) return 'tendon_sheath';
+    if (low.includes('fascia') || low.includes('retinaculum') || low.includes('tract') || low.includes('septum') || low.includes('septal') || low.includes('membrane') || low.includes('linea alba') || low.includes('sheath')) return 'fascia_retinaculum';
+    if (low.includes('tendon') || low.includes('aponeurosis') || low.includes('aponeurotic') || low.includes('raphe') || low.includes('tendinous') || low.includes('ligament') || low.includes('chiasm') || low.includes('vincula')) return 'tendon_aponeurosis';
+    return 'muscle';
+  };
+
+  const buf = fs.readFileSync(path.join(ROOT, prodRel));
+  const jsonLen = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+  const meshNodes = gltf.nodes.filter((n) => n.mesh !== undefined).map((n) => n.name);
+  assert.equal(meshNodes.length, 659, `Expected 659 mesh nodes, got ${meshNodes.length}`);
+
+  const unresolved = meshNodes.filter((n) => !resolves(n));
+  assert.equal(unresolved.length, 0, `Unresolved male muscular meshes: ${unresolved.slice(0, 5).join(', ')}`);
+
+  const counts = { muscle: 0, tendon_aponeurosis: 0, fascia_retinaculum: 0, tendon_sheath: 0, bursa: 0 };
+  for (const n of meshNodes) counts[classify(n)]++;
+  assert.deepEqual(counts, {
+    muscle: 470,
+    tendon_aponeurosis: 22,
+    fascia_retinaculum: 49,
+    tendon_sheath: 40,
+    bursa: 78,
+  });
+
+  for (const expected of [
+    'Long head of biceps brachii.l',
+    'Long head of biceps brachii.r',
+    'Short head of biceps brachii.l',
+    'Short head of biceps brachii.r',
+    'Sternocostal head of pectoralis major muscle.l',
+    'Sternocostal head of pectoralis major muscle.r',
+    'Rectus abdominis muscle.l',
+    'Rectus abdominis muscle.r',
+    'Rectus femoris muscle.l',
+    'Rectus femoris muscle.r',
+    'Acromial part of deltoid muscle.l',
+    'Acromial part of deltoid muscle.r',
+  ]) {
+    assert.ok(meshNodes.includes(expected), `Missing expected bilateral muscle node: ${expected}`);
+  }
+
+  // Rollback backups present & verified
+  const ecoBackup = 'asset_evaluation/stage2_backups/male_muscles_ecorche_current.glb';
+  const d6Backup = 'asset_evaluation/stage2_backups/male_muscles_d6edc72.glb';
+  assert.ok(fs.existsSync(path.join(ROOT, ecoBackup)), 'Missing Écorché rollback backup');
+  assert.ok(fs.existsSync(path.join(ROOT, d6Backup)), 'Missing d6edc72 historical backup');
+  assert.equal(sha256(ecoBackup).slice(0, 16), 'dea8686f84b4662e', 'Écorché rollback backup checksum mismatch');
 });

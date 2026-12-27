@@ -3,6 +3,10 @@ import { ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { AnatomyStructure, Gender, SystemKey } from '../types/anatomy';
+import {
+  classifyMuscularStructure,
+  MuscleSubcategory,
+} from '../utils/muscleCategories';
 
 interface LayerModelProps {
   gender: Gender;
@@ -13,6 +17,7 @@ interface LayerModelProps {
   hoveredId: string | null;
   hiddenIds: Set<string>;
   isolatedId: string | null;
+  muscleSubcategoryVisibility?: Record<MuscleSubcategory, boolean>;
   structures: Record<string, AnatomyStructure>;
   onHover: (id: string | null) => void;
   onSelect: (id: string, system: SystemKey, worldPoint?: [number, number, number]) => void;
@@ -38,6 +43,7 @@ const SYSTEM_RENDER_ORDER: Record<SystemKey, number> = {
 interface MeshEntry {
   mesh: THREE.Mesh;
   structureId: string;
+  muscleSubcategory: MuscleSubcategory | null;
   baseColor: THREE.Color;
   baseEmissive: THREE.Color;
   baseRoughness: number;
@@ -82,6 +88,7 @@ export const LayerModel: React.FC<LayerModelProps> = ({
   hoveredId,
   hiddenIds,
   isolatedId,
+  muscleSubcategoryVisibility,
   structures,
   onHover,
   onSelect,
@@ -135,6 +142,10 @@ export const LayerModel: React.FC<LayerModelProps> = ({
         entries.push({
           mesh,
           structureId,
+          muscleSubcategory:
+            gender === 'male' && system === 'muscles'
+              ? classifyMuscularStructure(structureId)
+              : null,
           baseColor: clonedMat.color.clone(),
           baseEmissive: clonedMat.emissive ? clonedMat.emissive.clone() : new THREE.Color('#000000'),
           baseRoughness: clonedMat.roughness ?? 0.55,
@@ -169,7 +180,7 @@ export const LayerModel: React.FC<LayerModelProps> = ({
 
     for (let i = 0; i < meshEntries.length; i++) {
       const entry = meshEntries[i];
-      const { mesh, structureId, baseColor, baseEmissive } = entry;
+      const { mesh, structureId, muscleSubcategory, baseColor, baseEmissive } = entry;
       const mat = mesh.material as THREE.MeshStandardMaterial;
 
       const isSelected = selectedId === structureId;
@@ -177,8 +188,18 @@ export const LayerModel: React.FC<LayerModelProps> = ({
       const isIsolatedTarget = isolatedId === structureId;
       const isHiddenByUser = hiddenIds.has(structureId);
       const isHiddenByIsolation = isolatedId !== null && !isIsolatedTarget;
+      const isHiddenBySubcategory =
+        muscleSubcategory !== null &&
+        muscleSubcategoryVisibility !== undefined &&
+        !muscleSubcategoryVisibility[muscleSubcategory] &&
+        !isIsolatedTarget;
 
-      const shouldShow = visible && opacity > 0.005 && !isHiddenByUser && !isHiddenByIsolation;
+      const shouldShow =
+        visible &&
+        opacity > 0.005 &&
+        !isHiddenByUser &&
+        !isHiddenByIsolation &&
+        !isHiddenBySubcategory;
       mesh.visible = shouldShow;
 
       const isPassThroughMembrane =
@@ -231,7 +252,17 @@ export const LayerModel: React.FC<LayerModelProps> = ({
 
       mat.needsUpdate = true;
     }
-  }, [meshEntries, visible, opacity, passThroughLayer, selectedId, hoveredId, hiddenIds, isolatedId]);
+  }, [
+    meshEntries,
+    visible,
+    opacity,
+    passThroughLayer,
+    selectedId,
+    hoveredId,
+    hiddenIds,
+    isolatedId,
+    muscleSubcategoryVisibility,
+  ]);
 
   const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
     if (!visible || passThroughLayer || !e.object.visible) return;

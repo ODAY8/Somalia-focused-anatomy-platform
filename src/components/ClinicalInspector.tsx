@@ -8,9 +8,14 @@ import {
   Tag,
   X,
 } from 'lucide-react';
-import { AnatomyStructure, SYSTEM_MAP, SystemKey } from '../types/anatomy';
+import { AnatomyStructure, Gender, SYSTEM_MAP, SystemKey } from '../types/anatomy';
+import {
+  classifyMuscularStructure,
+  MUSCLE_SUBCATEGORY_MAP,
+} from '../utils/muscleCategories';
 
 interface ClinicalInspectorProps {
+  gender: Gender;
   selectedId: string | null;
   selectedSystem: SystemKey | null;
   structure: AnatomyStructure | null;
@@ -23,6 +28,7 @@ interface ClinicalInspectorProps {
 }
 
 export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
+  gender,
   selectedId,
   selectedSystem,
   structure,
@@ -37,6 +43,10 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
 
   const sysKey = structure?.system ?? selectedSystem ?? 'skeleton';
   const sysCfg = SYSTEM_MAP[sysKey];
+  const muscleSubcategoryLabel =
+    gender === 'male' && sysKey === 'muscles'
+      ? MUSCLE_SUBCATEGORY_MAP[classifyMuscularStructure(selectedId)].label
+      : null;
 
   return (
     <aside className="z-20 flex h-full w-84 shrink-0 flex-col border-l border-slate-800/90 bg-slate-950/92 backdrop-blur-xl">
@@ -53,6 +63,11 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = ({
               />
               {sysCfg.shortLabel}
             </span>
+            {muscleSubcategoryLabel && (
+              <span className="rounded-full border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 text-[10px] font-medium text-rose-200">
+                {muscleSubcategoryLabel}
+              </span>
+            )}
             {structure?.side && (
               <span className="rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-medium text-slate-300">
                 {structure.side}
