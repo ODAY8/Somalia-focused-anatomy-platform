@@ -7,6 +7,7 @@ import { AnatomyBounds, AnatomyStructure, Gender, SYSTEM_CONFIGS, SYSTEM_MAP, Sy
 import { MuscleSubcategory } from '../utils/muscleCategories';
 import { createHoverStore, HoverStore } from '../utils/hoverStore';
 import { LayerModel } from './LayerModel';
+import { AnatomyCalloutLayer, ProjectedCalloutPoint } from './AnatomyCalloutLayer';
 
 interface AnatomyCanvasProps {
   gender: Gender;
@@ -14,6 +15,10 @@ interface AnatomyCanvasProps {
   layerOpacity: Record<SystemKey, number>;
   muscleSubcategoryVisibility: Record<MuscleSubcategory, boolean>;
   selectedId: string | null;
+  selectedSystem: SystemKey | null;
+  selectedAnchorWorld: [number, number, number] | null;
+  calloutDisplayName: string;
+  showCallout: boolean;
   hiddenIds: Set<string>;
   isolatedId: string | null;
   structures: Record<string, AnatomyStructure>;
@@ -28,7 +33,8 @@ const CameraRig: React.FC<{
   focusTarget: { target: [number, number, number]; distance?: number; nonce: number } | null;
   isOrbitingRef: React.MutableRefObject<boolean>;
   hoverStore: HoverStore;
-}> = ({ bounds, focusTarget, isOrbitingRef, hoverStore }) => {
+  onCameraMoved: () => void;
+}> = ({ bounds, focusTarget, isOrbitingRef, hoverStore, onCameraMoved }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const { camera, invalidate, setEvents } = useThree();
   const initializedRef = useRef(false);
@@ -49,7 +55,8 @@ const CameraRig: React.FC<{
       controlsRef.current.update();
     }
     invalidate();
-  }, [bounds, camera, invalidate]);
+    onCameraMoved();
+  }, [bounds, camera, invalidate, onCameraMoved]);
 
   // Smoothly animate camera when focusing on a selected structure or resetting view
   useEffect(() => {
@@ -77,6 +84,7 @@ const CameraRig: React.FC<{
       controlsRef.current.target.lerp(desiredTarget.current, alpha);
       camera.position.lerp(desiredPos.current, alpha);
       controlsRef.current.update();
+      onCameraMoved();
 
       if (
         controlsRef.current.target.distanceTo(desiredTarget.current) < 0.004 &&
@@ -101,7 +109,10 @@ const CameraRig: React.FC<{
       panSpeed={0.8}
       minDistance={0.12}
       maxDistance={8}
-      onChange={() => invalidate()}
+      onChange={() => {
+        invalidate();
+        onCameraMoved();
+      }}
       onStart={() => {
         isOrbitingRef.current = true;
         setEvents({ enabled: false });
@@ -164,12 +175,110 @@ const HoverHud: React.FC<{
 
 HoverHud.displayName = 'HoverHud';
 
+/**
+ * Demand-driven 3D-to-2D screen projection for the single selected anatomical callout.
+ * Recomputes ONLY when selectedId, anchor, viewport size, or camera movement occurs
+ * (never triggers continuous useFrame rendering).
+ */
+const CalloutProjector: React.FC<{
+  selectedId: string | null;
+  selectedAnchorWorld: [number, number, number] | null;
+  structures: Record<string, AnatomyStructure>;
+  showCallout: boolean;
+  cameraRevision: number;
+  onProjected: (pt: ProjectedCalloutPoint | null) => void;
+}> = ({ selectedId, selectedAnchorWorld, structures, showCallout, cameraRevision, onProjected }) => {
+  const { camera, scene, size } = useThree();
+  const vecRef = useRef(new THREE.Vector3());
+  const boxRef = useRef(new THREE.Box3());
+  const tmpBoxRef = useRef(new THREE.Box3());
+  const lastRef = useRef<ProjectedCalloutPoint | null>(null);
+
+  useEffect(() => {
+    if (!selectedId || !showCallout) {
+      if (lastRef.current !== null) {
+        lastRef.current = null;
+        onProjected(null);
+      }
+      return;
+    }
+
+    const anchor = vecRef.current;
+    if (selectedAnchorWorld) {
+      anchor.set(selectedAnchorWorld[0], selectedAnchorWorld[1], selectedAnchorWorld[2]);
+    } else {
+      // Resolve live world-space bounding center of the selected 3D mesh(es)
+      const combined = boxRef.current;
+      combined.makeEmpty();
+      let foundMesh = false;
+      scene.traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh && obj.visible && obj.userData?.structureId === selectedId) {
+          tmpBoxRef.current.setFromObject(obj);
+          if (!tmpBoxRef.current.isEmpty()) {
+            combined.union(tmpBoxRef.current);
+            foundMesh = true;
+          }
+        }
+      });
+
+      if (foundMesh) {
+        combined.getCenter(anchor);
+      } else {
+        const st = structures[selectedId];
+        if (!st?.center) {
+          if (lastRef.current !== null) {
+            lastRef.current = null;
+            onProjected(null);
+          }
+          return;
+        }
+        anchor.set(st.center[0], st.center[1], st.center[2]);
+      }
+    }
+
+    camera.updateMatrixWorld();
+    anchor.project(camera);
+
+    const visible = anchor.z >= -1 && anchor.z <= 1;
+    const x = (anchor.x * 0.5 + 0.5) * size.width;
+    const y = (-anchor.y * 0.5 + 0.5) * size.height;
+
+    const prev = lastRef.current;
+    if (
+      prev &&
+      prev.visible === visible &&
+      prev.viewportWidth === size.width &&
+      prev.viewportHeight === size.height &&
+      Math.abs(prev.x - x) < 0.5 &&
+      Math.abs(prev.y - y) < 0.5
+    ) {
+      return;
+    }
+
+    const next: ProjectedCalloutPoint = {
+      x,
+      y,
+      visible,
+      viewportWidth: size.width,
+      viewportHeight: size.height,
+    };
+    lastRef.current = next;
+    onProjected(next);
+  }, [selectedId, selectedAnchorWorld, structures, showCallout, cameraRevision, camera, scene, size.width, size.height, onProjected]);
+
+  return null;
+};
+
 export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   gender,
   layerVisibility,
   layerOpacity,
   muscleSubcategoryVisibility,
   selectedId,
+  selectedSystem,
+  selectedAnchorWorld,
+  calloutDisplayName,
+  showCallout,
   hiddenIds,
   isolatedId,
   structures,
@@ -180,6 +289,11 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
 }) => {
   const hoverStore = useMemo(() => createHoverStore(), []);
   const isOrbitingRef = useRef(false);
+  const [cameraRevision, setCameraRevision] = useState(0);
+  const [projectedCallout, setProjectedCallout] = useState<ProjectedCalloutPoint | null>(null);
+  const handleCameraMoved = React.useCallback(() => {
+    setCameraRevision((r) => r + 1);
+  }, []);
 
   // Retain mounted layers within the active gender so toggling visibility OFF/ON
   // hides via mesh.visible instead of unmounting and re-cloning 659+ meshes/materials.
@@ -329,8 +443,27 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
           focusTarget={cameraFocusTarget}
           isOrbitingRef={isOrbitingRef}
           hoverStore={hoverStore}
+          onCameraMoved={handleCameraMoved}
+        />
+
+        <CalloutProjector
+          selectedId={selectedId}
+          selectedAnchorWorld={selectedAnchorWorld}
+          structures={structures}
+          showCallout={showCallout}
+          cameraRevision={cameraRevision}
+          onProjected={setProjectedCallout}
         />
       </Canvas>
+
+      {/* Single Active Structure Callout Overlay (pointer-events-none, demand-projected) */}
+      <AnatomyCalloutLayer
+        selectedId={selectedId}
+        displayName={calloutDisplayName}
+        system={selectedSystem}
+        visible={showCallout}
+        projected={projectedCallout}
+      />
 
       {/* Isolated Hover HUD Pill (re-renders only itself on hover) */}
       <HoverHud hoverStore={hoverStore} structures={structures} />

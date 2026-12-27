@@ -1080,3 +1080,48 @@ test('Phase 5B-8: 80-concept research expansion, enhanced evidence, recruitment 
   assert.match(modalSrc, /somali_terminology_expansion\.json/);
   assert.match(modalSrc, /Research Dashboard/);
 });
+
+test('Phase 5B-9: Interactive single-structure anatomical callout, explanation panel & demand projection', () => {
+  const calloutSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'components', 'AnatomyCalloutLayer.tsx'),
+    'utf8'
+  );
+  const explanationSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'components', 'AnatomyExplanationPanel.tsx'),
+    'utf8'
+  );
+  const canvasSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'components', 'AnatomyCanvas.tsx'),
+    'utf8'
+  );
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  // 1. Single-structure callout, pointer-events-none, SVG pointer line + anchor circle
+  assert.match(calloutSrc, /pointer-events-none/);
+  assert.match(calloutSrc, /data-testid="anatomy-callout-label"/);
+  assert.match(calloutSrc, /<polyline/);
+  assert.match(calloutSrc, /<circle/);
+
+  // 2. Explanation panel: required fields, honest fallback, independent badges, strict Somali gate
+  assert.match(explanationSrc, /data-testid="anatomy-explanation-panel"/);
+  assert.match(explanationSrc, /Explanation under development\./);
+  assert.match(explanationSrc, /Short Description/);
+  assert.match(explanationSrc, /Primary Function/);
+  assert.match(explanationSrc, /Anatomical Location/);
+  assert.match(explanationSrc, /Clinical Information/);
+  assert.match(explanationSrc, /data-testid="explanation-terminology-badge"/);
+  assert.match(explanationSrc, /data-testid="explanation-clinical-badge"/);
+  assert.match(explanationSrc, /reviewed_somali/);
+  assert.match(explanationSrc, /Translation under review/);
+
+  // 3. Demand-based rendering preserved (no continuous rAF loop for callouts)
+  assert.match(canvasSrc, /frameloop="demand"/);
+  assert.match(canvasSrc, /CalloutProjector/);
+  assert.match(canvasSrc, /onCameraMoved/);
+
+  // 4. App interaction controls & synchronization
+  assert.match(appSrc, /toggle-callout-btn/);
+  assert.match(appSrc, /toggle-explanation-btn/);
+  assert.match(appSrc, /restore-model-btn/);
+  assert.match(appSrc, /AnatomyExplanationPanel/);
+});

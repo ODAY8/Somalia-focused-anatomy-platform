@@ -24,6 +24,8 @@ import { LayerControls } from './components/LayerControls';
 import { ClinicalInspector } from './components/ClinicalInspector';
 import { AboutPage } from './components/AboutPage';
 import { SomaliReviewModal } from './components/SomaliReviewModal';
+import { AnatomyExplanationPanel } from './components/AnatomyExplanationPanel';
+import { BookOpen, EyeOff, RotateCcw, Tag } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -65,6 +67,9 @@ export const App: React.FC = () => {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedSystem, setSelectedSystem] = useState<SystemKey | null>(null);
+  const [selectedAnchorWorld, setSelectedAnchorWorld] = useState<[number, number, number] | null>(null);
+  const [showCallout, setShowCallout] = useState<boolean>(true);
+  const [showExplanation, setShowExplanation] = useState<boolean>(true);
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(() => new Set());
   const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [cameraFocusTarget, setCameraFocusTarget] = useState<{
@@ -152,6 +157,7 @@ export const App: React.FC = () => {
     setGender(nextGender);
     setSelectedId(null);
     setSelectedSystem(null);
+    setSelectedAnchorWorld(null);
     setIsolatedId(null);
     setHiddenIds(new Set());
   }, []);
@@ -171,10 +177,36 @@ export const App: React.FC = () => {
     }));
   }, []);
 
-  const handleSelectMesh = useCallback((id: string, system: SystemKey) => {
-    setSelectedId(id);
-    setSelectedSystem(system);
+  const handleSelectMesh = useCallback(
+    (id: string, system: SystemKey, worldPoint?: [number, number, number]) => {
+      setSelectedId(id);
+      setSelectedSystem(system);
+      setSelectedAnchorWorld(worldPoint ?? null);
+      setShowExplanation(true);
+    },
+    []
+  );
+
+  const handleClearSelection = useCallback(() => {
+    setSelectedId(null);
+    setSelectedSystem(null);
+    setSelectedAnchorWorld(null);
   }, []);
+
+  const handleRestoreCompleteModel = useCallback(() => {
+    setLayerVisibility(INITIAL_VISIBILITY);
+    setLayerOpacity(INITIAL_OPACITY);
+    setMuscleSubcategoryVisibility(INITIAL_MUSCLE_SUBCATEGORY_VISIBILITY);
+    setHiddenIds(new Set());
+    setIsolatedId(null);
+    if (db?.bounds) {
+      setCameraFocusTarget({
+        target: db.bounds.center,
+        distance: Math.max(db.bounds.size[1] * 1.62, 2.2),
+        nonce: Date.now(),
+      });
+    }
+  }, [db]);
 
   const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
     setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
@@ -195,6 +227,8 @@ export const App: React.FC = () => {
     setIsolatedId(null);
     setSelectedId(structure.id);
     setSelectedSystem(structure.system);
+    setSelectedAnchorWorld(null);
+    setShowExplanation(true);
     setCameraFocusTarget({
       target: structure.center,
       distance: 0.55,
@@ -237,6 +271,27 @@ export const App: React.FC = () => {
 
   const structures = db?.structures ?? {};
   const selectedStructure = selectedId ? structures[selectedId] ?? null : null;
+  const selectedRegistryRecord = selectedId ? registryRecords[selectedId] ?? null : null;
+
+  // Compute callout display name respecting strict Somali approval rules (only reviewed_somali)
+  const calloutDisplayName = (() => {
+    if (!selectedId) return '';
+    const englishName =
+      selectedRegistryRecord?.proposedDisplayName ?? selectedStructure?.name ?? selectedId;
+    if (languageMode === 'so' && selectedRegistryRecord?.canonicalConceptId && somaliDb?.entries) {
+      const entry = somaliDb.entries[selectedRegistryRecord.canonicalConceptId];
+      if (
+        entry?.status === 'reviewed_somali' &&
+        entry.somaliDisplayName &&
+        entry.reviewedBy &&
+        entry.reviewedAt &&
+        entry.evidenceRef
+      ) {
+        return entry.somaliDisplayName;
+      }
+    }
+    return englishName;
+  })();
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
@@ -280,13 +335,76 @@ export const App: React.FC = () => {
           layerOpacity={layerOpacity}
           muscleSubcategoryVisibility={muscleSubcategoryVisibility}
           selectedId={selectedId}
+          selectedSystem={selectedSystem}
+          selectedAnchorWorld={selectedAnchorWorld}
+          calloutDisplayName={calloutDisplayName}
+          showCallout={showCallout}
           hiddenIds={hiddenIds}
           isolatedId={isolatedId}
           structures={structures}
           bounds={db?.bounds ?? null}
           cameraFocusTarget={cameraFocusTarget}
           onSelect={handleSelectMesh}
-          onBackgroundClick={() => setSelectedId(null)}
+          onBackgroundClick={handleClearSelection}
+        />
+
+        {/* Compact Educational Callout & Model Restoration Controls */}
+        {(selectedId || isolatedId || hiddenIds.size > 0) && (
+          <div
+            data-testid="callout-controls-bar"
+            className="pointer-events-auto absolute left-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/88 p-1.5 shadow-xl backdrop-blur-md sm:left-4 sm:top-4"
+          >
+            {selectedId && (
+              <>
+                <button
+                  type="button"
+                  data-testid="toggle-callout-btn"
+                  onClick={() => setShowCallout((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                    showCallout
+                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                      : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
+                  }`}
+                >
+                  <Tag className="h-3 w-3" />
+                  {showCallout ? 'Hide Label' : 'Show Label'}
+                </button>
+                <button
+                  type="button"
+                  data-testid="toggle-explanation-btn"
+                  onClick={() => setShowExplanation((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                    showExplanation
+                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                      : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
+                  }`}
+                >
+                  {showExplanation ? <EyeOff className="h-3 w-3" /> : <BookOpen className="h-3 w-3" />}
+                  {showExplanation ? 'Hide Explanation' : 'Show Explanation'}
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              data-testid="restore-model-btn"
+              onClick={handleRestoreCompleteModel}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-200"
+            >
+              <RotateCcw className="h-3 w-3" />
+              Restore Complete Model
+            </button>
+          </div>
+        )}
+
+        <AnatomyExplanationPanel
+          selectedId={selectedId}
+          selectedSystem={selectedSystem}
+          structure={selectedStructure}
+          registryRecord={selectedRegistryRecord}
+          languageMode={languageMode}
+          somaliDb={somaliDb}
+          visible={showExplanation}
+          onClose={() => setShowExplanation(false)}
         />
       </main>
 
@@ -296,13 +414,13 @@ export const App: React.FC = () => {
         selectedId={selectedId}
         selectedSystem={selectedSystem}
         structure={selectedStructure}
-        registryRecord={selectedId ? registryRecords[selectedId] ?? null : null}
+        registryRecord={selectedRegistryRecord}
         somaliDb={somaliDb}
         somaliLoadError={somaliLoadError}
         citations={citations}
         isHidden={selectedId ? hiddenIds.has(selectedId) : false}
         isIsolated={selectedId !== null && isolatedId === selectedId}
-        onClose={() => setSelectedId(null)}
+        onClose={handleClearSelection}
         onToggleHide={handleToggleHide}
         onToggleIsolate={handleToggleIsolate}
         onFocusStructure={handleFocusStructure}
