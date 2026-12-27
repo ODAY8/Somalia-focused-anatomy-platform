@@ -5,6 +5,20 @@ export interface KnowledgeCheckAttemptRecord {
   lastAnsweredAt: string;
 }
 
+export interface ExamAttemptSummary {
+  examId: string;
+  completedAt: string;
+  requestedSize: number;
+  totalQuestions: number;
+  correctCount: number;
+  incorrectCount: number;
+  unansweredCount: number;
+  scorePercent: number;
+  timed: boolean;
+  timeTakenSeconds: number;
+  missedSystems: string[];
+}
+
 export interface AnatomyLearningProgress {
   version: string;
   exploredConceptIds: string[];
@@ -12,6 +26,8 @@ export interface AnatomyLearningProgress {
   attemptsByQuestionId: Record<string, KnowledgeCheckAttemptRecord>;
   recentConceptIds: string[];
   studySessionsCount: number;
+  examHistory: ExamAttemptSummary[];
+  missedCountBySystem: Record<string, number>;
   lastUpdated: string;
 }
 
@@ -30,12 +46,14 @@ const MAX_RECENT = 10;
 
 export function createEmptyLearningProgress(): AnatomyLearningProgress {
   return {
-    version: '1.0.0-stage5b11',
+    version: '1.1.0-stage5b12',
     exploredConceptIds: [],
     completedSectionsByConcept: {},
     attemptsByQuestionId: {},
     recentConceptIds: [],
     studySessionsCount: 0,
+    examHistory: [],
+    missedCountBySystem: {},
     lastUpdated: new Date().toISOString(),
   };
 }
@@ -49,7 +67,7 @@ export function loadLearningProgress(): AnatomyLearningProgress {
     if (!raw) return createEmptyLearningProgress();
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     return {
-      version: '1.0.0-stage5b11',
+      version: '1.1.0-stage5b12',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -64,6 +82,11 @@ export function loadLearningProgress(): AnatomyLearningProgress {
         typeof parsed.studySessionsCount === 'number' && parsed.studySessionsCount >= 0
           ? parsed.studySessionsCount
           : 0,
+      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+      missedCountBySystem:
+        parsed.missedCountBySystem && typeof parsed.missedCountBySystem === 'object'
+          ? parsed.missedCountBySystem
+          : {},
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
   } catch {
@@ -147,6 +170,23 @@ export function recordKnowledgeCheckAttempt(
       ...progress.attemptsByQuestionId,
       [questionId]: nextRecord,
     },
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function recordExamAttempt(
+  progress: AnatomyLearningProgress,
+  summary: ExamAttemptSummary
+): AnatomyLearningProgress {
+  const nextMissed: Record<string, number> = { ...(progress.missedCountBySystem ?? {}) };
+  for (const sys of summary.missedSystems) {
+    nextMissed[sys] = (nextMissed[sys] ?? 0) + 1;
+  }
+  const nextHistory = [summary, ...(progress.examHistory ?? [])].slice(0, 25);
+  return {
+    ...progress,
+    examHistory: nextHistory,
+    missedCountBySystem: nextMissed,
     lastUpdated: new Date().toISOString(),
   };
 }

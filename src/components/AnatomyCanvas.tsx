@@ -19,6 +19,7 @@ interface AnatomyCanvasProps {
   selectedAnchorWorld: [number, number, number] | null;
   calloutDisplayName: string;
   showCallout: boolean;
+  hideNamesForExam?: boolean;
   hiddenIds: Set<string>;
   isolatedId: string | null;
   structures: Record<string, AnatomyStructure>;
@@ -279,6 +280,7 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   selectedAnchorWorld,
   calloutDisplayName,
   showCallout,
+  hideNamesForExam = false,
   hiddenIds,
   isolatedId,
   structures,
@@ -456,17 +458,17 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
         />
       </Canvas>
 
-      {/* Single Active Structure Callout Overlay (pointer-events-none, demand-projected) */}
+      {/* Single Active Structure Callout Overlay (pointer-events-none, demand-projected; hidden during exam blindfold) */}
       <AnatomyCalloutLayer
         selectedId={selectedId}
         displayName={calloutDisplayName}
         system={selectedSystem}
-        visible={showCallout}
+        visible={showCallout && !hideNamesForExam}
         projected={projectedCallout}
       />
 
-      {/* Isolated Hover HUD Pill (re-renders only itself on hover) */}
-      <HoverHud hoverStore={hoverStore} structures={structures} />
+      {/* Isolated Hover HUD Pill (re-renders only itself on hover; hidden during exam blindfold) */}
+      {!hideNamesForExam && <HoverHud hoverStore={hoverStore} structures={structures} />}
 
       {/* Subtle Controls Hint */}
       <div className="pointer-events-none absolute bottom-4 right-4 z-10 hidden rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-[11px] text-slate-400 backdrop-blur-sm md:block">

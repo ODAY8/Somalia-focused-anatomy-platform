@@ -1,0 +1,830 @@
+{
+  "version": "1.0.0-stage5b12",
+  "generatedAt": "2026-12-27T12:55:00Z",
+  "policyNote": "Phase 5B-12 evidence-backed anatomical assessment bank (25 questions across all 5 question types and all 8 systems). Grounded strictly in public/data/anatomy_explanations.json. Zero clinically validated claims; practice performance only.",
+  "totalQuestions": 25,
+  "countsByType": {
+    "multiple_choice": 4,
+    "identify_structure": 8,
+    "function_identification": 5,
+    "anatomical_location": 4,
+    "anatomical_relationship": 4
+  },
+  "countsBySystem": {
+    "skeletal": 5,
+    "muscular": 2,
+    "cardiovascular": 4,
+    "nervous": 3,
+    "respiratory": 3,
+    "digestive": 3,
+    "urinary": 2,
+    "reproductive": 3
+  },
+  "questions": [
+    {
+      "questionId": "asmt-id-femur",
+      "canonicalConceptId": "skeleton:femur",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted 3D skeletal structure in the thigh. Which anatomical structure is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Femur"
+        },
+        {
+          "id": "b",
+          "label": "Tibia"
+        },
+        {
+          "id": "c",
+          "label": "Humerus"
+        },
+        {
+          "id": "d",
+          "label": "Fibula"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The femur is the longest and strongest long bone forming the structural axis of the thigh between the hip and knee.",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ],
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-diaphragm",
+      "canonicalConceptId": "muscles:diaphragm",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted dome-shaped fibromuscular sheet separating thorax and abdomen. Which structure is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Rectus abdominis"
+        },
+        {
+          "id": "b",
+          "label": "Diaphragm"
+        },
+        {
+          "id": "c",
+          "label": "Latissimus dorsi"
+        },
+        {
+          "id": "d",
+          "label": "Sartorius"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The diaphragm is the dome-shaped fibromuscular sheet forming the floor of the thorax and serving as the primary muscle of inspiration.",
+      "sourceReferences": [
+        "openstax-ap2e-ch11",
+        "ncbi-statpearls-nbk470471"
+      ],
+      "anatomicalSystem": "muscular",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-svc",
+      "canonicalConceptId": "vessels:superior_vena_cava",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted large valveless vein in the superior mediastinum. Which vessel is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Ascending aorta"
+        },
+        {
+          "id": "b",
+          "label": "Pulmonary trunk"
+        },
+        {
+          "id": "c",
+          "label": "Superior vena cava"
+        },
+        {
+          "id": "d",
+          "label": "Brachial artery"
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": "The superior vena cava lies to the right of the ascending aorta and returns deoxygenated venous blood from the upper body to the right atrium.",
+      "sourceReferences": [
+        "openstax-ap2e-ch20"
+      ],
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-sciatic",
+      "canonicalConceptId": "nerves:sciatic_nerve",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted large peripheral nerve descending through the posterior thigh. Which nerve is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Median nerve"
+        },
+        {
+          "id": "b",
+          "label": "Optic nerve (II)"
+        },
+        {
+          "id": "c",
+          "label": "Vagus nerve (X)"
+        },
+        {
+          "id": "d",
+          "label": "Sciatic nerve"
+        }
+      ],
+      "correctAnswerId": "d",
+      "explanation": "The sciatic nerve is the largest peripheral nerve in the body, arising from L4–S3 and descending through the posterior thigh.",
+      "sourceReferences": [
+        "openstax-ap2e-ch13"
+      ],
+      "anatomicalSystem": "nervous",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-trachea",
+      "canonicalConceptId": "organs:trachea",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted midline airway tube anterior to the oesophagus. Which respiratory structure is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Trachea"
+        },
+        {
+          "id": "b",
+          "label": "Oesophagus"
+        },
+        {
+          "id": "c",
+          "label": "Epiglottis"
+        },
+        {
+          "id": "d",
+          "label": "Nasopharynx"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The trachea is the cartilaginous airway conduit descending in the midline anterior to the oesophagus to the carina.",
+      "sourceReferences": [
+        "openstax-ap2e-ch22",
+        "ncbi-statpearls-nbk538497"
+      ],
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-liver",
+      "canonicalConceptId": "organs:liver",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted solid visceral organ in the right upper abdominal quadrant. Which organ is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Stomach"
+        },
+        {
+          "id": "b",
+          "label": "Liver"
+        },
+        {
+          "id": "c",
+          "label": "Pancreas"
+        },
+        {
+          "id": "d",
+          "label": "Duodenum"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The liver is the largest internal visceral organ, positioned in the right upper quadrant beneath the right dome of the diaphragm.",
+      "sourceReferences": [
+        "openstax-ap2e-ch23",
+        "ncbi-statpearls-nbk500014"
+      ],
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-kidney",
+      "canonicalConceptId": "organs:kidney",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted retroperitoneal bean-shaped organ on the posterior abdominal wall. Which organ is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Urinary bladder"
+        },
+        {
+          "id": "b",
+          "label": "Ureter"
+        },
+        {
+          "id": "c",
+          "label": "Kidney"
+        },
+        {
+          "id": "d",
+          "label": "Pancreas"
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": "The paired kidneys lie retroperitoneally on either side of the vertebral column (T12–L3) and filter blood plasma to form urine.",
+      "sourceReferences": [
+        "openstax-ap2e-ch25",
+        "ncbi-statpearls-nbk537035"
+      ],
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-id-uterus",
+      "canonicalConceptId": "organs:uterus",
+      "questionType": "identify_structure",
+      "questionText": "Examine the highlighted hollow pear-shaped pelvic organ between the bladder and rectum. Which organ is shown?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Ovary"
+        },
+        {
+          "id": "b",
+          "label": "Urinary bladder"
+        },
+        {
+          "id": "c",
+          "label": "Uterine tube"
+        },
+        {
+          "id": "d",
+          "label": "Uterus"
+        }
+      ],
+      "correctAnswerId": "d",
+      "explanation": "The uterus is the thick-walled pear-shaped pelvic organ located between the urinary bladder anteriorly and the rectum posteriorly.",
+      "sourceReferences": [
+        "openstax-ap2e-ch27",
+        "ncbi-statpearls-nbk526084"
+      ],
+      "anatomicalSystem": "reproductive",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-fn-radius",
+      "canonicalConceptId": "skeleton:radius",
+      "questionType": "function_identification",
+      "questionText": "Which movement is specifically enabled by the radius pivoting around the ulna?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Forearm pronation and supination"
+        },
+        {
+          "id": "b",
+          "label": "Knee extension"
+        },
+        {
+          "id": "c",
+          "label": "Thoracic inspiration"
+        },
+        {
+          "id": "d",
+          "label": "Ankle plantarflexion"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The radius pivots around the ulna at the proximal and distal radioulnar joints to enable forearm pronation and supination.",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ],
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-fn-soleus",
+      "canonicalConceptId": "muscles:soleus_muscle",
+      "questionType": "function_identification",
+      "questionText": "What is the primary action of the soleus muscle at the ankle joint?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Dorsiflexion of the foot"
+        },
+        {
+          "id": "b",
+          "label": "Plantarflexion of the foot and maintaining upright standing posture"
+        },
+        {
+          "id": "c",
+          "label": "Flexion of the hip joint"
+        },
+        {
+          "id": "d",
+          "label": "Medial rotation of the humerus"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The soleus joins the gastrocnemius to form the calcaneal tendon, plantarflexing the foot and maintaining standing posture.",
+      "sourceReferences": [
+        "openstax-ap2e-ch11"
+      ],
+      "anatomicalSystem": "muscular",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-fn-pulmonary-trunk",
+      "canonicalConceptId": "vessels:pulmonary_trunk",
+      "questionType": "function_identification",
+      "questionText": "What type of blood does the pulmonary trunk transport, and toward which destination?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Oxygenated blood toward the systemic circulation"
+        },
+        {
+          "id": "b",
+          "label": "Deoxygenated blood from the right ventricle toward the lungs"
+        },
+        {
+          "id": "c",
+          "label": "Venous blood from the head into the right atrium"
+        },
+        {
+          "id": "d",
+          "label": "Nutrient-rich blood from the gut to the liver"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The pulmonary trunk carries deoxygenated blood from the right ventricle into the right and left pulmonary arteries for pulmonary gas exchange.",
+      "sourceReferences": [
+        "openstax-ap2e-ch19"
+      ],
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-fn-epiglottis",
+      "canonicalConceptId": "organs:epiglottis",
+      "questionType": "function_identification",
+      "questionText": "How does the epiglottis protect the lower respiratory tract during swallowing?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "It contracts to expand the thoracic cavity"
+        },
+        {
+          "id": "b",
+          "label": "It secretes pleural fluid"
+        },
+        {
+          "id": "c",
+          "label": "It folds posteriorly over the laryngeal inlet to keep food and liquids out of the trachea"
+        },
+        {
+          "id": "d",
+          "label": "It equalizes middle-ear pressure"
+        }
+      ],
+      "correctAnswerId": "c",
+      "explanation": "The elastic-cartilage epiglottis folds over the laryngeal opening during deglutition to prevent aspiration into the trachea.",
+      "sourceReferences": [
+        "openstax-ap2e-ch22"
+      ],
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-fn-pancreas",
+      "canonicalConceptId": "organs:pancreas",
+      "questionType": "function_identification",
+      "questionText": "Which combination accurately describes the dual exocrine and endocrine functions of the pancreas?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Secreting alkaline digestive enzymes into the duodenum and releasing insulin and glucagon into the blood"
+        },
+        {
+          "id": "b",
+          "label": "Filtering blood plasma and storing urine"
+        },
+        {
+          "id": "c",
+          "label": "Producing bile and detoxifying portal blood"
+        },
+        {
+          "id": "d",
+          "label": "Synthesizing spermatozoa and testosterone"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "Exocrine pancreatic acini secrete enzyme-rich alkaline juice into the duodenum, while endocrine islets release insulin and glucagon.",
+      "sourceReferences": [
+        "openstax-ap2e-ch23"
+      ],
+      "anatomicalSystem": "digestive",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-loc-clavicle",
+      "canonicalConceptId": "skeleton:clavicle",
+      "questionType": "anatomical_location",
+      "questionText": "Where is the clavicle positioned in the human skeleton?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Posteriorly over the lower ribs"
+        },
+        {
+          "id": "b",
+          "label": "Horizontally across the anterior base of the neck above the first rib"
+        },
+        {
+          "id": "c",
+          "label": "Along the lateral aspect of the lower leg"
+        },
+        {
+          "id": "d",
+          "label": "Medially within the forearm"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The S-shaped clavicle sits horizontally across the anterior base of the neck above the first rib, forming the anterior pectoral girdle strut.",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ],
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-loc-abdominal-aorta",
+      "canonicalConceptId": "vessels:abdominal_aorta",
+      "questionType": "anatomical_location",
+      "questionText": "Along which anatomical plane does the abdominal aorta descend before bifurcating into the common iliac arteries?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Anterior to the lumbar vertebral bodies slightly left of midline in the retroperitoneum"
+        },
+        {
+          "id": "b",
+          "label": "Inside the anterior mediastinum superior to the heart"
+        },
+        {
+          "id": "c",
+          "label": "Within the carotid sheath of the neck"
+        },
+        {
+          "id": "d",
+          "label": "Along the medial border of the humerus"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The abdominal aorta descends retroperitoneally anterior to the lumbar vertebrae slightly left of the midline to approximately L4.",
+      "sourceReferences": [
+        "openstax-ap2e-ch20"
+      ],
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-loc-pons",
+      "canonicalConceptId": "nerves:pons",
+      "questionType": "anatomical_location",
+      "questionText": "Where is the pons situated within the brainstem?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Inferior to the medulla oblongata"
+        },
+        {
+          "id": "b",
+          "label": "Between the midbrain superiorly and the medulla oblongata inferiorly in the posterior cranial fossa"
+        },
+        {
+          "id": "c",
+          "label": "Inside the carpal tunnel"
+        },
+        {
+          "id": "d",
+          "label": "Superior to the cerebral cortex"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The pons forms the anterior brainstem bulge in the posterior cranial fossa between the midbrain above and medulla oblongata below.",
+      "sourceReferences": [
+        "openstax-ap2e-ch13"
+      ],
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-loc-bladder",
+      "canonicalConceptId": "organs:urinary_bladder",
+      "questionType": "anatomical_location",
+      "questionText": "Where does the urinary bladder lie within the pelvic cavity?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Directly posterior to the pubic symphysis in the anterior pelvic cavity"
+        },
+        {
+          "id": "b",
+          "label": "Superior to the right dome of the diaphragm"
+        },
+        {
+          "id": "c",
+          "label": "Posterior to the thoracic vertebral column"
+        },
+        {
+          "id": "d",
+          "label": "Within the scrotum outside the pelvis"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The hollow muscular urinary bladder sits in the anterior pelvic cavity immediately behind the pubic symphysis.",
+      "sourceReferences": [
+        "openstax-ap2e-ch25"
+      ],
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-rel-humerus",
+      "canonicalConceptId": "skeleton:humerus",
+      "questionType": "anatomical_relationship",
+      "questionText": "With which skeletal structures does the humerus articulate proximally and distally?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Proximally with the acetabulum; distally with the tibia"
+        },
+        {
+          "id": "b",
+          "label": "Proximally with the glenoid cavity of the scapula; distally with the radius and ulna"
+        },
+        {
+          "id": "c",
+          "label": "Proximally with the sternum; distally with the clavicle"
+        },
+        {
+          "id": "d",
+          "label": "Proximally with the sacrum; distally with the talus"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The humeral head articulates with the glenoid cavity of the scapula at the shoulder, and its distal condyles articulate with the radius and ulna.",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ],
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-rel-ijv",
+      "canonicalConceptId": "vessels:internal_jugular_vein",
+      "questionType": "anatomical_relationship",
+      "questionText": "Which structures accompany the internal jugular vein inside the carotid sheath of the neck?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Brachial artery and median nerve"
+        },
+        {
+          "id": "b",
+          "label": "Common/internal carotid artery and vagus nerve (CN X)"
+        },
+        {
+          "id": "c",
+          "label": "Renal artery and ureter"
+        },
+        {
+          "id": "d",
+          "label": "Sciatic nerve and piriformis"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "Within the carotid sheath deep to the sternocleidomastoid, the internal jugular vein travels alongside the carotid artery and vagus nerve.",
+      "sourceReferences": [
+        "openstax-ap2e-ch20"
+      ],
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-rel-oesophagus",
+      "canonicalConceptId": "organs:oesophagus",
+      "questionType": "anatomical_relationship",
+      "questionText": "How is the thoracic oesophagus positioned relative to the trachea?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Directly posterior to the trachea"
+        },
+        {
+          "id": "b",
+          "label": "Directly anterior to the sternum"
+        },
+        {
+          "id": "c",
+          "label": "Lateral to the femur"
+        },
+        {
+          "id": "d",
+          "label": "Superior to the nasopharynx"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The fibromuscular oesophagus descends through the posterior mediastinum directly posterior to the trachea before piercing the diaphragm.",
+      "sourceReferences": [
+        "openstax-ap2e-ch23"
+      ],
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-rel-prostate",
+      "canonicalConceptId": "organs:prostate",
+      "questionType": "anatomical_relationship",
+      "questionText": "Which tubular structure passes directly through the centre of the prostate gland?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "The duodenum"
+        },
+        {
+          "id": "b",
+          "label": "The prostatic urethra (and ejaculatory ducts)"
+        },
+        {
+          "id": "c",
+          "label": "The left main bronchus"
+        },
+        {
+          "id": "d",
+          "label": "The hepatic portal vein"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "Located directly inferior to the male urinary bladder and anterior to the rectum, the prostate encircles the prostatic urethra.",
+      "sourceReferences": [
+        "openstax-ap2e-ch27"
+      ],
+      "anatomicalSystem": "reproductive",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-mc-tibia",
+      "canonicalConceptId": "skeleton:tibia",
+      "questionType": "multiple_choice",
+      "questionText": "Why is the tibia distinguished from the fibula in lower-leg biomechanics?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "The tibia is the larger, medial bone that bears the primary axial weight of the lower leg"
+        },
+        {
+          "id": "b",
+          "label": "The tibia lies laterally and bears no weight"
+        },
+        {
+          "id": "c",
+          "label": "The tibia articulates directly with the hip bone"
+        },
+        {
+          "id": "d",
+          "label": "The tibia forms the lateral malleolus"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The tibia is the larger, medial long bone bearing primary axial weight between the knee and ankle, whereas the slender lateral fibula stabilizes the ankle mortise.",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ],
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-mc-median-nerve",
+      "canonicalConceptId": "nerves:median_nerve",
+      "questionType": "multiple_choice",
+      "questionText": "Through which wrist passageway does the median nerve travel into the hand, making it vulnerable to compression?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Greater sciatic foramen"
+        },
+        {
+          "id": "b",
+          "label": "Carpal tunnel deep to the flexor retinaculum"
+        },
+        {
+          "id": "c",
+          "label": "Optic canal"
+        },
+        {
+          "id": "d",
+          "label": "Oesophageal hiatus"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The median nerve passes through the carpal tunnel deep to the flexor retinaculum, where compression produces carpal tunnel syndrome.",
+      "sourceReferences": [
+        "openstax-ap2e-ch13"
+      ],
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-mc-pleura",
+      "canonicalConceptId": "organs:pleura",
+      "questionType": "multiple_choice",
+      "questionText": "Which two layers make up the pleural serous membrane system surrounding each lung?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Myometrium and endometrium"
+        },
+        {
+          "id": "b",
+          "label": "Visceral pleura adhering to the lung and parietal pleura lining the thoracic wall"
+        },
+        {
+          "id": "c",
+          "label": "Medulla and pons"
+        },
+        {
+          "id": "d",
+          "label": "Duodenum and jejunum"
+        }
+      ],
+      "correctAnswerId": "b",
+      "explanation": "The pleura consists of visceral pleura covering the lung surface and parietal pleura lining the thoracic wall, enclosing the lubricated pleural cavity.",
+      "sourceReferences": [
+        "openstax-ap2e-ch22"
+      ],
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "reviewStatus": "not_started"
+    },
+    {
+      "questionId": "asmt-mc-uterine-tube",
+      "canonicalConceptId": "organs:uterine_tube",
+      "questionType": "multiple_choice",
+      "questionText": "Which structure captures the ovulated oocyte via fimbriae and provides the typical site of fertilization?",
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Uterine tube (Fallopian tube)"
+        },
+        {
+          "id": "b",
+          "label": "Ureter"
+        },
+        {
+          "id": "c",
+          "label": "Urethra"
+        },
+        {
+          "id": "d",
+          "label": "Duodenum"
+        }
+      ],
+      "correctAnswerId": "a",
+      "explanation": "The ciliated uterine tube terminates in finger-like fimbriae near the ovary, captures the ovulated oocyte, and is the typical site of fertilization.",
+      "sourceReferences": [
+        "openstax-ap2e-ch27"
+      ],
+      "anatomicalSystem": "reproductive",
+      "difficulty": "intermediate",
+      "reviewStatus": "not_started"
+    }
+  ]
+}

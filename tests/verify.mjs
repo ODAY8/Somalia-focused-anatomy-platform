@@ -1295,3 +1295,71 @@ test('Phase 5B-11: Guided Study Mode, 15 evidence-backed knowledge checks, local
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-12: Assessment bank (25 Qs), 3D blindfolded identification, Exam Mode, Results, Mistake Review & progress preservation', () => {
+  const asmtDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_assessments.json'), 'utf8')
+  );
+  const expDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_explanations.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1-5. Assessment schema, 25 unique questions, all 5 types, all 8 systems, evidence-backed
+  assert.equal(asmtDb.totalQuestions, 25);
+  assert.equal(asmtDb.questions.length, 25);
+  const requiredTypes = [
+    'multiple_choice',
+    'identify_structure',
+    'function_identification',
+    'anatomical_location',
+    'anatomical_relationship',
+  ];
+  for (const t of requiredTypes) {
+    assert.ok((asmtDb.countsByType[t] || 0) >= 4, `Insufficient count for questionType: ${t}`);
+  }
+  const seenIds = new Set();
+  for (const q of asmtDb.questions) {
+    assert.ok(q.questionId && !seenIds.has(q.questionId), `Duplicate questionId: ${q.questionId}`);
+    seenIds.add(q.questionId);
+    assert.ok(registry.concepts[q.canonicalConceptId], `Invalid canonicalConceptId: ${q.canonicalConceptId}`);
+    const exp = expDb.records[q.canonicalConceptId];
+    assert.ok(exp, `Assessment question lacks supporting explanation: ${q.canonicalConceptId}`);
+    assert.equal(q.answerOptions.length, 4);
+    assert.ok(q.answerOptions.some((o) => o.id === q.correctAnswerId));
+    assert.ok(Array.isArray(q.sourceReferences) && q.sourceReferences.length > 0);
+    assert.equal(q.reviewStatus, 'not_started');
+  }
+
+  // 6-18. Components, blindfold protection, timer, confirmation, disclaimer & progress preservation
+  const idSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyIdentificationExam.tsx'), 'utf8');
+  const modeSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyExamMode.tsx'), 'utf8');
+  const resSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyExamResults.tsx'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  const canvasSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCanvas.tsx'), 'utf8');
+
+  assert.match(idSrc, /3D Structure Highlighted — Name Hidden/);
+  assert.match(idSrc, /Reveal Structure Name &amp; Open Explanation/);
+  assert.match(modeSrc, /exam-insufficient-bank-notice/);
+  assert.match(modeSrc, /exam-submit-confirm/);
+  assert.match(modeSrc, /exam-timer-display/);
+  assert.match(modeSrc, /computeExamScore/);
+  assert.match(
+    resSrc,
+    /This result reflects practice performance only\. It does not certify medical or clinical competency\./
+  );
+  assert.match(resSrc, /Inspect in 3D Model/);
+  assert.match(progSrc, /recordExamAttempt/);
+  assert.match(progSrc, /examHistory/);
+  assert.match(appSrc, /examBlindfoldActive/);
+  assert.match(appSrc, /anatomy_assessments\.json/);
+  assert.match(canvasSrc, /hideNamesForExam/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

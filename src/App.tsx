@@ -25,6 +25,12 @@ import { ClinicalInspector } from './components/ClinicalInspector';
 import { AboutPage } from './components/AboutPage';
 import { SomaliReviewModal } from './components/SomaliReviewModal';
 import { AnatomyLearningPanel } from './components/AnatomyLearningPanel';
+import { AnatomyExamMode } from './components/AnatomyExamMode';
+import type {
+  AnatomyAssessmentQuestion,
+  AnatomyAssessmentsDatabase,
+  ExamScoreBreakdown,
+} from './types/anatomyAssessment';
 import type {
   AnatomyKnowledgeCheckQuestion,
   AnatomyKnowledgeChecksDatabase,
@@ -36,13 +42,14 @@ import type {
 import {
   loadLearningProgress,
   recordConceptExplored,
+  recordExamAttempt,
   recordKnowledgeCheckAttempt,
   recordStudySessionStart,
   saveLearningProgress,
   toggleSectionCompleted,
   type AnatomyLearningProgress,
 } from './utils/anatomyLearningProgress';
-import { BarChart3, BookOpen, EyeOff, RotateCcw, Tag } from 'lucide-react';
+import { BarChart3, BookOpen, EyeOff, GraduationCap, RotateCcw, Tag } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -68,6 +75,9 @@ export const App: React.FC = () => {
   const [explanationsMap, setExplanationsMap] = useState<Record<string, AnatomyExplanationRecord>>({});
   const [questionsByConcept, setQuestionsByConcept] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
   const [totalQuestionsCount, setTotalQuestionsCount] = useState<number>(0);
+  const [assessmentBank, setAssessmentBank] = useState<AnatomyAssessmentQuestion[]>([]);
+  const [examModeOpen, setExamModeOpen] = useState<boolean>(false);
+  const [examBlindfoldActive, setExamBlindfoldActive] = useState<boolean>(false);
   const [learningPanelMode, setLearningPanelMode] = useState<'study' | 'dashboard'>('study');
   const [learningProgress, setLearningProgress] = useState<AnatomyLearningProgress>(() =>
     recordStudySessionStart(loadLearningProgress())
@@ -168,6 +178,16 @@ export const App: React.FC = () => {
         }
         setQuestionsByConcept(map);
         setTotalQuestionsCount(kcDb.questions.length);
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    fetch('/data/anatomy_assessments.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((asmtDb: AnatomyAssessmentsDatabase | null) => {
+        if (!active || !asmtDb?.questions) return;
+        setAssessmentBank(asmtDb.questions);
       })
       .catch(() => {
         // Non-fatal fallback
@@ -355,6 +375,76 @@ export const App: React.FC = () => {
     setLearningProgress((prev) => recordKnowledgeCheckAttempt(prev, questionId, isCorrect));
   }, []);
 
+  // Canonical concepts that have an active 3D mesh bound for the current gender
+  const availableCanonicalIdsForGender = React.useMemo(() => {
+    const set = new Set<string>();
+    for (const [cid, concept] of Object.entries(registryConcepts)) {
+      const bindings = concept.meshBindings?.[gender] ?? [];
+      if (bindings.some((id) => Boolean(structures[id]))) {
+        set.add(cid);
+      }
+    }
+    return set;
+  }, [registryConcepts, gender, structures]);
+
+  // Highlight & focus the exact active mesh during 3D structure identification exam (blindfolded!)
+  const handleFocusExamStructure = useCallback(
+    (canonicalConceptId: string | null) => {
+      if (!canonicalConceptId) {
+        setExamBlindfoldActive(false);
+        return;
+      }
+      const concept = registryConcepts[canonicalConceptId];
+      const bindings = concept?.meshBindings?.[gender] ?? [];
+      const meshId = bindings.find((id) => Boolean(structures[id]));
+      if (!meshId) return;
+      const structure = structures[meshId];
+      setExamBlindfoldActive(true);
+      setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+      if (structure.system === 'muscles') {
+        const cat = classifyMuscularStructure(structure.id);
+        setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
+      }
+      if (structure.system !== 'skin') {
+        setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
+      }
+      setIsolatedId(null);
+      setSelectedId(structure.id);
+      setSelectedSystem(structure.system);
+      setSelectedAnchorWorld(null);
+      setCameraFocusTarget({
+        target: structure.center,
+        distance: 0.55,
+        nonce: Date.now(),
+      });
+    },
+    [registryConcepts, gender, structures]
+  );
+
+  const handleExamCompleted = useCallback(
+    (payload: { requestedSize: number; timed: boolean; score: ExamScoreBreakdown }) => {
+      const missedSystems = Object.entries(payload.score.bySystem)
+        .filter(([, st]) => st.incorrect + st.unanswered > 0)
+        .map(([sys]) => sys);
+      setLearningProgress((prev) =>
+        recordExamAttempt(prev, {
+          examId: `exam-${Date.now()}`,
+          completedAt: new Date().toISOString(),
+          requestedSize: payload.requestedSize,
+          totalQuestions: payload.score.totalQuestions,
+          correctCount: payload.score.correctCount,
+          incorrectCount: payload.score.incorrectCount,
+          unansweredCount: payload.score.unansweredCount,
+          scorePercent: payload.score.scorePercent,
+          timed: payload.timed,
+          timeTakenSeconds: payload.score.timeTakenSeconds,
+          missedSystems,
+        })
+      );
+    },
+    []
+  );
+
   // Navigate to an authored canonical concept ONLY if a mesh exists in the active gender's model
   const handleNavigateToConcept = useCallback(
     (canonicalConceptId: string) => {
@@ -459,6 +549,7 @@ export const App: React.FC = () => {
           selectedAnchorWorld={selectedAnchorWorld}
           calloutDisplayName={calloutDisplayName}
           showCallout={showCallout}
+          hideNamesForExam={examBlindfoldActive}
           hiddenIds={hiddenIds}
           isolatedId={isolatedId}
           structures={structures}
@@ -477,17 +568,38 @@ export const App: React.FC = () => {
             type="button"
             data-testid="open-study-dashboard-btn"
             onClick={() => {
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
               setLearningPanelMode('dashboard');
               setShowExplanation(true);
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              showExplanation && learningPanelMode === 'dashboard'
+              !examModeOpen && showExplanation && learningPanelMode === 'dashboard'
                 ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
                 : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
             }`}
           >
             <BarChart3 className="h-3 w-3" />
             Study Dashboard
+          </button>
+          <button
+            type="button"
+            data-testid="open-exam-mode-btn"
+            onClick={() => {
+              setExamModeOpen((prev) => {
+                const next = !prev;
+                if (!next) setExamBlindfoldActive(false);
+                return next;
+              });
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              examModeOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <GraduationCap className="h-3 w-3" />
+            Exam Mode
           </button>
           {selectedId && (
             <>
@@ -541,48 +653,68 @@ export const App: React.FC = () => {
           )}
         </div>
 
-        <AnatomyLearningPanel
-          mode={learningPanelMode}
-          onModeChange={setLearningPanelMode}
-          visible={showExplanation && (learningPanelMode === 'dashboard' || selectedId !== null)}
-          onClose={() => setShowExplanation(false)}
+        {examModeOpen ? (
+          <AnatomyExamMode
+            questionsBank={assessmentBank}
+            availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+            onFocusQuestionStructure={handleFocusExamStructure}
+            onInspectMistakeStructure={(cid) => {
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+              handleNavigateToConcept(cid);
+            }}
+            onExamCompleted={handleExamCompleted}
+            onClose={() => {
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+            }}
+          />
+        ) : (
+          <AnatomyLearningPanel
+            mode={learningPanelMode}
+            onModeChange={setLearningPanelMode}
+            visible={showExplanation && (learningPanelMode === 'dashboard' || selectedId !== null)}
+            onClose={() => setShowExplanation(false)}
+            selectedId={selectedId}
+            selectedSystem={selectedSystem}
+            structure={selectedStructure}
+            registryRecord={selectedRegistryRecord}
+            explanationRecord={selectedExplanationRecord}
+            questionForConcept={selectedQuestion}
+            allExplanations={explanationsMap}
+            totalActiveConcepts={totalActiveConcepts}
+            totalQuestionsCount={totalQuestionsCount}
+            languageMode={languageMode}
+            somaliDb={somaliDb}
+            progress={learningProgress}
+            onToggleSectionCompleted={handleToggleSectionCompleted}
+            onRecordAttempt={handleRecordAttempt}
+            onNavigateToConcept={handleNavigateToConcept}
+            availableNextConceptId={availableNextConceptId}
+            availableNextConceptName={availableNextConceptName}
+          />
+        )}
+      </main>
+
+      {!examBlindfoldActive && (
+        <ClinicalInspector
+          gender={gender}
+          languageMode={languageMode}
           selectedId={selectedId}
           selectedSystem={selectedSystem}
           structure={selectedStructure}
           registryRecord={selectedRegistryRecord}
-          explanationRecord={selectedExplanationRecord}
-          questionForConcept={selectedQuestion}
-          allExplanations={explanationsMap}
-          totalActiveConcepts={totalActiveConcepts}
-          totalQuestionsCount={totalQuestionsCount}
-          languageMode={languageMode}
           somaliDb={somaliDb}
-          progress={learningProgress}
-          onToggleSectionCompleted={handleToggleSectionCompleted}
-          onRecordAttempt={handleRecordAttempt}
-          onNavigateToConcept={handleNavigateToConcept}
-          availableNextConceptId={availableNextConceptId}
-          availableNextConceptName={availableNextConceptName}
+          somaliLoadError={somaliLoadError}
+          citations={citations}
+          isHidden={selectedId ? hiddenIds.has(selectedId) : false}
+          isIsolated={selectedId !== null && isolatedId === selectedId}
+          onClose={handleClearSelection}
+          onToggleHide={handleToggleHide}
+          onToggleIsolate={handleToggleIsolate}
+          onFocusStructure={handleFocusStructure}
         />
-      </main>
-
-      <ClinicalInspector
-        gender={gender}
-        languageMode={languageMode}
-        selectedId={selectedId}
-        selectedSystem={selectedSystem}
-        structure={selectedStructure}
-        registryRecord={selectedRegistryRecord}
-        somaliDb={somaliDb}
-        somaliLoadError={somaliLoadError}
-        citations={citations}
-        isHidden={selectedId ? hiddenIds.has(selectedId) : false}
-        isIsolated={selectedId !== null && isolatedId === selectedId}
-        onClose={handleClearSelection}
-        onToggleHide={handleToggleHide}
-        onToggleIsolate={handleToggleIsolate}
-        onFocusStructure={handleFocusStructure}
-      />
+      )}
 
       {showAbout && <AboutPage onClose={() => setShowAbout(false)} />}
       {showReviewQueue && (
