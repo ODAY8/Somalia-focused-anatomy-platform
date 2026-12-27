@@ -1,6 +1,7 @@
 import type { AnatomyRevisionRecord, RecallRating } from '../types/anatomyRevision';
 import type { DissectionLessonProgressRecord } from '../types/anatomyDissection';
 import type { SimulationProgressRecord, SimulationSystemId } from '../types/anatomySimulation';
+import type { CaseProgressRecord, CaseSystemId } from '../types/anatomyCase';
 import { scheduleNextRevision } from './anatomyRevisionEngine';
 
 export interface KnowledgeCheckAttemptRecord {
@@ -50,6 +51,8 @@ export interface AnatomyLearningProgress {
   dissectionProgressByLesson: Record<string, DissectionLessonProgressRecord>;
   simulationProgressById: Record<string, SimulationProgressRecord>;
   lastVisitedSimulationId: string | null;
+  caseProgressById: Record<string, CaseProgressRecord>;
+  lastVisitedCaseId: string | null;
   lastUpdated: string;
 }
 
@@ -86,12 +89,14 @@ export function createEmptyLearningProgress(): AnatomyLearningProgress {
     dissectionProgressByLesson: {},
     simulationProgressById: {},
     lastVisitedSimulationId: null,
+    caseProgressById: {},
+    lastVisitedCaseId: null,
     lastUpdated: new Date().toISOString(),
   };
 }
 
 /**
- * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17, 1.5.0-stage5b18)
+ * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17, 1.5.0-stage5b18, 1.6.0-stage5b19)
  * without overwriting existing explored structures, quiz attempts, exam history,
  * or curriculum progress. Corrupted JSON falls back cleanly to an empty record.
  */
@@ -101,7 +106,7 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     if (!parsed || typeof parsed !== 'object') return createEmptyLearningProgress();
     return {
-      version: '1.5.0-stage5b18',
+      version: '1.6.0-stage5b19',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -147,6 +152,12 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
           : {},
       lastVisitedSimulationId:
         typeof parsed.lastVisitedSimulationId === 'string' ? parsed.lastVisitedSimulationId : null,
+      caseProgressById:
+        parsed.caseProgressById && typeof parsed.caseProgressById === 'object'
+          ? parsed.caseProgressById
+          : {},
+      lastVisitedCaseId:
+        typeof parsed.lastVisitedCaseId === 'string' ? parsed.lastVisitedCaseId : null,
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
   } catch {
@@ -471,5 +482,96 @@ export function recordSimulationStepExplored(
     },
     lastVisitedSimulationId: simulationId,
     lastUpdated: now,
+  };
+}
+
+export function recordCaseSectionProgress(
+  progress: AnatomyLearningProgress,
+  caseId: string,
+  anatomicalSystem: CaseSystemId,
+  sectionId: string,
+  totalSections: number,
+  markCompleted: boolean = false
+): AnatomyLearningProgress {
+  const now = new Date().toISOString();
+  const prevMap = progress.caseProgressById ?? {};
+  const existing = prevMap[caseId];
+  const completedSectionIds = existing ? [...existing.completedSectionIds] : [];
+  if (markCompleted && sectionId && !completedSectionIds.includes(sectionId)) {
+    completedSectionIds.push(sectionId);
+  }
+  const completed =
+    (existing?.completed ?? false) || (totalSections > 0 && completedSectionIds.length >= totalSections);
+
+  return {
+    ...progress,
+    caseProgressById: {
+      ...prevMap,
+      [caseId]: {
+        caseId,
+        anatomicalSystem,
+        startedAt: existing?.startedAt ?? now,
+        lastVisitedAt: now,
+        lastVisitedSectionId: sectionId,
+        completedSectionIds,
+        answeredQuestionIds: existing?.answeredQuestionIds ?? [],
+        correctQuestionIds: existing?.correctQuestionIds ?? [],
+        completed,
+        completedAt: completed ? (existing?.completedAt ?? now) : null,
+      },
+    },
+    lastVisitedCaseId: caseId,
+    lastUpdated: now,
+  };
+}
+
+export function recordCaseQuestionAnswered(
+  progress: AnatomyLearningProgress,
+  caseId: string,
+  anatomicalSystem: CaseSystemId,
+  sectionId: string,
+  questionId: string,
+  isCorrect: boolean
+): AnatomyLearningProgress {
+  const now = new Date().toISOString();
+  const prevMap = progress.caseProgressById ?? {};
+  const existing = prevMap[caseId];
+  const answered = existing ? [...existing.answeredQuestionIds] : [];
+  if (!answered.includes(questionId)) answered.push(questionId);
+  const correct = existing ? [...existing.correctQuestionIds] : [];
+  if (isCorrect && !correct.includes(questionId)) correct.push(questionId);
+
+  return {
+    ...progress,
+    caseProgressById: {
+      ...prevMap,
+      [caseId]: {
+        caseId,
+        anatomicalSystem,
+        startedAt: existing?.startedAt ?? now,
+        lastVisitedAt: now,
+        lastVisitedSectionId: sectionId,
+        completedSectionIds: existing?.completedSectionIds ?? [],
+        answeredQuestionIds: answered,
+        correctQuestionIds: correct,
+        completed: existing?.completed ?? false,
+        completedAt: existing?.completedAt ?? null,
+      },
+    },
+    lastVisitedCaseId: caseId,
+    lastUpdated: now,
+  };
+}
+
+export function resetCaseProgress(
+  progress: AnatomyLearningProgress,
+  caseId: string
+): AnatomyLearningProgress {
+  const nextMap = { ...(progress.caseProgressById ?? {}) };
+  delete nextMap[caseId];
+  return {
+    ...progress,
+    caseProgressById: nextMap,
+    lastUpdated: new Date().toISOString(),
   };
 }

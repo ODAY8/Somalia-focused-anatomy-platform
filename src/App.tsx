@@ -34,6 +34,9 @@ import { AnatomyDissectionWorkspace } from './components/AnatomyDissectionWorksp
 import type { AnatomyDissectionDatabase } from './types/anatomyDissection';
 import { AnatomySimulationDashboard } from './components/AnatomySimulationDashboard';
 import type { AnatomySimulationsDatabase } from './types/anatomySimulation';
+import { AnatomyCaseDashboard } from './components/AnatomyCaseDashboard';
+import { AnatomyCaseWorkspace } from './components/AnatomyCaseWorkspace';
+import type { AnatomyCaseDefinition, AnatomyCasesDatabase } from './types/anatomyCase';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -66,6 +69,8 @@ import type {
 } from './types/anatomyExplanation';
 import {
   loadLearningProgress,
+  recordCaseQuestionAnswered,
+  recordCaseSectionProgress,
   recordConceptExplored,
   recordDissectionLessonStep,
   recordExamAttempt,
@@ -75,13 +80,14 @@ import {
   recordRevisionReview,
   recordSimulationStepExplored,
   recordStudySessionStart,
+  resetCaseProgress,
   saveLearningProgress,
   toggleLessonCompleted,
   toggleSectionCompleted,
   type AnatomyLearningProgress,
   type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { Activity, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
+import { Activity, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -125,6 +131,11 @@ export const App: React.FC = () => {
   const [dissectionOpen, setDissectionOpen] = useState<boolean>(false);
   const [simulationsDb, setSimulationsDb] = useState<AnatomySimulationsDatabase | null>(null);
   const [simulationsOpen, setSimulationsOpen] = useState<boolean>(false);
+  const [launchSimulationId, setLaunchSimulationId] = useState<string | null>(null);
+  const [casesDb, setCasesDb] = useState<AnatomyCasesDatabase | null>(null);
+  const [casesOpen, setCasesOpen] = useState<boolean>(false);
+  const [activeCase, setActiveCase] = useState<AnatomyCaseDefinition | null>(null);
+  const [returnCaseFromSim, setReturnCaseFromSim] = useState<AnatomyCaseDefinition | null>(null);
   const [highlightedRelatedConceptId, setHighlightedRelatedConceptId] = useState<string | null>(null);
   const [originConceptId, setOriginConceptId] = useState<string | null>(null);
   const [learningProgress, setLearningProgress] = useState<AnatomyLearningProgress>(() =>
@@ -282,6 +293,16 @@ export const App: React.FC = () => {
       .then((simDb: AnatomySimulationsDatabase | null) => {
         if (!active || !simDb?.simulations) return;
         setSimulationsDb(simDb);
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    fetch('/data/anatomy_cases.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cDb: AnatomyCasesDatabase | null) => {
+        if (!active || !cDb?.cases) return;
+        setCasesDb(cDb);
       })
       .catch(() => {
         // Non-fatal fallback
@@ -974,6 +995,9 @@ export const App: React.FC = () => {
               setExamModeOpen(false);
               setExamBlindfoldActive(false);
               setDissectionOpen(false);
+              setCasesOpen(false);
+              setLaunchSimulationId(null);
+              setReturnCaseFromSim(null);
               setSimulationsOpen((prev) => !prev);
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
@@ -984,6 +1008,27 @@ export const App: React.FC = () => {
           >
             <Activity className="h-3 w-3" />
             Simulations
+          </button>
+          <button
+            type="button"
+            data-testid="toggle-cases-btn"
+            onClick={() => {
+              setCurriculumOpen(false);
+              setRevisionOpen(false);
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+              setDissectionOpen(false);
+              setSimulationsOpen(false);
+              setCasesOpen((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              casesOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <FileText className="h-3 w-3" />
+            Cases
           </button>
           <AnatomyViewControls
             onSelectCameraPreset={handleSelectCameraPreset}
@@ -1299,10 +1344,23 @@ export const App: React.FC = () => {
         />
       )}
 
-      {simulationsOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && (
+      {simulationsOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && !casesOpen && (
         <AnatomySimulationDashboard
           simulationsDb={simulationsDb}
           gender={gender}
+          initialSimulationId={launchSimulationId}
+          returnToCaseLabel={returnCaseFromSim?.title ?? null}
+          onReturnToCase={
+            returnCaseFromSim
+              ? () => {
+                  setSimulationsOpen(false);
+                  setActiveCase(returnCaseFromSim);
+                  setCasesOpen(true);
+                  setReturnCaseFromSim(null);
+                  setLaunchSimulationId(null);
+                }
+              : undefined
+          }
           availableCanonicalIdsForGender={availableCanonicalIdsForGender}
           simulationProgressById={learningProgress.simulationProgressById ?? {}}
           resolveConceptLabel={resolveConceptLabel}
@@ -1324,12 +1382,104 @@ export const App: React.FC = () => {
           }}
           onClose={() => {
             setSimulationsOpen(false);
+            setLaunchSimulationId(null);
+            setReturnCaseFromSim(null);
             setHighlightedRelatedConceptId(null);
           }}
         />
       )}
 
-      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && (
+      {casesOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && !simulationsOpen && (
+        activeCase ? (
+          <AnatomyCaseWorkspace
+            caseDef={activeCase}
+            simulationsDb={simulationsDb}
+            gender={gender}
+            availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+            progressRecord={learningProgress.caseProgressById?.[activeCase.caseId]}
+            resolveConceptLabel={resolveConceptLabel}
+            onHighlightStructure={handleHighlightRelatedConcept}
+            onInspectStructure={(cid) => {
+              handleNavigateToConcept(cid);
+              setLearningPanelMode('study');
+              setShowExplanation(true);
+            }}
+            onLaunchSimulation={(simId) => {
+              setReturnCaseFromSim(activeCase);
+              setLaunchSimulationId(simId);
+              setCasesOpen(false);
+              setSimulationsOpen(true);
+            }}
+            onRecordSectionProgress={(sectionId, markCompleted) => {
+              setLearningProgress((prev) => {
+                const next = recordCaseSectionProgress(
+                  prev,
+                  activeCase.caseId,
+                  activeCase.anatomicalSystem,
+                  sectionId,
+                  activeCase.caseSections.length,
+                  markCompleted
+                );
+                saveLearningProgress(next);
+                return next;
+              });
+            }}
+            onRecordQuestionAnswered={(sectionId, questionId, isCorrect) => {
+              setLearningProgress((prev) => {
+                const next = recordCaseQuestionAnswered(
+                  prev,
+                  activeCase.caseId,
+                  activeCase.anatomicalSystem,
+                  sectionId,
+                  questionId,
+                  isCorrect
+                );
+                saveLearningProgress(next);
+                return next;
+              });
+            }}
+            onRestartCase={() => {
+              setLearningProgress((prev) => {
+                const next = resetCaseProgress(prev, activeCase.caseId);
+                saveLearningProgress(next);
+                return next;
+              });
+            }}
+            onBackToLibrary={() => {
+              setActiveCase(null);
+              setHighlightedRelatedConceptId(null);
+            }}
+            onClose={() => {
+              setCasesOpen(false);
+              setActiveCase(null);
+              setHighlightedRelatedConceptId(null);
+            }}
+          />
+        ) : (
+          <AnatomyCaseDashboard
+            casesDb={casesDb}
+            caseProgressById={learningProgress.caseProgressById ?? {}}
+            onOpenCase={(c) => {
+              setActiveCase(c);
+              setLearningProgress((prev) => {
+                const next = recordCaseSectionProgress(
+                  prev,
+                  c.caseId,
+                  c.anatomicalSystem,
+                  c.caseSections[0]?.sectionId ?? '',
+                  c.caseSections.length,
+                  false
+                );
+                saveLearningProgress(next);
+                return next;
+              });
+            }}
+            onClose={() => setCasesOpen(false)}
+          />
+        )
+      )}
+
+      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && (
         <ClinicalInspector
           gender={gender}
           languageMode={languageMode}

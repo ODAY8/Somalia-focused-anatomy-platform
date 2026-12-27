@@ -1,0 +1,1941 @@
+{
+  "version": "1.0.0-stage5b19",
+  "generatedAt": "2026-12-27T15:30:00Z",
+  "policyNote": "Phase 5B-19 fictional educational anatomy & physiology case library (12 cases across 6 anatomical systems). Strictly educational — NOT a diagnostic, treatment, or clinical decision-making system. Pending qualified clinical review.",
+  "totalCases": 12,
+  "totalQuestions": 24,
+  "clinicallyReviewedCount": 0,
+  "cases": [
+    {
+      "caseId": "case_resp_airway",
+      "title": "Understanding Airway Obstruction Concepts",
+      "shortDescription": "Explore the conducting airway structures (epiglottis, trachea, main bronchi) and how anatomical narrowing affects airflow conceptually.",
+      "educationalScenario": "Fictional Educational Scenario: During an anatomy lab seminar, students examine how air travels from the pharynx past the epiglottis into the trachea and main bronchi, and discuss why structural narrowing in the conducting zone increases resistance to airflow.",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Trace the conducting airway from the epiglottis through the trachea to the main bronchi.",
+        "Explain qualitatively why airway diameter strongly influences airflow resistance."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_resp_airway_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: During an anatomy lab seminar, students examine how air travels from the pharynx past the epiglottis into the trachea and main bronchi, and discuss why structural narrowing in the conducting zone increases resistance to airflow."
+        },
+        {
+          "sectionId": "case_resp_airway_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Trace the conducting airway from the epiglottis through the trachea to the main bronchi. • Explain qualitatively why airway diameter strongly influences airflow resistance."
+        },
+        {
+          "sectionId": "case_resp_airway_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the conducting airway structures in 3D and highlight the trachea and main bronchi relative to the pulmonary lobes."
+        },
+        {
+          "sectionId": "case_resp_airway_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Locate the Trachea and Main bronchus in the 3D thorax view and note how the epiglottis guards the superior laryngeal inlet."
+        },
+        {
+          "sectionId": "case_resp_airway_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "The conducting zone delivers air to the lungs; cartilaginous rings in the trachea maintain patency, and any narrowing reduces cross-sectional area."
+        },
+        {
+          "sectionId": "case_resp_airway_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_resp_airway_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_resp_airway_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Airway patency across the epiglottis, trachea, and main bronchi is foundational for uninterrupted airflow into the pulmonary lobes."
+        }
+      ],
+      "relevantStructureIds": [
+        "organs:epiglottis",
+        "organs:trachea",
+        "organs:main_bronchus",
+        "organs:superior_lobe_of_right_lung"
+      ],
+      "relationshipReferences": [
+        "rel-073-superior_to",
+        "rel-074-anterior_to",
+        "rel-075-connects_to",
+        "rel-076-connects_to"
+      ],
+      "simulationReferences": [
+        "sim_respiratory"
+      ],
+      "dissectionReferences": [
+        "lesson_thorax"
+      ],
+      "explanationReferences": [
+        "organs:epiglottis",
+        "organs:trachea",
+        "organs:main_bronchus"
+      ],
+      "questions": [
+        {
+          "questionId": "q_resp_airway_1",
+          "questionType": "sequence_ordering",
+          "prompt": "Which sequence correctly orders air movement from the upper airway toward the lungs?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Pharynx → Epiglottis/Larynx → Trachea → Main bronchus"
+            },
+            {
+              "optionId": "b",
+              "text": "Trachea → Main bronchus → Epiglottis → Pharynx"
+            },
+            {
+              "optionId": "c",
+              "text": "Main bronchus → Pharynx → Trachea → Epiglottis"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Inspired air passes from the pharynx past the epiglottis/larynx into the trachea and divides into the right and left main bronchi.",
+          "targetConceptId": "organs:trachea"
+        },
+        {
+          "questionId": "q_resp_airway_2",
+          "questionType": "structure_identification",
+          "prompt": "Which anatomical structure branches directly from the inferior trachea to conduct air into each lung?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Main bronchus"
+            },
+            {
+              "optionId": "b",
+              "text": "Oesophagus"
+            },
+            {
+              "optionId": "c",
+              "text": "Thoracic aorta"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The trachea bifurcates into the right and left main bronchi entering the hilum of each lung.",
+          "targetConceptId": "organs:main_bronchus"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+          "relevantSection": "22.1 Organs and Structures of the Respiratory System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Epiglottis",
+            "Trachea",
+            "Main bronchi"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational anatomical concept only; does not represent clinical airway management, triage, or emergency treatment."
+      ]
+    },
+    {
+      "caseId": "case_resp_breathing",
+      "title": "Exploring Normal Inspiration and Expiration",
+      "shortDescription": "Connect the diaphragm, pleura, and pulmonary lobes to qualitative thoracic volume and pressure changes during quiet breathing.",
+      "educationalScenario": "Fictional Educational Scenario: A student study group observes the Respiratory Simulation alongside the 3D thoracic model to understand how diaphragm contraction expands the thoracic cavity and drives air movement without voluntary effort during quiet expiration.",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Explain how diaphragm contraction increases thoracic volume during inspiration.",
+        "Contrast active quiet inspiration with passive elastic recoil during quiet expiration."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_resp_breathing_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: A student study group observes the Respiratory Simulation alongside the 3D thoracic model to understand how diaphragm contraction expands the thoracic cavity and drives air movement without voluntary effort during quiet expiration."
+        },
+        {
+          "sectionId": "case_resp_breathing_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Explain how diaphragm contraction increases thoracic volume during inspiration. • Contrast active quiet inspiration with passive elastic recoil during quiet expiration."
+        },
+        {
+          "sectionId": "case_resp_breathing_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the dome-shaped Diaphragm inferior to the lungs and pleura in the 3D viewer."
+        },
+        {
+          "sectionId": "case_resp_breathing_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Diaphragm and Pleura to visualize the boundary between the thoracic and abdominal cavities."
+        },
+        {
+          "sectionId": "case_resp_breathing_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Diaphragm flattening increases thoracic volume and lowers intrapulmonary pressure qualitatively; relaxation reverses the volume change."
+        },
+        {
+          "sectionId": "case_resp_breathing_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_resp_breathing_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_resp_breathing_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Quiet breathing depends on coordinated diaphragm movement, pleural coupling, and qualitative volume-pressure gradients."
+        }
+      ],
+      "relevantStructureIds": [
+        "muscles:diaphragm",
+        "organs:pleura",
+        "organs:superior_lobe_of_right_lung",
+        "organs:superior_lobe_of_left_lung"
+      ],
+      "relationshipReferences": [
+        "rel-040-muscle_origin",
+        "rel-043-passes_through",
+        "rel-076-connects_to",
+        "rel-077-surrounds"
+      ],
+      "simulationReferences": [
+        "sim_respiratory"
+      ],
+      "dissectionReferences": [
+        "lesson_thorax"
+      ],
+      "explanationReferences": [
+        "muscles:diaphragm",
+        "organs:pleura"
+      ],
+      "questions": [
+        {
+          "questionId": "q_resp_breath_1",
+          "questionType": "concept_explanation",
+          "prompt": "During quiet inspiration, what happens when the diaphragm contracts and flattens?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Thoracic volume increases and intrapulmonary pressure decreases relative to atmospheric pressure"
+            },
+            {
+              "optionId": "b",
+              "text": "Thoracic volume decreases and air is forced out of the lungs"
+            },
+            {
+              "optionId": "c",
+              "text": "Thoracic volume stays constant while blood stops flowing"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Diaphragm contraction enlarges the thoracic cavity, lowering intrapulmonary pressure so air flows inward.",
+          "targetConceptId": "muscles:diaphragm"
+        },
+        {
+          "questionId": "q_resp_breath_2",
+          "questionType": "relationship_identification",
+          "prompt": "Which serous membrane closely invests the lungs and lines the thoracic cavity to couple lung expansion with thoracic wall motion?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Pleura"
+            },
+            {
+              "optionId": "b",
+              "text": "Peritoneum"
+            },
+            {
+              "optionId": "c",
+              "text": "Calcaneal tendon"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The pleura surrounds the lungs and creates surface coupling with the thoracic wall and diaphragm.",
+          "targetConceptId": "organs:pleura"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+          "relevantSection": "22.3 The Process of Breathing",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Inspiration",
+            "Expiration",
+            "Diaphragm",
+            "Pleura"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Qualitative educational scenario only; does not compute spirometry or clinical respiratory parameters."
+      ]
+    },
+    {
+      "caseId": "case_cv_circulation",
+      "title": "Understanding the Cardiac Circulation Pathway",
+      "shortDescription": "Trace deoxygenated and oxygenated blood sequentially through the pulmonary and systemic circuits.",
+      "educationalScenario": "Fictional Educational Scenario: In a cardiovascular seminar, learners trace a red blood cell's conceptual journey from the superior vena cava through the pulmonary trunk and back out through the ascending aorta using the 3D vessel atlas and Cardiovascular Simulation.",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "estimatedMinutes": 12,
+      "learningObjectives": [
+        "Distinguish the pulmonary circuit from the systemic circuit.",
+        "Trace blood flow direction from systemic veins to the aorta."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_cv_circulation_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: In a cardiovascular seminar, learners trace a red blood cell's conceptual journey from the superior vena cava through the pulmonary trunk and back out through the ascending aorta using the 3D vessel atlas and Cardiovascular Simulation."
+        },
+        {
+          "sectionId": "case_cv_circulation_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Distinguish the pulmonary circuit from the systemic circuit. • Trace blood flow direction from systemic veins to the aorta."
+        },
+        {
+          "sectionId": "case_cv_circulation_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Highlight the Superior vena cava, Pulmonary trunk, and Ascending aorta in the 3D Cardiovascular layer."
+        },
+        {
+          "sectionId": "case_cv_circulation_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Inspect the Ascending aorta and Pulmonary trunk emerging from the superior aspect of the heart region."
+        },
+        {
+          "sectionId": "case_cv_circulation_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "The right side of the heart propels deoxygenated blood into the pulmonary trunk, while the left side propels oxygenated blood into the aorta."
+        },
+        {
+          "sectionId": "case_cv_circulation_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_cv_circulation_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_cv_circulation_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Dual pulmonary and systemic circulation keeps oxygenated and deoxygenated blood pathways separated."
+        }
+      ],
+      "relevantStructureIds": [
+        "vessels:superior_vena_cava",
+        "vessels:pulmonary_trunk",
+        "vessels:ascending_aorta",
+        "vessels:thoracic_aorta"
+      ],
+      "relationshipReferences": [
+        "rel-041-connects_to",
+        "rel-042-connects_to",
+        "rel-052-venous_tributary_of",
+        "rel-053-venous_tributary_of"
+      ],
+      "simulationReferences": [
+        "sim_cardiovascular"
+      ],
+      "dissectionReferences": [
+        "lesson_thorax"
+      ],
+      "explanationReferences": [
+        "vessels:superior_vena_cava",
+        "vessels:pulmonary_trunk",
+        "vessels:ascending_aorta",
+        "vessels:thoracic_aorta"
+      ],
+      "questions": [
+        {
+          "questionId": "q_cv_circ_1",
+          "questionType": "sequence_ordering",
+          "prompt": "Which pathway correctly sequences blood from systemic venous return to systemic arterial outflow?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Superior vena cava → Right heart → Pulmonary trunk → Lungs → Left heart → Ascending aorta"
+            },
+            {
+              "optionId": "b",
+              "text": "Ascending aorta → Right heart → Superior vena cava → Pulmonary trunk"
+            },
+            {
+              "optionId": "c",
+              "text": "Pulmonary trunk → Superior vena cava → Left heart → Lungs"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Deoxygenated venous blood returns via the venae cavae to the right heart, passes to the lungs via the pulmonary trunk, and returns to the left heart to exit via the ascending aorta.",
+          "targetConceptId": "vessels:ascending_aorta"
+        },
+        {
+          "questionId": "q_cv_circ_2",
+          "questionType": "multiple_choice",
+          "prompt": "Which great vessel carries deoxygenated blood away from the right ventricle toward the lungs?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Pulmonary trunk"
+            },
+            {
+              "optionId": "b",
+              "text": "Thoracic aorta"
+            },
+            {
+              "optionId": "c",
+              "text": "Renal vein"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The pulmonary trunk arises from the right ventricle and divides to supply the lungs.",
+          "targetConceptId": "vessels:pulmonary_trunk"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Pulmonary circuit",
+            "Systemic circuit",
+            "Great vessels"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Conceptual pathway overview only; does not represent clinical hemodynamic pressures or cardiac diagnosis."
+      ]
+    },
+    {
+      "caseId": "case_cv_chambers_vessels",
+      "title": "Exploring Heart Chambers, Valves & Major Vessels",
+      "shortDescription": "Examine how atrioventricular and semilunar valves preserve unidirectional flow between heart chambers and great vessels.",
+      "educationalScenario": "Fictional Educational Scenario: Students inspect available 3D valve leaflets and great vessels alongside the Cardiovascular Simulation to understand how valve architecture prevents retrograde flow between chambers and arteries.",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 12,
+      "learningObjectives": [
+        "Identify the role of right and left atrioventricular valve leaflets.",
+        "Explain how the pulmonary semilunar valve separates the right ventricle from the pulmonary trunk."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_cv_chambers_vessels_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: Students inspect available 3D valve leaflets and great vessels alongside the Cardiovascular Simulation to understand how valve architecture prevents retrograde flow between chambers and arteries."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Identify the role of right and left atrioventricular valve leaflets. • Explain how the pulmonary semilunar valve separates the right ventricle from the pulmonary trunk."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the individual cardiac valve leaflet meshes available in the 3D Vessels layer."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Right and Left atrioventricular valve leaflets and the Pulmonary valve leaflet."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Valves open passively down pressure gradients and close to prevent backflow during the cardiac cycle."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_cv_chambers_vessels_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Atrioventricular and semilunar valves ensure unidirectional blood movement through the heart and great vessels."
+        }
+      ],
+      "relevantStructureIds": [
+        "vessels:atrium",
+        "vessels:inferior_leaflet_of_right_atrioventricular_valve",
+        "vessels:posterior_leaflet_of_left_atrioventricular_valve",
+        "vessels:anterior_semilunar_leaflet_of_pulmonary_valve"
+      ],
+      "relationshipReferences": [],
+      "simulationReferences": [
+        "sim_cardiovascular"
+      ],
+      "dissectionReferences": [
+        "lesson_thorax"
+      ],
+      "explanationReferences": [],
+      "questions": [
+        {
+          "questionId": "q_cv_valves_1",
+          "questionType": "multiple_choice",
+          "prompt": "What is the primary functional role of atrioventricular and semilunar heart valves?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Maintain unidirectional blood flow and prevent backflow"
+            },
+            {
+              "optionId": "b",
+              "text": "Generate red blood cells"
+            },
+            {
+              "optionId": "c",
+              "text": "Conduct inspired air into the alveoli"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Heart valves permit one-way blood flow from atria to ventricles and from ventricles into the great arteries.",
+          "targetConceptId": "vessels:anterior_semilunar_leaflet_of_pulmonary_valve"
+        },
+        {
+          "questionId": "q_cv_valves_2",
+          "questionType": "relationship_identification",
+          "prompt": "Between which two regions is the pulmonary semilunar valve positioned?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Right ventricle and pulmonary trunk"
+            },
+            {
+              "optionId": "b",
+              "text": "Left atrium and superior vena cava"
+            },
+            {
+              "optionId": "c",
+              "text": "Thoracic aorta and abdominal aorta"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The pulmonary semilunar valve guards the outflow from the right ventricle into the pulmonary trunk.",
+          "targetConceptId": "vessels:anterior_semilunar_leaflet_of_pulmonary_valve"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Atrioventricular valves",
+            "Semilunar valves",
+            "Unidirectional flow"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational valve overview only; does not model clinical valvular disease or echocardiographic measurements."
+      ]
+    },
+    {
+      "caseId": "case_nerv_reflex_arc",
+      "title": "Understanding a Simplified Spinal Reflex Arc",
+      "shortDescription": "Trace sensory input to the posterior horn of the spinal cord and motor output from the anterior horn to a peripheral nerve.",
+      "educationalScenario": "Fictional Educational Scenario: In a neuroanatomy tutorial, learners trace how a basic spinal reflex integrates sensory input in the spinal cord gray matter and initiates a rapid motor response via a peripheral nerve.",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 12,
+      "learningObjectives": [
+        "Distinguish the sensory role of the posterior horn from the motor role of the anterior horn of the spinal cord.",
+        "Order the conceptual stages of a basic spinal reflex arc."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_nerv_reflex_arc_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: In a neuroanatomy tutorial, learners trace how a basic spinal reflex integrates sensory input in the spinal cord gray matter and initiates a rapid motor response via a peripheral nerve."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Distinguish the sensory role of the posterior horn from the motor role of the anterior horn of the spinal cord. • Order the conceptual stages of a basic spinal reflex arc."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the spinal cord horn landmarks and femoral nerve in the 3D Nervous system layer."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Posterior horn and Anterior horn of the spinal cord to see the anatomical organization of spinal gray matter."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Sensory fibers enter the posterior horn while somatic motor neuron cell bodies reside in the anterior horn and project via peripheral nerves."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_nerv_reflex_arc_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Spinal reflex arcs integrate sensory input and motor output at the spinal level for rapid effector activation."
+        }
+      ],
+      "relevantStructureIds": [
+        "nerves:posterior_horn_of_spinal_cord",
+        "nerves:anterior_horn_of_spinal_cord",
+        "nerves:white_matter_of_spinal_cord",
+        "nerves:femoral_nerve"
+      ],
+      "relationshipReferences": [
+        "rel-063-innervates",
+        "rel-064-innervates"
+      ],
+      "simulationReferences": [
+        "sim_nervous"
+      ],
+      "dissectionReferences": [
+        "lesson_thigh"
+      ],
+      "explanationReferences": [],
+      "questions": [
+        {
+          "questionId": "q_nerv_ref_1",
+          "questionType": "sequence_ordering",
+          "prompt": "Which order represents the conceptual pathway of a basic spinal reflex arc?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Receptor → Sensory neuron → Spinal integration → Motor neuron → Effector"
+            },
+            {
+              "optionId": "b",
+              "text": "Effector → Motor neuron → Receptor → Sensory neuron"
+            },
+            {
+              "optionId": "c",
+              "text": "Spinal integration → Receptor → Effector → Sensory neuron"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A reflex arc begins at a sensory receptor, relays through afferent fibers to spinal integration, and exits via efferent motor fibers to an effector.",
+          "targetConceptId": "nerves:posterior_horn_of_spinal_cord"
+        },
+        {
+          "questionId": "q_nerv_ref_2",
+          "questionType": "structure_identification",
+          "prompt": "Which region of spinal cord gray matter contains somatic motor neuron cell bodies that project to skeletal muscle?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Anterior horn of spinal cord"
+            },
+            {
+              "optionId": "b",
+              "text": "Posterior horn of spinal cord"
+            },
+            {
+              "optionId": "c",
+              "text": "Pulmonary trunk"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The anterior (ventral) horn houses somatic motor neuron cell bodies supplying skeletal muscle effectors.",
+          "targetConceptId": "nerves:anterior_horn_of_spinal_cord"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+          "relevantSection": "13.2 The Central Nervous System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Posterior horn",
+            "Anterior horn",
+            "Spinal reflex arc"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Simplified educational model only; does not represent clinical neurological examination or diagnostic reflex grading."
+      ]
+    },
+    {
+      "caseId": "case_nerv_peripheral",
+      "title": "Exploring Peripheral Nerve Pathways",
+      "shortDescription": "Compare major upper and lower limb peripheral nerves (radial, median, sciatic, tibial) and their anatomical courses.",
+      "educationalScenario": "Fictional Educational Scenario: Students compare upper-limb and lower-limb peripheral nerves in the 3D atlas to understand how major nerve trunks travel alongside bones and muscles to innervate limb compartments.",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Trace the major peripheral nerves of the upper limb (radial, median) and lower limb (sciatic, tibial).",
+        "Relate peripheral nerve pathways to adjacent skeletal landmarks."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_nerv_peripheral_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: Students compare upper-limb and lower-limb peripheral nerves in the 3D atlas to understand how major nerve trunks travel alongside bones and muscles to innervate limb compartments."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Trace the major peripheral nerves of the upper limb (radial, median) and lower limb (sciatic, tibial). • Relate peripheral nerve pathways to adjacent skeletal landmarks."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Highlight the Sciatic nerve and Tibial nerve in the lower limb, and the Radial and Median nerves in the upper limb."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Inspect the transition of the Sciatic nerve into the Tibial nerve along the posterior lower limb."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Peripheral nerves carry bundles of myelinated and unmyelinated axons linking the central nervous system with limb musculature and sensory receptors."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_nerv_peripheral_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Mapping peripheral nerve courses relative to bones and muscles clarifies limb innervation organization."
+        }
+      ],
+      "relevantStructureIds": [
+        "nerves:radial_nerve",
+        "nerves:median_nerve",
+        "nerves:sciatic_nerve",
+        "nerves:tibial_nerve"
+      ],
+      "relationshipReferences": [
+        "rel-060-branch_of_nerve",
+        "rel-061-branch_of_nerve",
+        "rel-062-innervates",
+        "rel-065-innervates"
+      ],
+      "simulationReferences": [
+        "sim_nervous"
+      ],
+      "dissectionReferences": [
+        "lesson_leg"
+      ],
+      "explanationReferences": [
+        "nerves:median_nerve",
+        "nerves:sciatic_nerve"
+      ],
+      "questions": [
+        {
+          "questionId": "q_nerv_periph_1",
+          "questionType": "relationship_identification",
+          "prompt": "Which major lower-limb nerve divides distally to give rise to the tibial and common fibular nerves?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Sciatic nerve"
+            },
+            {
+              "optionId": "b",
+              "text": "Median nerve"
+            },
+            {
+              "optionId": "c",
+              "text": "Radial nerve"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The sciatic nerve descends posteriorly in the thigh and divides into the tibial and common fibular nerves.",
+          "targetConceptId": "nerves:sciatic_nerve"
+        },
+        {
+          "questionId": "q_nerv_periph_2",
+          "questionType": "multiple_choice",
+          "prompt": "Which pair of nerves belongs to the upper limb?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Radial nerve and Median nerve"
+            },
+            {
+              "optionId": "b",
+              "text": "Sciatic nerve and Tibial nerve"
+            },
+            {
+              "optionId": "c",
+              "text": "Femoral nerve and Tibial nerve"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Both the radial and median nerves arise from the brachial plexus to supply the upper limb.",
+          "targetConceptId": "nerves:radial_nerve"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "relevantSection": "13.4 The Peripheral Nervous System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Peripheral nerves",
+            "Brachial and lumbosacral pathways"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Anatomical pathway overview only; does not diagnose peripheral neuropathy or nerve injury."
+      ]
+    },
+    {
+      "caseId": "case_msk_elbow",
+      "title": "Understanding Elbow Flexion and Extension",
+      "shortDescription": "Explore how the biceps brachii, brachialis, and triceps brachii act across the humerus, radius, and ulna.",
+      "educationalScenario": "Fictional Educational Scenario: During a kinesiology workshop, students use the 3D upper limb model and Musculoskeletal Simulation to compare anterior elbow flexors against the posterior elbow extensor.",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "foundational",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Identify the primary anterior flexors and posterior extensor of the elbow.",
+        "Explain how antagonistic muscle pairs coordinate joint motion."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_msk_elbow_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: During a kinesiology workshop, students use the 3D upper limb model and Musculoskeletal Simulation to compare anterior elbow flexors against the posterior elbow extensor."
+        },
+        {
+          "sectionId": "case_msk_elbow_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Identify the primary anterior flexors and posterior extensor of the elbow. • Explain how antagonistic muscle pairs coordinate joint motion."
+        },
+        {
+          "sectionId": "case_msk_elbow_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the anterior arm muscles (Biceps brachii long head, Brachialis) and posterior arm (Triceps brachii long head) in 3D."
+        },
+        {
+          "sectionId": "case_msk_elbow_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Radius and Ulna to see where anterior and posterior arm muscles transmit pull across the elbow."
+        },
+        {
+          "sectionId": "case_msk_elbow_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Muscles generate movement only by pulling during contraction; antagonistic pairs produce opposing flexion and extension movements."
+        },
+        {
+          "sectionId": "case_msk_elbow_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_msk_elbow_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_msk_elbow_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Elbow flexion and extension illustrate antagonistic coordination between anterior and posterior brachial compartments."
+        }
+      ],
+      "relevantStructureIds": [
+        "muscles:long_head_of_biceps_brachii",
+        "muscles:brachialis_muscle",
+        "muscles:long_head_of_triceps_brachii",
+        "skeleton:humerus",
+        "skeleton:radius",
+        "skeleton:ulna"
+      ],
+      "relationshipReferences": [
+        "rel-008-articulates_with",
+        "rel-009-articulates_with",
+        "rel-010-articulates_with",
+        "rel-011-articulates_with"
+      ],
+      "simulationReferences": [
+        "sim_musculoskeletal"
+      ],
+      "dissectionReferences": [
+        "lesson_shoulder_arm"
+      ],
+      "explanationReferences": [
+        "skeleton:humerus",
+        "skeleton:radius",
+        "skeleton:ulna"
+      ],
+      "questions": [
+        {
+          "questionId": "q_msk_elbow_1",
+          "questionType": "multiple_choice",
+          "prompt": "Which muscle acts as the primary antagonist to biceps brachii during elbow extension?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Triceps brachii"
+            },
+            {
+              "optionId": "b",
+              "text": "Brachialis"
+            },
+            {
+              "optionId": "c",
+              "text": "Rectus femoris"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Triceps brachii extends the elbow while biceps brachii and brachialis flex it.",
+          "targetConceptId": "muscles:long_head_of_triceps_brachii"
+        },
+        {
+          "questionId": "q_msk_elbow_2",
+          "questionType": "concept_explanation",
+          "prompt": "Why do hinge joints such as the elbow require antagonistic muscle groups?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Skeletal muscles can only pull (shorten), so opposing muscles are needed to reverse joint movement"
+            },
+            {
+              "optionId": "b",
+              "text": "Skeletal muscles actively push bones apart when relaxing"
+            },
+            {
+              "optionId": "c",
+              "text": "Bones move independently without tendon attachments"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Because contracting muscle fibers only generate tensile pull, an opposing muscle group is required to reverse the joint angle.",
+          "targetConceptId": "muscles:long_head_of_biceps_brachii"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+          "relevantSection": "11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Antagonistic muscles",
+            "Elbow lever action"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Simplified educational biomechanics only; does not calculate real force, torque, or clinical rehabilitation plans."
+      ]
+    },
+    {
+      "caseId": "case_msk_attachments",
+      "title": "Exploring Muscle Attachments & Joint Movement",
+      "shortDescription": "Connect skeletal origins, tendon insertions, and joint articulations across the shoulder and ankle.",
+      "educationalScenario": "Fictional Educational Scenario: Students examine how muscles span joints between proximal origins and distal insertions by comparing the scapular origin of biceps brachii with the calcaneal tendon insertion onto the calcaneus.",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 12,
+      "learningObjectives": [
+        "Distinguish proximal muscle origin from distal tendon insertion.",
+        "Trace how tendons transmit muscular tension onto skeletal landmarks."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_msk_attachments_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: Students examine how muscles span joints between proximal origins and distal insertions by comparing the scapular origin of biceps brachii with the calcaneal tendon insertion onto the calcaneus."
+        },
+        {
+          "sectionId": "case_msk_attachments_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Distinguish proximal muscle origin from distal tendon insertion. • Trace how tendons transmit muscular tension onto skeletal landmarks."
+        },
+        {
+          "sectionId": "case_msk_attachments_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the Scapula and Calcaneus in the 3D Skeletal layer alongside the Calcaneal tendon and Biceps brachii short head."
+        },
+        {
+          "sectionId": "case_msk_attachments_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Calcaneal tendon inserting onto the posterior Calcaneus."
+        },
+        {
+          "sectionId": "case_msk_attachments_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Dense regular connective tissue in tendons links contractile muscle bellies to bone, transmitting pull across the intervening joint."
+        },
+        {
+          "sectionId": "case_msk_attachments_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_msk_attachments_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_msk_attachments_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Understanding origin-to-insertion geometry explains which joint(s) a muscle moves when it contracts."
+        }
+      ],
+      "relevantStructureIds": [
+        "skeleton:scapula",
+        "muscles:short_head_of_biceps_brachii",
+        "muscles:calcaneal_tendon",
+        "skeleton:calcaneus"
+      ],
+      "relationshipReferences": [
+        "rel-007-articulates_with",
+        "rel-008-articulates_with",
+        "rel-013-articulates_with",
+        "rel-019-muscle_origin"
+      ],
+      "simulationReferences": [
+        "sim_musculoskeletal"
+      ],
+      "dissectionReferences": [
+        "lesson_leg"
+      ],
+      "explanationReferences": [
+        "skeleton:scapula"
+      ],
+      "questions": [
+        {
+          "questionId": "q_msk_att_1",
+          "questionType": "relationship_identification",
+          "prompt": "Onto which tarsal bone does the calcaneal tendon insert?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Calcaneus"
+            },
+            {
+              "optionId": "b",
+              "text": "Patella"
+            },
+            {
+              "optionId": "c",
+              "text": "Clavicle"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The calcaneal tendon attaches the posterior leg muscles (gastrocnemius and soleus) to the posterior calcaneus.",
+          "targetConceptId": "muscles:calcaneal_tendon"
+        },
+        {
+          "questionId": "q_msk_att_2",
+          "questionType": "structure_identification",
+          "prompt": "From which bone of the pectoral girdle do both heads of biceps brachii originate?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Scapula"
+            },
+            {
+              "optionId": "b",
+              "text": "Ulna"
+            },
+            {
+              "optionId": "c",
+              "text": "Femur"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Both the long and short heads of biceps brachii originate from bony landmarks on the scapula.",
+          "targetConceptId": "skeleton:scapula"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Muscle origin",
+            "Tendon insertion",
+            "Scapula",
+            "Calcaneus"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational attachment overview only; does not assess clinical tendon injury or orthopedic treatment."
+      ]
+    },
+    {
+      "caseId": "case_dig_transit",
+      "title": "Exploring Food Movement Through the Digestive Tract",
+      "shortDescription": "Follow bolus and chyme progression through the oesophagus, stomach, small intestine, and large intestine.",
+      "educationalScenario": "Fictional Educational Scenario: Learners trace the anatomical continuity of the gastrointestinal tract in the 3D abdominal atlas and Digestive Simulation to connect each organ with its primary digestive process.",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Order the major organs of the alimentary canal.",
+        "Match mechanical digestion, nutrient absorption, and water absorption to their primary GI regions."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_dig_transit_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: Learners trace the anatomical continuity of the gastrointestinal tract in the 3D abdominal atlas and Digestive Simulation to connect each organ with its primary digestive process."
+        },
+        {
+          "sectionId": "case_dig_transit_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Order the major organs of the alimentary canal. • Match mechanical digestion, nutrient absorption, and water absorption to their primary GI regions."
+        },
+        {
+          "sectionId": "case_dig_transit_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the Oesophagus, Stomach, Duodenum, Jejunum, and Colon in the 3D Organs layer."
+        },
+        {
+          "sectionId": "case_dig_transit_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Stomach and Duodenum to observe the transition from gastric churning to small intestinal digestion."
+        },
+        {
+          "sectionId": "case_dig_transit_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Peristaltic waves propel contents through the oesophagus, stomach, small intestine (primary nutrient absorption), and colon (water absorption)."
+        },
+        {
+          "sectionId": "case_dig_transit_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_dig_transit_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_dig_transit_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Each gastrointestinal segment is structurally specialized for propulsion, breakdown, or absorption."
+        }
+      ],
+      "relevantStructureIds": [
+        "organs:oesophagus",
+        "organs:stomach",
+        "organs:duodenum",
+        "organs:jejunum",
+        "organs:ascending_colon",
+        "organs:transverse_colon"
+      ],
+      "relationshipReferences": [
+        "rel-074-anterior_to",
+        "rel-081-posterior_to",
+        "rel-082-passes_through",
+        "rel-083-connects_to"
+      ],
+      "simulationReferences": [
+        "sim_digestive"
+      ],
+      "dissectionReferences": [
+        "lesson_abdomen"
+      ],
+      "explanationReferences": [
+        "organs:oesophagus",
+        "organs:stomach",
+        "organs:duodenum",
+        "organs:jejunum"
+      ],
+      "questions": [
+        {
+          "questionId": "q_dig_tr_1",
+          "questionType": "sequence_ordering",
+          "prompt": "Which sequence correctly orders gastrointestinal transit?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Oesophagus → Stomach → Duodenum → Jejunum → Colon"
+            },
+            {
+              "optionId": "b",
+              "text": "Stomach → Oesophagus → Colon → Duodenum"
+            },
+            {
+              "optionId": "c",
+              "text": "Colon → Jejunum → Stomach → Oesophagus"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Ingested food travels down the oesophagus into the stomach, then through the duodenum and jejunum into the colon.",
+          "targetConceptId": "organs:stomach"
+        },
+        {
+          "questionId": "q_dig_tr_2",
+          "questionType": "multiple_choice",
+          "prompt": "Which segment is primarily responsible for absorbing remaining water and electrolytes from indigestible chyme?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Large intestine (colon)"
+            },
+            {
+              "optionId": "b",
+              "text": "Oesophagus"
+            },
+            {
+              "optionId": "c",
+              "text": "Trachea"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The colon absorbs water and electrolytes while compacting indigestible residue.",
+          "targetConceptId": "organs:ascending_colon"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+          "relevantSection": "23.1 Overview of the Digestive System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Alimentary canal sequence",
+            "Nutrient and water absorption"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational transit overview only; does not simulate individual digestion rates or GI pathology."
+      ]
+    },
+    {
+      "caseId": "case_dig_liver_pancreas",
+      "title": "Understanding the Roles of the Liver and Pancreas",
+      "shortDescription": "Explore how accessory digestive organs (liver, gallbladder, pancreas) support chemical digestion in the duodenum.",
+      "educationalScenario": "Fictional Educational Scenario: In a digestive physiology workshop, students examine the close anatomical proximity of the liver, gallbladder, pancreas, and duodenum in 3D to understand how bile and pancreatic secretions enter the small intestine.",
+      "anatomicalSystem": "digestive",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Identify the anatomical relationship of the liver, gallbladder, and pancreas to the duodenum.",
+        "Distinguish the role of bile in lipid emulsification from pancreatic digestive enzymes."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_dig_liver_pancreas_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: In a digestive physiology workshop, students examine the close anatomical proximity of the liver, gallbladder, pancreas, and duodenum in 3D to understand how bile and pancreatic secretions enter the small intestine."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Identify the anatomical relationship of the liver, gallbladder, and pancreas to the duodenum. • Distinguish the role of bile in lipid emulsification from pancreatic digestive enzymes."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Highlight the Liver, Gallbladder, Pancreas, and Duodenum in the upper abdomen."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Inspect the Gallbladder tucked inferior to the Liver and the Pancreas nestled in the curve of the Duodenum."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "The liver produces bile (stored in the gallbladder) to emulsify lipids, while the pancreas secretes bicarbonate and digestive enzymes into the duodenum."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_dig_liver_pancreas_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Accessory digestive organs deliver essential chemical secretions into the duodenum without food passing directly through them."
+        }
+      ],
+      "relevantStructureIds": [
+        "organs:liver",
+        "organs:gallbladder",
+        "organs:pancreas",
+        "organs:duodenum"
+      ],
+      "relationshipReferences": [
+        "rel-051-supplies_blood_to",
+        "rel-084-connects_to",
+        "rel-085-connects_to",
+        "rel-086-adjacent_to"
+      ],
+      "simulationReferences": [
+        "sim_digestive"
+      ],
+      "dissectionReferences": [
+        "lesson_abdomen"
+      ],
+      "explanationReferences": [
+        "organs:liver",
+        "organs:pancreas",
+        "organs:duodenum"
+      ],
+      "questions": [
+        {
+          "questionId": "q_dig_lp_1",
+          "questionType": "concept_explanation",
+          "prompt": "How do the liver and gallbladder contribute to chemical digestion in the duodenum?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "The liver produces bile (concentrated in the gallbladder) which emulsifies lipids in the duodenum"
+            },
+            {
+              "optionId": "b",
+              "text": "Food passes directly through the liver before entering the stomach"
+            },
+            {
+              "optionId": "c",
+              "text": "The gallbladder filters urine from the bloodstream"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Bile synthesized by the liver and stored in the gallbladder is released into the duodenum to emulsify dietary fats.",
+          "targetConceptId": "organs:liver"
+        },
+        {
+          "questionId": "q_dig_lp_2",
+          "questionType": "relationship_identification",
+          "prompt": "Into which initial segment of the small intestine do bile and pancreatic secretions empty?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Duodenum"
+            },
+            {
+              "optionId": "b",
+              "text": "Oesophagus"
+            },
+            {
+              "optionId": "c",
+              "text": "Ascending colon"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Both biliary and pancreatic ducts empty into the duodenum to aid chemical digestion.",
+          "targetConceptId": "organs:duodenum"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+          "relevantSection": "23.6 Accessory Organs in Digestion",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Liver",
+            "Gallbladder",
+            "Pancreas",
+            "Duodenum"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational accessory-organ overview only; does not evaluate clinical hepatobiliary or pancreatic disease."
+      ]
+    },
+    {
+      "caseId": "case_uri_formation",
+      "title": "Exploring Urine Formation in the Kidney",
+      "shortDescription": "Connect renal blood supply (renal artery and vein) with the three core nephron processes: filtration, reabsorption, and secretion.",
+      "educationalScenario": "Fictional Educational Scenario: Students pair the 3D retroperitoneal kidney and renal vessels with the Urinary Simulation to learn how plasma is filtered and refined into urine along microscopic nephrons.",
+      "anatomicalSystem": "urinary",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 12,
+      "learningObjectives": [
+        "Identify the renal artery and renal vein supplying and draining the kidney.",
+        "Distinguish glomerular filtration, tubular reabsorption, and tubular secretion."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_uri_formation_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: Students pair the 3D retroperitoneal kidney and renal vessels with the Urinary Simulation to learn how plasma is filtered and refined into urine along microscopic nephrons."
+        },
+        {
+          "sectionId": "case_uri_formation_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Identify the renal artery and renal vein supplying and draining the kidney. • Distinguish glomerular filtration, tubular reabsorption, and tubular secretion."
+        },
+        {
+          "sectionId": "case_uri_formation_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Orbit posteriorly to inspect the Kidneys, Renal artery, and Renal vein in 3D."
+        },
+        {
+          "sectionId": "case_uri_formation_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Renal artery entering the renal hilum to supply blood to millions of microscopic nephrons."
+        },
+        {
+          "sectionId": "case_uri_formation_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Urine formation combines glomerular filtration into Bowman's capsule, tubular reabsorption of needed solutes/water, and selective tubular secretion."
+        },
+        {
+          "sectionId": "case_uri_formation_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_uri_formation_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_uri_formation_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "Renal perfusion and three-stage nephron processing regulate fluid balance and waste excretion."
+        }
+      ],
+      "relevantStructureIds": [
+        "organs:kidney",
+        "vessels:renal_artery",
+        "vessels:renal_vein"
+      ],
+      "relationshipReferences": [
+        "rel-044-arterial_branch_of",
+        "rel-045-supplies_blood_to",
+        "rel-046-drains_blood_from",
+        "rel-091-connects_to"
+      ],
+      "simulationReferences": [
+        "sim_urinary"
+      ],
+      "dissectionReferences": [
+        "lesson_abdomen"
+      ],
+      "explanationReferences": [
+        "organs:kidney"
+      ],
+      "questions": [
+        {
+          "questionId": "q_uri_form_1",
+          "questionType": "multiple_choice",
+          "prompt": "Which three core processes convert blood plasma filtrate into urine along the nephron?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Filtration, reabsorption, and secretion"
+            },
+            {
+              "optionId": "b",
+              "text": "Mastication, peristalsis, and emulsification"
+            },
+            {
+              "optionId": "c",
+              "text": "Inspiration, expiration, and flexion"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Nephrons form urine through glomerular filtration, tubular reabsorption, and tubular secretion.",
+          "targetConceptId": "organs:kidney"
+        },
+        {
+          "questionId": "q_uri_form_2",
+          "questionType": "structure_identification",
+          "prompt": "Which blood vessel delivers oxygenated blood directly from the abdominal aorta into the kidney?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Renal artery"
+            },
+            {
+              "optionId": "b",
+              "text": "Hepatic portal vein"
+            },
+            {
+              "optionId": "c",
+              "text": "Pulmonary trunk"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The renal arteries branch from the abdominal aorta to perfuse the kidneys.",
+          "targetConceptId": "vessels:renal_artery"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+          "relevantSection": "25.5 Physiology of Urine Formation",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Filtration",
+            "Reabsorption",
+            "Secretion",
+            "Renal vessels"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational renal physiology overview only; does not calculate GFR or clinical laboratory predictions."
+      ]
+    },
+    {
+      "caseId": "case_uri_drainage",
+      "title": "Understanding the Urinary Drainage Pathway",
+      "shortDescription": "Trace urine transport from the retroperitoneal kidneys through the ureters to the pelvic urinary bladder and urethra.",
+      "educationalScenario": "Fictional Educational Scenario: Learners inspect the retroperitoneal-to-pelvic course of the urinary tract in 3D to understand how urine produced in the kidneys reaches the urinary bladder for storage and elimination.",
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "estimatedMinutes": 10,
+      "learningObjectives": [
+        "Trace the anatomical sequence from kidney to ureter, urinary bladder, and urethra.",
+        "Locate the urinary bladder within the anterior pelvic cavity."
+      ],
+      "fictionalCaseNotice": "Fictional educational scenario only. This case does not represent a real patient, does not provide diagnostic or treatment guidance, and is pending qualified clinical review.",
+      "caseSections": [
+        {
+          "sectionId": "case_uri_drainage_s1",
+          "sectionOrder": 1,
+          "sectionType": "scenario_introduction",
+          "title": "1. Scenario Introduction",
+          "body": "Fictional Educational Scenario: Learners inspect the retroperitoneal-to-pelvic course of the urinary tract in 3D to understand how urine produced in the kidneys reaches the urinary bladder for storage and elimination."
+        },
+        {
+          "sectionId": "case_uri_drainage_s2",
+          "sectionOrder": 2,
+          "sectionType": "learning_objectives",
+          "title": "2. Learning Objectives",
+          "body": "Trace the anatomical sequence from kidney to ureter, urinary bladder, and urethra. • Locate the urinary bladder within the anterior pelvic cavity."
+        },
+        {
+          "sectionId": "case_uri_drainage_s3",
+          "sectionOrder": 3,
+          "sectionType": "anatomical_exploration",
+          "title": "3. Anatomical Exploration",
+          "body": "Inspect the Kidney, Ureter, Urinary bladder, and Urethra across the abdomen and pelvis in 3D."
+        },
+        {
+          "sectionId": "case_uri_drainage_s4",
+          "sectionOrder": 4,
+          "sectionType": "structure_identification",
+          "title": "4. Structure Identification",
+          "body": "Highlight the Ureter descending retroperitoneally into the posterior aspect of the Urinary bladder."
+        },
+        {
+          "sectionId": "case_uri_drainage_s5",
+          "sectionOrder": 5,
+          "sectionType": "physiological_concepts",
+          "title": "5. Physiological Concepts",
+          "body": "Smooth muscle peristalsis in the ureters propels urine into the distensible urinary bladder prior to passage through the urethra."
+        },
+        {
+          "sectionId": "case_uri_drainage_s6",
+          "sectionOrder": 6,
+          "sectionType": "guided_questions",
+          "title": "6. Guided Learning Questions",
+          "body": "Complete the evidence-backed educational questions below to check your anatomical and physiological understanding."
+        },
+        {
+          "sectionId": "case_uri_drainage_s7",
+          "sectionOrder": 7,
+          "sectionType": "evidence_explanation",
+          "title": "7. Evidence & Explanation",
+          "body": "Review the authoritative OpenStax Anatomy and Physiology 2e references and inspect linked 3D structure explanations."
+        },
+        {
+          "sectionId": "case_uri_drainage_s8",
+          "sectionOrder": 8,
+          "sectionType": "case_summary",
+          "title": "8. Case Summary",
+          "body": "The urinary drainage pathway provides one-way transport and temporary pelvic storage of urine."
+        }
+      ],
+      "relevantStructureIds": [
+        "organs:kidney",
+        "organs:ureter",
+        "organs:urinary_bladder",
+        "organs:urethra"
+      ],
+      "relationshipReferences": [
+        "rel-045-supplies_blood_to",
+        "rel-046-drains_blood_from",
+        "rel-091-connects_to",
+        "rel-092-connects_to"
+      ],
+      "simulationReferences": [
+        "sim_urinary"
+      ],
+      "dissectionReferences": [
+        "lesson_pelvis"
+      ],
+      "explanationReferences": [
+        "organs:kidney",
+        "organs:ureter",
+        "organs:urinary_bladder",
+        "organs:urethra"
+      ],
+      "questions": [
+        {
+          "questionId": "q_uri_dr_1",
+          "questionType": "sequence_ordering",
+          "prompt": "Which sequence correctly orders urine drainage from the kidney to elimination?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Kidney → Ureter → Urinary bladder → Urethra"
+            },
+            {
+              "optionId": "b",
+              "text": "Urinary bladder → Ureter → Kidney → Urethra"
+            },
+            {
+              "optionId": "c",
+              "text": "Urethra → Urinary bladder → Ureter → Kidney"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Urine flows from the kidney through the ureter into the urinary bladder and exits via the urethra.",
+          "targetConceptId": "organs:ureter"
+        },
+        {
+          "questionId": "q_uri_dr_2",
+          "questionType": "structure_identification",
+          "prompt": "Which muscular tube conducts urine from the kidney downward to the urinary bladder?",
+          "options": [
+            {
+              "optionId": "a",
+              "text": "Ureter"
+            },
+            {
+              "optionId": "b",
+              "text": "Trachea"
+            },
+            {
+              "optionId": "c",
+              "text": "Oesophagus"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Each ureter transports urine from its corresponding kidney to the urinary bladder.",
+          "targetConceptId": "organs:ureter"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+          "relevantSection": "25.2 Gross Anatomy of Urine Transport",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Kidney",
+            "Ureter",
+            "Urinary bladder",
+            "Urethra"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "genderAvailability": "both",
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational urinary anatomy overview only; does not represent clinical urology diagnosis or management."
+      ]
+    }
+  ]
+}

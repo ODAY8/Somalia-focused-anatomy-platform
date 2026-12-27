@@ -30,6 +30,9 @@ import { UrinarySimulation } from './simulations/UrinarySimulation';
 interface AnatomySimulationDashboardProps {
   simulationsDb: AnatomySimulationsDatabase | null;
   gender: Gender;
+  initialSimulationId?: string | null;
+  returnToCaseLabel?: string | null;
+  onReturnToCase?: () => void;
   availableCanonicalIdsForGender: Set<string>;
   simulationProgressById: Record<string, SimulationProgressRecord>;
   resolveConceptLabel: (canonicalConceptId: string) => string;
@@ -49,6 +52,9 @@ export const AnatomySimulationDashboard: React.FC<AnatomySimulationDashboardProp
   ({
     simulationsDb,
     gender,
+    initialSimulationId = null,
+    returnToCaseLabel = null,
+    onReturnToCase,
     availableCanonicalIdsForGender,
     simulationProgressById,
     resolveConceptLabel,
@@ -60,6 +66,21 @@ export const AnatomySimulationDashboard: React.FC<AnatomySimulationDashboardProp
   }) => {
     const [activeSimId, setActiveSimId] = useState<string | null>(null);
     const [playback, setPlayback] = useState<SimulationPlaybackState | null>(null);
+
+    useEffect(() => {
+      if (!initialSimulationId || !simulationsDb) return;
+      const target = simulationsDb.simulations.find((s) => s.simulationId === initialSimulationId);
+      if (target && hasSufficientSimulationEvidence(target)) {
+        const initial = createInitialSimulationState(target);
+        const steps = getOrderedSimulationSteps(target);
+        setActiveSimId(target.simulationId);
+        setPlayback(initial);
+        if (steps[0]) {
+          onApplySystemVisibility(steps[0].recommendedSystemVisibility);
+          onRecordStepExplored(target.simulationId, target.anatomicalSystem, steps[0].stepId, steps.length);
+        }
+      }
+    }, [initialSimulationId, simulationsDb]);
 
     const activeSim = useMemo(
       () => simulationsDb?.simulations.find((s) => s.simulationId === activeSimId) ?? null,
@@ -204,6 +225,17 @@ export const AnatomySimulationDashboard: React.FC<AnatomySimulationDashboardProp
         </div>
 
         <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
+          {returnToCaseLabel && onReturnToCase && (
+            <button
+              type="button"
+              data-testid="sim-return-to-case-btn"
+              onClick={onReturnToCase}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1.5 text-[11px] font-medium text-cyan-200 hover:bg-cyan-500/25"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Return to Case: {returnToCaseLabel}
+            </button>
+          )}
           {activeSim ? (
             renderSimulationComponent()
           ) : (

@@ -1849,3 +1849,98 @@ test('Phase 5B-18: Functional physiology simulations, schema integrity, determin
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-19: Fictional educational case library (12 cases), engine, simulation/3D links, progress & safeguards', () => {
+  const casesDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_cases.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const relDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_relationships.json'), 'utf8')
+  );
+  const simDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_simulations.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const activeConcepts = new Set();
+  for (const [cid, c] of Object.entries(registry.concepts || {})) {
+    if (c.lifecycleStatus !== 'archived_rollback' && !cid.startsWith('legacy_ecorche:')) {
+      activeConcepts.add(cid);
+    }
+  }
+  const relIds = new Set(relDb.relationships.map((r) => r.relationshipId));
+  const simIds = new Set(simDb.simulations.map((s) => s.simulationId));
+
+  // 1. Exact 12 fictional educational cases across 6 systems, 0 clinically reviewed
+  assert.equal(casesDb.totalCases, 12);
+  assert.equal(casesDb.cases.length, 12);
+  assert.equal(casesDb.clinicallyReviewedCount, 0);
+
+  const seenIds = new Set();
+  const systems = new Set();
+  const questionTypes = new Set();
+
+  for (const c of casesDb.cases) {
+    assert.ok(!seenIds.has(c.caseId), `Duplicate caseId: ${c.caseId}`);
+    seenIds.add(c.caseId);
+    systems.add(c.anatomicalSystem);
+    assert.equal(c.reviewStatus, 'pending_clinical_review');
+    assert.match(c.fictionalCaseNotice, /Fictional educational scenario only/);
+    assert.equal(c.caseSections.length, 8);
+    assert.ok(c.questions.length >= 2);
+    assert.ok(c.evidenceReferences.length >= 1);
+    assert.ok(c.limitations.length >= 1);
+
+    for (const cid of c.relevantStructureIds) {
+      assert.ok(activeConcepts.has(cid), `Invalid/archived relevantStructureId: ${cid}`);
+      assert.ok(!cid.startsWith('legacy_ecorche:'));
+    }
+    for (const rid of c.relationshipReferences) {
+      assert.ok(relIds.has(rid), `Invalid relationshipReference: ${rid}`);
+    }
+    for (const sid of c.simulationReferences) {
+      assert.ok(simIds.has(sid), `Invalid simulationReference: ${sid}`);
+    }
+    for (const q of c.questions) {
+      questionTypes.add(q.questionType);
+      assert.ok(q.options.some((o) => o.optionId === q.correctOptionId));
+    }
+    for (const ev of c.evidenceReferences) {
+      assert.match(ev.directUrl, /^https:\/\//);
+      assert.match(ev.accessDate, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  }
+
+  for (const sys of ['respiratory', 'cardiovascular', 'nervous', 'musculoskeletal', 'digestive', 'urinary']) {
+    assert.ok(systems.has(sys), `Missing case system: ${sys}`);
+  }
+  for (const qt of ['multiple_choice', 'structure_identification', 'relationship_identification', 'sequence_ordering', 'concept_explanation']) {
+    assert.ok(questionTypes.has(qt), `Missing question type: ${qt}`);
+  }
+
+  // 2. Engine, Dashboard, Workspace, Progress & App integration checks
+  const engSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyCaseEngine.ts'), 'utf8');
+  const dashSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCaseDashboard.tsx'), 'utf8');
+  const wsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCaseWorkspace.tsx'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  assert.match(engSrc, /filterCases/);
+  assert.match(engSrc, /evaluateCaseQuestion/);
+  assert.match(engSrc, /resolveCaseSimulations/);
+  assert.match(dashSrc, /anatomy-case-dashboard/);
+  assert.match(dashSrc, /aria-label="Search educational cases"/);
+  assert.match(wsSrc, /anatomy-case-workspace/);
+  assert.match(wsSrc, /case-fictional-notice/);
+  assert.match(progSrc, /caseProgressById/);
+  assert.match(progSrc, /recordCaseSectionProgress/);
+  assert.match(progSrc, /recordCaseQuestionAnswered/);
+  assert.match(appSrc, /anatomy_cases\.json/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});
