@@ -2,22 +2,17 @@ import type { SystemKey } from './anatomy';
 import type { MuscleSubcategory } from '../utils/muscleCategories';
 
 /**
- * Independent verification status for anatomical terminology (names, Latin, TA2/FMA IDs).
- * Kept strictly separate from clinical/educational prose verification.
+ * Verification statuses shared across terminology and clinical tracks,
+ * while each track is stored and governed strictly independently.
  */
-export type TerminologyVerificationStatus =
+export type VerificationStatus =
   | 'unreviewed_auto'
   | 'needs_review'
-  | 'source_verified';
-
-/**
- * Independent verification status for clinical/educational definitions and notes.
- * May ONLY be set to 'clinically_reviewed' when reviewedBy, reviewedAt, and valid citationIds exist.
- */
-export type ClinicalReviewStatus =
-  | 'unreviewed_auto'
-  | 'needs_review'
+  | 'source_verified'
   | 'clinically_reviewed';
+
+export type TerminologyVerificationStatus = VerificationStatus;
+export type ClinicalReviewStatus = VerificationStatus;
 
 /**
  * Independent status for Somali localization.
@@ -59,13 +54,22 @@ export type CitationContentType =
   | 'fallback'
   | 'geometry_asset';
 
+export type UsageClassification =
+  | 'reference_only'
+  | 'reproducible_attributed'
+  | 'internal_fallback';
+
 export interface SourceCitation {
   citationId: string;
   title: string;
-  authorOrOrg: string;
+  publisher: string;
+  versionOrEdition: string;
   url?: string;
-  licence: string;
+  accessedDate?: string;
   contentType: CitationContentType;
+  licence: string;
+  usageClassification: UsageClassification;
+  permittedUseAndAttribution: string;
   notes?: string;
 }
 
@@ -88,6 +92,12 @@ export interface CanonicalConcept {
   };
 }
 
+export interface OntologyProvenance {
+  citationId: string;
+  matchedBy: string;
+  verifiedAt: string;
+}
+
 export interface TerminologyRegistryRecord {
   /** Exact immutable 3D mesh lookup ID matching public/data/anatomy_data.json */
   id: string;
@@ -97,10 +107,20 @@ export interface TerminologyRegistryRecord {
   structureCategory: StructureCategory;
   lifecycleStatus: LifecycleStatus;
 
+  /** Preserved original source strings (never silently deleted) */
+  originalSourceName: string;
+  originalSourceLatin: string;
+  proposedDisplayName: string;
+
   /** Authoritative identifiers — null unless verified against a permitted Tier-1 source */
   ta2Id: string | null;
+  ta2Provenance: OntologyProvenance | null;
   fmaId: string | null;
+  fmaProvenance: OntologyProvenance | null;
+
+  /** Verified TA2 Latin term ONLY (null when unverified/fallback/corrupted) */
   verifiedLatinTerm: string | null;
+  latinDisplayPolicy: 'show_verified' | 'hide_under_review';
   synonyms: {
     en: string[];
     la: string[];
@@ -111,6 +131,8 @@ export interface TerminologyRegistryRecord {
   terminologyStatus: TerminologyVerificationStatus;
   terminologyFlags: string[];
   terminologyCitationIds: string[];
+  terminologyReviewedBy?: string;
+  terminologyReviewedAt?: string;
 
   clinicalReviewStatus: ClinicalReviewStatus;
   clinicalCitationIds: string[];
@@ -128,6 +150,11 @@ export interface TerminologyRegistryDatabase {
     totalAuditedRecords: number;
     productionActiveRecords: number;
     archivedRollbackRecords: number;
+  };
+  ontologyStatus: {
+    ta2VerifiedCount: number;
+    fmaVerifiedCount: number;
+    limitationNote: string;
   };
   concepts: Record<string, CanonicalConcept>;
   records: Record<string, TerminologyRegistryRecord>;

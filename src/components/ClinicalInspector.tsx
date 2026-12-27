@@ -9,6 +9,11 @@ import {
   X,
 } from 'lucide-react';
 import { AnatomyStructure, Gender, SYSTEM_MAP, SystemKey } from '../types/anatomy';
+import type {
+  SourceCitation,
+  TerminologyRegistryRecord,
+  VerificationStatus,
+} from '../types/terminology';
 import {
   classifyMuscularStructure,
   MUSCLE_SUBCATEGORY_MAP,
@@ -19,6 +24,8 @@ interface ClinicalInspectorProps {
   selectedId: string | null;
   selectedSystem: SystemKey | null;
   structure: AnatomyStructure | null;
+  registryRecord?: TerminologyRegistryRecord | null;
+  citations?: Record<string, SourceCitation>;
   isHidden: boolean;
   isIsolated: boolean;
   onClose: () => void;
@@ -27,11 +34,38 @@ interface ClinicalInspectorProps {
   onFocusStructure: (structure: AnatomyStructure) => void;
 }
 
+function formatStatusBadge(status: VerificationStatus): { label: string; cls: string } {
+  switch (status) {
+    case 'clinically_reviewed':
+      return {
+        label: 'Clinically reviewed',
+        cls: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200',
+      };
+    case 'source_verified':
+      return {
+        label: 'Source verified',
+        cls: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200',
+      };
+    case 'needs_review':
+      return {
+        label: 'Needs review',
+        cls: 'border-amber-500/35 bg-amber-500/15 text-amber-200',
+      };
+    default:
+      return {
+        label: 'Not yet reviewed',
+        cls: 'border-amber-500/30 bg-amber-500/15 text-amber-200',
+      };
+  }
+}
+
 export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
   gender,
   selectedId,
   selectedSystem,
   structure,
+  registryRecord,
+  citations,
   isHidden,
   isIsolated,
   onClose,
@@ -47,6 +81,35 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
     gender === 'male' && sysKey === 'muscles'
       ? MUSCLE_SUBCATEGORY_MAP[classifyMuscularStructure(selectedId)].label
       : null;
+
+  const terminologyStatus: VerificationStatus =
+    registryRecord?.terminologyStatus ?? 'unreviewed_auto';
+  const clinicalStatus: VerificationStatus =
+    registryRecord?.clinicalReviewStatus ?? 'unreviewed_auto';
+  const termBadge = formatStatusBadge(terminologyStatus);
+  const clinBadge = formatStatusBadge(clinicalStatus);
+
+  // Only show Latin as authoritative when explicitly verified with an accepted citation
+  const hasVerifiedLatin =
+    registryRecord?.latinDisplayPolicy === 'show_verified' &&
+    Boolean(registryRecord.verifiedLatinTerm) &&
+    (terminologyStatus === 'source_verified' || terminologyStatus === 'clinically_reviewed') &&
+    registryRecord.terminologyCitationIds.length > 0;
+
+  const resolvedCitations: SourceCitation[] = [];
+  if (registryRecord && citations) {
+    const seen = new Set<string>();
+    for (const cid of [
+      ...registryRecord.terminologyCitationIds,
+      ...registryRecord.clinicalCitationIds,
+      registryRecord.licenceCitationId,
+    ]) {
+      if (cid && !seen.has(cid) && citations[cid]) {
+        seen.add(cid);
+        resolvedCitations.push(citations[cid]);
+      }
+    }
+  }
 
   return (
     <aside className="fixed right-0 top-0 bottom-0 z-30 flex h-full w-84 max-w-[90vw] shrink-0 flex-col border-l border-slate-800/90 bg-slate-950/92 shadow-2xl backdrop-blur-xl">
@@ -151,8 +214,11 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
               <Tag className="h-3.5 w-3.5 text-cyan-400" />
               TA2 Terminology
             </div>
-            <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-200">
-              Not yet reviewed
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${termBadge.cls}`}
+              title="Terminology verification status (independent of clinical content review)"
+            >
+              Terminology: {termBadge.label}
             </span>
           </div>
           <div>
@@ -167,16 +233,30 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
             <div className="text-[10px] uppercase tracking-wider text-slate-500">
               Latin Term (Terminologia Anatomica)
             </div>
-            <div className="text-sm italic text-cyan-200">
-              {structure?.latinTerm || '—'}
-            </div>
+            {hasVerifiedLatin ? (
+              <div className="text-sm italic text-cyan-200">
+                {registryRecord?.verifiedLatinTerm}
+              </div>
+            ) : (
+              <div className="text-xs italic text-slate-400">
+                Latin terminology under review
+              </div>
+            )}
           </div>
-          {structure?.ta2Id && (
+          {registryRecord?.ta2Id && (
             <div>
               <div className="text-[10px] uppercase tracking-wider text-slate-500">
                 TA2 Identifier
               </div>
-              <div className="font-mono text-xs text-slate-300">{structure.ta2Id}</div>
+              <div className="font-mono text-xs text-slate-300">{registryRecord.ta2Id}</div>
+            </div>
+          )}
+          {registryRecord?.fmaId && (
+            <div>
+              <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                FMA Identifier
+              </div>
+              <div className="font-mono text-xs text-slate-300">{registryRecord.fmaId}</div>
             </div>
           )}
           <div>
@@ -196,8 +276,11 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
               <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
               Anatomical Notes
             </div>
-            <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-200">
-              Not yet reviewed
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${clinBadge.cls}`}
+              title="Clinical content review status (independent of terminology verification)"
+            >
+              {clinBadge.label}
             </span>
           </div>
           <p className="whitespace-pre-line text-xs leading-relaxed text-slate-300">
@@ -205,6 +288,33 @@ export const ClinicalInspector: React.FC<ClinicalInspectorProps> = React.memo(({
               'No detailed anatomical definition available for this structure.'}
           </p>
         </section>
+
+        {/* Collapsible Sources & Citations */}
+        {resolvedCitations.length > 0 && (
+          <details className="rounded-xl border border-slate-800/80 bg-slate-900/40 px-3.5 py-2.5 text-xs">
+            <summary className="cursor-pointer select-none text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-cyan-300">
+              Sources &amp; Citations ({resolvedCitations.length})
+            </summary>
+            <ul className="mt-2.5 space-y-2 border-t border-slate-800/70 pt-2.5">
+              {resolvedCitations.map((cit) => (
+                <li key={cit.citationId} className="space-y-0.5 text-[11px]">
+                  <div className="font-medium text-slate-200">{cit.title}</div>
+                  <div className="text-slate-400">
+                    {cit.publisher} · {cit.versionOrEdition}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                      {cit.licence}
+                    </span>
+                    <span className="rounded bg-slate-800/70 px-1.5 py-0.5 text-[10px] text-slate-400">
+                      {cit.usageClassification.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
 
         {/* Raw Mesh ID */}
         <div className="rounded-lg border border-slate-800/60 bg-slate-950/60 px-3 py-2">

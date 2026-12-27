@@ -6,7 +6,12 @@ import {
   SYSTEM_CONFIGS,
   SystemKey,
 } from './types/anatomy';
-import type { TerminologyRegistryDatabase } from './types/terminology';
+import type {
+  CitationsDatabase,
+  SourceCitation,
+  TerminologyRegistryDatabase,
+  TerminologyRegistryRecord,
+} from './types/terminology';
 import {
   classifyMuscularStructure,
   INITIAL_MUSCLE_SUBCATEGORY_VISIBILITY,
@@ -36,6 +41,8 @@ const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
 export const App: React.FC = () => {
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
+  const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
+  const [citations, setCitations] = useState<Record<string, SourceCitation>>({});
   const [dbError, setDbError] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [gender, setGender] = useState<Gender>('male');
@@ -86,9 +93,20 @@ export const App: React.FC = () => {
           }
         }
         setArchivedIds(archived);
+        setRegistryRecords(reg.records);
       })
       .catch(() => {
         // Non-fatal: viewer retains full anatomy_data.json compatibility if registry is absent
+      });
+
+    fetch('/data/citations.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((citDb: CitationsDatabase | null) => {
+        if (!active || !citDb?.citations) return;
+        setCitations(citDb.citations);
+      })
+      .catch(() => {
+        // Non-fatal fallback
       });
     return () => {
       active = false;
@@ -236,6 +254,8 @@ export const App: React.FC = () => {
         selectedId={selectedId}
         selectedSystem={selectedSystem}
         structure={selectedStructure}
+        registryRecord={selectedId ? registryRecords[selectedId] ?? null : null}
+        citations={citations}
         isHidden={selectedId ? hiddenIds.has(selectedId) : false}
         isIsolated={selectedId !== null && isolatedId === selectedId}
         onClose={() => setSelectedId(null)}

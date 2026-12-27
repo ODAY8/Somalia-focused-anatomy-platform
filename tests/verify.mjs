@@ -353,3 +353,96 @@ test('Stage 5B-2 legacy Écorché rollback lifecycle: 44-record manifest, rollba
   assert.match(appSrc2, /terminology_registry\.json/);
   assert.match(appSrc2, /archivedIds=\{archivedIds\}/);
 });
+
+test('Stage 5B-3 terminology quality & evidence governance: corrupted Latin detection, citation integrity, strict verification enforcement, and ClinicalInspector safety', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8'));
+  const citationsDb = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'citations.json'), 'utf8'));
+  const queue = JSON.parse(fs.readFileSync(path.join(ROOT, 'asset_evaluation', 'stage5b3', 'STAGE5B3_UNRESOLVED_REVIEW_QUEUE.json'), 'utf8'));
+
+  const validStatuses = new Set(['unreviewed_auto', 'needs_review', 'source_verified', 'clinically_reviewed']);
+  const validUsage = new Set(['reference_only', 'reproducible_attributed', 'internal_fallback']);
+  const validCitations = new Set(Object.keys(citationsDb.citations));
+
+  // Reusable strict validator (tested on both real data AND synthetic invalid records!)
+  const validateRecord = (rec) => {
+    const errs = [];
+    if (!validStatuses.has(rec.terminologyStatus)) errs.push('invalid terminologyStatus');
+    if (!validStatuses.has(rec.clinicalReviewStatus)) errs.push('invalid clinicalReviewStatus');
+    if (!validCitations.has(rec.licenceCitationId)) errs.push('missing/invalid licenceCitationId');
+    if (!Array.isArray(rec.terminologyCitationIds) || rec.terminologyCitationIds.length === 0) errs.push('missing terminologyCitationIds');
+    else if (rec.terminologyCitationIds.some((c) => !validCitations.has(c))) errs.push('dangling terminologyCitationId');
+    if (!Array.isArray(rec.clinicalCitationIds) || rec.clinicalCitationIds.length === 0) errs.push('missing clinicalCitationIds');
+    else if (rec.clinicalCitationIds.some((c) => !validCitations.has(c))) errs.push('dangling clinicalCitationId');
+    if (rec.clinicalReviewStatus === 'clinically_reviewed' && (!rec.clinicalReviewedBy || !rec.clinicalReviewedAt)) {
+      errs.push('clinically_reviewed missing reviewer identity or date');
+    }
+    if (rec.terminologyStatus === 'clinically_reviewed' && (!rec.terminologyReviewedBy || !rec.terminologyReviewedAt)) {
+      errs.push('terminology clinically_reviewed missing reviewer identity or date');
+    }
+    if (rec.terminologyStatus === 'source_verified' && !rec.verifiedLatinTerm) {
+      errs.push('source_verified terminology missing verifiedLatinTerm');
+    }
+    if (rec.latinDisplayPolicy === 'show_verified' && (!rec.verifiedLatinTerm || !['source_verified', 'clinically_reviewed'].includes(rec.terminologyStatus))) {
+      errs.push('unverified Latin allowed to display as authoritative');
+    }
+    if (rec.ta2Id && (!rec.ta2Provenance || !validCitations.has(rec.ta2Provenance.citationId))) {
+      errs.push('unsupported ta2Id without valid provenance');
+    }
+    if (rec.fmaId && (!rec.fmaProvenance || !validCitations.has(rec.fmaProvenance.citationId))) {
+      errs.push('unsupported fmaId without valid provenance');
+    }
+    return errs;
+  };
+
+  // 1. Validate every citation entry has required governance metadata
+  for (const [cid, cit] of Object.entries(citationsDb.citations)) {
+    assert.ok(cit.title && cit.publisher && cit.versionOrEdition && cit.licence && cit.permittedUseAndAttribution, `Incomplete citation metadata: ${cid}`);
+    assert.ok(validUsage.has(cit.usageClassification), `Invalid usageClassification on ${cid}`);
+  }
+
+  // 2. Validate all 2,426 registry records pass strict governance rules
+  let englishFallbackCount = 0;
+  let corruptedCount = 0;
+  for (const [id, rec] of Object.entries(registry.records)) {
+    const errs = validateRecord(rec);
+    assert.equal(errs.length, 0, `Governance violation on '${id}': ${errs.join('; ')}`);
+    assert.ok(typeof rec.originalSourceName === 'string' && rec.originalSourceName.length > 0);
+    assert.ok(typeof rec.originalSourceLatin === 'string');
+    assert.ok(typeof rec.proposedDisplayName === 'string' && rec.proposedDisplayName.length > 0);
+    if (rec.terminologyFlags.includes('latin_english_fallback')) englishFallbackCount++;
+    if (rec.terminologyFlags.includes('latin_corrupted_regex_artifact')) corruptedCount++;
+  }
+  assert.equal(englishFallbackCount, 2130);
+  assert.equal(corruptedCount, 30);
+  assert.equal(queue.queueCount, 2162);
+
+  // 3. Verify known corrupted regex artifacts are flagged AND hidden from authoritative display
+  for (const corruptedId of [
+    'Acromial part of deltoid muscle.l',
+    'Accessory nerve (XI).l',
+    'Latissimus dorsi muscle.l',
+    'Flocculus.l',
+    'Eighth rib.l',
+    'Ninth rib.r',
+    'Tenth rib.l',
+  ]) {
+    const rec = registry.records[corruptedId];
+    assert.ok(rec, `Missing record ${corruptedId}`);
+    assert.ok(rec.terminologyFlags.includes('latin_corrupted_regex_artifact'), `Expected corrupted artifact flag on ${corruptedId}`);
+    assert.equal(rec.latinDisplayPolicy, 'hide_under_review');
+    assert.equal(rec.verifiedLatinTerm, null);
+  }
+
+  // 4. Negative enforcement tests (validator MUST reject invalid governance states)
+  const sample = registry.records['Sternocostal head of pectoralis major muscle.l'];
+  assert.ok(validateRecord({ ...sample, clinicalReviewStatus: 'clinically_reviewed' }).length > 0);
+  assert.ok(validateRecord({ ...sample, terminologyStatus: 'source_verified', verifiedLatinTerm: null }).length > 0);
+  assert.ok(validateRecord({ ...sample, ta2Id: '9999', ta2Provenance: null }).length > 0);
+  assert.ok(validateRecord({ ...sample, terminologyCitationIds: ['nonexistent-citation'] }).length > 0);
+
+  // 5. Verify ClinicalInspector displays neutral fallback and collapsible citations without adding Somali UI
+  const inspectorSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'ClinicalInspector.tsx'), 'utf8');
+  assert.match(inspectorSrc, /Latin terminology under review/);
+  assert.match(inspectorSrc, /Sources &amp; Citations/);
+  assert.doesNotMatch(inspectorSrc, /localization_so|somali/i, 'Phase 5B-3 must not introduce Somali UI');
+});
