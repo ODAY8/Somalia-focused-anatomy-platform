@@ -201,12 +201,34 @@ export type SomaliPilotIndependentReviewStatus =
 export interface SomaliPilotSourceEvidence {
   originalSomaliTerm: string;
   sourceId: string;
+  documentTitle: string;
+  directUrl: string;
+  directUrlStatus: string;
+  pageOrSectionReference: string;
+  accessDate: string;
   sourceLocation: string;
   originalContext: string;
   englishAnatomicalEquivalent: string;
   anatomicalInterpretation: string;
   evidenceQuality: string;
   outstandingQuestions: string[];
+}
+
+export interface SomaliPilotClinicalAmbiguity {
+  hasAmbiguity: boolean;
+  ambiguityType: string | null;
+  summary: string;
+  requiresQualifiedMedicalReview: boolean;
+}
+
+export interface SomaliPilotAnatomicalAudit {
+  auditedAgainst: string;
+  recordedRegistryLaterality: string;
+  authoritativeLaterality: string;
+  recordedRegistrySystem: string;
+  authoritativeSystemNote: string;
+  auditStatus: string;
+  productionRegistryUnchanged: boolean;
 }
 
 export interface SomaliPilotRegionalAlternative {
@@ -224,6 +246,7 @@ export interface SomaliPilotRecord {
   researchStatus: SomaliPilotResearchStatus;
   somaliProposedTerm: string | null;
   somaliExplanation: string | null;
+  clinicalAmbiguity: SomaliPilotClinicalAmbiguity | null;
   sourceReferences: string[];
   sourceEvidence: SomaliPilotSourceEvidence[];
   regionalAlternatives: SomaliPilotRegionalAlternative[];
@@ -237,6 +260,7 @@ export interface SomaliPilotRecord {
     requiredEvidence: string;
     maleMeshCount: number;
     femaleMeshCount: number;
+    anatomicalAudit?: SomaliPilotAnatomicalAudit;
   };
   medicalReviewStatus: SomaliPilotIndependentReviewStatus;
   languageReviewStatus: SomaliPilotIndependentReviewStatus;
@@ -256,6 +280,9 @@ export interface SomaliTerminologyPilotDatabase {
   insufficientEvidenceCount: number;
   humanReviewersEnrolled: number;
   countsByStatus: Record<SomaliPilotResearchStatus, number>;
+  countsByResearchStatus: Record<SomaliPilotResearchStatus, number>;
+  countsByMedicalReviewStatus: Record<'not_started' | 'medical_review_pending' | 'approved' | 'rejected', number>;
+  countsByLanguageReviewStatus: Record<'not_started' | 'language_review_pending' | 'approved' | 'rejected', number>;
   countsByDomainGroup: Partial<Record<ReviewDomainGroup, number>>;
   records: SomaliPilotRecord[];
 }

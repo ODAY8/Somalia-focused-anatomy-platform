@@ -505,16 +505,42 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
 
                     <div className="text-[11px] text-slate-300">{rec.reviewNotes}</div>
 
+                    {rec.clinicalAmbiguity?.hasAmbiguity && (
+                      <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-2 text-[10px] text-amber-200">
+                        <span className="font-semibold uppercase">Clinical Ambiguity Flag: </span>
+                        {rec.clinicalAmbiguity.summary}
+                      </div>
+                    )}
+
+                    {rec.anatomicalContext.anatomicalAudit && (
+                      <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-2 text-[10px] text-cyan-100">
+                        <div className="font-semibold uppercase text-cyan-300">
+                          Anatomical Context Audit ({rec.anatomicalContext.laterality})
+                        </div>
+                        <div className="mt-0.5 text-slate-300">
+                          {rec.anatomicalContext.anatomicalAudit.authoritativeSystemNote}
+                        </div>
+                      </div>
+                    )}
+
                     {rec.sourceEvidence.length > 0 && (
                       <div className="space-y-1 border-t border-slate-800 pt-2 text-[10px] text-slate-400">
                         <div className="uppercase tracking-wider text-slate-500">
                           Inspected Source Evidence ({rec.sourceEvidence.length})
                         </div>
                         {rec.sourceEvidence.map((ev, i) => (
-                          <div key={i} className="rounded border border-slate-800/80 bg-slate-950/50 p-2">
-                            <div className="font-mono text-cyan-300/90">{ev.sourceId}</div>
+                          <div key={i} className="rounded border border-slate-800/80 bg-slate-950/50 p-2 space-y-0.5">
+                            <div className="font-medium text-slate-200">{ev.documentTitle}</div>
+                            <div className="font-mono text-cyan-300/90">
+                              {ev.sourceId} · Accessed {ev.accessDate}
+                            </div>
                             <div className="text-slate-300">{ev.originalContext}</div>
-                            <div className="text-slate-500">{ev.sourceLocation}</div>
+                            <div className="text-slate-400">
+                              Section/Page: {ev.pageOrSectionReference}
+                            </div>
+                            <div className="text-slate-500">
+                              URL: {ev.directUrl} ({ev.directUrlStatus.replace(/_/g, ' ')})
+                            </div>
                           </div>
                         ))}
                       </div>

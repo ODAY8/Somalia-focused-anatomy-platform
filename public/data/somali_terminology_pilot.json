@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0-stage5b7",
-  "generatedAt": "2026-12-27T05:45:00Z",
-  "policyNote": "Phase 5B-7 controlled 20-concept Somali terminology research pilot. Zero invented Somali terms, zero fabricated reviewers, zero auto-approved translations. Unapproved proposals remain excluded from student-facing localization_so.json and student search.",
+  "version": "1.1.0-stage5b7-correction",
+  "generatedAt": "2026-12-27T11:55:00Z",
+  "policyNote": "Phase 5B-7 Correction Pass: 20-concept Somali terminology research pilot with enhanced document-level source traceability, explicit Caloosha stomach-vs-abdomen ambiguity documentation, TA2/FMA anatomical context audits (without altering production registry/GLBs), and independently reconciled research/medical/language review counts.",
   "totalPilotConcepts": 20,
   "approvedCount": 0,
   "proposalsPendingReviewCount": 4,
@@ -16,6 +16,28 @@
     "medical_review_pending": 0,
     "language_review_pending": 0,
     "reviewed_somali": 0
+  },
+  "countsByResearchStatus": {
+    "not_researched": 0,
+    "research_in_progress": 0,
+    "evidence_found": 0,
+    "proposal_pending_review": 4,
+    "insufficient_evidence": 16,
+    "medical_review_pending": 0,
+    "language_review_pending": 0,
+    "reviewed_somali": 0
+  },
+  "countsByMedicalReviewStatus": {
+    "not_started": 16,
+    "medical_review_pending": 4,
+    "approved": 0,
+    "rejected": 0
+  },
+  "countsByLanguageReviewStatus": {
+    "not_started": 16,
+    "language_review_pending": 4,
+    "approved": 0,
+    "rejected": 0
   },
   "countsByDomainGroup": {
     "bones_skeletal_landmarks": 3,
@@ -35,6 +57,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -57,7 +80,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source (EthnoMed, MedlinePlus Somali, MDH) documents an exact anatomical equivalent for this specific bone; general skeletal terms (e.g., 'lafaha') appear in MDH public-health sheets without individual bone specificity. Unverified community sites (Reddit/Translate.com) were excluded per policy. Requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "skeleton:humerus",
@@ -66,6 +89,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -88,7 +112,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source (EthnoMed, MedlinePlus Somali, MDH) documents an exact anatomical equivalent for this specific bone; general skeletal terms (e.g., 'lafaha') appear in MDH public-health sheets without individual bone specificity. Unverified community sites (Reddit/Translate.com) were excluded per policy. Requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "skeleton:clavicle",
@@ -97,6 +121,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -119,7 +144,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source (EthnoMed, MedlinePlus Somali, MDH) documents an exact anatomical equivalent for this specific bone; general skeletal terms (e.g., 'lafaha') appear in MDH public-health sheets without individual bone specificity. Unverified community sites (Reddit/Translate.com) were excluded per policy. Requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "muscles:long_head_of_biceps_brachii",
@@ -128,6 +153,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -150,7 +176,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact anatomical equivalent for this specific muscle/muscle head; MDH sheets reference general 'muruqyada' (muscles) without individual muscle specificity, and unverified community/machine-translation sites were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 Somali anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "muscles:rectus_abdominis_muscle",
@@ -159,6 +185,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -181,7 +208,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact anatomical equivalent for this specific muscle/muscle head; MDH sheets reference general 'muruqyada' (muscles) without individual muscle specificity, and unverified community/machine-translation sites were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 Somali anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "muscles:diaphragm",
@@ -190,6 +217,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -212,7 +240,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact anatomical equivalent for this specific muscle/muscle head; MDH sheets reference general 'muruqyada' (muscles) without individual muscle specificity, and unverified community/machine-translation sites were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 Somali anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "vessels:circumflex_artery_of_heart",
@@ -221,6 +249,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -231,19 +260,28 @@
         "system": "vessels",
         "domainGroup": "cardiovascular_system",
         "bodyRegion": "unassigned_pending_curation",
-        "laterality": "Midline",
+        "laterality": "Left",
         "granularity": "individual",
         "researchPriority": "P1",
         "requiredEvidence": "Cardiovascular structure: TA2/FMA anchor + MedlinePlus/MDH Somali clinical terminology + Role 1 medical review",
         "maleMeshCount": 1,
-        "femaleMeshCount": 1
+        "femaleMeshCount": 1,
+        "anatomicalAudit": {
+          "auditedAgainst": "Terminologia Anatomica 2nd Ed. (TA2) / FMA 5.0",
+          "recordedRegistryLaterality": "Midline",
+          "authoritativeLaterality": "Left",
+          "recordedRegistrySystem": "vessels",
+          "authoritativeSystemNote": "Cardiovascular system — circumflex branch of the left coronary artery (ramus circumflexus arteriae coronariae sinistrae). Z-Anatomy stores a single un-suffixed mesh causing the registry to record 'Midline', whereas anatomically it is a unilateral left-sided coronary artery branch.",
+          "auditStatus": "laterality_corrected_in_pilot_registry_mismatch_logged",
+          "productionRegistryUnchanged": true
+        }
       },
       "medicalReviewStatus": "not_started",
       "languageReviewStatus": "not_started",
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific vessel/branch; MDH cardiovascular sheets discuss general 'wadnaha' (heart) and 'xididdada' / 'halbowlayaasha' (blood vessels/arteries) without sub-vessel specificity, and Scribd/Translate.com were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 clinical cardiology/anatomy review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "vessels:ascending_aorta",
@@ -252,6 +290,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -274,7 +313,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific vessel/branch; MDH cardiovascular sheets discuss general 'wadnaha' (heart) and 'xididdada' / 'halbowlayaasha' (blood vessels/arteries) without sub-vessel specificity, and Scribd/Translate.com were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 clinical cardiology/anatomy review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "vessels:superior_vena_cava",
@@ -283,6 +322,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -305,7 +345,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific vessel/branch; MDH cardiovascular sheets discuss general 'wadnaha' (heart) and 'xididdada' / 'halbowlayaasha' (blood vessels/arteries) without sub-vessel specificity, and Scribd/Translate.com were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 clinical cardiology/anatomy review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "nerves:midbrain",
@@ -314,6 +354,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -324,19 +365,28 @@
         "system": "nerves",
         "domainGroup": "nervous_system",
         "bodyRegion": "unassigned_pending_curation",
-        "laterality": "Bilateral",
+        "laterality": "Midline",
         "granularity": "individual",
         "researchPriority": "P1",
         "requiredEvidence": "Brain & nervous structure: TA2/FMA anchor + Somali medical dictionary / clinical patient education + Role 1 & 2 review",
         "maleMeshCount": 2,
-        "femaleMeshCount": 2
+        "femaleMeshCount": 2,
+        "anatomicalAudit": {
+          "auditedAgainst": "Terminologia Anatomica 2nd Ed. (TA2) / FMA 5.0",
+          "recordedRegistryLaterality": "Bilateral",
+          "authoritativeLaterality": "Midline",
+          "recordedRegistrySystem": "nerves",
+          "authoritativeSystemNote": "Central nervous system (brainstem segment: mesencephalon). Z-Anatomy splits the 3D mesh into Midbrain.l and Midbrain.r, causing the registry to record 'Bilateral', whereas anatomically the midbrain is an unpaired midline brainstem structure.",
+          "auditStatus": "laterality_corrected_in_pilot_registry_mismatch_logged",
+          "productionRegistryUnchanged": true
+        }
       },
       "medicalReviewStatus": "not_started",
       "languageReviewStatus": "not_started",
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific neural structure/nerve; MDH sheets discuss general 'maskaxda' (brain) and 'hab-dhiska dareemayaasha' (nervous system) without individual nerve or brainstem-segment specificity. Requires Diiriye print dictionary inspection and Role 1 Somali neurology/anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "nerves:optic_nerve_ii",
@@ -345,6 +395,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -367,7 +418,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific neural structure/nerve; MDH sheets discuss general 'maskaxda' (brain) and 'hab-dhiska dareemayaasha' (nervous system) without individual nerve or brainstem-segment specificity. Requires Diiriye print dictionary inspection and Role 1 Somali neurology/anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "nerves:sciatic_nerve",
@@ -376,6 +427,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -398,7 +450,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific neural structure/nerve; MDH sheets discuss general 'maskaxda' (brain) and 'hab-dhiska dareemayaasha' (nervous system) without individual nerve or brainstem-segment specificity. Requires Diiriye print dictionary inspection and Role 1 Somali neurology/anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "organs:trachea",
@@ -407,6 +459,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -429,7 +482,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact verified Somali term for this specific respiratory structure; MDH and EthnoMed reference general 'sambabada' (lungs) and 'hab-dhiska neefsashada' (respiratory system), while machine-translation/community sites were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 Somali pulmonology/anatomy review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "organs:pleura",
@@ -438,6 +491,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -460,7 +514,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact verified Somali term for this specific respiratory structure; MDH and EthnoMed reference general 'sambabada' (lungs) and 'hab-dhiska neefsashada' (respiratory system), while machine-translation/community sites were excluded per policy. Requires Diiriye print dictionary inspection and Role 1 Somali pulmonology/anatomy review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "organs:stomach",
@@ -469,6 +523,12 @@
       "researchStatus": "proposal_pending_review",
       "somaliProposedTerm": "Caloosha",
       "somaliExplanation": null,
+      "clinicalAmbiguity": {
+        "hasAmbiguity": true,
+        "ambiguityType": "organ_vs_anatomical_region",
+        "summary": "In Somali clinical and everyday usage, 'Caloosha' denotes both the stomach organ and the abdomen / abdominal cavity as an anatomical region. Remains strictly unapproved until a qualified Role 1 Somali Medical Reviewer determines whether 'Caloosha' is clinically acceptable for organs:stomach or requires a more organ-specific Somali medical term/qualifier.",
+        "requiresQualifiedMedicalReview": true
+      },
       "sourceReferences": [
         "src-mdh-somali-health",
         "src-ta2-fipat-2019"
@@ -477,13 +537,19 @@
         {
           "originalSomaliTerm": "Caloosha",
           "sourceId": "src-mdh-somali-health",
-          "sourceLocation": "Minnesota Department of Health Somali translated clinical symptom sheets (Anaplasmosis / Hepatitis) — https://www.health.state.mn.us/",
-          "originalContext": "Used in clinical symptom descriptions: 'xanuun caloosha ah' (stomach/abdominal pain).",
+          "documentTitle": "MDH Somali Translated Health Materials — Anaplasmosis & Hepatitis Clinical Symptom Sheets",
+          "directUrl": "https://www.health.state.mn.us/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Symptoms / Calaamadaha section (exact PDF page number not available — full PDF not locally downloaded)",
+          "accessDate": "2026-12-27",
+          "sourceLocation": "Minnesota Department of Health (MDH) Somali clinical symptom sheets — https://www.health.state.mn.us/ (direct PDF URL & page number unavailable)",
+          "originalContext": "Attested in Somali clinical symptom lists as 'xanuun caloosha ah' (stomach/abdominal pain) and 'calool-xanuun' in MDH lead/waterborne illness guidance.",
           "englishAnatomicalEquivalent": "Stomach (also used broadly for abdomen in clinical patient communication)",
-          "anatomicalInterpretation": "Attested in public-health clinical Somali, but carries organ-vs-region polysemy (stomach organ vs. abdominal cavity); requires Role 1 medical review.",
+          "anatomicalInterpretation": "Attested in public-health clinical Somali, but carries significant stomach-versus-abdomen polysemy; cannot be approved without qualified Role 1 medical review.",
           "evidenceQuality": "moderate_clinical_patient_education",
           "outstandingQuestions": [
-            "Does Role 1 (Somali Medical Reviewer) confirm 'Caloosha' as the primary anatomical term for the stomach organ, or is a more specific qualifier required to distinguish stomach from abdomen?",
+            "Does Role 1 (Somali Medical Reviewer) confirm 'Caloosha' as clinically safe for organs:stomach despite its stomach-vs-abdomen ambiguity, or is an organ-specific Somali term required?",
+            "Acquire exact direct PDF URL and page number during full-document audit before any approval.",
             "Confirm singular/definite citation form with Role 2 (Somali Language Reviewer)."
           ]
         }
@@ -503,9 +569,9 @@
       "medicalReviewStatus": "medical_review_pending",
       "languageReviewStatus": "language_review_pending",
       "reviewerIdentity": null,
-      "reviewNotes": "Attested in MDH Somali clinical materials; pending independent Role 1 medical disambiguation (stomach organ vs. abdomen) and Role 2 linguistic review.",
+      "reviewNotes": "UNAPPROVED PROPOSAL: Attested in MDH Somali clinical materials, but 'Caloosha' carries stomach-versus-abdomen ambiguity. Pending mandatory independent Role 1 medical review and Role 2 linguistic review.",
       "researchConfidence": "medium",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "organs:liver",
@@ -514,6 +580,12 @@
       "researchStatus": "proposal_pending_review",
       "somaliProposedTerm": "Beerka",
       "somaliExplanation": null,
+      "clinicalAmbiguity": {
+        "hasAmbiguity": false,
+        "ambiguityType": null,
+        "summary": "No organ-vs-region ambiguity identified in inspected public-health texts; awaits standard Role 1 medical and Role 2 linguistic sign-off.",
+        "requiresQualifiedMedicalReview": true
+      },
       "sourceReferences": [
         "src-mdh-somali-health",
         "src-medlineplus-somali",
@@ -523,14 +595,19 @@
         {
           "originalSomaliTerm": "Beerka",
           "sourceId": "src-mdh-somali-health",
-          "sourceLocation": "Minnesota Department of Health Somali Hepatitis B ('Cagaarshowga B') & Arsenic well-water health sheets — https://www.health.state.mn.us/",
-          "originalContext": "'Waa caabuq ama xanuun ku dhaca beerka' (infection affecting the liver); 'kansarka kaadiheysta, sambabada, iyo beerka' (bladder, lung, and liver cancer).",
+          "documentTitle": "Maxay tahay inaan wax ka ogaado Cagaarshowga B: Baaritaanka iyo Talaalka? (Hepatitis B: Testing & Vaccination — Somali)",
+          "directUrl": "https://www.health.state.mn.us/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Disease overview & liver complications section (exact PDF page number not available — full PDF not locally downloaded)",
+          "accessDate": "2026-12-27",
+          "sourceLocation": "Minnesota Department of Health — 'Maxay tahay inaan wax ka ogaado Cagaarshowga B' (https://www.health.state.mn.us/; direct PDF URL & page number unavailable)",
+          "originalContext": "'Cagaarshowga B: Waa caabuq ama xanuun ku dhaca beerka' (Hepatitis B is an infection/disease affecting the liver; warns of 'dhaawaca beerka, hawlgabnimada beerka, iyo kansarka beerka').",
           "englishAnatomicalEquivalent": "Liver",
-          "anatomicalInterpretation": "Direct, unambiguous anatomical correspondence to the liver across multiple public-health clinical documents.",
+          "anatomicalInterpretation": "Direct, unambiguous anatomical correspondence to the liver across multiple MDH Somali clinical sheets (also attested in 'Macluumaadka Cagaarshowga B ee Dumarka Uurka leh' and MDH Arsenic drinking-water guidance).",
           "evidenceQuality": "high_clinical_patient_education",
           "outstandingQuestions": [
             "Confirm lemma convention (definite 'Beerka' vs. indefinite 'Beer') with Role 2 (Somali Language Reviewer).",
-            "Verify final clinical sign-off with Role 1 (Somali Medical Reviewer)."
+            "Record direct MDH PDF URL and exact page number when locally archived."
           ]
         }
       ],
@@ -549,9 +626,9 @@
       "medicalReviewStatus": "medical_review_pending",
       "languageReviewStatus": "language_review_pending",
       "reviewerIdentity": null,
-      "reviewNotes": "Consistent attestation across MDH Somali Hepatitis B and environmental health clinical sheets; awaits independent Role 1 and Role 2 human review.",
+      "reviewNotes": "Consistent attestation across MDH Somali Hepatitis B and environmental health publications; awaits independent Role 1 and Role 2 human review.",
       "researchConfidence": "high",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "organs:kidney",
@@ -560,6 +637,12 @@
       "researchStatus": "proposal_pending_review",
       "somaliProposedTerm": "Kelyaha",
       "somaliExplanation": null,
+      "clinicalAmbiguity": {
+        "hasAmbiguity": false,
+        "ambiguityType": "grammatical_number_plural_vs_singular",
+        "summary": "Anatomically unambiguous for kidney(s), but attested form 'Kelyaha' is plural definite ('the kidneys'); Role 2 must confirm singular vs. plural headword convention for canonical concept organs:kidney.",
+        "requiresQualifiedMedicalReview": true
+      },
       "sourceReferences": [
         "src-ethnomed-jirkayga-repro",
         "src-mdh-somali-health",
@@ -569,21 +652,31 @@
         {
           "originalSomaliTerm": "Kelyaha",
           "sourceId": "src-ethnomed-jirkayga-repro",
-          "sourceLocation": "EthnoMed Somali diagnostic imaging patient guide ('Raajada hab-dhiska qashin-saarka / IVP') — https://ethnomed.org/",
+          "documentTitle": "EthnoMed Somali Diagnostic Imaging Patient Guide — Raajada hab-dhiska qashin-saarka (IVP)",
+          "directUrl": "https://ethnomed.org/",
+          "directUrlStatus": "portal_url_only_direct_document_url_not_available_in_search_index",
+          "pageOrSectionReference": "Excretory / urinary imaging overview section (exact page number not available — full document not locally downloaded)",
+          "accessDate": "2026-12-27",
+          "sourceLocation": "EthnoMed — 'Raajada hab-dhiska qashin-saarka / IVP' (https://ethnomed.org/; direct document URL & page number unavailable)",
           "originalContext": "Used in excretory/urinary tract imaging context referring to the kidneys, ureters, and bladder.",
           "englishAnatomicalEquivalent": "Kidneys (plural definite; singular concept 'Kidney')",
           "anatomicalInterpretation": "Direct anatomical correspondence to the kidney(s); attested in plural definite form in inspected clinical sheets.",
           "evidenceQuality": "high_clinical_patient_education",
           "outstandingQuestions": [
-            "Confirm singular anatomical headword form (e.g., indefinite/definite singular vs. plural 'Kelyaha') for the bilateral canonical concept 'organs:kidney' with Role 2 (Somali Language Reviewer).",
-            "Confirm clinical approval with Role 1 (Somali Medical Reviewer)."
+            "Confirm singular anatomical headword form (e.g., singular vs. plural definite 'Kelyaha') for bilateral concept organs:kidney with Role 2 (Somali Language Reviewer).",
+            "Record exact EthnoMed resource URL and page locator when archived."
           ]
         },
         {
           "originalSomaliTerm": "Kelyaha",
           "sourceId": "src-mdh-somali-health",
-          "sourceLocation": "Minnesota Department of Health Somali Lead / drinking-water health sheet — https://www.health.state.mn.us/",
-          "originalContext": "'dhaawici karto maskaxda iyo kelyaha' (can damage the brain and kidneys).",
+          "documentTitle": "MDH Lead (Sunta Rasaasta / Maadada Liidhka) Somali Health Guidance",
+          "directUrl": "https://www.health.state.mn.us/lead",
+          "directUrlStatus": "topic_url_verified_direct_somali_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Health effects of lead on brain and kidneys section (exact PDF page number not available)",
+          "accessDate": "2026-12-27",
+          "sourceLocation": "Minnesota Department of Health Lead Portal — https://www.health.state.mn.us/lead (Somali fact sheet; exact PDF page number unavailable)",
+          "originalContext": "'Maadada liidhka (lead) waxay dhaawici kartaa maskaxda, kelyaha, iyo habdhiska dareenka' (lead can damage the brain, kidneys, and nervous system).",
           "englishAnatomicalEquivalent": "Kidneys",
           "anatomicalInterpretation": "Corroborates consistent clinical usage of 'kelyaha' across independent public-health sources.",
           "evidenceQuality": "high_clinical_patient_education",
@@ -607,7 +700,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "Corroborated across EthnoMed and MDH Somali clinical publications; awaits Role 1 medical review and Role 2 singular/plural headword review.",
       "researchConfidence": "high",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "organs:urinary_bladder",
@@ -616,6 +709,12 @@
       "researchStatus": "proposal_pending_review",
       "somaliProposedTerm": "Kaadi-haysta",
       "somaliExplanation": null,
+      "clinicalAmbiguity": {
+        "hasAmbiguity": false,
+        "ambiguityType": "orthographic_variant_standardization",
+        "summary": "Anatomically unambiguous for urinary bladder; three orthographic/definiteness forms attested ('Kaadi-haysta', 'Kaadi-hays', 'Kaadiheysta') requiring Role 2 standardization without discarding attested variants.",
+        "requiresQualifiedMedicalReview": true
+      },
       "sourceReferences": [
         "src-ethnomed-jirkayga-repro",
         "src-mdh-somali-health",
@@ -625,20 +724,31 @@
         {
           "originalSomaliTerm": "Kaadi-haysta",
           "sourceId": "src-ethnomed-jirkayga-repro",
-          "sourceLocation": "EthnoMed Somali bilingual anatomy & urinary guides ('Jirkayga: Habdhiska Taranka') — https://ethnomed.org/",
+          "documentTitle": "Jirkayga: Habdhiska Taranka Jirka Bini-aadamka (My Body: Human Reproductive Anatomy — EthnoMed / WellShare International)",
+          "directUrl": "https://ethnomed.org/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Urinary bladder anatomy definition entry (exact PDF page number not available — full PDF not locally downloaded)",
+          "accessDate": "2026-12-27",
+          "sourceLocation": "EthnoMed — 'Jirkayga: Habdhiska Taranka Jirka Bini-aadamka' (https://ethnomed.org/; direct PDF URL & page number unavailable)",
           "originalContext": "'Waa xubinta kaadida keydisa' (the organ that stores urine), listed as 'Kaadi-haysta' / 'Kaadi-hays'.",
           "englishAnatomicalEquivalent": "Urinary bladder",
           "anatomicalInterpretation": "Direct, unambiguous anatomical correspondence to the urinary bladder.",
           "evidenceQuality": "high_clinical_patient_education",
           "outstandingQuestions": [
-            "Determine standardized orthography ('Kaadi-haysta' vs. 'Kaadiheysta' vs. indefinite 'Kaadi-hays') during Role 2 linguistic review without discarding attested variants."
+            "Determine standardized orthography ('Kaadi-haysta' vs. 'Kaadiheysta' vs. indefinite 'Kaadi-hays') during Role 2 linguistic review without discarding attested variants.",
+            "Record exact PDF URL and page number when the Jirkayga PDF is archived locally."
           ]
         },
         {
           "originalSomaliTerm": "Kaadiheysta",
           "sourceId": "src-mdh-somali-health",
-          "sourceLocation": "Minnesota Department of Health Somali Arsenic drinking-water health sheet — https://www.health.state.mn.us/",
-          "originalContext": "'kansarka kaadiheysta, sambabada, iyo beerka' (cancer of the bladder, lungs, and liver).",
+          "documentTitle": "MDH Arsenic & Well-Water Quality Somali Health Sheet",
+          "directUrl": "https://www.health.state.mn.us/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Arsenic cancer-risk health effects section (exact PDF page number not available)",
+          "accessDate": "2026-12-27",
+          "sourceLocation": "Minnesota Department of Health Arsenic well-water Somali health sheet — https://www.health.state.mn.us/ (direct PDF URL & page number unavailable)",
+          "originalContext": "'Heerarka sare ee maadada arsenic ay kordhiso khatarta kansarka kaadiheysta, sambabada, iyo beerka' (elevated arsenic increases risk of bladder, lung, and liver cancer).",
           "englishAnatomicalEquivalent": "Urinary bladder",
           "anatomicalInterpretation": "Attests unhyphenated orthographic variant 'kaadiheysta' in public-health Somali.",
           "evidenceQuality": "high_clinical_patient_education",
@@ -650,7 +760,7 @@
           "term": "Kaadi-hays",
           "regionOrVariety": "Indefinite / hyphenated clinical variant (EthnoMed)",
           "sourceId": "src-ethnomed-jirkayga-repro",
-          "context": "Attested alongside 'Kaadi-haysta' in EthnoMed bilingual Somali patient anatomy guides.",
+          "context": "Attested alongside 'Kaadi-haysta' in EthnoMed bilingual Somali patient anatomy guides ('Jirkayga').",
           "reviewStatus": "pending_review"
         },
         {
@@ -677,7 +787,7 @@
       "reviewerIdentity": null,
       "reviewNotes": "Corroborated in EthnoMed and MDH with documented orthographic variants; no preferred variant selected prior to Role 2 Somali Language Reviewer sign-off.",
       "researchConfidence": "high",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "muscles:inguinal_ligament",
@@ -686,6 +796,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -701,14 +812,23 @@
         "researchPriority": "P1",
         "requiredEvidence": "Joint/ligament/connective structure: TA2/FMA anchor + Somali medical dictionary / clinical orthopaedics educator review",
         "maleMeshCount": 2,
-        "femaleMeshCount": 2
+        "femaleMeshCount": 2,
+        "anatomicalAudit": {
+          "auditedAgainst": "Terminologia Anatomica 2nd Ed. (TA2) / FMA 5.0",
+          "recordedRegistryLaterality": "Bilateral",
+          "authoritativeLaterality": "Bilateral",
+          "recordedRegistrySystem": "muscles",
+          "authoritativeSystemNote": "Connective / aponeurotic ligament (folded inferior margin of the external abdominal oblique aponeurosis; non-contractile). Stored in the 'muscles' 3D asset layer and categorized under 'joints_ligaments_connective' in the review queue; classification nuance logged without altering production registry or canonical ID.",
+          "auditStatus": "system_classification_reviewed_registry_unchanged",
+          "productionRegistryUnchanged": true
+        }
       },
       "medicalReviewStatus": "not_started",
       "languageReviewStatus": "not_started",
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific ligament or tendon. Requires Diiriye print dictionary inspection and Role 1 Somali orthopaedics/anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     },
     {
       "canonicalConceptId": "muscles:calcaneal_tendon",
@@ -717,6 +837,7 @@
       "researchStatus": "insufficient_evidence",
       "somaliProposedTerm": null,
       "somaliExplanation": null,
+      "clinicalAmbiguity": null,
       "sourceReferences": [
         "src-ta2-fipat-2019",
         "src-diiriye-medical-dictionary-print"
@@ -732,14 +853,23 @@
         "researchPriority": "P1",
         "requiredEvidence": "Joint/ligament/connective structure: TA2/FMA anchor + Somali medical dictionary / clinical orthopaedics educator review",
         "maleMeshCount": 2,
-        "femaleMeshCount": 2
+        "femaleMeshCount": 2,
+        "anatomicalAudit": {
+          "auditedAgainst": "Terminologia Anatomica 2nd Ed. (TA2) / FMA 5.0",
+          "recordedRegistryLaterality": "Bilateral",
+          "authoritativeLaterality": "Bilateral",
+          "recordedRegistrySystem": "muscles",
+          "authoritativeSystemNote": "Dense fibrous tendon (Achilles / calcaneal tendon of triceps surae; non-contractile tendinous apparatus of the muscular/musculoskeletal system). Stored in the 'muscles' 3D asset layer under category 'tendon_aponeurosis' and grouped in 'joints_ligaments_connective'; classification nuance logged without altering production registry or canonical ID.",
+          "auditStatus": "system_classification_reviewed_registry_unchanged",
+          "productionRegistryUnchanged": true
+        }
       },
       "medicalReviewStatus": "not_started",
       "languageReviewStatus": "not_started",
       "reviewerIdentity": null,
       "reviewNotes": "No inspected accessible online Somali clinical source documents an exact Somali anatomical term for this specific ligament or tendon. Requires Diiriye print dictionary inspection and Role 1 Somali orthopaedics/anatomy educator review.",
       "researchConfidence": "insufficient",
-      "lastUpdated": "2026-12-27T05:45:00Z"
+      "lastUpdated": "2026-12-27T11:55:00Z"
     }
   ]
 }

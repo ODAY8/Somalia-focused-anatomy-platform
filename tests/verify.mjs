@@ -862,3 +862,95 @@ test('Phase 5B-7: 20-concept Somali terminology pilot, evidence audit, independe
   assert.match(modalSrc, /Pilot Research \(20\)/);
   assert.match(modalSrc, /Unapproved Research Proposal/);
 });
+
+test('Phase 5B-7 Correction Pass: source traceability, Caloosha ambiguity, 4 anatomical context audits & reconciled counts', () => {
+  const pilotDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_pilot.json'), 'utf8')
+  );
+  const correctionAudit = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'asset_evaluation', 'stage5b7', 'STAGE5B7_CORRECTION_AUDIT.json'),
+      'utf8'
+    )
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const byId = new Map(pilotDb.records.map((r) => [r.canonicalConceptId, r]));
+
+  // 1. Source traceability on all 4 proposals
+  for (const cid of ['organs:stomach', 'organs:liver', 'organs:kidney', 'organs:urinary_bladder']) {
+    const rec = byId.get(cid);
+    assert.ok(rec && rec.sourceEvidence.length > 0, `Missing evidence on ${cid}`);
+    assert.equal(rec.researchStatus, 'proposal_pending_review');
+    for (const ev of rec.sourceEvidence) {
+      assert.ok(ev.documentTitle && ev.documentTitle.length > 10, `Missing documentTitle on ${cid}`);
+      assert.ok(ev.directUrl && ev.directUrl.startsWith('https://'), `Missing directUrl on ${cid}`);
+      assert.ok(ev.directUrlStatus && ev.directUrlStatus.length > 5, `Missing directUrlStatus on ${cid}`);
+      assert.ok(ev.pageOrSectionReference && ev.pageOrSectionReference.length > 5, `Missing pageOrSectionReference on ${cid}`);
+      assert.match(ev.accessDate, /^\d{4}-\d{2}-\d{2}$/, `Invalid accessDate on ${cid}`);
+      assert.ok(ev.originalContext && ev.originalContext.length > 10, `Missing originalContext on ${cid}`);
+    }
+  }
+
+  // 2. Caloosha remains unapproved with explicit stomach-vs-abdomen ambiguity
+  const stomach = byId.get('organs:stomach');
+  assert.equal(stomach.somaliProposedTerm, 'Caloosha');
+  assert.equal(stomach.researchStatus, 'proposal_pending_review');
+  assert.equal(stomach.reviewerIdentity, null);
+  assert.equal(stomach.clinicalAmbiguity?.hasAmbiguity, true);
+  assert.equal(stomach.clinicalAmbiguity?.ambiguityType, 'organ_vs_anatomical_region');
+  assert.equal(stomach.clinicalAmbiguity?.requiresQualifiedMedicalReview, true);
+
+  // 3. Four anatomical context audits verified (without mutating canonical IDs)
+  const midbrain = byId.get('nerves:midbrain');
+  assert.equal(midbrain.anatomicalContext.laterality, 'Midline');
+  assert.equal(midbrain.anatomicalContext.anatomicalAudit?.recordedRegistryLaterality, 'Bilateral');
+  assert.equal(midbrain.anatomicalContext.anatomicalAudit?.authoritativeLaterality, 'Midline');
+  assert.equal(midbrain.anatomicalContext.anatomicalAudit?.productionRegistryUnchanged, true);
+
+  const circumflex = byId.get('vessels:circumflex_artery_of_heart');
+  assert.equal(circumflex.anatomicalContext.laterality, 'Left');
+  assert.equal(circumflex.anatomicalContext.anatomicalAudit?.recordedRegistryLaterality, 'Midline');
+  assert.equal(circumflex.anatomicalContext.anatomicalAudit?.authoritativeLaterality, 'Left');
+  assert.equal(circumflex.anatomicalContext.anatomicalAudit?.productionRegistryUnchanged, true);
+
+  for (const cid of ['muscles:inguinal_ligament', 'muscles:calcaneal_tendon']) {
+    const rec = byId.get(cid);
+    assert.equal(rec.anatomicalContext.system, 'muscles');
+    assert.equal(rec.anatomicalContext.anatomicalAudit?.productionRegistryUnchanged, true);
+    assert.equal(
+      rec.anatomicalContext.anatomicalAudit?.auditStatus,
+      'system_classification_reviewed_registry_unchanged'
+    );
+  }
+
+  // 4. Exact count reconciliation across research, medical review, and language review statuses
+  const tally = (field) => {
+    const m = {};
+    for (const r of pilotDb.records) m[r[field]] = (m[r[field]] || 0) + 1;
+    return m;
+  };
+  const actualResearch = tally('researchStatus');
+  const actualMedical = tally('medicalReviewStatus');
+  const actualLanguage = tally('languageReviewStatus');
+
+  const sumObj = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  assert.equal(sumObj(pilotDb.countsByResearchStatus), 20);
+  assert.equal(sumObj(pilotDb.countsByMedicalReviewStatus), 20);
+  assert.equal(sumObj(pilotDb.countsByLanguageReviewStatus), 20);
+
+  for (const [k, v] of Object.entries(pilotDb.countsByResearchStatus)) {
+    assert.equal(v, actualResearch[k] || 0, `Research count mismatch for ${k}`);
+  }
+  for (const [k, v] of Object.entries(pilotDb.countsByMedicalReviewStatus)) {
+    assert.equal(v, actualMedical[k] || 0, `Medical review count mismatch for ${k}`);
+  }
+  for (const [k, v] of Object.entries(pilotDb.countsByLanguageReviewStatus)) {
+    assert.equal(v, actualLanguage[k] || 0, `Language review count mismatch for ${k}`);
+  }
+  assert.equal(correctionAudit.countsReconciled, true);
+  assert.equal(correctionAudit.approvedSomaliTranslations, 0);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+});
