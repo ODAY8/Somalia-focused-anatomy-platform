@@ -1,0 +1,4868 @@
+{
+  "version": "1.0.0-stage5b17",
+  "generatedAt": "2026-12-27T14:00:00Z",
+  "policyNote": "Phase 5B-17 structured anatomical regions, honest layer representation, and educational exploration sequences. All structure IDs reference active canonical concepts only. Surface transparency is explicitly labeled as transparency view (geometry remains unchanged), not surgical dissection. Pending qualified clinical review.",
+  "totalRegions": 25,
+  "totalTopLevelRegions": 8,
+  "totalSubregions": 17,
+  "totalLessons": 8,
+  "totalSteps": 28,
+  "clinicallyReviewedCount": 0,
+  "regions": [
+    {
+      "regionId": "head",
+      "regionName": "Head",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "skin",
+        "skeleton",
+        "nerves",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "skin:head_scalp",
+        "skin:forehead",
+        "skin:cheek",
+        "skeleton:frontal_bone",
+        "skeleton:occipital_bone",
+        "skeleton:mandible",
+        "nerves:midbrain",
+        "nerves:pons",
+        "nerves:medulla_oblongata",
+        "nerves:vagus_nerve_x",
+        "organs:nasopharynx",
+        "organs:oropharynx"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:head_scalp",
+            "skin:forehead",
+            "skin:cheek"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D skeletal meshes controllable via visibility toggles.",
+          "canonicalStructureIds": [
+            "skeleton:frontal_bone",
+            "skeleton:occipital_bone",
+            "skeleton:mandible"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D nervous system meshes controllable via visibility toggles.",
+          "canonicalStructureIds": [
+            "nerves:midbrain",
+            "nerves:pons",
+            "nerves:medulla_oblongata",
+            "nerves:vagus_nerve_x"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D visceral meshes controllable via visibility toggles.",
+          "canonicalStructureIds": [
+            "organs:nasopharynx",
+            "organs:oropharynx"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "7.2 The Skull & 13.2 The Central Nervous System",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Includes cranial vault, facial skin regions, brainstem, and cranial nerve landmarks. Superficial fascia is not modeled as a separate 3D layer.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.62,
+          0.02
+        ],
+        "distance": 0.65,
+        "direction": [
+          0,
+          0.1,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "head_cranial",
+      "regionName": "Cranial Region",
+      "parentRegionId": "head",
+      "anatomicalSystems": [
+        "skin",
+        "skeleton",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "skin:head_scalp",
+        "skin:forehead",
+        "skeleton:frontal_bone",
+        "skeleton:occipital_bone",
+        "nerves:midbrain",
+        "nerves:pons",
+        "nerves:medulla_oblongata"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:head_scalp",
+            "skin:forehead"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D cranial vault meshes.",
+          "canonicalStructureIds": [
+            "skeleton:frontal_bone",
+            "skeleton:occipital_bone"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D brainstem meshes.",
+          "canonicalStructureIds": [
+            "nerves:midbrain",
+            "nerves:pons",
+            "nerves:medulla_oblongata"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "7.2 The Skull",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Covers cranial bones and brainstem structures; meningeal layers are not individually separable.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.66,
+          0.0
+        ],
+        "distance": 0.58,
+        "direction": [
+          0,
+          0.15,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "head_facial",
+      "regionName": "Facial Region",
+      "parentRegionId": "head",
+      "anatomicalSystems": [
+        "skin",
+        "skeleton",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "skin:cheek",
+        "skin:chin_jaw",
+        "skin:ear",
+        "skeleton:mandible",
+        "organs:nasopharynx",
+        "organs:oropharynx"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:cheek",
+            "skin:chin_jaw",
+            "skin:ear"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D mandibular mesh.",
+          "canonicalStructureIds": [
+            "skeleton:mandible"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D pharyngeal meshes.",
+          "canonicalStructureIds": [
+            "organs:nasopharynx",
+            "organs:oropharynx"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "7.2 The Skull",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Covers facial surface landmarks, mandible, and pharyngeal airway continuity.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.58,
+          0.06
+        ],
+        "distance": 0.55,
+        "direction": [
+          0,
+          0.05,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "neck",
+      "regionName": "Neck",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "muscles",
+        "vessels",
+        "nerves",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "muscles:sternocleidomastoid_muscle",
+        "vessels:internal_jugular_vein",
+        "vessels:subclavian_artery",
+        "vessels:subclavian_vein",
+        "nerves:vagus_nerve_x",
+        "organs:laryngopharynx",
+        "organs:epiglottis",
+        "organs:trachea",
+        "organs:oesophagus"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D muscle meshes controllable via visibility toggles.",
+          "canonicalStructureIds": [
+            "muscles:sternocleidomastoid_muscle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D cervical vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:internal_jugular_vein",
+            "vessels:subclavian_artery",
+            "vessels:subclavian_vein"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D vagus nerve mesh.",
+          "canonicalStructureIds": [
+            "nerves:vagus_nerve_x"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D cervical airway and digestive meshes.",
+          "canonicalStructureIds": [
+            "organs:laryngopharynx",
+            "organs:epiglottis",
+            "organs:trachea",
+            "organs:oesophagus"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.3 Axial Muscles of the Head, Neck, and Back",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Includes sternocleidomastoid, internal jugular vein, vagus nerve, pharynx, epiglottis, and trachea. Platysma/superficial cervical fascia are not separated as distinct dissection planes.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.46,
+          0.02
+        ],
+        "distance": 0.58,
+        "direction": [
+          0.25,
+          0.05,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "neck_anterior",
+      "regionName": "Anterior Neck",
+      "parentRegionId": "neck",
+      "anatomicalSystems": [
+        "muscles",
+        "vessels",
+        "nerves",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "muscles:sternocleidomastoid_muscle",
+        "vessels:internal_jugular_vein",
+        "nerves:vagus_nerve_x",
+        "organs:epiglottis",
+        "organs:trachea"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D sternocleidomastoid mesh.",
+          "canonicalStructureIds": [
+            "muscles:sternocleidomastoid_muscle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D internal jugular vein mesh.",
+          "canonicalStructureIds": [
+            "vessels:internal_jugular_vein"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D vagus nerve mesh.",
+          "canonicalStructureIds": [
+            "nerves:vagus_nerve_x"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D laryngeal/tracheal meshes.",
+          "canonicalStructureIds": [
+            "organs:epiglottis",
+            "organs:trachea"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.3 Axial Muscles of the Head, Neck, and Back",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Covers anterior cervical landmarks, sternocleidomastoid, internal jugular vein, trachea, and vagus nerve."
+    },
+    {
+      "regionId": "neck_posterior",
+      "regionName": "Posterior Neck",
+      "parentRegionId": "neck",
+      "anatomicalSystems": [
+        "skeleton"
+      ],
+      "canonicalStructureIds": [
+        "skeleton:occipital_bone"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D occipital attachment landmark.",
+          "canonicalStructureIds": [
+            "skeleton:occipital_bone"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.3 Axial Muscles of the Head, Neck, and Back",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "under_development",
+      "coverageNote": "Partial coverage; deep suboccipital triangles are not yet individually authored in guided lessons."
+    },
+    {
+      "regionId": "thorax",
+      "regionName": "Thorax",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "skin",
+        "muscles",
+        "skeleton",
+        "vessels",
+        "nerves",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "skin:chest",
+        "muscles:diaphragm",
+        "skeleton:manubrium_of_sternum",
+        "skeleton:body_of_sternum",
+        "skeleton:xiphoid_process",
+        "skeleton:clavicle",
+        "vessels:ascending_aorta",
+        "vessels:thoracic_aorta",
+        "vessels:superior_vena_cava",
+        "vessels:pulmonary_trunk",
+        "nerves:vagus_nerve_x",
+        "organs:trachea",
+        "organs:main_bronchus",
+        "organs:superior_lobe_of_right_lung",
+        "organs:middle_lobe_of_right_lung",
+        "organs:inferior_lobe_of_right_lung",
+        "organs:superior_lobe_of_left_lung",
+        "organs:inferior_lobe_of_left_lung",
+        "organs:pleura",
+        "organs:oesophagus"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:chest"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D diaphragm mesh forming the inferior thoracic boundary.",
+          "canonicalStructureIds": [
+            "muscles:diaphragm"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D thoracic cage skeletal meshes.",
+          "canonicalStructureIds": [
+            "skeleton:manubrium_of_sternum",
+            "skeleton:body_of_sternum",
+            "skeleton:xiphoid_process",
+            "skeleton:clavicle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D mediastinal great vessel meshes.",
+          "canonicalStructureIds": [
+            "vessels:ascending_aorta",
+            "vessels:thoracic_aorta",
+            "vessels:superior_vena_cava",
+            "vessels:pulmonary_trunk"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D vagus nerve pathway through the thorax.",
+          "canonicalStructureIds": [
+            "nerves:vagus_nerve_x"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D thoracic organ meshes.",
+          "canonicalStructureIds": [
+            "organs:trachea",
+            "organs:main_bronchus",
+            "organs:superior_lobe_of_right_lung",
+            "organs:middle_lobe_of_right_lung",
+            "organs:inferior_lobe_of_right_lung",
+            "organs:superior_lobe_of_left_lung",
+            "organs:inferior_lobe_of_left_lung",
+            "organs:pleura",
+            "organs:oesophagus"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "19.1 Heart Anatomy & 22.1 Organs and Structures of the Respiratory System",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers thoracic wall (skin transparency, sternum), mediastinal great vessels, diaphragm, lungs, pleura, and oesophagus.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.24,
+          0.04
+        ],
+        "distance": 0.85,
+        "direction": [
+          0,
+          0.05,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "thorax_wall",
+      "regionName": "Thoracic Wall",
+      "parentRegionId": "thorax",
+      "anatomicalSystems": [
+        "skin",
+        "muscles",
+        "skeleton"
+      ],
+      "canonicalStructureIds": [
+        "skin:chest",
+        "muscles:diaphragm",
+        "skeleton:manubrium_of_sternum",
+        "skeleton:body_of_sternum",
+        "skeleton:xiphoid_process",
+        "skeleton:clavicle"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:chest"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D diaphragm mesh.",
+          "canonicalStructureIds": [
+            "muscles:diaphragm"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D sternal and clavicular meshes.",
+          "canonicalStructureIds": [
+            "skeleton:manubrium_of_sternum",
+            "skeleton:body_of_sternum",
+            "skeleton:xiphoid_process",
+            "skeleton:clavicle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "7.4 The Thoracic Cage",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers chest surface (transparency view), sternum, clavicle, and diaphragm."
+    },
+    {
+      "regionId": "thorax_mediastinum",
+      "regionName": "Mediastinum",
+      "parentRegionId": "thorax",
+      "anatomicalSystems": [
+        "vessels",
+        "nerves",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "vessels:ascending_aorta",
+        "vessels:thoracic_aorta",
+        "vessels:superior_vena_cava",
+        "vessels:pulmonary_trunk",
+        "nerves:vagus_nerve_x",
+        "organs:trachea",
+        "organs:oesophagus"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D mediastinal great vessel meshes.",
+          "canonicalStructureIds": [
+            "vessels:ascending_aorta",
+            "vessels:thoracic_aorta",
+            "vessels:superior_vena_cava",
+            "vessels:pulmonary_trunk"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D vagus nerve mesh.",
+          "canonicalStructureIds": [
+            "nerves:vagus_nerve_x"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D mediastinal viscera.",
+          "canonicalStructureIds": [
+            "organs:trachea",
+            "organs:oesophagus"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "19.1 Heart Anatomy",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers great vessels (aorta, superior vena cava, pulmonary trunk), trachea, oesophagus, and vagus nerve."
+    },
+    {
+      "regionId": "thorax_organs",
+      "regionName": "Thoracic Organs",
+      "parentRegionId": "thorax",
+      "anatomicalSystems": [
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "organs:main_bronchus",
+        "organs:superior_lobe_of_right_lung",
+        "organs:middle_lobe_of_right_lung",
+        "organs:inferior_lobe_of_right_lung",
+        "organs:superior_lobe_of_left_lung",
+        "organs:inferior_lobe_of_left_lung",
+        "organs:pleura"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D pulmonary and pleural meshes.",
+          "canonicalStructureIds": [
+            "organs:main_bronchus",
+            "organs:superior_lobe_of_right_lung",
+            "organs:middle_lobe_of_right_lung",
+            "organs:inferior_lobe_of_right_lung",
+            "organs:superior_lobe_of_left_lung",
+            "organs:inferior_lobe_of_left_lung",
+            "organs:pleura"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "22.2 The Lungs",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers pulmonary lobes, main bronchi, and pleura."
+    },
+    {
+      "regionId": "abdomen",
+      "regionName": "Abdomen",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "skin",
+        "muscles",
+        "vessels",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "skin:abdomen",
+        "muscles:diaphragm",
+        "vessels:abdominal_aorta",
+        "vessels:hepatic_portal_vein",
+        "vessels:renal_artery",
+        "vessels:renal_vein",
+        "vessels:common_iliac_artery",
+        "organs:stomach",
+        "organs:liver",
+        "organs:gallbladder",
+        "organs:pancreas",
+        "organs:duodenum",
+        "organs:jejunum",
+        "organs:ascending_colon",
+        "organs:transverse_colon",
+        "organs:kidney",
+        "organs:ureter"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:abdomen"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D diaphragm mesh forming the superior abdominal roof.",
+          "canonicalStructureIds": [
+            "muscles:diaphragm"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D abdominal vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:abdominal_aorta",
+            "vessels:hepatic_portal_vein",
+            "vessels:renal_artery",
+            "vessels:renal_vein",
+            "vessels:common_iliac_artery"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D abdominal and retroperitoneal organ meshes.",
+          "canonicalStructureIds": [
+            "organs:stomach",
+            "organs:liver",
+            "organs:gallbladder",
+            "organs:pancreas",
+            "organs:duodenum",
+            "organs:jejunum",
+            "organs:ascending_colon",
+            "organs:transverse_colon",
+            "organs:kidney",
+            "organs:ureter"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "23.1 Overview of the Digestive System & 25.3 Gross Anatomy of the Kidney",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers abdominal surface (transparency view), diaphragm boundary, major abdominal vessels, gastrointestinal organs, and kidneys.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.02,
+          0.04
+        ],
+        "distance": 0.82,
+        "direction": [
+          0,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "abdomen_wall",
+      "regionName": "Abdominal Wall",
+      "parentRegionId": "abdomen",
+      "anatomicalSystems": [
+        "skin",
+        "muscles"
+      ],
+      "canonicalStructureIds": [
+        "skin:abdomen",
+        "muscles:diaphragm"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:abdomen"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D diaphragm mesh.",
+          "canonicalStructureIds": [
+            "muscles:diaphragm"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.4 Axial Muscles of the Abdominal Wall, and Thorax",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Abdominal skin is explored via transparency; individual anterior abdominal wall muscles can be toggled via the Muscles system."
+    },
+    {
+      "regionId": "abdomen_organs",
+      "regionName": "Abdominal Organs",
+      "parentRegionId": "abdomen",
+      "anatomicalSystems": [
+        "vessels",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "vessels:abdominal_aorta",
+        "vessels:hepatic_portal_vein",
+        "vessels:renal_artery",
+        "vessels:renal_vein",
+        "organs:stomach",
+        "organs:liver",
+        "organs:gallbladder",
+        "organs:pancreas",
+        "organs:duodenum",
+        "organs:jejunum",
+        "organs:ascending_colon",
+        "organs:transverse_colon",
+        "organs:kidney",
+        "organs:ureter"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D abdominal vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:abdominal_aorta",
+            "vessels:hepatic_portal_vein",
+            "vessels:renal_artery",
+            "vessels:renal_vein"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D abdominal organ meshes.",
+          "canonicalStructureIds": [
+            "organs:stomach",
+            "organs:liver",
+            "organs:gallbladder",
+            "organs:pancreas",
+            "organs:duodenum",
+            "organs:jejunum",
+            "organs:ascending_colon",
+            "organs:transverse_colon",
+            "organs:kidney",
+            "organs:ureter"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "23.4 The Stomach & 23.6 Accessory Organs in Digestion",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers hepatobiliary, gastrointestinal, and retroperitoneal renal organs plus major abdominal vessels."
+    },
+    {
+      "regionId": "pelvis_perineum",
+      "regionName": "Pelvis and Perineum",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "skeleton",
+        "vessels",
+        "nerves",
+        "organs"
+      ],
+      "canonicalStructureIds": [
+        "skeleton:hip_bone",
+        "skeleton:sacrum",
+        "vessels:common_iliac_artery",
+        "nerves:sciatic_nerve",
+        "organs:urinary_bladder",
+        "organs:ureter",
+        "organs:urethra",
+        "organs:prostate",
+        "organs:testis",
+        "organs:epididymis",
+        "organs:uterus",
+        "organs:ovary",
+        "organs:uterine_tube"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D pelvic girdle meshes (sex-specific in male and female models).",
+          "canonicalStructureIds": [
+            "skeleton:hip_bone",
+            "skeleton:sacrum"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D iliac vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:common_iliac_artery"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D sciatic nerve pelvic exit landmark.",
+          "canonicalStructureIds": [
+            "nerves:sciatic_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D pelvic urinary and sex-specific reproductive organ meshes.",
+          "canonicalStructureIds": [
+            "organs:urinary_bladder",
+            "organs:ureter",
+            "organs:urethra",
+            "organs:prostate",
+            "organs:testis",
+            "organs:epididymis",
+            "organs:uterus",
+            "organs:ovary",
+            "organs:uterine_tube"
+          ],
+          "genderAvailability": "both"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "27.1 Anatomy and Physiology of the Male Reproductive System & 27.2 Female Reproductive System",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Authentic sex-specific pelvic skeleton and reproductive organs: Male model includes prostate, testis, and epididymis; Female model includes uterus, ovary, and uterine tube. Male and female geometry are never substituted.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          0.85,
+          0.04
+        ],
+        "distance": 0.72,
+        "direction": [
+          0,
+          0.05,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "back",
+      "regionName": "Back",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "skin",
+        "muscles",
+        "skeleton",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "skin:buttock",
+        "muscles:gluteus_maximus_muscle",
+        "skeleton:scapula",
+        "skeleton:sacrum",
+        "nerves:sciatic_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:buttock"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D posterior musculature.",
+          "canonicalStructureIds": [
+            "muscles:gluteus_maximus_muscle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D dorsal skeletal landmarks.",
+          "canonicalStructureIds": [
+            "skeleton:scapula",
+            "skeleton:sacrum"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D posterior nerve pathway.",
+          "canonicalStructureIds": [
+            "nerves:sciatic_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "7.3 The Vertebral Column",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Covers dorsal skeletal landmarks (scapula, sacrum) and posterior pelvic/gluteal continuity. Superficial fascia is not modeled as a separate 3D layer.",
+      "cameraPreset": {
+        "target": [
+          0.0,
+          1.15,
+          -0.05
+        ],
+        "distance": 1.1,
+        "direction": [
+          0,
+          0.05,
+          -1
+        ]
+      }
+    },
+    {
+      "regionId": "upper_limb",
+      "regionName": "Upper Limb",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "muscles",
+        "skeleton",
+        "vessels",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "muscles:long_head_of_biceps_brachii",
+        "muscles:short_head_of_biceps_brachii",
+        "muscles:long_head_of_triceps_brachii",
+        "muscles:lateral_head_of_triceps_brachii",
+        "muscles:brachialis_muscle",
+        "muscles:medial_head_of_triceps_brachii",
+        "skeleton:clavicle",
+        "skeleton:scapula",
+        "skeleton:humerus",
+        "skeleton:radius",
+        "skeleton:ulna",
+        "vessels:subclavian_artery",
+        "vessels:brachial_artery",
+        "vessels:radial_artery",
+        "vessels:ulnar_artery",
+        "nerves:radial_nerve",
+        "nerves:median_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D superficial arm muscle head meshes.",
+          "canonicalStructureIds": [
+            "muscles:long_head_of_biceps_brachii",
+            "muscles:short_head_of_biceps_brachii",
+            "muscles:long_head_of_triceps_brachii",
+            "muscles:lateral_head_of_triceps_brachii"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D deep arm muscle meshes.",
+          "canonicalStructureIds": [
+            "muscles:brachialis_muscle",
+            "muscles:medial_head_of_triceps_brachii"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D upper limb skeletal meshes.",
+          "canonicalStructureIds": [
+            "skeleton:clavicle",
+            "skeleton:scapula",
+            "skeleton:humerus",
+            "skeleton:radius",
+            "skeleton:ulna"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D upper limb arterial meshes.",
+          "canonicalStructureIds": [
+            "vessels:subclavian_artery",
+            "vessels:brachial_artery",
+            "vessels:radial_artery",
+            "vessels:ulnar_artery"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D upper limb peripheral nerve meshes.",
+          "canonicalStructureIds": [
+            "nerves:radial_nerve",
+            "nerves:median_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.1 The Pectoral Girdle & 8.2 Bones of the Upper Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers shoulder girdle, arm (biceps/triceps heads, brachialis), forearm vessels/bones, and major upper-limb nerves. Hand intrinsic layers are under development.",
+      "cameraPreset": {
+        "target": [
+          0.28,
+          1.18,
+          0.02
+        ],
+        "distance": 0.92,
+        "direction": [
+          0.2,
+          0.05,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "upper_limb_shoulder",
+      "regionName": "Shoulder",
+      "parentRegionId": "upper_limb",
+      "anatomicalSystems": [
+        "muscles",
+        "skeleton",
+        "vessels"
+      ],
+      "canonicalStructureIds": [
+        "muscles:long_head_of_biceps_brachii",
+        "muscles:short_head_of_biceps_brachii",
+        "muscles:long_head_of_triceps_brachii",
+        "skeleton:clavicle",
+        "skeleton:scapula",
+        "skeleton:humerus",
+        "vessels:subclavian_artery",
+        "vessels:subclavian_vein"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D scapular-origin muscle head meshes.",
+          "canonicalStructureIds": [
+            "muscles:long_head_of_biceps_brachii",
+            "muscles:short_head_of_biceps_brachii",
+            "muscles:long_head_of_triceps_brachii"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D pectoral girdle and proximal humeral meshes.",
+          "canonicalStructureIds": [
+            "skeleton:clavicle",
+            "skeleton:scapula",
+            "skeleton:humerus"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D subclavian vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:subclavian_artery",
+            "vessels:subclavian_vein"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.1 The Pectoral Girdle",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers pectoral girdle (clavicle, scapula), proximal humerus, biceps/triceps scapular origins, and subclavian vessels.",
+      "cameraPreset": {
+        "target": [
+          0.22,
+          1.38,
+          0.02
+        ],
+        "distance": 0.65,
+        "direction": [
+          0.25,
+          0.05,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "upper_limb_arm",
+      "regionName": "Arm (Brachium)",
+      "parentRegionId": "upper_limb",
+      "anatomicalSystems": [
+        "muscles",
+        "skeleton",
+        "vessels",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "muscles:long_head_of_biceps_brachii",
+        "muscles:short_head_of_biceps_brachii",
+        "muscles:long_head_of_triceps_brachii",
+        "muscles:lateral_head_of_triceps_brachii",
+        "muscles:brachialis_muscle",
+        "muscles:medial_head_of_triceps_brachii",
+        "skeleton:humerus",
+        "vessels:brachial_artery",
+        "nerves:radial_nerve",
+        "nerves:median_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D superficial arm muscle head meshes.",
+          "canonicalStructureIds": [
+            "muscles:long_head_of_biceps_brachii",
+            "muscles:short_head_of_biceps_brachii",
+            "muscles:long_head_of_triceps_brachii",
+            "muscles:lateral_head_of_triceps_brachii"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D deep arm muscle meshes.",
+          "canonicalStructureIds": [
+            "muscles:brachialis_muscle",
+            "muscles:medial_head_of_triceps_brachii"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D humeral mesh.",
+          "canonicalStructureIds": [
+            "skeleton:humerus"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D brachial artery mesh.",
+          "canonicalStructureIds": [
+            "vessels:brachial_artery"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D brachial nerve meshes.",
+          "canonicalStructureIds": [
+            "nerves:radial_nerve",
+            "nerves:median_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers humerus, anterior/posterior arm muscle heads, brachial artery, and radial/median nerves.",
+      "cameraPreset": {
+        "target": [
+          0.28,
+          1.22,
+          0.02
+        ],
+        "distance": 0.68,
+        "direction": [
+          0.25,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "upper_limb_forearm",
+      "regionName": "Forearm (Antebrachium)",
+      "parentRegionId": "upper_limb",
+      "anatomicalSystems": [
+        "skeleton",
+        "vessels",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "skeleton:radius",
+        "skeleton:ulna",
+        "vessels:radial_artery",
+        "vessels:ulnar_artery",
+        "nerves:median_nerve",
+        "nerves:radial_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D forearm skeletal meshes.",
+          "canonicalStructureIds": [
+            "skeleton:radius",
+            "skeleton:ulna"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D forearm arterial meshes.",
+          "canonicalStructureIds": [
+            "vessels:radial_artery",
+            "vessels:ulnar_artery"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D forearm nerve meshes.",
+          "canonicalStructureIds": [
+            "nerves:median_nerve",
+            "nerves:radial_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.2 Bones of the Upper Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers radius, ulna, radial and ulnar arteries, and median/radial nerve pathways.",
+      "cameraPreset": {
+        "target": [
+          0.33,
+          0.98,
+          0.04
+        ],
+        "distance": 0.66,
+        "direction": [
+          0.2,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "upper_limb_hand",
+      "regionName": "Hand",
+      "parentRegionId": "upper_limb",
+      "anatomicalSystems": [
+        "skeleton",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "skeleton:radius",
+        "skeleton:ulna",
+        "nerves:median_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Distal forearm articulation landmarks.",
+          "canonicalStructureIds": [
+            "skeleton:radius",
+            "skeleton:ulna"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Median nerve pathway entering the hand.",
+          "canonicalStructureIds": [
+            "nerves:median_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.2 Bones of the Upper Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "under_development",
+      "coverageNote": "Distal radial/ulnar continuity is present; dedicated intrinsic hand dissection sequences are under development."
+    },
+    {
+      "regionId": "lower_limb",
+      "regionName": "Lower Limb",
+      "parentRegionId": null,
+      "anatomicalSystems": [
+        "skin",
+        "muscles",
+        "skeleton",
+        "vessels",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "skin:buttock",
+        "muscles:gluteus_maximus_muscle",
+        "muscles:rectus_femoris_muscle",
+        "muscles:sartorius_muscle",
+        "muscles:medial_head_of_gastrocnemius",
+        "muscles:soleus_muscle",
+        "muscles:calcaneal_tendon",
+        "skeleton:hip_bone",
+        "skeleton:femur",
+        "skeleton:patella",
+        "skeleton:tibia",
+        "skeleton:fibula",
+        "skeleton:talus",
+        "skeleton:calcaneus",
+        "vessels:femoral_artery",
+        "vessels:femoral_vein",
+        "nerves:femoral_nerve",
+        "nerves:sciatic_nerve",
+        "nerves:tibial_nerve",
+        "nerves:common_fibular_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:buttock"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D superficial lower limb muscle meshes.",
+          "canonicalStructureIds": [
+            "muscles:gluteus_maximus_muscle",
+            "muscles:rectus_femoris_muscle",
+            "muscles:sartorius_muscle",
+            "muscles:medial_head_of_gastrocnemius"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D deep posterior leg muscle and calcaneal tendon meshes.",
+          "canonicalStructureIds": [
+            "muscles:soleus_muscle",
+            "muscles:calcaneal_tendon"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D lower limb skeletal meshes.",
+          "canonicalStructureIds": [
+            "skeleton:hip_bone",
+            "skeleton:femur",
+            "skeleton:patella",
+            "skeleton:tibia",
+            "skeleton:fibula",
+            "skeleton:talus",
+            "skeleton:calcaneus"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D femoral vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:femoral_artery",
+            "vessels:femoral_vein"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D lower limb nerve meshes.",
+          "canonicalStructureIds": [
+            "nerves:femoral_nerve",
+            "nerves:sciatic_nerve",
+            "nerves:tibial_nerve",
+            "nerves:common_fibular_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.4 Bones of the Lower Limb & 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers gluteal region, thigh, leg, and ankle/hindfoot landmarks with authentic skeletal, muscular, vascular, and neural geometry.",
+      "cameraPreset": {
+        "target": [
+          0.12,
+          0.48,
+          0.02
+        ],
+        "distance": 1.15,
+        "direction": [
+          0.12,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "lower_limb_gluteal",
+      "regionName": "Gluteal Region",
+      "parentRegionId": "lower_limb",
+      "anatomicalSystems": [
+        "skin",
+        "muscles",
+        "skeleton",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "skin:buttock",
+        "muscles:gluteus_maximus_muscle",
+        "skeleton:hip_bone",
+        "skeleton:sacrum",
+        "nerves:sciatic_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "transparency_only",
+          "availabilityNote": "Transparency view — geometry remains unchanged.",
+          "canonicalStructureIds": [
+            "skin:buttock"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D gluteus maximus mesh.",
+          "canonicalStructureIds": [
+            "muscles:gluteus_maximus_muscle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D pelvic attachment meshes.",
+          "canonicalStructureIds": [
+            "skeleton:hip_bone",
+            "skeleton:sacrum"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D sciatic nerve mesh.",
+          "canonicalStructureIds": [
+            "nerves:sciatic_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers gluteal surface (transparency view), gluteus maximus, hip bone, sacrum, and sciatic nerve."
+    },
+    {
+      "regionId": "lower_limb_thigh",
+      "regionName": "Thigh",
+      "parentRegionId": "lower_limb",
+      "anatomicalSystems": [
+        "muscles",
+        "skeleton",
+        "vessels",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "muscles:rectus_femoris_muscle",
+        "muscles:sartorius_muscle",
+        "skeleton:femur",
+        "skeleton:patella",
+        "vessels:femoral_artery",
+        "vessels:femoral_vein",
+        "nerves:femoral_nerve",
+        "nerves:sciatic_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D anterior thigh muscle meshes.",
+          "canonicalStructureIds": [
+            "muscles:rectus_femoris_muscle",
+            "muscles:sartorius_muscle"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D femoral and patellar meshes.",
+          "canonicalStructureIds": [
+            "skeleton:femur",
+            "skeleton:patella"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D femoral vascular meshes.",
+          "canonicalStructureIds": [
+            "vessels:femoral_artery",
+            "vessels:femoral_vein"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D anterior and posterior thigh nerve meshes.",
+          "canonicalStructureIds": [
+            "nerves:femoral_nerve",
+            "nerves:sciatic_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.4 Bones of the Lower Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers femur, patella, rectus femoris, sartorius, femoral artery/vein, femoral nerve, and sciatic nerve.",
+      "cameraPreset": {
+        "target": [
+          0.11,
+          0.65,
+          0.02
+        ],
+        "distance": 0.78,
+        "direction": [
+          0.1,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "lower_limb_leg",
+      "regionName": "Leg (Crus)",
+      "parentRegionId": "lower_limb",
+      "anatomicalSystems": [
+        "muscles",
+        "skeleton",
+        "nerves"
+      ],
+      "canonicalStructureIds": [
+        "muscles:medial_head_of_gastrocnemius",
+        "muscles:soleus_muscle",
+        "muscles:calcaneal_tendon",
+        "skeleton:tibia",
+        "skeleton:fibula",
+        "nerves:tibial_nerve",
+        "nerves:common_fibular_nerve"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D superficial posterior leg muscle mesh.",
+          "canonicalStructureIds": [
+            "muscles:medial_head_of_gastrocnemius"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D soleus and calcaneal tendon meshes.",
+          "canonicalStructureIds": [
+            "muscles:soleus_muscle",
+            "muscles:calcaneal_tendon"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D crural skeletal meshes.",
+          "canonicalStructureIds": [
+            "skeleton:tibia",
+            "skeleton:fibula"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D crural nerve meshes.",
+          "canonicalStructureIds": [
+            "nerves:tibial_nerve",
+            "nerves:common_fibular_nerve"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.4 Bones of the Lower Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "available",
+      "coverageNote": "Covers tibia, fibula, gastrocnemius medial head, soleus, calcaneal tendon, tibial nerve, and common fibular nerve.",
+      "cameraPreset": {
+        "target": [
+          0.11,
+          0.28,
+          0.02
+        ],
+        "distance": 0.72,
+        "direction": [
+          0.15,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "regionId": "lower_limb_foot",
+      "regionName": "Foot",
+      "parentRegionId": "lower_limb",
+      "anatomicalSystems": [
+        "muscles",
+        "skeleton"
+      ],
+      "canonicalStructureIds": [
+        "muscles:calcaneal_tendon",
+        "skeleton:talus",
+        "skeleton:calcaneus"
+      ],
+      "genderAvailability": "both",
+      "layers": [
+        {
+          "layerId": "skin_superficial",
+          "label": "Skin & Superficial Structures",
+          "mappedSystemKey": "skin",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_fascia",
+          "label": "Superficial Fascia",
+          "mappedSystemKey": null,
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "superficial_muscles",
+          "label": "Superficial Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "deep_muscles",
+          "label": "Deep Muscles",
+          "mappedSystemKey": "muscles",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D calcaneal tendon insertion.",
+          "canonicalStructureIds": [
+            "muscles:calcaneal_tendon"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "bones_joints",
+          "label": "Bones & Joints",
+          "mappedSystemKey": "skeleton",
+          "representationMode": "authentic_geometry",
+          "availabilityNote": "Authentic 3D talus and calcaneus meshes.",
+          "canonicalStructureIds": [
+            "skeleton:talus",
+            "skeleton:calcaneus"
+          ],
+          "genderAvailability": "both"
+        },
+        {
+          "layerId": "blood_vessels",
+          "label": "Blood Vessels",
+          "mappedSystemKey": "vessels",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "nerves",
+          "label": "Nerves",
+          "mappedSystemKey": "nerves",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        },
+        {
+          "layerId": "internal_organs",
+          "label": "Internal Organs",
+          "mappedSystemKey": "organs",
+          "representationMode": "not_available",
+          "availabilityNote": "3D asset not available for this layer.",
+          "canonicalStructureIds": [],
+          "genderAvailability": "none"
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.4 Bones of the Lower Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "developmentStatus": "partial_coverage",
+      "coverageNote": "Covers hindfoot bones (talus, calcaneus) and calcaneal tendon insertion; intrinsic plantar layers are under development."
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "lesson_shoulder_arm",
+      "regionId": "upper_limb_arm",
+      "title": "Shoulder & Upper Arm Exploration",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Progressive educational exploration of the anterior and posterior arm compartments, brachial artery, and humeral framework.",
+      "learningObjectives": [
+        "Distinguish superficial anterior arm flexors (biceps brachii heads) from the deeper brachialis muscle.",
+        "Locate the brachial artery and radial nerve relative to the humerus.",
+        "Trace muscular attachments onto the humerus and scapula."
+      ],
+      "availableLayerIds": [
+        "superficial_muscles",
+        "deep_muscles",
+        "bones_joints",
+        "blood_vessels",
+        "nerves"
+      ],
+      "unavailableLayerIds": [
+        "skin_superficial",
+        "superficial_fascia",
+        "internal_organs"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_shoulder_arm_step_1",
+          "lessonId": "lesson_shoulder_arm",
+          "regionId": "upper_limb_arm",
+          "stepOrder": 1,
+          "title": "Superficial Anterior Arm: Biceps Brachii (Long Head)",
+          "instruction": "With the Muscular and Skeletal layers visible, inspect the anterior upper arm and click the Long head of biceps brachii in the 3D model.",
+          "targetStructureIds": [
+            "muscles:long_head_of_biceps_brachii"
+          ],
+          "requiredLayerIds": [
+            "superficial_muscles",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "muscles": 1.0,
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-019-muscle_origin",
+            "rel-021-muscle_insertion"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "muscles:long_head_of_biceps_brachii",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_shoulder_arm_step_2",
+          "lessonId": "lesson_shoulder_arm",
+          "regionId": "upper_limb_arm",
+          "stepOrder": 2,
+          "title": "Deep Anterior Arm: Brachialis",
+          "instruction": "Rotate slightly laterally to view deep to the biceps brachii, then select the Brachialis muscle lying directly anterior to the distal humerus.",
+          "targetStructureIds": [
+            "muscles:brachialis_muscle"
+          ],
+          "requiredLayerIds": [
+            "deep_muscles",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "muscles": 0.9,
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-029-muscle_origin",
+            "rel-030-muscle_insertion"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "muscles:brachialis_muscle",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_shoulder_arm_step_3",
+          "lessonId": "lesson_shoulder_arm",
+          "regionId": "upper_limb_arm",
+          "stepOrder": 3,
+          "title": "Neurovascular Layer: Brachial Artery",
+          "instruction": "Hide the Muscular layer using visibility controls to expose the neurovascular bundle, then identify the Brachial artery coursing medial to the humerus.",
+          "targetStructureIds": [
+            "vessels:brachial_artery"
+          ],
+          "requiredLayerIds": [
+            "blood_vessels",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": true,
+            "nerves": true,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0,
+            "vessels": 1.0,
+            "nerves": 1.0
+          },
+          "relationshipReferences": [
+            "rel-048-arterial_branch_of",
+            "rel-049-arterial_branch_of",
+            "rel-050-arterial_branch_of"
+          ],
+          "explanationReferences": [
+            "vessels:brachial_artery"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "20.5 Circulatory Pathways",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "vessels:brachial_artery",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_shoulder_arm_step_4",
+          "lessonId": "lesson_shoulder_arm",
+          "regionId": "upper_limb_arm",
+          "stepOrder": 4,
+          "title": "Skeletal Framework: Humerus",
+          "instruction": "Inspect the central osseous support of the arm by selecting the Humerus and reviewing its articulations and muscular attachments.",
+          "targetStructureIds": [
+            "skeleton:humerus"
+          ],
+          "requiredLayerIds": [
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-008-articulates_with",
+            "rel-009-articulates_with",
+            "rel-010-articulates_with"
+          ],
+          "explanationReferences": [
+            "skeleton:humerus"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "8.2 Bones of the Upper Limb",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:humerus",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Educational exploration sequence using visibility controls; superficial fascia is not modeled as a separate 3D layer."
+    },
+    {
+      "lessonId": "lesson_forearm",
+      "regionId": "upper_limb_forearm",
+      "title": "Forearm Bones, Vessels & Nerves",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Explore the parallel skeletal architecture of the forearm alongside its primary arterial and neural pathways.",
+      "learningObjectives": [
+        "Differentiate the lateral Radius from the medial Ulna in anatomical position.",
+        "Locate the Radial artery and Median nerve along the anterior forearm."
+      ],
+      "availableLayerIds": [
+        "bones_joints",
+        "blood_vessels",
+        "nerves"
+      ],
+      "unavailableLayerIds": [
+        "skin_superficial",
+        "superficial_fascia",
+        "superficial_muscles",
+        "deep_muscles",
+        "internal_organs"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_forearm_step_1",
+          "lessonId": "lesson_forearm",
+          "regionId": "upper_limb_forearm",
+          "stepOrder": 1,
+          "title": "Lateral Forearm Bone: Radius",
+          "instruction": "Focus on the forearm skeleton and identify the Radius on the lateral (thumb) side in anatomical position.",
+          "targetStructureIds": [
+            "skeleton:radius"
+          ],
+          "requiredLayerIds": [
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-009-articulates_with",
+            "rel-011-articulates_with",
+            "rel-018-lateral_to"
+          ],
+          "explanationReferences": [
+            "skeleton:radius"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "8.2 Bones of the Upper Limb",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:radius",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_forearm_step_2",
+          "lessonId": "lesson_forearm",
+          "regionId": "upper_limb_forearm",
+          "stepOrder": 2,
+          "title": "Medial Forearm Bone: Ulna",
+          "instruction": "Identify the Ulna on the medial side of the forearm and note its articulation with the radius and humerus.",
+          "targetStructureIds": [
+            "skeleton:ulna"
+          ],
+          "requiredLayerIds": [
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-010-articulates_with",
+            "rel-011-articulates_with",
+            "rel-018-lateral_to"
+          ],
+          "explanationReferences": [
+            "skeleton:ulna"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "8.2 Bones of the Upper Limb",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:ulna",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_forearm_step_3",
+          "lessonId": "lesson_forearm",
+          "regionId": "upper_limb_forearm",
+          "stepOrder": 3,
+          "title": "Forearm Arterial Supply: Radial Artery",
+          "instruction": "Reveal the Blood Vessels layer over the forearm skeleton and identify the Radial artery descending along the lateral forearm.",
+          "targetStructureIds": [
+            "vessels:radial_artery"
+          ],
+          "requiredLayerIds": [
+            "blood_vessels",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": true,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.9,
+            "vessels": 1.0
+          },
+          "relationshipReferences": [
+            "rel-048-arterial_branch_of"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "20.5 Circulatory Pathways",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "vessels:radial_artery",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.2 Bones of the Upper Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Educational exploration sequence; covers skeletal, vascular, and neural layers present in both male and female models."
+    },
+    {
+      "lessonId": "lesson_thorax",
+      "regionId": "thorax",
+      "title": "Thoracic Wall, Mediastinum & Lungs",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Layer-by-layer educational exploration from anterior thoracic wall transparency through sternum, pulmonary lobes, and mediastinal great vessels.",
+      "learningObjectives": [
+        "Identify the anterior sternal landmarks protecting the mediastinum.",
+        "Reveal the trachea and pulmonary lobes inside the thoracic cavity.",
+        "Inspect the ascending aorta and diaphragm forming the thoracic boundaries."
+      ],
+      "availableLayerIds": [
+        "skin_superficial",
+        "deep_muscles",
+        "bones_joints",
+        "blood_vessels",
+        "nerves",
+        "internal_organs"
+      ],
+      "unavailableLayerIds": [
+        "superficial_fascia",
+        "superficial_muscles"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_thorax_step_1",
+          "lessonId": "lesson_thorax",
+          "regionId": "thorax",
+          "stepOrder": 1,
+          "title": "Anterior Thoracic Cage: Body of Sternum",
+          "instruction": "With the Skin layer in transparency view (geometry unchanged), locate and click the Body of sternum anteriorly.",
+          "targetStructureIds": [
+            "skeleton:body_of_sternum"
+          ],
+          "requiredLayerIds": [
+            "skin_superficial",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": true,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skin": 0.25,
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-015-articulates_with",
+            "rel-016-articulates_with"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "7.4 The Thoracic Cage",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:body_of_sternum",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_thorax_step_2",
+          "lessonId": "lesson_thorax",
+          "regionId": "thorax",
+          "stepOrder": 2,
+          "title": "Thoracic Viscera: Trachea",
+          "instruction": "Hide Skin and show Internal Organs to inspect the upper mediastinum; click the Trachea descending toward the main bronchi.",
+          "targetStructureIds": [
+            "organs:trachea"
+          ],
+          "requiredLayerIds": [
+            "internal_organs",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.35,
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-073-superior_to",
+            "rel-074-anterior_to",
+            "rel-075-connects_to"
+          ],
+          "explanationReferences": [
+            "organs:trachea"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "22.1 Organs and Structures of the Respiratory System",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:trachea",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_thorax_step_3",
+          "lessonId": "lesson_thorax",
+          "regionId": "thorax",
+          "stepOrder": 3,
+          "title": "Mediastinal Great Vessels: Ascending Aorta",
+          "instruction": "Enable Blood Vessels and identify the Ascending aorta emerging superiorly from the central mediastinum.",
+          "targetStructureIds": [
+            "vessels:ascending_aorta"
+          ],
+          "requiredLayerIds": [
+            "blood_vessels",
+            "internal_organs"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "vessels": true,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "vessels": 1.0,
+            "organs": 0.5
+          },
+          "relationshipReferences": [
+            "rel-041-connects_to",
+            "rel-054-lateral_to",
+            "rel-055-anterior_to"
+          ],
+          "explanationReferences": [
+            "vessels:ascending_aorta"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "19.1 Heart Anatomy",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "vessels:ascending_aorta",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_thorax_step_4",
+          "lessonId": "lesson_thorax",
+          "regionId": "thorax",
+          "stepOrder": 4,
+          "title": "Inferior Thoracic Boundary: Diaphragm",
+          "instruction": "Show the Muscular layer alongside Organs and identify the dome-shaped Diaphragm separating the thoracic and abdominal cavities.",
+          "targetStructureIds": [
+            "muscles:diaphragm"
+          ],
+          "requiredLayerIds": [
+            "deep_muscles",
+            "internal_organs"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": false,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "muscles": 1.0,
+            "organs": 0.45
+          },
+          "relationshipReferences": [
+            "rel-040-muscle_origin",
+            "rel-043-passes_through",
+            "rel-079-superior_to"
+          ],
+          "explanationReferences": [
+            "muscles:diaphragm"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "11.4 Axial Muscles of the Abdominal Wall, and Thorax",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "muscles:diaphragm",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "22.1 Organs and Structures of the Respiratory System",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Skin is explored via transparency view (geometry remains unchanged). Pericardial and fascial sublayers are not individually separable."
+    },
+    {
+      "lessonId": "lesson_abdomen",
+      "regionId": "abdomen",
+      "title": "Abdominal Viscera & Retroperitoneal Vessels",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Explore the major digestive organs, retroperitoneal kidneys, and abdominal aorta in anatomical context.",
+      "learningObjectives": [
+        "Locate the liver and stomach in the upper abdominal quadrants.",
+        "Reveal the retroperitoneal kidneys and trace the abdominal aorta."
+      ],
+      "availableLayerIds": [
+        "skin_superficial",
+        "deep_muscles",
+        "blood_vessels",
+        "internal_organs"
+      ],
+      "unavailableLayerIds": [
+        "superficial_fascia",
+        "superficial_muscles",
+        "bones_joints",
+        "nerves"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_abdomen_step_1",
+          "lessonId": "lesson_abdomen",
+          "regionId": "abdomen",
+          "stepOrder": 1,
+          "title": "Right Upper Quadrant: Liver",
+          "instruction": "With Internal Organs visible, inspect the right upper abdominal quadrant inferior to the diaphragm and click the Liver.",
+          "targetStructureIds": [
+            "organs:liver"
+          ],
+          "requiredLayerIds": [
+            "internal_organs"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.25,
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-051-supplies_blood_to",
+            "rel-088-inferior_to",
+            "rel-089-superior_to"
+          ],
+          "explanationReferences": [
+            "organs:liver"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "23.6 Accessory Organs in Digestion",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:liver",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_abdomen_step_2",
+          "lessonId": "lesson_abdomen",
+          "regionId": "abdomen",
+          "stepOrder": 2,
+          "title": "Left Upper Quadrant: Stomach",
+          "instruction": "Identify the J-shaped Stomach positioned in the left upper quadrant between the oesophagus and duodenum.",
+          "targetStructureIds": [
+            "organs:stomach"
+          ],
+          "requiredLayerIds": [
+            "internal_organs"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-083-connects_to",
+            "rel-084-connects_to",
+            "rel-087-posterior_to"
+          ],
+          "explanationReferences": [
+            "organs:stomach"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "23.4 The Stomach",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:stomach",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_abdomen_step_3",
+          "lessonId": "lesson_abdomen",
+          "regionId": "abdomen",
+          "stepOrder": 3,
+          "title": "Retroperitoneal Urinary Organ: Kidney",
+          "instruction": "Orbit posteriorly to inspect the retroperitoneal space and identify a Kidney flanking the lumbar region.",
+          "targetStructureIds": [
+            "organs:kidney"
+          ],
+          "requiredLayerIds": [
+            "internal_organs",
+            "blood_vessels"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": true,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.25,
+            "vessels": 0.9,
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-045-supplies_blood_to",
+            "rel-046-drains_blood_from",
+            "rel-091-connects_to"
+          ],
+          "explanationReferences": [
+            "organs:kidney"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "25.3 Gross Anatomy of the Kidney",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:kidney",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_abdomen_step_4",
+          "lessonId": "lesson_abdomen",
+          "regionId": "abdomen",
+          "stepOrder": 4,
+          "title": "Great Abdominal Vessel: Abdominal Aorta",
+          "instruction": "Focus on the Blood Vessels layer and identify the Abdominal aorta descending anterior to the vertebral column.",
+          "targetStructureIds": [
+            "vessels:abdominal_aorta"
+          ],
+          "requiredLayerIds": [
+            "blood_vessels"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": true,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.35,
+            "vessels": 1.0
+          },
+          "relationshipReferences": [
+            "rel-042-connects_to",
+            "rel-043-passes_through",
+            "rel-044-arterial_branch_of"
+          ],
+          "explanationReferences": [
+            "vessels:abdominal_aorta"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "20.5 Circulatory Pathways",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "vessels:abdominal_aorta",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "23.1 Overview of the Digestive System",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Educational exploration sequence; peritoneal reflections and mesenteries are not modeled as separate 3D dissection planes."
+    },
+    {
+      "lessonId": "lesson_pelvis",
+      "regionId": "pelvis_perineum",
+      "title": "Pelvic Girdle & Sex-Specific Pelvic Viscera",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Explore the bony pelvis, urinary bladder, and authentic sex-specific reproductive organs without cross-gender geometry substitution.",
+      "learningObjectives": [
+        "Identify the hip bone and sacrum forming the pelvic girdle.",
+        "Locate the urinary bladder within the anterior pelvic cavity.",
+        "Explore sex-specific reproductive organs available in the active Male (Prostate) or Female (Uterus) model."
+      ],
+      "availableLayerIds": [
+        "bones_joints",
+        "blood_vessels",
+        "nerves",
+        "internal_organs"
+      ],
+      "unavailableLayerIds": [
+        "skin_superficial",
+        "superficial_fascia",
+        "superficial_muscles",
+        "deep_muscles"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_pelvis_step_1",
+          "lessonId": "lesson_pelvis",
+          "regionId": "pelvis_perineum",
+          "stepOrder": 1,
+          "title": "Pelvic Girdle: Hip Bone",
+          "instruction": "With the Skeletal layer visible, identify the Hip bone forming the lateral and anterior walls of the bony pelvis.",
+          "targetStructureIds": [
+            "skeleton:hip_bone"
+          ],
+          "requiredLayerIds": [
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-001-articulates_with",
+            "rel-014-articulates_with",
+            "rel-031-muscle_origin"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "8.3 The Pelvic Girdle and Pelvis",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:hip_bone",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_pelvis_step_2",
+          "lessonId": "lesson_pelvis",
+          "regionId": "pelvis_perineum",
+          "stepOrder": 2,
+          "title": "Anterior Pelvic Viscera: Urinary Bladder",
+          "instruction": "Show Internal Organs inside the pelvic cavity and identify the Urinary bladder posterior to the pubic symphysis.",
+          "targetStructureIds": [
+            "organs:urinary_bladder"
+          ],
+          "requiredLayerIds": [
+            "internal_organs",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.35,
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-092-connects_to",
+            "rel-093-connects_to",
+            "rel-095-posterior_to"
+          ],
+          "explanationReferences": [
+            "organs:urinary_bladder"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "25.2 Gross Anatomy of Urine Transport",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:urinary_bladder",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_pelvis_step_3",
+          "lessonId": "lesson_pelvis",
+          "regionId": "pelvis_perineum",
+          "stepOrder": 3,
+          "title": "Male Pelvic Viscera: Prostate (Male Model Only)",
+          "instruction": "In the Male 3D model, identify the Prostate located inferior to the urinary bladder. If exploring the Female model, note that this structure is intentionally absent.",
+          "targetStructureIds": [
+            "organs:prostate"
+          ],
+          "requiredLayerIds": [
+            "internal_organs"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.25,
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-099-surrounds"
+          ],
+          "explanationReferences": [
+            "organs:prostate"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "27.1 Anatomy and Physiology of the Male Reproductive System",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:prostate",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_pelvis_step_4",
+          "lessonId": "lesson_pelvis",
+          "regionId": "pelvis_perineum",
+          "stepOrder": 4,
+          "title": "Female Pelvic Viscera: Uterus (Female Model Only)",
+          "instruction": "In the Female 3D model, identify the Uterus positioned superior and posterior to the urinary bladder. If exploring the Male model, note that this structure is intentionally absent.",
+          "targetStructureIds": [
+            "organs:uterus"
+          ],
+          "requiredLayerIds": [
+            "internal_organs"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": true
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.25,
+            "organs": 1.0
+          },
+          "relationshipReferences": [
+            "rel-096-posterior_to",
+            "rel-097-connects_to"
+          ],
+          "explanationReferences": [
+            "organs:uterus"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "27.2 Anatomy and Physiology of the Female Reproductive System",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-female-reproductive-system",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "organs:uterus",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.3 The Pelvic Girdle and Pelvis",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Authentic male and female pelvic anatomy preserved; steps 3 and 4 check active gender availability and never substitute opposite-sex meshes."
+    },
+    {
+      "lessonId": "lesson_thigh",
+      "regionId": "lower_limb_thigh",
+      "title": "Thigh Musculature, Femoral Vessels & Femur",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Explore the anterior thigh muscles, femoral neurovascular structures, and femoral shaft.",
+      "learningObjectives": [
+        "Identify Rectus femoris on the anterior thigh.",
+        "Reveal the Femoral artery deep to the anterior thigh muscles.",
+        "Inspect the Femur and its proximal and distal articulations."
+      ],
+      "availableLayerIds": [
+        "superficial_muscles",
+        "bones_joints",
+        "blood_vessels",
+        "nerves"
+      ],
+      "unavailableLayerIds": [
+        "skin_superficial",
+        "superficial_fascia",
+        "deep_muscles",
+        "internal_organs"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_thigh_step_1",
+          "lessonId": "lesson_thigh",
+          "regionId": "lower_limb_thigh",
+          "stepOrder": 1,
+          "title": "Anterior Thigh Muscle: Rectus Femoris",
+          "instruction": "With Muscles and Skeleton visible, identify the Rectus femoris muscle running centrally along the anterior thigh.",
+          "targetStructureIds": [
+            "muscles:rectus_femoris_muscle"
+          ],
+          "requiredLayerIds": [
+            "superficial_muscles",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "muscles": 1.0,
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-031-muscle_origin",
+            "rel-032-muscle_insertion",
+            "rel-063-innervates"
+          ],
+          "explanationReferences": [
+            "muscles:rectus_femoris_muscle"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "muscles:rectus_femoris_muscle",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_thigh_step_2",
+          "lessonId": "lesson_thigh",
+          "regionId": "lower_limb_thigh",
+          "stepOrder": 2,
+          "title": "Femoral Neurovascular Bundle: Femoral Artery",
+          "instruction": "Hide Muscles to reveal the Blood Vessels and Nerves layers, then identify the Femoral artery descending through the anterior thigh.",
+          "targetStructureIds": [
+            "vessels:femoral_artery"
+          ],
+          "requiredLayerIds": [
+            "blood_vessels",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": true,
+            "nerves": true,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0,
+            "vessels": 1.0,
+            "nerves": 1.0
+          },
+          "relationshipReferences": [
+            "rel-056-adjacent_to"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "20.5 Circulatory Pathways",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "vessels:femoral_artery",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_thigh_step_3",
+          "lessonId": "lesson_thigh",
+          "regionId": "lower_limb_thigh",
+          "stepOrder": 3,
+          "title": "Thigh Skeletal Axis: Femur",
+          "instruction": "Inspect the Femur alone and review its documented articulations with the hip bone, patella, and tibia.",
+          "targetStructureIds": [
+            "skeleton:femur"
+          ],
+          "requiredLayerIds": [
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-001-articulates_with",
+            "rel-002-articulates_with",
+            "rel-003-articulates_with"
+          ],
+          "explanationReferences": [
+            "skeleton:femur"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "8.4 Bones of the Lower Limb",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:femur",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.4 Bones of the Lower Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Educational exploration sequence; fascia lata is not separated as a standalone superficial fascia layer."
+    },
+    {
+      "lessonId": "lesson_leg",
+      "regionId": "lower_limb_leg",
+      "title": "Leg Bones, Posterior Compartment & Tibial Nerve",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Explore the posterior calf musculature, calcaneal tendon, and crural skeletal framework.",
+      "learningObjectives": [
+        "Distinguish the superficial gastrocnemius from the deeper soleus and calcaneal tendon.",
+        "Identify the weight-bearing Tibia and lateral Fibula."
+      ],
+      "availableLayerIds": [
+        "superficial_muscles",
+        "deep_muscles",
+        "bones_joints",
+        "nerves"
+      ],
+      "unavailableLayerIds": [
+        "skin_superficial",
+        "superficial_fascia",
+        "blood_vessels",
+        "internal_organs"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_leg_step_1",
+          "lessonId": "lesson_leg",
+          "regionId": "lower_limb_leg",
+          "stepOrder": 1,
+          "title": "Posterior Leg Tendon: Calcaneal Tendon",
+          "instruction": "Orbit posteriorly to the lower leg and identify the Calcaneal tendon inserting onto the posterior calcaneus.",
+          "targetStructureIds": [
+            "muscles:calcaneal_tendon"
+          ],
+          "requiredLayerIds": [
+            "deep_muscles",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "muscles": 1.0,
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-036-tendon_attachment",
+            "rel-037-tendon_attachment",
+            "rel-038-tendon_attachment"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "muscles:calcaneal_tendon",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_leg_step_2",
+          "lessonId": "lesson_leg",
+          "regionId": "lower_limb_leg",
+          "stepOrder": 2,
+          "title": "Weight-Bearing Crural Bone: Tibia",
+          "instruction": "Hide Muscles and identify the Tibia forming the medial, weight-bearing bone of the leg.",
+          "targetStructureIds": [
+            "skeleton:tibia"
+          ],
+          "requiredLayerIds": [
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-002-articulates_with",
+            "rel-004-articulates_with",
+            "rel-005-articulates_with"
+          ],
+          "explanationReferences": [
+            "skeleton:tibia"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "8.4 Bones of the Lower Limb",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "skeleton:tibia",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_leg_step_3",
+          "lessonId": "lesson_leg",
+          "regionId": "lower_limb_leg",
+          "stepOrder": 3,
+          "title": "Posterior Leg Innervation: Tibial Nerve",
+          "instruction": "Show Nerves alongside the crural skeleton and identify the Tibial nerve descending along the posterior leg.",
+          "targetStructureIds": [
+            "nerves:tibial_nerve"
+          ],
+          "requiredLayerIds": [
+            "nerves",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": true,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.9,
+            "nerves": 1.0
+          },
+          "relationshipReferences": [
+            "rel-060-branch_of_nerve",
+            "rel-062-innervates"
+          ],
+          "explanationReferences": [],
+          "evidenceReferences": [
+            {
+              "title": "StatPearls: Anatomy, Bony Pelvis and Lower Limb: Tibial Nerve",
+              "authorOrOrganization": "NCBI / StatPearls Publishing",
+              "relevantSection": "Course and Motor Innervation",
+              "directUrl": "https://www.ncbi.nlm.nih.gov/books/NBK537028/",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY-NC-ND 4.0 (Reference Citation Only)"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "nerves:tibial_nerve",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "8.4 Bones of the Lower Limb",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Educational exploration sequence covering authentic posterior leg muscles, bones, and crural nerves."
+    },
+    {
+      "lessonId": "lesson_head_neck",
+      "regionId": "neck",
+      "title": "Head & Neck Landmarks: Cervical Vessels & Brainstem",
+      "sequenceClassification": "educational_exploration_sequence",
+      "overview": "Explore major superficial neck musculature, cervical venous drainage, and brainstem continuity where assets permit.",
+      "learningObjectives": [
+        "Identify the Sternocleidomastoid muscle on the anterolateral neck.",
+        "Reveal the Internal jugular vein and Vagus nerve (CN X) deep to cervical muscles."
+      ],
+      "availableLayerIds": [
+        "superficial_muscles",
+        "blood_vessels",
+        "nerves",
+        "internal_organs"
+      ],
+      "unavailableLayerIds": [
+        "skin_superficial",
+        "superficial_fascia",
+        "deep_muscles",
+        "bones_joints"
+      ],
+      "steps": [
+        {
+          "stepId": "lesson_head_neck_step_1",
+          "lessonId": "lesson_head_neck",
+          "regionId": "neck",
+          "stepOrder": 1,
+          "title": "Superficial Neck Landmark: Sternocleidomastoid",
+          "instruction": "With Muscles and Skeleton visible, identify the Sternocleidomastoid muscle spanning obliquely across the anterolateral neck.",
+          "targetStructureIds": [
+            "muscles:sternocleidomastoid_muscle"
+          ],
+          "requiredLayerIds": [
+            "superficial_muscles",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "vessels": false,
+            "nerves": false,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "muscles": 1.0,
+            "skeleton": 1.0
+          },
+          "relationshipReferences": [
+            "rel-039-muscle_origin"
+          ],
+          "explanationReferences": [
+            "muscles:sternocleidomastoid_muscle"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "11.3 Axial Muscles of the Head, Neck, and Back",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "muscles:sternocleidomastoid_muscle",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_head_neck_step_2",
+          "lessonId": "lesson_head_neck",
+          "regionId": "neck",
+          "stepOrder": 2,
+          "title": "Cervical Venous Drainage: Internal Jugular Vein",
+          "instruction": "Hide Muscles and enable Blood Vessels to identify the Internal jugular vein descending through the neck.",
+          "targetStructureIds": [
+            "vessels:internal_jugular_vein"
+          ],
+          "requiredLayerIds": [
+            "blood_vessels",
+            "bones_joints"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": true,
+            "vessels": true,
+            "nerves": true,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "skeleton": 0.8,
+            "vessels": 1.0,
+            "nerves": 1.0
+          },
+          "relationshipReferences": [
+            "rel-052-venous_tributary_of",
+            "rel-069-adjacent_to"
+          ],
+          "explanationReferences": [
+            "vessels:internal_jugular_vein"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "20.5 Circulatory Pathways",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "vessels:internal_jugular_vein",
+            "allowSkip": true
+          }
+        },
+        {
+          "stepId": "lesson_head_neck_step_3",
+          "lessonId": "lesson_head_neck",
+          "regionId": "neck",
+          "stepOrder": 3,
+          "title": "Cranial Nerve Pathway: Vagus Nerve (X)",
+          "instruction": "Identify the Vagus nerve (X) coursing alongside the cervical great vessels toward the thorax.",
+          "targetStructureIds": [
+            "nerves:vagus_nerve_x"
+          ],
+          "requiredLayerIds": [
+            "nerves",
+            "blood_vessels"
+          ],
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "vessels": true,
+            "nerves": true,
+            "organs": false
+          },
+          "recommendedSystemOpacity": {
+            "vessels": 0.6,
+            "nerves": 1.0
+          },
+          "relationshipReferences": [
+            "rel-069-adjacent_to"
+          ],
+          "explanationReferences": [
+            "nerves:vagus_nerve_x"
+          ],
+          "evidenceReferences": [
+            {
+              "title": "Anatomy and Physiology 2e",
+              "authorOrOrganization": "OpenStax (Rice University)",
+              "relevantSection": "13.4 The Peripheral Nervous System",
+              "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+              "accessDate": "2026-12-27",
+              "licenseOrUsage": "CC BY 4.0"
+            }
+          ],
+          "completionCriteria": {
+            "type": "identify_structure",
+            "requiredTargetConceptId": "nerves:vagus_nerve_x",
+            "allowSkip": true
+          }
+        }
+      ],
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "relevantSection": "11.3 Axial Muscles of the Head, Neck, and Back",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+          "accessDate": "2026-12-27",
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "coverageNote": "Partial regional coverage; superficial cervical fascia and deep fascial planes are not modeled as separate 3D layers."
+    }
+  ]
+}

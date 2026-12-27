@@ -1646,3 +1646,112 @@ test('Phase 5B-16: Evidence-based anatomical relationships, O(1) graph, 3D conne
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-17: Guided dissection regions, honest layer representation, step ordering, progress migration & safeguards', () => {
+  const disDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_dissection_regions.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const relDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_relationships.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const activeConcepts = new Set();
+  for (const [cid, c] of Object.entries(registry.concepts || {})) {
+    if (c.lifecycleStatus !== 'archived_rollback' && !cid.startsWith('legacy_ecorche:')) {
+      activeConcepts.add(cid);
+    }
+  }
+  const relIds = new Set(relDb.relationships.map((r) => r.relationshipId));
+
+  // 1. Region registry integrity: 8 top-level regions + subdivisions, zero archived IDs
+  const topRegions = disDb.regions.filter((r) => r.parentRegionId === null);
+  assert.equal(topRegions.length, 8);
+  assert.equal(disDb.totalTopLevelRegions, 8);
+  assert.equal(disDb.clinicallyReviewedCount, 0);
+
+  const requiredTopIds = [
+    'head', 'neck', 'thorax', 'abdomen', 'pelvis_perineum', 'back', 'upper_limb', 'lower_limb',
+  ];
+  for (const rid of requiredTopIds) {
+    assert.ok(topRegions.some((r) => r.regionId === rid), `Missing top-level region: ${rid}`);
+  }
+
+  let sawNotAvailableLayer = false;
+  let sawTransparencyLayer = false;
+  for (const reg of disDb.regions) {
+    assert.equal(reg.layers.length, 8, `Region ${reg.regionId} must classify all 8 anatomical layers`);
+    for (const cid of reg.canonicalStructureIds) {
+      assert.ok(activeConcepts.has(cid), `Inactive/missing region concept: ${cid}`);
+    }
+    for (const ly of reg.layers) {
+      if (ly.representationMode === 'not_available') {
+        sawNotAvailableLayer = true;
+        assert.equal(ly.availabilityNote, '3D asset not available for this layer.');
+      }
+      if (ly.representationMode === 'transparency_only') {
+        sawTransparencyLayer = true;
+        assert.equal(ly.availabilityNote, 'Transparency view — geometry remains unchanged.');
+      }
+      for (const cid of ly.canonicalStructureIds) {
+        assert.ok(activeConcepts.has(cid), `Inactive/missing layer concept: ${cid}`);
+      }
+    }
+  }
+  assert.ok(sawNotAvailableLayer, 'Must explicitly mark missing layers as not_available');
+  assert.ok(sawTransparencyLayer, 'Must explicitly mark skin layers as transparency_only');
+
+  // 2. Guided lessons & step ordering integrity
+  assert.equal(disDb.lessons.length, 8);
+  assert.ok(disDb.totalSteps >= 25);
+  for (const les of disDb.lessons) {
+    assert.equal(les.sequenceClassification, 'educational_exploration_sequence');
+    assert.equal(les.reviewStatus, 'pending_clinical_review');
+    let prevOrder = 0;
+    for (const st of les.steps) {
+      assert.ok(st.stepOrder > prevOrder, `Steps must be strictly ordered in ${les.lessonId}`);
+      prevOrder = st.stepOrder;
+      assert.ok(st.targetStructureIds.length >= 1);
+      for (const cid of st.targetStructureIds) {
+        assert.ok(activeConcepts.has(cid), `Invalid step target: ${cid}`);
+      }
+      for (const rid of st.relationshipReferences) {
+        assert.ok(relIds.has(rid), `Invalid relationship reference: ${rid}`);
+      }
+    }
+  }
+
+  // 3. Sex-specific authenticity in Pelvis lesson (male prostate vs female uterus)
+  const pelvisLesson = disDb.lessons.find((l) => l.lessonId === 'lesson_pelvis');
+  assert.ok(pelvisLesson);
+  assert.ok(pelvisLesson.steps.some((s) => s.targetStructureIds.includes('organs:prostate')));
+  assert.ok(pelvisLesson.steps.some((s) => s.targetStructureIds.includes('organs:uterus')));
+
+  // 4. Component, engine, progress migration & safeguard checks
+  const engSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyDissectionEngine.ts'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const navSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyLayerNavigator.tsx'), 'utf8');
+  const idSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyStructureIdentification.tsx'), 'utf8');
+  const wsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyDissectionWorkspace.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  assert.match(engSrc, /evaluateStructureIdentification/);
+  assert.match(engSrc, /checkStepTargetGenderAvailability/);
+  assert.match(engSrc, /computeIsolatedLayerVisibility/);
+  assert.match(progSrc, /dissectionProgressByLesson/);
+  assert.match(progSrc, /recordDissectionLessonStep/);
+  assert.match(navSrc, /3D asset not available for this layer\./);
+  assert.match(navSrc, /Transparency view — geometry remains unchanged\./);
+  assert.match(idSrc, /dissection-id-gender-unavailable/);
+  assert.match(idSrc, /dissection-feedback-correct/);
+  assert.match(idSrc, /dissection-feedback-incorrect/);
+  assert.match(wsSrc, /not an accredited medical training or clinical competency/);
+  assert.match(appSrc, /anatomy_dissection_regions\.json/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

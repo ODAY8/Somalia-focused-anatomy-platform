@@ -1,4 +1,5 @@
 import type { AnatomyRevisionRecord, RecallRating } from '../types/anatomyRevision';
+import type { DissectionLessonProgressRecord } from '../types/anatomyDissection';
 import { scheduleNextRevision } from './anatomyRevisionEngine';
 
 export interface KnowledgeCheckAttemptRecord {
@@ -44,6 +45,8 @@ export interface AnatomyLearningProgress {
   lessonCompletedAt: Record<string, string>;
   lastVisitedLesson: LastVisitedLessonRef | null;
   revisionRecords: Record<string, AnatomyRevisionRecord>;
+  exploredRegionIds: string[];
+  dissectionProgressByLesson: Record<string, DissectionLessonProgressRecord>;
   lastUpdated: string;
 }
 
@@ -76,12 +79,14 @@ export function createEmptyLearningProgress(): AnatomyLearningProgress {
     lessonCompletedAt: {},
     lastVisitedLesson: null,
     revisionRecords: {},
+    exploredRegionIds: [],
+    dissectionProgressByLesson: {},
     lastUpdated: new Date().toISOString(),
   };
 }
 
 /**
- * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, v1.3)
+ * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17)
  * without overwriting existing explored structures, quiz attempts, exam history,
  * or curriculum progress. Corrupted JSON falls back cleanly to an empty record.
  */
@@ -91,7 +96,7 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     if (!parsed || typeof parsed !== 'object') return createEmptyLearningProgress();
     return {
-      version: '1.3.0-stage5b14',
+      version: '1.4.0-stage5b17',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -125,6 +130,11 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
       revisionRecords:
         parsed.revisionRecords && typeof parsed.revisionRecords === 'object'
           ? parsed.revisionRecords
+          : {},
+      exploredRegionIds: Array.isArray(parsed.exploredRegionIds) ? parsed.exploredRegionIds : [],
+      dissectionProgressByLesson:
+        parsed.dissectionProgressByLesson && typeof parsed.dissectionProgressByLesson === 'object'
+          ? parsed.dissectionProgressByLesson
           : {},
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
@@ -341,5 +351,76 @@ export function computeLearningMetrics(
     questionsCorrectCount,
     quizAccuracyPercent,
     studySessionsCount: progress.studySessionsCount,
+  };
+}
+
+export function recordRegionExplored(
+  progress: AnatomyLearningProgress,
+  regionId: string
+): AnatomyLearningProgress {
+  if (!regionId) return progress;
+  const prev = progress.exploredRegionIds ?? [];
+  if (prev.includes(regionId)) return progress;
+  return {
+    ...progress,
+    exploredRegionIds: [...prev, regionId],
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function recordDissectionLessonStep(
+  progress: AnatomyLearningProgress,
+  lessonId: string,
+  regionId: string,
+  stepId: string,
+  totalStepsInLesson: number,
+  options?: {
+    markStepCompleted?: boolean;
+    identifiedConceptId?: string;
+    additionalSeconds?: number;
+  }
+): AnatomyLearningProgress {
+  const now = new Date().toISOString();
+  const prevMap = progress.dissectionProgressByLesson ?? {};
+  const existing = prevMap[lessonId];
+
+  const completedStepIds = existing ? [...existing.completedStepIds] : [];
+  if (options?.markStepCompleted && !completedStepIds.includes(stepId)) {
+    completedStepIds.push(stepId);
+  }
+
+  const identifiedConceptIds = existing ? [...existing.identifiedConceptIds] : [];
+  if (options?.identifiedConceptId && !identifiedConceptIds.includes(options.identifiedConceptId)) {
+    identifiedConceptIds.push(options.identifiedConceptId);
+  }
+
+  const isCompleted =
+    (existing?.completed ?? false) ||
+    (totalStepsInLesson > 0 && completedStepIds.length >= totalStepsInLesson);
+
+  const nextRecord: DissectionLessonProgressRecord = {
+    lessonId,
+    regionId,
+    startedAt: existing?.startedAt ?? now,
+    lastVisitedStepId: stepId,
+    completedStepIds,
+    identifiedConceptIds,
+    completed: isCompleted,
+    completedAt: isCompleted ? (existing?.completedAt ?? now) : null,
+    timeSpentSeconds: (existing?.timeSpentSeconds ?? 0) + Math.max(0, options?.additionalSeconds ?? 0),
+  };
+
+  const nextExploredRegions = (progress.exploredRegionIds ?? []).includes(regionId)
+    ? progress.exploredRegionIds
+    : [...(progress.exploredRegionIds ?? []), regionId];
+
+  return {
+    ...progress,
+    exploredRegionIds: nextExploredRegions,
+    dissectionProgressByLesson: {
+      ...prevMap,
+      [lessonId]: nextRecord,
+    },
+    lastUpdated: now,
   };
 }
