@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  ClipboardCheck,
   Info,
   Layers,
   RotateCcw,
@@ -56,6 +57,7 @@ interface LayerControlsProps {
   onExitIsolation: () => void;
   onResetCamera: () => void;
   onOpenAbout: () => void;
+  onOpenReviewQueue: () => void;
 }
 
 export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
@@ -82,6 +84,7 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   onExitIsolation,
   onResetCamera,
   onOpenAbout,
+  onOpenReviewQueue,
 }) => {
   const [query, setQuery] = useState('');
 
@@ -398,8 +401,16 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
         )}
       </div>
 
-      {/* Footer: About & Licences */}
-      <div className="border-t border-slate-800/80 p-3">
+      {/* Footer: Terminology Review & About */}
+      <div className="space-y-1.5 border-t border-slate-800/80 p-3">
+        <button
+          type="button"
+          onClick={onOpenReviewQueue}
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-[11px] font-medium text-slate-300 transition hover:border-cyan-500/40 hover:bg-slate-800 hover:text-cyan-200"
+        >
+          <ClipboardCheck className="h-3.5 w-3.5 text-cyan-400" />
+          Terminology Review
+        </button>
         <button
           type="button"
           onClick={onOpenAbout}

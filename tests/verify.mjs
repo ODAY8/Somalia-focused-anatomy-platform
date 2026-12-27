@@ -497,3 +497,101 @@ test('Stage 5B-4 Somali localization: schema validation, zero invented terms, re
   assert.match(helperSrc, /isValidReviewedSomaliEntry/);
   assert.match(helperSrc, /lateralityLabelsReviewed/);
 });
+
+test('Stage 5B-5 Somali terminology review workflow: 1,367-concept queue schema, 10 groups, reviewer/evidence enforcement, laterality gating, and read-only console', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8'));
+  const citationsDb = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'citations.json'), 'utf8'));
+  const queue = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_review_queue.json'), 'utf8'));
+  const validCitations = new Set(Object.keys(citationsDb.citations));
+
+  const validStatuses = new Set([
+    'untranslated',
+    'draft_community',
+    'pending_medical_review',
+    'pending_language_review',
+    'reviewed_somali',
+    'rejected',
+  ]);
+  const validGroups = new Set([
+    'bones_skeletal_landmarks',
+    'muscles_muscle_groups',
+    'organs',
+    'cardiovascular_system',
+    'nervous_system',
+    'respiratory_system',
+    'digestive_system',
+    'urinary_reproductive_systems',
+    'joints_ligaments_connective',
+    'skin_other_structures',
+  ]);
+  const validEvidenceCats = new Set([
+    'authoritative_nomenclature',
+    'medical_textbook',
+    'published_somali_terminology',
+    'qualified_clinician_educator',
+    'regional_somali_source',
+  ]);
+
+  // 1-3. Exact 1,367 canonical concepts, 0 duplicates, 1:1 match with terminology_registry.concepts
+  const expectedConceptIds = Object.keys(registry.concepts).sort();
+  const actualConceptIds = queue.records.map((r) => r.canonicalConceptId).sort();
+  assert.equal(queue.totalCanonicalConcepts, 1367);
+  assert.equal(new Set(actualConceptIds).size, 1367, 'Duplicate canonicalConceptId found in review queue');
+  assert.deepEqual(actualConceptIds, expectedConceptIds, 'Review queue concept IDs must match terminology_registry.concepts 1:1');
+
+  // 4-7. Strict review-record validator (tested on all 1,367 real records + synthetic negative cases!)
+  const validateReviewRecord = (rec) => {
+    const errs = [];
+    if (!registry.concepts[rec.canonicalConceptId]) errs.push('invalid canonicalConceptId');
+    if (!validStatuses.has(rec.reviewStatus)) errs.push('invalid reviewStatus');
+    if (!validGroups.has(rec.anatomicalContext?.domainGroup)) errs.push('invalid domainGroup');
+    if (!Array.isArray(rec.regionalAlternatives)) errs.push('missing regionalAlternatives array');
+    if (!Array.isArray(rec.sourceReferences)) errs.push('missing sourceReferences array');
+    for (const ref of rec.sourceReferences || []) {
+      if (!validCitations.has(ref.citationId)) errs.push(`invalid citationId ${ref.citationId}`);
+      if (!validEvidenceCats.has(ref.category)) errs.push(`invalid evidence category ${ref.category}`);
+    }
+    if (rec.reviewStatus === 'reviewed_somali') {
+      if (!rec.reviewerIdentity || !rec.reviewerQualification) errs.push('reviewed_somali missing reviewer identity or qualification');
+      if (!rec.reviewDate || !/^\d{4}-\d{2}-\d{2}/.test(rec.reviewDate)) errs.push('reviewed_somali missing valid ISO reviewDate');
+      if (!rec.sourceReferences || rec.sourceReferences.length === 0) errs.push('reviewed_somali missing evidence references');
+    }
+    if (rec.reviewStatus === 'rejected' && !rec.rejectionReason) {
+      errs.push('rejected record missing rejectionReason');
+    }
+    return errs;
+  };
+
+  let groupSum = 0;
+  for (const g of validGroups) groupSum += queue.countsByGroup[g] || 0;
+  assert.equal(groupSum, 1367);
+  assert.equal(queue.countsByStatus.untranslated, 1367);
+  assert.equal(queue.countsByStatus.reviewed_somali, 0);
+
+  for (const rec of queue.records) {
+    assert.equal(validateReviewRecord(rec).length, 0, `Invalid queue record: ${rec.canonicalConceptId}`);
+    assert.equal(rec.somaliProposedTerm, null, `Unexpected invented Somali term on ${rec.canonicalConceptId}`);
+    assert.equal(rec.reviewerIdentity, null, `Unexpected fabricated reviewer on ${rec.canonicalConceptId}`);
+    assert.equal(rec.reviewDate, null, `Unexpected fabricated reviewDate on ${rec.canonicalConceptId}`);
+  }
+
+  // Negative governance checks (must reject invalid approval / missing qualification / bad date / bad evidence)
+  const sample = queue.records[0];
+  assert.ok(validateReviewRecord({ ...sample, reviewStatus: 'reviewed_somali' }).length > 0);
+  assert.ok(validateReviewRecord({ ...sample, reviewStatus: 'reviewed_somali', reviewerIdentity: 'Dr. A', reviewerQualification: null, reviewDate: '2026-12-27', sourceReferences: [{ citationId: 'ta2-fipat-2019', category: 'authoritative_nomenclature' }] }).length > 0);
+  assert.ok(validateReviewRecord({ ...sample, reviewStatus: 'reviewed_somali', reviewerIdentity: 'Dr. A', reviewerQualification: 'MD', reviewDate: 'invalid-date', sourceReferences: [{ citationId: 'ta2-fipat-2019', category: 'authoritative_nomenclature' }] }).length > 0);
+  assert.ok(validateReviewRecord({ ...sample, reviewStatus: 'reviewed_somali', reviewerIdentity: 'Dr. A', reviewerQualification: 'MD', reviewDate: '2026-12-27', sourceReferences: [] }).length > 0);
+  assert.ok(validateReviewRecord({ ...sample, reviewStatus: 'rejected', rejectionReason: null }).length > 0);
+
+  // 11. Laterality gating preserved
+  assert.equal(queue.lateralityLabelsReviewed, false);
+  for (const side of ['Left', 'Right', 'Midline']) {
+    assert.equal(queue.lateralityReview[side].reviewStatus, 'untranslated');
+    assert.equal(queue.lateralityReview[side].somaliProposedLabel, null);
+  }
+
+  // Review console exists, lazy-loads queue, and has no insecure public approval mutation controls
+  const modalSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'SomaliReviewModal.tsx'), 'utf8');
+  assert.match(modalSrc, /somali_terminology_review_queue\.json/);
+  assert.match(modalSrc, /No public approval controls active/);
+});

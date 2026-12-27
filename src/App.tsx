@@ -23,6 +23,7 @@ import { AnatomyCanvas } from './components/AnatomyCanvas';
 import { LayerControls } from './components/LayerControls';
 import { ClinicalInspector } from './components/ClinicalInspector';
 import { AboutPage } from './components/AboutPage';
+import { SomaliReviewModal } from './components/SomaliReviewModal';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -51,6 +52,7 @@ export const App: React.FC = () => {
   const somaliRequestedRef = useRef(false);
   const [dbError, setDbError] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
+  const [showReviewQueue, setShowReviewQueue] = useState(false);
   const [gender, setGender] = useState<Gender>('male');
 
   const [layerVisibility, setLayerVisibility] =
@@ -262,6 +264,7 @@ export const App: React.FC = () => {
         onExitIsolation={() => setIsolatedId(null)}
         onResetCamera={handleResetCamera}
         onOpenAbout={() => setShowAbout(true)}
+        onOpenReviewQueue={() => setShowReviewQueue(true)}
       />
 
       <main className="relative flex-1 overflow-hidden">
@@ -306,6 +309,12 @@ export const App: React.FC = () => {
       />
 
       {showAbout && <AboutPage onClose={() => setShowAbout(false)} />}
+      {showReviewQueue && (
+        <SomaliReviewModal
+          citations={citations}
+          onClose={() => setShowReviewQueue(false)}
+        />
+      )}
     </div>
   );
 };
