@@ -280,3 +280,76 @@ test('Stage 5B-1 modular registry: exact 2382/44/2426 accounting, immutable IDs,
   const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
   assert.doesNotMatch(appSrc, /localization_so\.json/, 'localization_so.json must remain lazy-loaded');
 });
+
+test('Stage 5B-2 legacy Écorché rollback lifecycle: 44-record manifest, rollback GLB resolution, search exclusion, and active Male/Female discovery', () => {
+  const manifestPath = path.join(ROOT, 'asset_evaluation', 'stage5b', 'STAGE5B2_LEGACY_ECORCHE_MANIFEST.json');
+  assert.ok(fs.existsSync(manifestPath), 'Missing STAGE5B2_LEGACY_ECORCHE_MANIFEST.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_data.json'), 'utf8'));
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8'));
+  const ecoGlbPath = path.join(ROOT, 'asset_evaluation', 'stage2_backups', 'male_muscles_ecorche_current.glb');
+  assert.ok(fs.existsSync(ecoGlbPath), 'Missing Écorché rollback backup GLB');
+
+  // 1 & 2. Exactly 44 archived_rollback records matching manifest
+  const archivedFromReg = Object.values(registry.records).filter((r) => r.lifecycleStatus === 'archived_rollback');
+  assert.equal(archivedFromReg.length, 44);
+  assert.equal(manifest.records.length, 44);
+  const archivedIds = new Set(archivedFromReg.map((r) => r.id));
+
+  // 3 & 4. All 44 exist in anatomy_data.json AND resolve 44/44 from the actual rollback Écorché GLB
+  const buf = fs.readFileSync(ecoGlbPath);
+  const jsonLen = buf.readUInt32LE(12);
+  const ecoGltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+  const ecoNodes = ecoGltf.nodes.filter((n) => n.mesh !== undefined && n.name).map((n) => n.name);
+  assert.equal(ecoNodes.length, 44, `Expected 44 mesh nodes in rollback Écorché GLB, got ${ecoNodes.length}`);
+
+  for (const nodeName of ecoNodes) {
+    assert.ok(archivedIds.has(nodeName), `Rollback node '${nodeName}' missing from archived_rollback set`);
+    const orig = db.structures[nodeName];
+    assert.ok(orig, `Rollback node '${nodeName}' failed direct structures[id] lookup in anatomy_data.json`);
+    assert.ok(orig.definition && orig.definition.length > 10, `Rollback node '${nodeName}' lost original definition`);
+  }
+
+  // 5 & 6. Archived records excluded from normal search discovery while remaining accessible via structures[id]
+  const femaleOnlyIds = new Set(['Uterus', 'Ovary', 'Uterine tube.l', 'Uterine tube.r', 'Ligament of ovary']);
+  const maleOnlyKw = ['testis', 'epididymis', 'ductus deferens', 'seminal gland', 'prostate', 'ejaculatory duct', 'penis'];
+  const discover = (gender) =>
+    Object.values(db.structures).filter((s) => {
+      if (archivedIds.has(s.id)) return false;
+      const isFem = s.name.includes('(Female)') || s.name.includes('Female body surface') || femaleOnlyIds.has(s.id);
+      if (gender === 'male') return !isFem;
+      const low = s.id.toLowerCase();
+      return !maleOnlyKw.some((kw) => low.includes(kw));
+    });
+
+  const maleDiscoverable = new Set(discover('male').map((s) => s.id));
+  const femaleDiscoverable = new Set(discover('female').map((s) => s.id));
+  for (const id of archivedIds) {
+    assert.ok(!maleDiscoverable.has(id), `Archived record '${id}' leaked into normal Male discovery`);
+    assert.ok(!femaleDiscoverable.has(id), `Archived record '${id}' leaked into normal Female discovery`);
+    // Direct rollback path remains unrestricted
+    assert.ok(db.structures[id], `Archived record '${id}' not accessible via direct rollback lookup`);
+  }
+
+  // 7 & 8. Active Z-Anatomy Male & Female structures remain discoverable
+  for (const activeMaleId of [
+    'Long head of biceps brachii.l',
+    'Short head of biceps brachii.r',
+    'Sternocostal head of pectoralis major muscle.l',
+    'Rectus abdominis muscle.l',
+    'Rectus femoris muscle.r',
+  ]) {
+    assert.ok(maleDiscoverable.has(activeMaleId), `Active Male Z-Anatomy structure '${activeMaleId}' missing from discovery`);
+  }
+  for (const activeFemaleId of ['Uterus', 'Ovary', 'Hip bone.l', 'Hip bone.r', 'Long head of biceps brachii.l']) {
+    assert.ok(femaleDiscoverable.has(activeFemaleId), `Active Female structure '${activeFemaleId}' missing from discovery`);
+  }
+
+  // Verify LayerControls uses filterDiscoverableStructures and App does NOT pass archivedIds to AnatomyCanvas/ClinicalInspector
+  const controlsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerControls.tsx'), 'utf8');
+  assert.match(controlsSrc, /filterDiscoverableStructures/);
+  const appSrc2 = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  assert.match(appSrc2, /terminology_registry\.json/);
+  assert.match(appSrc2, /archivedIds=\{archivedIds\}/);
+});

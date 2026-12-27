@@ -17,24 +17,7 @@ import {
   MUSCLE_SUBCATEGORIES,
   MuscleSubcategory,
 } from '../utils/muscleCategories';
-
-const FEMALE_ONLY_IDS = new Set([
-  'Uterus',
-  'Ovary',
-  'Uterine tube.l',
-  'Uterine tube.r',
-  'Ligament of ovary',
-]);
-
-const MALE_ONLY_KEYWORDS = [
-  'testis',
-  'epididymis',
-  'ductus deferens',
-  'seminal gland',
-  'prostate',
-  'ejaculatory duct',
-  'penis',
-];
+import { filterDiscoverableStructures } from '../utils/structureDiscovery';
 
 interface LayerControlsProps {
   gender: Gender;
@@ -46,6 +29,7 @@ interface LayerControlsProps {
   muscleSubcategoryVisibility: Record<MuscleSubcategory, boolean>;
   onToggleMuscleSubcategory: (category: MuscleSubcategory) => void;
   structures: Record<string, AnatomyStructure>;
+  archivedIds?: ReadonlySet<string>;
   selectedId: string | null;
   hiddenIds: Set<string>;
   isolatedId: string | null;
@@ -66,6 +50,7 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   muscleSubcategoryVisibility,
   onToggleMuscleSubcategory,
   structures,
+  archivedIds,
   selectedId,
   hiddenIds,
   isolatedId,
@@ -78,19 +63,10 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   const [query, setQuery] = useState('');
 
   // Filter search results to match the active anatomical model (Male vs Female)
+  // and exclude archived_rollback records from normal production discovery
   const searchableStructures = useMemo(
-    () =>
-      Object.values(structures).filter((s) => {
-        const isFemaleOnly =
-          s.name.includes('(Female)') ||
-          s.name.includes('Female body surface') ||
-          FEMALE_ONLY_IDS.has(s.id);
-        if (gender === 'male') return !isFemaleOnly;
-        const low = s.id.toLowerCase();
-        const isMaleOnly = MALE_ONLY_KEYWORDS.some((kw) => low.includes(kw));
-        return !isMaleOnly;
-      }),
-    [structures, gender]
+    () => filterDiscoverableStructures(structures, gender, archivedIds),
+    [structures, gender, archivedIds]
   );
 
   const searchResults = useMemo(() => {

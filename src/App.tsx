@@ -6,6 +6,7 @@ import {
   SYSTEM_CONFIGS,
   SystemKey,
 } from './types/anatomy';
+import type { TerminologyRegistryDatabase } from './types/terminology';
 import {
   classifyMuscularStructure,
   INITIAL_MUSCLE_SUBCATEGORY_VISIBILITY,
@@ -34,6 +35,7 @@ const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
 
 export const App: React.FC = () => {
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
+  const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [dbError, setDbError] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [gender, setGender] = useState<Gender>('male');
@@ -71,6 +73,22 @@ export const App: React.FC = () => {
           setDbError(
             err instanceof Error ? err.message : 'Failed to load anatomy database'
           );
+      });
+
+    fetch('/data/terminology_registry.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((reg: TerminologyRegistryDatabase | null) => {
+        if (!active || !reg?.records) return;
+        const archived = new Set<string>();
+        for (const rec of Object.values(reg.records)) {
+          if (rec.lifecycleStatus === 'archived_rollback') {
+            archived.add(rec.id);
+          }
+        }
+        setArchivedIds(archived);
+      })
+      .catch(() => {
+        // Non-fatal: viewer retains full anatomy_data.json compatibility if registry is absent
       });
     return () => {
       active = false;
@@ -179,6 +197,7 @@ export const App: React.FC = () => {
         muscleSubcategoryVisibility={muscleSubcategoryVisibility}
         onToggleMuscleSubcategory={handleToggleMuscleSubcategory}
         structures={structures}
+        archivedIds={archivedIds}
         selectedId={selectedId}
         hiddenIds={hiddenIds}
         isolatedId={isolatedId}
