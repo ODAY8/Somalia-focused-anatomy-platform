@@ -180,3 +180,82 @@ export interface SomaliTerminologySourcesDatabase {
   };
   sources: SomaliTerminologySource[];
 }
+
+export type SomaliPilotResearchStatus =
+  | 'not_researched'
+  | 'research_in_progress'
+  | 'evidence_found'
+  | 'proposal_pending_review'
+  | 'insufficient_evidence'
+  | 'medical_review_pending'
+  | 'language_review_pending'
+  | 'reviewed_somali';
+
+export type SomaliPilotIndependentReviewStatus =
+  | 'not_started'
+  | 'medical_review_pending'
+  | 'language_review_pending'
+  | 'approved'
+  | 'rejected';
+
+export interface SomaliPilotSourceEvidence {
+  originalSomaliTerm: string;
+  sourceId: string;
+  sourceLocation: string;
+  originalContext: string;
+  englishAnatomicalEquivalent: string;
+  anatomicalInterpretation: string;
+  evidenceQuality: string;
+  outstandingQuestions: string[];
+}
+
+export interface SomaliPilotRegionalAlternative {
+  term: string;
+  regionOrVariety: string;
+  sourceId: string;
+  context: string;
+  reviewStatus: 'pending_review' | 'approved' | 'rejected';
+}
+
+export interface SomaliPilotRecord {
+  canonicalConceptId: string;
+  englishPreferredTerm: string;
+  verifiedLatinTerm: string | null;
+  researchStatus: SomaliPilotResearchStatus;
+  somaliProposedTerm: string | null;
+  somaliExplanation: string | null;
+  sourceReferences: string[];
+  sourceEvidence: SomaliPilotSourceEvidence[];
+  regionalAlternatives: SomaliPilotRegionalAlternative[];
+  anatomicalContext: {
+    system: SystemKey;
+    domainGroup: ReviewDomainGroup;
+    bodyRegion: string;
+    laterality: 'Bilateral' | 'Left' | 'Right' | 'Midline';
+    granularity: StructureGranularity;
+    researchPriority: 'P1' | 'P2';
+    requiredEvidence: string;
+    maleMeshCount: number;
+    femaleMeshCount: number;
+  };
+  medicalReviewStatus: SomaliPilotIndependentReviewStatus;
+  languageReviewStatus: SomaliPilotIndependentReviewStatus;
+  reviewerIdentity: string | null;
+  reviewNotes: string;
+  researchConfidence: 'high' | 'medium' | 'low' | 'insufficient';
+  lastUpdated: string;
+}
+
+export interface SomaliTerminologyPilotDatabase {
+  version: string;
+  generatedAt: string;
+  policyNote: string;
+  totalPilotConcepts: number;
+  approvedCount: number;
+  proposalsPendingReviewCount: number;
+  insufficientEvidenceCount: number;
+  humanReviewersEnrolled: number;
+  countsByStatus: Record<SomaliPilotResearchStatus, number>;
+  countsByDomainGroup: Partial<Record<ReviewDomainGroup, number>>;
+  records: SomaliPilotRecord[];
+}

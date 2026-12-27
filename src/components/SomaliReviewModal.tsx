@@ -16,8 +16,11 @@ import type { SourceCitation } from '../types/terminology';
 import {
   REVIEW_DOMAIN_GROUP_LABELS,
   type ReviewDomainGroup,
+  type SomaliPilotRecord,
+  type SomaliPilotResearchStatus,
   type SomaliReviewQueueRecord,
   type SomaliReviewStatus,
+  type SomaliTerminologyPilotDatabase,
   type SomaliTerminologyReviewQueueDatabase,
   type SomaliTerminologySourcesDatabase,
 } from '../types/terminologyReview';
@@ -89,6 +92,28 @@ function loadSourcesRegistryOnce(): Promise<SomaliTerminologySourcesDatabase> {
   }
   return cachedSourcesPromise;
 }
+
+let cachedPilotPromise: Promise<SomaliTerminologyPilotDatabase> | null = null;
+function loadPilotResearchOnce(): Promise<SomaliTerminologyPilotDatabase> {
+  if (!cachedPilotPromise) {
+    cachedPilotPromise = fetch('/data/somali_terminology_pilot.json').then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<SomaliTerminologyPilotDatabase>;
+    });
+  }
+  return cachedPilotPromise;
+}
+
+const PILOT_STATUS_META: Record<SomaliPilotResearchStatus, { label: string; cls: string }> = {
+  not_researched: { label: 'Not Researched', cls: 'border-slate-700 bg-slate-800 text-slate-300' },
+  research_in_progress: { label: 'Research In Progress', cls: 'border-sky-500/40 bg-sky-500/15 text-sky-200' },
+  evidence_found: { label: 'Evidence Found', cls: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200' },
+  proposal_pending_review: { label: 'Proposal Pending Review (Unapproved)', cls: 'border-amber-500/40 bg-amber-500/15 text-amber-200' },
+  insufficient_evidence: { label: 'Insufficient Evidence', cls: 'border-slate-600 bg-slate-800/90 text-slate-300' },
+  medical_review_pending: { label: 'Medical Review Pending', cls: 'border-sky-500/40 bg-sky-500/15 text-sky-200' },
+  language_review_pending: { label: 'Language Review Pending', cls: 'border-violet-500/40 bg-violet-500/15 text-violet-200' },
+  reviewed_somali: { label: 'Reviewed (Approved SO)', cls: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200' },
+};
 
 const REVIEWER_ROLES = [
   {
@@ -164,11 +189,14 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
   citations,
   onClose,
 }) => {
-  const [activeTab, setActiveTab] = useState<'queue' | 'preparation'>('queue');
+  const [activeTab, setActiveTab] = useState<'queue' | 'pilot' | 'preparation'>('queue');
   const [queue, setQueue] = useState<SomaliTerminologyReviewQueueDatabase | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sourcesDb, setSourcesDb] = useState<SomaliTerminologySourcesDatabase | null>(null);
   const [sourcesError, setSourcesError] = useState<string | null>(null);
+  const [pilotDb, setPilotDb] = useState<SomaliTerminologyPilotDatabase | null>(null);
+  const [pilotError, setPilotError] = useState<string | null>(null);
+  const [pilotFilter, setPilotFilter] = useState<'all' | 'proposal_pending_review' | 'insufficient_evidence'>('all');
   const [search, setSearch] = useState('');
   const [groupFilter, setGroupFilter] = useState<ReviewDomainGroup | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<SomaliReviewStatus | 'all'>('all');
@@ -216,6 +244,31 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
       active = false;
     };
   }, [activeTab, sourcesDb]);
+
+  // Lazy-load Phase 5B-7 20-concept pilot research dataset only when Pilot Research tab is opened
+  useEffect(() => {
+    if (activeTab !== 'pilot' || pilotDb) return;
+    let active = true;
+    loadPilotResearchOnce()
+      .then((data) => {
+        if (active) setPilotDb(data);
+      })
+      .catch((err) => {
+        cachedPilotPromise = null;
+        if (active) {
+          setPilotError(err instanceof Error ? err.message : 'Failed to load pilot research data');
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeTab, pilotDb]);
+
+  const filteredPilotRecords: SomaliPilotRecord[] = useMemo(() => {
+    if (!pilotDb) return [];
+    if (pilotFilter === 'all') return pilotDb.records;
+    return pilotDb.records.filter((r) => r.researchStatus === pilotFilter);
+  }, [pilotDb, pilotFilter]);
 
   const filteredRecords = useMemo(() => {
     if (!queue) return [];
@@ -287,6 +340,19 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
             <button
               type="button"
               role="tab"
+              aria-selected={activeTab === 'pilot'}
+              onClick={() => setActiveTab('pilot')}
+              className={`rounded-md px-2.5 py-1 font-medium transition ${
+                activeTab === 'pilot'
+                  ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Pilot Research (20)
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeTab === 'preparation'}
               onClick={() => setActiveTab('preparation')}
               className={`rounded-md px-2.5 py-1 font-medium transition ${
@@ -327,6 +393,156 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
           </span>
         </div>
       </div>
+
+      {activeTab === 'pilot' ? (
+        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-100">
+                Phase 5B-7 — Somali Terminology Pilot Research (20 Active Concepts)
+              </h2>
+              <p className="text-[11px] text-slate-400">
+                Internal read-only research log · Proposals are unapproved and excluded from student-facing Somali modes until qualified Medical &amp; Language review completes.
+              </p>
+            </div>
+            {pilotDb && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setPilotFilter('all')}
+                  className={`rounded-md border px-2 py-1 ${
+                    pilotFilter === 'all'
+                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                      : 'border-slate-700 bg-slate-900 text-slate-300'
+                  }`}
+                >
+                  All ({pilotDb.totalPilotConcepts})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPilotFilter('proposal_pending_review')}
+                  className={`rounded-md border px-2 py-1 ${
+                    pilotFilter === 'proposal_pending_review'
+                      ? 'border-amber-500/50 bg-amber-500/15 text-amber-200'
+                      : 'border-slate-700 bg-slate-900 text-slate-300'
+                  }`}
+                >
+                  Proposals Pending Review ({pilotDb.proposalsPendingReviewCount})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPilotFilter('insufficient_evidence')}
+                  className={`rounded-md border px-2 py-1 ${
+                    pilotFilter === 'insufficient_evidence'
+                      ? 'border-slate-500 bg-slate-800 text-slate-100'
+                      : 'border-slate-700 bg-slate-900 text-slate-300'
+                  }`}
+                >
+                  Insufficient Evidence ({pilotDb.insufficientEvidenceCount})
+                </button>
+                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-200">
+                  Approved: {pilotDb.approvedCount}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {pilotError && (
+            <div className="rounded-lg border border-rose-500/40 bg-rose-950/60 p-3 text-xs text-rose-200">
+              Failed to load pilot research dataset: {pilotError}
+            </div>
+          )}
+
+          {!pilotDb && !pilotError && (
+            <div className="text-xs text-slate-400">Loading 20 pilot research concepts…</div>
+          )}
+
+          {pilotDb && (
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              {filteredPilotRecords.map((rec) => {
+                const st = PILOT_STATUS_META[rec.researchStatus];
+                return (
+                  <div
+                    key={rec.canonicalConceptId}
+                    className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-semibold text-slate-100">
+                          {rec.englishPreferredTerm}
+                        </div>
+                        <div className="font-mono text-[10px] text-slate-400">
+                          {rec.canonicalConceptId} · {REVIEW_DOMAIN_GROUP_LABELS[rec.anatomicalContext.domainGroup]}
+                        </div>
+                        <div className="text-[11px] italic text-slate-400">
+                          Latin: {rec.verifiedLatinTerm ?? 'Latin terminology under review'}
+                        </div>
+                      </div>
+                      <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${st.cls}`}>
+                        {st.label}
+                      </span>
+                    </div>
+
+                    <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-2.5 text-xs">
+                      <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                        Proposed Somali Term (Unapproved Research Proposal)
+                      </div>
+                      <div className="mt-0.5 font-medium text-amber-200">
+                        {rec.somaliProposedTerm ?? 'None — Insufficient inspected evidence (null)'}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="rounded border border-slate-800 bg-slate-950/50 p-2">
+                        <div className="text-[10px] uppercase text-slate-500">Medical Review</div>
+                        <div className="text-sky-200">{rec.medicalReviewStatus.replace(/_/g, ' ')}</div>
+                      </div>
+                      <div className="rounded border border-slate-800 bg-slate-950/50 p-2">
+                        <div className="text-[10px] uppercase text-slate-500">Language Review</div>
+                        <div className="text-violet-200">{rec.languageReviewStatus.replace(/_/g, ' ')}</div>
+                      </div>
+                    </div>
+
+                    <div className="text-[11px] text-slate-300">{rec.reviewNotes}</div>
+
+                    {rec.sourceEvidence.length > 0 && (
+                      <div className="space-y-1 border-t border-slate-800 pt-2 text-[10px] text-slate-400">
+                        <div className="uppercase tracking-wider text-slate-500">
+                          Inspected Source Evidence ({rec.sourceEvidence.length})
+                        </div>
+                        {rec.sourceEvidence.map((ev, i) => (
+                          <div key={i} className="rounded border border-slate-800/80 bg-slate-950/50 p-2">
+                            <div className="font-mono text-cyan-300/90">{ev.sourceId}</div>
+                            <div className="text-slate-300">{ev.originalContext}</div>
+                            <div className="text-slate-500">{ev.sourceLocation}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {rec.regionalAlternatives.length > 0 && (
+                      <div className="space-y-1 border-t border-slate-800 pt-2 text-[10px] text-slate-400">
+                        <div className="uppercase tracking-wider text-slate-500">
+                          Regional / Orthographic Alternatives ({rec.regionalAlternatives.length})
+                        </div>
+                        {rec.regionalAlternatives.map((alt, i) => (
+                          <div key={i} className="text-slate-300">
+                            <span className="font-medium text-slate-100">{alt.term}</span> — {alt.regionOrVariety} ({alt.sourceId}, {alt.reviewStatus})
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="text-[10px] text-slate-500">
+                      Source refs: <span className="font-mono">{rec.sourceReferences.join(', ')}</span> · Reviewer: {rec.reviewerIdentity ?? 'Unassigned'}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : null}
 
       {activeTab === 'preparation' ? (
         <div className="flex-1 overflow-y-auto p-5 space-y-6">

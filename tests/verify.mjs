@@ -741,3 +741,124 @@ test('Phase 5B-6: Somali source registry, reviewer onboarding policy, Priority 1
   assert.match(modalSrc, /Reviewer Preparation &amp; Sources/);
   assert.match(modalSrc, /0 reviewers enrolled · Read-only preparation mode/);
 });
+
+test('Phase 5B-7: 20-concept Somali terminology pilot, evidence audit, independent review & student localization protection', () => {
+  const pilotDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_pilot.json'), 'utf8')
+  );
+  const sourcesDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_sources.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const queue = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_review_queue.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+  const priority100 = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'asset_evaluation', 'stage5b6', 'STAGE5B6_RESEARCH_PRIORITY_LIST.json'),
+      'utf8'
+    )
+  );
+
+  const validSourceIds = new Set(sourcesDb.sources.map((s) => s.sourceId));
+  const priorityIds = new Set(priority100.concepts.map((c) => c.canonicalConceptId));
+  const queueById = new Map(queue.records.map((r) => [r.canonicalConceptId, r]));
+  const validPilotStatuses = new Set([
+    'not_researched',
+    'research_in_progress',
+    'evidence_found',
+    'proposal_pending_review',
+    'insufficient_evidence',
+    'medical_review_pending',
+    'language_review_pending',
+    'reviewed_somali',
+  ]);
+  const validDomains = new Set([
+    'bones_skeletal_landmarks',
+    'muscles_muscle_groups',
+    'cardiovascular_system',
+    'nervous_system',
+    'respiratory_system',
+    'digestive_system',
+    'urinary_reproductive_systems',
+    'joints_ligaments_connective',
+  ]);
+
+  // 1-4. Exactly 20 unique active pilot concepts from Priority 100, 0 archived, all 8 domains covered
+  assert.equal(pilotDb.totalPilotConcepts, 20);
+  assert.equal(pilotDb.records.length, 20);
+  const seenIds = new Set();
+  const coveredDomains = new Set();
+
+  for (const rec of pilotDb.records) {
+    assert.ok(!seenIds.has(rec.canonicalConceptId), `Duplicate pilot concept: ${rec.canonicalConceptId}`);
+    seenIds.add(rec.canonicalConceptId);
+    assert.ok(registry.concepts[rec.canonicalConceptId], `Missing from terminology_registry: ${rec.canonicalConceptId}`);
+    assert.ok(priorityIds.has(rec.canonicalConceptId), `Not from Priority 100: ${rec.canonicalConceptId}`);
+    const qRec = queueById.get(rec.canonicalConceptId);
+    assert.ok(qRec && qRec.anatomicalContext.lifecycleStatus === 'active', `Archived concept in pilot: ${rec.canonicalConceptId}`);
+    assert.ok(validPilotStatuses.has(rec.researchStatus), `Invalid researchStatus: ${rec.researchStatus}`);
+    coveredDomains.add(rec.anatomicalContext.domainGroup);
+
+    // 5-6. All cited sources exist & references are valid
+    assert.ok(Array.isArray(rec.sourceReferences) && rec.sourceReferences.length > 0);
+    for (const sid of rec.sourceReferences) {
+      assert.ok(validSourceIds.has(sid), `Unknown sourceId ${sid} on ${rec.canonicalConceptId}`);
+    }
+    for (const ev of rec.sourceEvidence) {
+      assert.ok(validSourceIds.has(ev.sourceId), `Unknown evidence sourceId ${ev.sourceId}`);
+      assert.ok(ev.originalSomaliTerm && ev.sourceLocation && ev.originalContext);
+    }
+
+    // 7-8. No fabricated reviewer info & no unsupported reviewed_somali status
+    assert.equal(rec.reviewerIdentity, null, `Fabricated reviewerIdentity on ${rec.canonicalConceptId}`);
+    assert.notEqual(rec.researchStatus, 'reviewed_somali', `Unsupported reviewed_somali on ${rec.canonicalConceptId}`);
+
+    // 9-10. No automatic translation: missing evidence -> insufficient_evidence & null proposed term
+    if (rec.sourceEvidence.length === 0) {
+      assert.equal(rec.researchStatus, 'insufficient_evidence');
+      assert.equal(rec.somaliProposedTerm, null);
+    } else {
+      assert.ok(rec.somaliProposedTerm && rec.somaliProposedTerm.length > 0);
+      assert.equal(rec.researchStatus, 'proposal_pending_review');
+    }
+
+    // 11. Independent medical & language review fields exist and remain unapproved
+    assert.ok(typeof rec.medicalReviewStatus === 'string' && rec.medicalReviewStatus !== 'approved');
+    assert.ok(typeof rec.languageReviewStatus === 'string' && rec.languageReviewStatus !== 'approved');
+
+    // 12. Regional alternatives retain full provenance & are not pre-approved
+    for (const alt of rec.regionalAlternatives) {
+      assert.ok(alt.term && alt.regionOrVariety && alt.context);
+      assert.ok(validSourceIds.has(alt.sourceId), `Invalid regional sourceId: ${alt.sourceId}`);
+      assert.equal(alt.reviewStatus, 'pending_review');
+    }
+  }
+
+  for (const d of validDomains) {
+    assert.ok(coveredDomains.has(d), `Pilot missing required domain coverage: ${d}`);
+  }
+  assert.equal(pilotDb.approvedCount, 0);
+  assert.equal(pilotDb.humanReviewersEnrolled, 0);
+
+  // 13-14. Existing localization unchanged & student-facing search excludes unapproved pilot proposals
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+  const layerControlsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerControls.tsx'), 'utf8');
+  assert.doesNotMatch(layerControlsSrc, /somali_terminology_pilot\.json/);
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  assert.doesNotMatch(appSrc, /somali_terminology_pilot\.json/);
+  const inspectorSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'ClinicalInspector.tsx'), 'utf8');
+  assert.doesNotMatch(inspectorSrc, /somali_terminology_pilot\.json/);
+
+  // 15. Pilot Research UI wired read-only in SomaliReviewModal
+  const modalSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'SomaliReviewModal.tsx'), 'utf8');
+  assert.match(modalSrc, /somali_terminology_pilot\.json/);
+  assert.match(modalSrc, /Pilot Research \(20\)/);
+  assert.match(modalSrc, /Unapproved Research Proposal/);
+});
