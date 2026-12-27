@@ -1755,3 +1755,97 @@ test('Phase 5B-17: Guided dissection regions, honest layer representation, step 
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-18: Functional physiology simulations, schema integrity, deterministic engine, progress & safeguards', () => {
+  const simDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_simulations.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const relDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_relationships.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const activeConcepts = new Set();
+  for (const [cid, c] of Object.entries(registry.concepts || {})) {
+    if (c.lifecycleStatus !== 'archived_rollback' && !cid.startsWith('legacy_ecorche:')) {
+      activeConcepts.add(cid);
+    }
+  }
+  const relIds = new Set(relDb.relationships.map((r) => r.relationshipId));
+
+  // 1. Dataset schema, unique IDs, 6 available systems + honest unavailable entry
+  assert.equal(simDb.availableSimulationsCount, 6);
+  assert.ok(simDb.unavailableSimulationsCount >= 1);
+  assert.equal(simDb.clinicallyReviewedCount, 0);
+
+  const seenIds = new Set();
+  const availSystems = new Set();
+
+  for (const sim of simDb.simulations) {
+    assert.ok(!seenIds.has(sim.simulationId), `Duplicate simulationId: ${sim.simulationId}`);
+    seenIds.add(sim.simulationId);
+    assert.equal(sim.reviewStatus, 'pending_clinical_review');
+    assert.ok(Array.isArray(sim.limitations) && sim.limitations.length >= 1);
+
+    for (const cid of sim.targetStructureIds) {
+      assert.ok(activeConcepts.has(cid), `Invalid targetStructureId: ${cid}`);
+    }
+    for (const rid of sim.relationshipReferences) {
+      assert.ok(relIds.has(rid), `Invalid relationshipReference: ${rid}`);
+    }
+    for (const p of sim.simulationParameters) {
+      assert.equal(p.isIllustrativeOnly, true);
+    }
+
+    if (sim.availabilityStatus === 'available') {
+      availSystems.add(sim.anatomicalSystem);
+      assert.ok(sim.simulationSteps.length >= 3);
+      assert.ok(sim.evidenceReferences.length >= 1);
+      let prevOrder = 0;
+      for (const st of sim.simulationSteps) {
+        assert.ok(st.stepOrder > prevOrder);
+        prevOrder = st.stepOrder;
+        for (const fcid of st.focusConceptIds) {
+          assert.ok(activeConcepts.has(fcid), `Invalid step focusConceptId: ${fcid}`);
+        }
+      }
+      for (const ev of sim.evidenceReferences) {
+        assert.match(ev.directUrl, /^https:\/\//);
+        assert.match(ev.accessDate, /^\d{4}-\d{2}-\d{2}$/);
+        assert.ok(ev.title && ev.authorOrOrganization && ev.relevantSection);
+      }
+    } else {
+      assert.ok(sim.unavailabilityReason && sim.unavailabilityReason.length > 0);
+    }
+  }
+
+  for (const sys of ['musculoskeletal', 'cardiovascular', 'respiratory', 'nervous', 'digestive', 'urinary']) {
+    assert.ok(availSystems.has(sys), `Missing required simulation system: ${sys}`);
+  }
+
+  // 2. Engine, all 6 simulation components, Dashboard, Progress & App integration checks
+  const engSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomySimulationEngine.ts'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const dashSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomySimulationDashboard.tsx'), 'utf8');
+  const shellSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'simulations', 'SimulationControlShell.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  for (const fn of ['startSimulation', 'pauseSimulation', 'resumeSimulation', 'resetSimulation', 'replaySimulation', 'nextSimulationStep', 'prevSimulationStep', 'hasSufficientSimulationEvidence']) {
+    assert.match(engSrc, new RegExp(fn));
+  }
+  for (const comp of ['MusculoskeletalSimulation.tsx', 'CardiovascularSimulation.tsx', 'RespiratorySimulation.tsx', 'NervousSystemSimulation.tsx', 'DigestiveSimulation.tsx', 'UrinarySimulation.tsx']) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'src', 'components', 'simulations', comp)), `Missing ${comp}`);
+  }
+  assert.match(progSrc, /simulationProgressById/);
+  assert.match(progSrc, /recordSimulationStepExplored/);
+  assert.match(shellSrc, /Educational simulation only/);
+  assert.match(dashSrc, /anatomy-simulation-dashboard/);
+  assert.match(appSrc, /anatomy_simulations\.json/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

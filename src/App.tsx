@@ -32,6 +32,8 @@ import { AnatomyLessonView } from './components/AnatomyLessonView';
 import { AnatomyRevisionDashboard } from './components/AnatomyRevisionDashboard';
 import { AnatomyDissectionWorkspace } from './components/AnatomyDissectionWorkspace';
 import type { AnatomyDissectionDatabase } from './types/anatomyDissection';
+import { AnatomySimulationDashboard } from './components/AnatomySimulationDashboard';
+import type { AnatomySimulationsDatabase } from './types/anatomySimulation';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -71,6 +73,7 @@ import {
   recordLessonVisited,
   recordRegionExplored,
   recordRevisionReview,
+  recordSimulationStepExplored,
   recordStudySessionStart,
   saveLearningProgress,
   toggleLessonCompleted,
@@ -78,7 +81,7 @@ import {
   type AnatomyLearningProgress,
   type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
+import { Activity, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -120,6 +123,8 @@ export const App: React.FC = () => {
   const [relationshipsDb, setRelationshipsDb] = useState<AnatomyRelationshipsDatabase | null>(null);
   const [dissectionDb, setDissectionDb] = useState<AnatomyDissectionDatabase | null>(null);
   const [dissectionOpen, setDissectionOpen] = useState<boolean>(false);
+  const [simulationsDb, setSimulationsDb] = useState<AnatomySimulationsDatabase | null>(null);
+  const [simulationsOpen, setSimulationsOpen] = useState<boolean>(false);
   const [highlightedRelatedConceptId, setHighlightedRelatedConceptId] = useState<string | null>(null);
   const [originConceptId, setOriginConceptId] = useState<string | null>(null);
   const [learningProgress, setLearningProgress] = useState<AnatomyLearningProgress>(() =>
@@ -267,6 +272,16 @@ export const App: React.FC = () => {
       .then((disDb: AnatomyDissectionDatabase | null) => {
         if (!active || !disDb?.regions) return;
         setDissectionDb(disDb);
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    fetch('/data/anatomy_simulations.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((simDb: AnatomySimulationsDatabase | null) => {
+        if (!active || !simDb?.simulations) return;
+        setSimulationsDb(simDb);
       })
       .catch(() => {
         // Non-fatal fallback
@@ -938,6 +953,7 @@ export const App: React.FC = () => {
               setRevisionOpen(false);
               setExamModeOpen(false);
               setExamBlindfoldActive(false);
+              setSimulationsOpen(false);
               setDissectionOpen((prev) => !prev);
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
@@ -948,6 +964,26 @@ export const App: React.FC = () => {
           >
             <Compass className="h-3 w-3" />
             Dissection Lab
+          </button>
+          <button
+            type="button"
+            data-testid="toggle-simulations-btn"
+            onClick={() => {
+              setCurriculumOpen(false);
+              setRevisionOpen(false);
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+              setDissectionOpen(false);
+              setSimulationsOpen((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              simulationsOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <Activity className="h-3 w-3" />
+            Simulations
           </button>
           <AnatomyViewControls
             onSelectCameraPreset={handleSelectCameraPreset}
@@ -1263,7 +1299,37 @@ export const App: React.FC = () => {
         />
       )}
 
-      {!examBlindfoldActive && !dissectionOpen && (
+      {simulationsOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && (
+        <AnatomySimulationDashboard
+          simulationsDb={simulationsDb}
+          gender={gender}
+          availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+          simulationProgressById={learningProgress.simulationProgressById ?? {}}
+          resolveConceptLabel={resolveConceptLabel}
+          onApplySystemVisibility={(vis) => {
+            setLayerVisibility((prev) => ({ ...prev, ...vis }));
+          }}
+          onHighlightStructure={handleHighlightRelatedConcept}
+          onInspectStructure={(cid) => {
+            handleNavigateToConcept(cid);
+            setLearningPanelMode('study');
+            setShowExplanation(true);
+          }}
+          onRecordStepExplored={(simId, sys, stepId, totalSteps) => {
+            setLearningProgress((prev) => {
+              const next = recordSimulationStepExplored(prev, simId, sys, stepId, totalSteps);
+              saveLearningProgress(next);
+              return next;
+            });
+          }}
+          onClose={() => {
+            setSimulationsOpen(false);
+            setHighlightedRelatedConceptId(null);
+          }}
+        />
+      )}
+
+      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && (
         <ClinicalInspector
           gender={gender}
           languageMode={languageMode}

@@ -1,0 +1,1016 @@
+{
+  "version": "1.0.0-stage5b18",
+  "generatedAt": "2026-12-27T15:00:00Z",
+  "policyNote": "Phase 5B-18 educational physiological simulations across 6 functional body systems (plus explicit transparent listing of unavailable systems). Illustrative educational models only — not clinical measurements, patient predictions, or medically validated diagnostics. Pending clinical review.",
+  "totalSimulations": 7,
+  "availableSimulationsCount": 6,
+  "unavailableSimulationsCount": 1,
+  "clinicallyReviewedCount": 0,
+  "simulations": [
+    {
+      "simulationId": "sim_musculoskeletal",
+      "title": "Muscle Contraction & Elbow Joint Movement",
+      "description": "Interactive educational model demonstrating antagonistic biceps brachii and triceps brachii contraction, tendon force transmission, and elbow flexion/extension.",
+      "anatomicalSystem": "musculoskeletal",
+      "availabilityStatus": "available",
+      "learningObjectives": [
+        "Compare relaxed and contracting muscle states during elbow flexion and extension.",
+        "Explain how muscle shortening transmits tensile force through tendons across a hinge joint.",
+        "Relate biceps brachii and triceps brachii attachments on the scapula, humerus, radius, and ulna."
+      ],
+      "targetStructureIds": [
+        "muscles:long_head_of_biceps_brachii",
+        "muscles:short_head_of_biceps_brachii",
+        "muscles:long_head_of_triceps_brachii",
+        "muscles:lateral_head_of_triceps_brachii",
+        "muscles:brachialis_muscle",
+        "skeleton:scapula",
+        "skeleton:humerus",
+        "skeleton:radius",
+        "skeleton:ulna"
+      ],
+      "schematicOnlyConcepts": [
+        "Elbow joint hinge axis (schematic)",
+        "Shoulder joint glenoid fulcrum (schematic)",
+        "Sarcomere shortening concept (qualitative)"
+      ],
+      "relationshipReferences": [
+        "rel-008-articulates_with",
+        "rel-009-articulates_with",
+        "rel-010-articulates_with",
+        "rel-011-articulates_with",
+        "rel-013-articulates_with"
+      ],
+      "simulationParameters": [
+        {
+          "parameterId": "elbow_flexion_pct",
+          "label": "Elbow Flexion (Illustrative)",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "defaultValue": 0,
+          "isIllustrativeOnly": true,
+          "illustrativeNote": "Qualitative educational slider (0% = extended/relaxed biceps, 100% = flexed/contracted biceps). Does not calculate real joint torque or muscle force."
+        }
+      ],
+      "simulationSteps": [
+        {
+          "stepId": "msk_step_1",
+          "stepOrder": 1,
+          "title": "Relaxed Anatomical Baseline",
+          "physiologicalProcess": "Resting tone (extended elbow)",
+          "educationalExplanation": "In anatomical extension, both biceps brachii and triceps brachii maintain baseline resting tone while the humerus, radius, and ulna align across the elbow.",
+          "focusConceptIds": [
+            "skeleton:humerus",
+            "skeleton:radius",
+            "skeleton:ulna"
+          ],
+          "schematicHighlightKey": "relaxed",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "organs": false,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "msk_step_2",
+          "stepOrder": 2,
+          "title": "Biceps Brachii & Brachialis Contraction",
+          "physiologicalProcess": "Agonist shortening & tendon tension",
+          "educationalExplanation": "During elbow flexion, the biceps brachii heads and brachialis shorten, transmitting pull through their distal tendons onto the radius and ulna while the triceps brachii relaxes.",
+          "focusConceptIds": [
+            "muscles:long_head_of_biceps_brachii",
+            "muscles:brachialis_muscle"
+          ],
+          "schematicHighlightKey": "flexion",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "organs": false,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "msk_step_3",
+          "stepOrder": 3,
+          "title": "Tendon Force Transmission & Joint Flexion",
+          "physiologicalProcess": "Lever action across the elbow",
+          "educationalExplanation": "The distal biceps tendon pulls the radial tuberosity toward the anterior humerus, rotating the forearm in flexion while the scapula stabilizes the proximal shoulder origin.",
+          "focusConceptIds": [
+            "skeleton:radius",
+            "skeleton:scapula"
+          ],
+          "schematicHighlightKey": "tendon_pull",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "organs": false,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "msk_step_4",
+          "stepOrder": 4,
+          "title": "Antagonist Action: Triceps Brachii Extension",
+          "physiologicalProcess": "Antagonistic elbow extension",
+          "educationalExplanation": "To extend the elbow, the triceps brachii heads contract and pull on the olecranon of the ulna while the anterior flexors relax.",
+          "focusConceptIds": [
+            "muscles:long_head_of_triceps_brachii",
+            "skeleton:ulna"
+          ],
+          "schematicHighlightKey": "extension",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "organs": false,
+            "vessels": false,
+            "nerves": false
+          }
+        }
+      ],
+      "visualisationMode": "hybrid_3d_and_schematic",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+          "relevantSection": "11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Antagonistic pairs",
+            "Tendon force transmission",
+            "Lever mechanics"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Biceps brachii",
+            "Brachialis",
+            "Triceps brachii attachments"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Simplified qualitative educational model; does not calculate real muscle force, joint torque, EMG activation, or patient-specific biomechanics.",
+        "3D GLB meshes remain static in anatomical position; movement is demonstrated via synchronized schematic visualization and 3D structure highlighting."
+      ],
+      "genderAvailability": "both"
+    },
+    {
+      "simulationId": "sim_cardiovascular",
+      "title": "Pulmonary & Systemic Blood Circulation",
+      "description": "Step-based educational circulation pathway tracing venous return, right heart, pulmonary circuit, left heart, cardiac valves, and systemic arterial outflow.",
+      "anatomicalSystem": "cardiovascular",
+      "availabilityStatus": "available",
+      "learningObjectives": [
+        "Trace deoxygenated blood from the superior vena cava through the right heart and pulmonary trunk.",
+        "Trace oxygenated blood returning to the left heart and exiting via the ascending aorta.",
+        "Identify the directional role of atrioventricular and semilunar heart valves."
+      ],
+      "targetStructureIds": [
+        "vessels:superior_vena_cava",
+        "vessels:atrium",
+        "vessels:inferior_leaflet_of_right_atrioventricular_valve",
+        "vessels:anterior_semilunar_leaflet_of_pulmonary_valve",
+        "vessels:pulmonary_trunk",
+        "vessels:posterior_leaflet_of_left_atrioventricular_valve",
+        "vessels:ascending_aorta",
+        "vessels:thoracic_aorta"
+      ],
+      "schematicOnlyConcepts": [
+        "Right atrium & right ventricle chambers (schematic)",
+        "Left atrium & left ventricle chambers (schematic)",
+        "Pulmonary capillary gas exchange (schematic)",
+        "Aortic valve (schematic)"
+      ],
+      "relationshipReferences": [
+        "rel-041-connects_to",
+        "rel-042-connects_to",
+        "rel-052-venous_tributary_of",
+        "rel-053-venous_tributary_of",
+        "rel-054-lateral_to"
+      ],
+      "simulationParameters": [
+        {
+          "parameterId": "circuit_mode",
+          "label": "Circuit View (0=Full, 1=Pulmonary, 2=Systemic)",
+          "unit": "mode",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "defaultValue": 0,
+          "isIllustrativeOnly": true,
+          "illustrativeNote": "Selects educational pathway focus. Does not represent clinical hemodynamic pressures or cardiac output."
+        }
+      ],
+      "simulationSteps": [
+        {
+          "stepId": "cv_step_1",
+          "stepOrder": 1,
+          "title": "Systemic Venous Return → Right Atrium",
+          "physiologicalProcess": "Deoxygenated venous return",
+          "educationalExplanation": "Deoxygenated systemic venous blood enters the right atrium via the superior and inferior venae cavae.",
+          "focusConceptIds": [
+            "vessels:superior_vena_cava",
+            "vessels:atrium"
+          ],
+          "schematicHighlightKey": "right_atrium",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "cv_step_2",
+          "stepOrder": 2,
+          "title": "Tricuspid Valve → Right Ventricle",
+          "physiologicalProcess": "Atrioventricular filling",
+          "educationalExplanation": "Blood passes through the right atrioventricular (tricuspid) valve into the right ventricle; valve leaflets prevent retrograde flow during ventricular systole.",
+          "focusConceptIds": [
+            "vessels:inferior_leaflet_of_right_atrioventricular_valve"
+          ],
+          "schematicHighlightKey": "right_ventricle",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "cv_step_3",
+          "stepOrder": 3,
+          "title": "Pulmonary Valve → Pulmonary Circulation",
+          "physiologicalProcess": "Pulmonary arterial outflow & oxygenation",
+          "educationalExplanation": "Right ventricular contraction ejects blood across the pulmonary semilunar valve into the pulmonary trunk toward the lungs for gas exchange.",
+          "focusConceptIds": [
+            "vessels:anterior_semilunar_leaflet_of_pulmonary_valve",
+            "vessels:pulmonary_trunk"
+          ],
+          "schematicHighlightKey": "pulmonary_circuit",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "cv_step_4",
+          "stepOrder": 4,
+          "title": "Left Atrium → Mitral Valve → Left Ventricle",
+          "physiologicalProcess": "Oxygenated left heart filling",
+          "educationalExplanation": "Oxygenated blood returns from the lungs to the left atrium and passes through the left atrioventricular (mitral) valve into the thick-walled left ventricle.",
+          "focusConceptIds": [
+            "vessels:posterior_leaflet_of_left_atrioventricular_valve"
+          ],
+          "schematicHighlightKey": "left_heart",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "cv_step_5",
+          "stepOrder": 5,
+          "title": "Ascending & Thoracic Aorta → Systemic Circulation",
+          "physiologicalProcess": "Systemic arterial distribution",
+          "educationalExplanation": "Left ventricular contraction ejects oxygenated blood through the aortic valve into the ascending and thoracic aorta to perfuse systemic tissues.",
+          "focusConceptIds": [
+            "vessels:ascending_aorta",
+            "vessels:thoracic_aorta"
+          ],
+          "schematicHighlightKey": "systemic_circuit",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": true,
+            "nerves": false
+          }
+        }
+      ],
+      "visualisationMode": "hybrid_3d_and_schematic",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Four heart chambers",
+            "Atrioventricular and semilunar valves",
+            "Pulmonary vs systemic circuits"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+          "relevantSection": "20.5 Circulatory Pathways",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Venae cavae",
+            "Pulmonary trunk",
+            "Aorta"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Illustrative educational flow diagram; does not model clinical blood pressure, valve gradients, heart rate, or real cardiac output.",
+        "3D asset provides great vessels and individual valve leaflets; whole-chamber circulation is illustrated in the synchronized schematic."
+      ],
+      "genderAvailability": "both"
+    },
+    {
+      "simulationId": "sim_respiratory",
+      "title": "Breathing Mechanics & Gas Exchange",
+      "description": "Interactive inspiration/expiration simulation showing qualitative diaphragm descent, thoracic volume-pressure relationships, lung expansion, and alveolar gas exchange.",
+      "anatomicalSystem": "respiratory",
+      "availabilityStatus": "available",
+      "learningObjectives": [
+        "Distinguish diaphragm contraction during inspiration from passive relaxation during quiet expiration.",
+        "Explain qualitatively how increasing thoracic volume lowers intrapulmonary pressure to draw air inward.",
+        "Trace airflow through the trachea and main bronchi to pulmonary lobes for gas exchange."
+      ],
+      "targetStructureIds": [
+        "muscles:diaphragm",
+        "organs:trachea",
+        "organs:main_bronchus",
+        "organs:superior_lobe_of_right_lung",
+        "organs:superior_lobe_of_left_lung",
+        "organs:pleura"
+      ],
+      "schematicOnlyConcepts": [
+        "Alveolar-capillary membrane gas exchange (schematic)",
+        "Qualitative thoracic volume vs intrapulmonary pressure relationship"
+      ],
+      "relationshipReferences": [
+        "rel-040-muscle_origin",
+        "rel-043-passes_through",
+        "rel-073-superior_to",
+        "rel-074-anterior_to",
+        "rel-075-connects_to"
+      ],
+      "simulationParameters": [
+        {
+          "parameterId": "breathing_phase",
+          "label": "Breathing Phase (0=Expiration, 1=Inspiration)",
+          "unit": "phase",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "defaultValue": 1,
+          "isIllustrativeOnly": true,
+          "illustrativeNote": "Switches between qualitative inspiration and expiration states. Does not compute spirometry or patient lung volumes."
+        }
+      ],
+      "simulationSteps": [
+        {
+          "stepId": "resp_step_1",
+          "stepOrder": 1,
+          "title": "Inspiration: Diaphragm Contraction & Thoracic Expansion",
+          "physiologicalProcess": "Active thoracic volume increase",
+          "educationalExplanation": "During quiet inspiration, the diaphragm contracts and flattens inferiorly while the thoracic cage expands, increasing thoracic cavity volume.",
+          "focusConceptIds": [
+            "muscles:diaphragm",
+            "organs:pleura"
+          ],
+          "schematicHighlightKey": "inspiration_diaphragm",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": true,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "resp_step_2",
+          "stepOrder": 2,
+          "title": "Airway Inflow & Lung Expansion",
+          "physiologicalProcess": "Pressure-gradient air inflow (Boyle's law concept)",
+          "educationalExplanation": "Increased thoracic volume lowers intrapulmonary pressure slightly below atmospheric pressure, drawing air through the trachea and main bronchi into expanding pulmonary lobes.",
+          "focusConceptIds": [
+            "organs:trachea",
+            "organs:main_bronchus",
+            "organs:superior_lobe_of_right_lung"
+          ],
+          "schematicHighlightKey": "inspiration_lungs",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "resp_step_3",
+          "stepOrder": 3,
+          "title": "Alveolar Gas Exchange (Conceptual)",
+          "physiologicalProcess": "Passive O₂ / CO₂ diffusion",
+          "educationalExplanation": "Across the microscopic alveolar-capillary membrane (shown schematically), oxygen diffuses into pulmonary capillary blood while carbon dioxide diffuses into alveolar air.",
+          "focusConceptIds": [
+            "organs:superior_lobe_of_left_lung"
+          ],
+          "schematicHighlightKey": "gas_exchange",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "resp_step_4",
+          "stepOrder": 4,
+          "title": "Expiration: Diaphragm Relaxation & Elastic Recoil",
+          "physiologicalProcess": "Passive thoracic volume decrease",
+          "educationalExplanation": "During quiet expiration, the diaphragm relaxes upward and elastic lung recoil reduces thoracic volume, raising intrapulmonary pressure slightly above atmospheric pressure so air exits.",
+          "focusConceptIds": [
+            "muscles:diaphragm",
+            "organs:trachea"
+          ],
+          "schematicHighlightKey": "expiration",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        }
+      ],
+      "visualisationMode": "hybrid_3d_and_schematic",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+          "relevantSection": "22.3 The Process of Breathing",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Inspiration",
+            "Expiration",
+            "Diaphragm mechanics",
+            "Volume-pressure relationship"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+          "relevantSection": "22.4 Gas Exchange",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Alveolar oxygen and carbon dioxide diffusion"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Qualitative educational model only; does not simulate spirometric lung volumes, pleural pressures (cmH₂O), or patient ventilatory mechanics.",
+        "Microscopic alveoli are illustrated schematically; 3D viewer highlights macro-level lungs, trachea, bronchi, pleura, and diaphragm."
+      ],
+      "genderAvailability": "both"
+    },
+    {
+      "simulationId": "sim_nervous",
+      "title": "Neuron Signalling & Basic Spinal Reflex Arc",
+      "description": "Step-based educational pathway explaining neuron anatomy, simplified action potential propagation along a myelinated axon, and a basic spinal reflex arc.",
+      "anatomicalSystem": "nervous",
+      "availabilityStatus": "available",
+      "learningObjectives": [
+        "Identify the functional roles of dendrites, cell body (soma), myelinated axon, and axon terminals.",
+        "Describe simplified directional propagation of an action potential along an axon.",
+        "Trace the five components of a basic spinal reflex arc with 3D spinal cord and peripheral nerve context."
+      ],
+      "targetStructureIds": [
+        "nerves:posterior_horn_of_spinal_cord",
+        "nerves:anterior_horn_of_spinal_cord",
+        "nerves:white_matter_of_spinal_cord",
+        "nerves:femoral_nerve",
+        "nerves:sciatic_nerve"
+      ],
+      "schematicOnlyConcepts": [
+        "Dendrites (schematic)",
+        "Neuron cell body / soma (schematic)",
+        "Myelinated axon & nodes of Ranvier (schematic)",
+        "Axon terminals & synapse (schematic)"
+      ],
+      "relationshipReferences": [
+        "rel-060-branch_of_nerve",
+        "rel-061-branch_of_nerve",
+        "rel-063-innervates",
+        "rel-064-innervates",
+        "rel-070-posterior_to"
+      ],
+      "simulationParameters": [
+        {
+          "parameterId": "pathway_view",
+          "label": "View Mode (0=Neuron Signalling, 1=Spinal Reflex Arc)",
+          "unit": "mode",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "defaultValue": 0,
+          "isIllustrativeOnly": true,
+          "illustrativeNote": "Toggles between simplified single-neuron propagation and basic spinal reflex arc schematic."
+        }
+      ],
+      "simulationSteps": [
+        {
+          "stepId": "nerv_step_1",
+          "stepOrder": 1,
+          "title": "Signal Reception: Dendrites & Cell Body",
+          "physiologicalProcess": "Sensory / synaptic input integration",
+          "educationalExplanation": "Dendrites receive chemical or sensory stimuli and conduct graded local signals toward the neuron cell body (soma), where signals are integrated at the axon hillock.",
+          "focusConceptIds": [
+            "nerves:femoral_nerve"
+          ],
+          "schematicHighlightKey": "dendrites_soma",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": false,
+            "nerves": true
+          }
+        },
+        {
+          "stepId": "nerv_step_2",
+          "stepOrder": 2,
+          "title": "Action Potential Propagation Along Myelinated Axon",
+          "physiologicalProcess": "Directional electrical impulse (simplified)",
+          "educationalExplanation": "When threshold is reached, a simplified action potential travels down the axon; myelin insulates axonal segments so impulses regenerate at spaced gaps (nodes of Ranvier).",
+          "focusConceptIds": [
+            "nerves:white_matter_of_spinal_cord"
+          ],
+          "schematicHighlightKey": "axon_myelin",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": false,
+            "nerves": true
+          }
+        },
+        {
+          "stepId": "nerv_step_3",
+          "stepOrder": 3,
+          "title": "Axon Terminals & Spinal Integration",
+          "physiologicalProcess": "Synaptic transmission in spinal gray matter",
+          "educationalExplanation": "At the axon terminals, the signal triggers neurotransmitter release across a synapse. In a spinal reflex arc, afferent fibers enter the posterior horn and relay to motor neurons in the anterior horn.",
+          "focusConceptIds": [
+            "nerves:posterior_horn_of_spinal_cord",
+            "nerves:anterior_horn_of_spinal_cord"
+          ],
+          "schematicHighlightKey": "terminals_spinal",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": false,
+            "vessels": false,
+            "nerves": true
+          }
+        },
+        {
+          "stepId": "nerv_step_4",
+          "stepOrder": 4,
+          "title": "Efferent Output: Basic Reflex Arc Response",
+          "physiologicalProcess": "Motor neuron output to effector muscle",
+          "educationalExplanation": "Efferent motor axons exit via peripheral nerves (such as the femoral or sciatic nerve) to activate a target skeletal muscle effector without requiring conscious delay.",
+          "focusConceptIds": [
+            "nerves:femoral_nerve",
+            "nerves:sciatic_nerve"
+          ],
+          "schematicHighlightKey": "reflex_effector",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": true,
+            "skeleton": false,
+            "organs": false,
+            "vessels": false,
+            "nerves": true
+          }
+        }
+      ],
+      "visualisationMode": "schematic_with_3d_context",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+          "relevantSection": "12.4 The Action Potential",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Neuron structure",
+            "Myelin",
+            "Action potential propagation"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+          "relevantSection": "14.3 Autonomic & Somatic Reflexes / 13.2 Spinal Cord",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Posterior and anterior horns",
+            "Basic spinal reflex arc"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Simplified conceptual model; does not simulate ion-channel conductance kinetics (Hodgkin-Huxley equations), membrane voltage (mV), or clinical nerve conduction velocity.",
+        "Single-neuron anatomy (dendrites, soma, myelin, axon terminals) is microscopic and illustrated schematically alongside 3D macro-level spinal cord and peripheral nerve structures."
+      ],
+      "genderAvailability": "both"
+    },
+    {
+      "simulationId": "sim_digestive",
+      "title": "Digestive Tract Transit & Nutrient Absorption",
+      "description": "Step-by-step exploration of bolus and chyme progression through the gastrointestinal tract, highlighting mechanical digestion, chemical secretions, nutrient absorption, and water absorption.",
+      "anatomicalSystem": "digestive",
+      "availabilityStatus": "available",
+      "learningObjectives": [
+        "Trace food progression from oral intake through the oesophagus, stomach, small intestine, and large intestine.",
+        "Distinguish mechanical digestion, chemical digestion (liver bile & pancreatic enzymes), nutrient absorption, and water absorption."
+      ],
+      "targetStructureIds": [
+        "organs:oesophagus",
+        "organs:stomach",
+        "organs:duodenum",
+        "organs:jejunum",
+        "organs:liver",
+        "organs:gallbladder",
+        "organs:pancreas",
+        "organs:ascending_colon",
+        "organs:transverse_colon"
+      ],
+      "schematicOnlyConcepts": [
+        "Oral cavity / mouth mastication & salivary amylase (schematic)",
+        "Intestinal villi absorption (schematic)"
+      ],
+      "relationshipReferences": [
+        "rel-051-supplies_blood_to",
+        "rel-074-anterior_to",
+        "rel-081-posterior_to",
+        "rel-082-passes_through",
+        "rel-083-connects_to"
+      ],
+      "simulationParameters": [],
+      "simulationSteps": [
+        {
+          "stepId": "dig_step_1",
+          "stepOrder": 1,
+          "title": "Mouth & Oesophagus: Ingestion and Peristalsis",
+          "physiologicalProcess": "Mechanical digestion & propulsion",
+          "educationalExplanation": "Mastication in the mouth (schematic) breaks food mechanically and mixes it with saliva; swallowing propels the bolus down the oesophagus via peristalsis.",
+          "focusConceptIds": [
+            "organs:oesophagus"
+          ],
+          "schematicHighlightKey": "mouth_esophagus",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "dig_step_2",
+          "stepOrder": 2,
+          "title": "Stomach: Churning & Gastric Secretion",
+          "physiologicalProcess": "Mechanical churning & acid/pepsin chemical digestion",
+          "educationalExplanation": "Muscular stomach contractions churn the bolus with gastric acid and digestive enzymes to form semi-liquid chyme.",
+          "focusConceptIds": [
+            "organs:stomach"
+          ],
+          "schematicHighlightKey": "stomach",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "dig_step_3",
+          "stepOrder": 3,
+          "title": "Small Intestine, Liver & Pancreas: Chemical Digestion & Nutrient Absorption",
+          "physiologicalProcess": "Enzymatic breakdown & nutrient absorption",
+          "educationalExplanation": "In the duodenum and jejunum, bile from the liver/gallbladder emulsifies lipids and pancreatic secretions neutralize acid and digest macronutrients for absorption across the intestinal mucosa.",
+          "focusConceptIds": [
+            "organs:duodenum",
+            "organs:jejunum",
+            "organs:liver",
+            "organs:pancreas"
+          ],
+          "schematicHighlightKey": "small_intestine",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "dig_step_4",
+          "stepOrder": 4,
+          "title": "Large Intestine: Water Absorption & Waste Compaction",
+          "physiologicalProcess": "Water & electrolyte absorption",
+          "educationalExplanation": "The ascending and transverse colon absorb remaining water and electrolytes from indigestible material prior to storage and elimination.",
+          "focusConceptIds": [
+            "organs:ascending_colon",
+            "organs:transverse_colon"
+          ],
+          "schematicHighlightKey": "large_intestine",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        }
+      ],
+      "visualisationMode": "hybrid_3d_and_schematic",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation",
+          "relevantSection": "23.2 Digestive System Processes and Regulation",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Mechanical digestion",
+            "Chemical digestion",
+            "Absorption"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+          "relevantSection": "23.5 The Small and Large Intestines",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Small intestine nutrient absorption",
+            "Colon water absorption"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational sequence only; does not simulate individual gastric emptying times, transit rates, caloric absorption, or clinical GI motility.",
+        "Oral cavity/mouth is illustrated schematically; 3D viewer highlights oesophagus, stomach, duodenum, jejunum, liver, gallbladder, pancreas, and colon."
+      ],
+      "genderAvailability": "both"
+    },
+    {
+      "simulationId": "sim_urinary",
+      "title": "Kidney Nephron Function & Urine Formation",
+      "description": "Educational exploration of filtration, tubular reabsorption, tubular secretion, and urine transport from the kidney through the ureter to the urinary bladder.",
+      "anatomicalSystem": "urinary",
+      "availabilityStatus": "available",
+      "learningObjectives": [
+        "Trace blood delivery to the kidney via the renal artery and urine transport via the ureter to the urinary bladder.",
+        "Distinguish glomerular filtration, tubular reabsorption, and tubular secretion along the nephron."
+      ],
+      "targetStructureIds": [
+        "organs:kidney",
+        "vessels:renal_artery",
+        "vessels:renal_vein",
+        "organs:ureter",
+        "organs:urinary_bladder"
+      ],
+      "schematicOnlyConcepts": [
+        "Nephron overview (schematic)",
+        "Glomerulus & Bowman's capsule (schematic)",
+        "Proximal/distal renal tubules & Loop of Henle (schematic)",
+        "Collecting duct (schematic)"
+      ],
+      "relationshipReferences": [
+        "rel-044-arterial_branch_of",
+        "rel-045-supplies_blood_to",
+        "rel-046-drains_blood_from",
+        "rel-091-connects_to",
+        "rel-092-connects_to"
+      ],
+      "simulationParameters": [],
+      "simulationSteps": [
+        {
+          "stepId": "uri_step_1",
+          "stepOrder": 1,
+          "title": "Glomerular Filtration (Glomerulus & Bowman's Capsule)",
+          "physiologicalProcess": "Filtration of plasma water and small solutes",
+          "educationalExplanation": "Blood enters the kidney via the renal artery and reaches microscopic glomeruli (schematic), where water and small solutes filter into Bowman's capsule while blood cells and large proteins remain in circulation.",
+          "focusConceptIds": [
+            "organs:kidney",
+            "vessels:renal_artery"
+          ],
+          "schematicHighlightKey": "filtration",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "uri_step_2",
+          "stepOrder": 2,
+          "title": "Tubular Reabsorption (Renal Tubules & Loop of Henle)",
+          "physiologicalProcess": "Recovery of water, glucose, and essential electrolytes",
+          "educationalExplanation": "Along the proximal tubule and Loop of Henle (schematic), needed water, glucose, amino acids, and electrolytes are reabsorbed back into peritubular capillaries returning to the renal vein.",
+          "focusConceptIds": [
+            "organs:kidney",
+            "vessels:renal_vein"
+          ],
+          "schematicHighlightKey": "reabsorption",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": true,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "uri_step_3",
+          "stepOrder": 3,
+          "title": "Tubular Secretion & Collecting Duct Concentration",
+          "physiologicalProcess": "Selective solute secretion & final urine formation",
+          "educationalExplanation": "Distal tubules selectively secrete additional wastes and ions into the filtrate, and the collecting duct adjusts final water recovery to produce urine.",
+          "focusConceptIds": [
+            "organs:kidney"
+          ],
+          "schematicHighlightKey": "secretion",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        },
+        {
+          "stepId": "uri_step_4",
+          "stepOrder": 4,
+          "title": "Urine Transport & Storage (Ureter → Urinary Bladder)",
+          "physiologicalProcess": "Ureteric peristalsis & bladder storage",
+          "educationalExplanation": "Urine drains from the renal pelvis through the ureters into the urinary bladder for temporary storage prior to micturition.",
+          "focusConceptIds": [
+            "organs:ureter",
+            "organs:urinary_bladder"
+          ],
+          "schematicHighlightKey": "transport_storage",
+          "recommendedSystemVisibility": {
+            "skin": false,
+            "muscles": false,
+            "skeleton": false,
+            "organs": true,
+            "vessels": false,
+            "nerves": false
+          }
+        }
+      ],
+      "visualisationMode": "schematic_with_3d_context",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney",
+          "relevantSection": "25.4 Microscopic Anatomy of the Kidney",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Nephron",
+            "Glomerulus",
+            "Bowman's capsule",
+            "Loop of Henle",
+            "Collecting duct"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+          "relevantSection": "25.5 Physiology of Urine Formation",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Filtration",
+            "Reabsorption",
+            "Secretion"
+          ],
+          "licenseOrUsage": "CC BY 4.0"
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Conceptual educational pathway only; does not estimate GFR, creatinine clearance, electrolyte lab values, or patient kidney function.",
+        "Microscopic nephron segments (glomerulus, Bowman's capsule, renal tubules, Loop of Henle, collecting duct) are illustrated schematically; 3D viewer highlights kidney, renal vessels, ureter, and urinary bladder."
+      ],
+      "genderAvailability": "both"
+    },
+    {
+      "simulationId": "sim_endocrine_unavailable",
+      "title": "Endocrine Feedback Loops (Not Yet Available)",
+      "description": "Hypothalamic-pituitary-adrenal and thyroid hormone feedback simulations are not yet available because dedicated endocrine gland 3D assets and curated physiology modules are pending.",
+      "anatomicalSystem": "endocrine",
+      "availabilityStatus": "unavailable_missing_assets",
+      "learningObjectives": [
+        "Planned: Explain negative feedback loops once endocrine gland 3D assets and evidence modules are completed."
+      ],
+      "targetStructureIds": [],
+      "schematicOnlyConcepts": [
+        "Hypothalamus-pituitary axis (not yet authored)"
+      ],
+      "relationshipReferences": [],
+      "simulationParameters": [],
+      "simulationSteps": [],
+      "visualisationMode": "unavailable",
+      "evidenceReferences": [],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Supporting endocrine 3D gland meshes and curated educational evidence modules are not yet available in this release."
+      ],
+      "genderAvailability": "none",
+      "unavailabilityReason": "Supporting endocrine gland 3D assets and curated physiology evidence modules are not yet available."
+    }
+  ]
+}

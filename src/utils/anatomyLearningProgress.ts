@@ -1,5 +1,6 @@
 import type { AnatomyRevisionRecord, RecallRating } from '../types/anatomyRevision';
 import type { DissectionLessonProgressRecord } from '../types/anatomyDissection';
+import type { SimulationProgressRecord, SimulationSystemId } from '../types/anatomySimulation';
 import { scheduleNextRevision } from './anatomyRevisionEngine';
 
 export interface KnowledgeCheckAttemptRecord {
@@ -47,6 +48,8 @@ export interface AnatomyLearningProgress {
   revisionRecords: Record<string, AnatomyRevisionRecord>;
   exploredRegionIds: string[];
   dissectionProgressByLesson: Record<string, DissectionLessonProgressRecord>;
+  simulationProgressById: Record<string, SimulationProgressRecord>;
+  lastVisitedSimulationId: string | null;
   lastUpdated: string;
 }
 
@@ -81,12 +84,14 @@ export function createEmptyLearningProgress(): AnatomyLearningProgress {
     revisionRecords: {},
     exploredRegionIds: [],
     dissectionProgressByLesson: {},
+    simulationProgressById: {},
+    lastVisitedSimulationId: null,
     lastUpdated: new Date().toISOString(),
   };
 }
 
 /**
- * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17)
+ * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17, 1.5.0-stage5b18)
  * without overwriting existing explored structures, quiz attempts, exam history,
  * or curriculum progress. Corrupted JSON falls back cleanly to an empty record.
  */
@@ -96,7 +101,7 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     if (!parsed || typeof parsed !== 'object') return createEmptyLearningProgress();
     return {
-      version: '1.4.0-stage5b17',
+      version: '1.5.0-stage5b18',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -136,6 +141,12 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
         parsed.dissectionProgressByLesson && typeof parsed.dissectionProgressByLesson === 'object'
           ? parsed.dissectionProgressByLesson
           : {},
+      simulationProgressById:
+        parsed.simulationProgressById && typeof parsed.simulationProgressById === 'object'
+          ? parsed.simulationProgressById
+          : {},
+      lastVisitedSimulationId:
+        typeof parsed.lastVisitedSimulationId === 'string' ? parsed.lastVisitedSimulationId : null,
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
   } catch {
@@ -421,6 +432,44 @@ export function recordDissectionLessonStep(
       ...prevMap,
       [lessonId]: nextRecord,
     },
+    lastUpdated: now,
+  };
+}
+
+export function recordSimulationStepExplored(
+  progress: AnatomyLearningProgress,
+  simulationId: string,
+  anatomicalSystem: SimulationSystemId,
+  stepId: string,
+  totalSteps: number
+): AnatomyLearningProgress {
+  const now = new Date().toISOString();
+  const prevMap = progress.simulationProgressById ?? {};
+  const existing = prevMap[simulationId];
+  const exploredStepIds = existing ? [...existing.exploredStepIds] : [];
+  if (stepId && !exploredStepIds.includes(stepId)) {
+    exploredStepIds.push(stepId);
+  }
+  const completed =
+    (existing?.completed ?? false) || (totalSteps > 0 && exploredStepIds.length >= totalSteps);
+
+  const nextRecord: SimulationProgressRecord = {
+    simulationId,
+    anatomicalSystem,
+    startedAt: existing?.startedAt ?? now,
+    lastVisitedAt: now,
+    exploredStepIds,
+    completed,
+    completedAt: completed ? (existing?.completedAt ?? now) : null,
+  };
+
+  return {
+    ...progress,
+    simulationProgressById: {
+      ...prevMap,
+      [simulationId]: nextRecord,
+    },
+    lastVisitedSimulationId: simulationId,
     lastUpdated: now,
   };
 }
