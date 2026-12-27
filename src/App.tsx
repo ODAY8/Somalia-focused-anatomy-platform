@@ -37,6 +37,7 @@ import type { AnatomySimulationsDatabase } from './types/anatomySimulation';
 import { AnatomyCaseDashboard } from './components/AnatomyCaseDashboard';
 import { AnatomyCaseWorkspace } from './components/AnatomyCaseWorkspace';
 import type { AnatomyCaseDefinition, AnatomyCasesDatabase } from './types/anatomyCase';
+import { AnatomyAssessmentDashboard } from './components/AnatomyAssessmentDashboard';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -57,7 +58,9 @@ import type {
 import type {
   AnatomyAssessmentQuestion,
   AnatomyAssessmentsDatabase,
+  AnatomyQuestionBankDatabase,
   ExamScoreBreakdown,
+  StructuredAssessmentDefinition,
 } from './types/anatomyAssessment';
 import type {
   AnatomyKnowledgeCheckQuestion,
@@ -68,6 +71,7 @@ import type {
   AnatomyExplanationsDatabase,
 } from './types/anatomyExplanation';
 import {
+  dismissAdaptiveRecommendation,
   loadLearningProgress,
   recordCaseQuestionAnswered,
   recordCaseSectionProgress,
@@ -79,15 +83,17 @@ import {
   recordRegionExplored,
   recordRevisionReview,
   recordSimulationStepExplored,
+  recordStructuredAssessmentAttempt,
   recordStudySessionStart,
   resetCaseProgress,
   saveLearningProgress,
   toggleLessonCompleted,
   toggleSectionCompleted,
+  toggleStudyPlanItemCompleted,
   type AnatomyLearningProgress,
   type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { Activity, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
+import { Activity, Award, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -115,6 +121,9 @@ export const App: React.FC = () => {
   const [questionsById, setQuestionsById] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
   const [totalQuestionsCount, setTotalQuestionsCount] = useState<number>(0);
   const [assessmentBank, setAssessmentBank] = useState<AnatomyAssessmentQuestion[]>([]);
+  const [structuredAssessments, setStructuredAssessments] = useState<StructuredAssessmentDefinition[]>([]);
+  const [questionBankDb, setQuestionBankDb] = useState<AnatomyQuestionBankDatabase | null>(null);
+  const [assessmentCentreOpen, setAssessmentCentreOpen] = useState<boolean>(false);
   const [curriculumDb, setCurriculumDb] = useState<AnatomyCurriculumDatabase | null>(null);
   const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
   const [activePathway, setActivePathway] = useState<LearningPathway | null>(null);
@@ -174,7 +183,6 @@ export const App: React.FC = () => {
     direction?: [number, number, number];
     nonce: number;
   } | null>(null);
-
   useEffect(() => {
     let active = true;
     fetch('/data/anatomy_data.json')
@@ -191,7 +199,6 @@ export const App: React.FC = () => {
             err instanceof Error ? err.message : 'Failed to load anatomy database'
           );
       });
-
     fetch('/data/terminology_registry.json')
       .then((res) => (res.ok ? res.json() : null))
       .then((reg: TerminologyRegistryDatabase | null) => {
@@ -253,6 +260,19 @@ export const App: React.FC = () => {
       .then((asmtDb: AnatomyAssessmentsDatabase | null) => {
         if (!active || !asmtDb?.questions) return;
         setAssessmentBank(asmtDb.questions);
+        if (Array.isArray(asmtDb.assessments)) {
+          setStructuredAssessments(asmtDb.assessments);
+        }
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    fetch('/data/anatomy_question_bank.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((qb: AnatomyQuestionBankDatabase | null) => {
+        if (!active || !qb?.questions) return;
+        setQuestionBankDb(qb);
       })
       .catch(() => {
         // Non-fatal fallback
@@ -1019,6 +1039,7 @@ export const App: React.FC = () => {
               setExamBlindfoldActive(false);
               setDissectionOpen(false);
               setSimulationsOpen(false);
+              setAssessmentCentreOpen(false);
               setCasesOpen((prev) => !prev);
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
@@ -1029,6 +1050,28 @@ export const App: React.FC = () => {
           >
             <FileText className="h-3 w-3" />
             Cases
+          </button>
+          <button
+            type="button"
+            data-testid="toggle-assessment-centre-btn"
+            onClick={() => {
+              setCurriculumOpen(false);
+              setRevisionOpen(false);
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+              setDissectionOpen(false);
+              setSimulationsOpen(false);
+              setCasesOpen(false);
+              setAssessmentCentreOpen((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              assessmentCentreOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <Award className="h-3 w-3" />
+            Assessments
           </button>
           <AnatomyViewControls
             onSelectCameraPreset={handleSelectCameraPreset}
@@ -1479,7 +1522,45 @@ export const App: React.FC = () => {
         )
       )}
 
-      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && (
+      {assessmentCentreOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && !simulationsOpen && !casesOpen && (
+        <AnatomyAssessmentDashboard
+          assessments={structuredAssessments}
+          questionBank={questionBankDb}
+          casesDb={casesDb}
+          simulationsDb={simulationsDb}
+          progress={learningProgress}
+          onRecordAttempt={(attempt) => {
+            setLearningProgress((prev) => {
+              const next = recordStructuredAssessmentAttempt(prev, attempt);
+              saveLearningProgress(next);
+              return next;
+            });
+          }}
+          onDismissRecommendation={(recId) => {
+            setLearningProgress((prev) => {
+              const next = dismissAdaptiveRecommendation(prev, recId);
+              saveLearningProgress(next);
+              return next;
+            });
+          }}
+          onToggleStudyPlanTarget={(targetId) => {
+            setLearningProgress((prev) => {
+              const next = toggleStudyPlanItemCompleted(prev, targetId);
+              saveLearningProgress(next);
+              return next;
+            });
+          }}
+          onNavigateModule={(target) => {
+            setAssessmentCentreOpen(false);
+            if (target === 'cases') setCasesOpen(true);
+            else if (target === 'simulations') setSimulationsOpen(true);
+            else if (target === 'revision') setRevisionOpen(true);
+          }}
+          onClose={() => setAssessmentCentreOpen(false)}
+        />
+      )}
+
+      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && (
         <ClinicalInspector
           gender={gender}
           languageMode={languageMode}

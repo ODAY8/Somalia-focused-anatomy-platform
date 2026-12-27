@@ -826,5 +826,324 @@
       "difficulty": "intermediate",
       "reviewStatus": "not_started"
     }
+  ],
+  "assessments": [
+    {
+      "assessmentId": "asmt_practice_core",
+      "title": "Core Human Anatomy Practice Check",
+      "description": "Untimed educational practice across skeletal, muscular, and visceral foundations.",
+      "anatomicalSystem": "multi_system",
+      "difficulty": "foundational",
+      "learningObjectives": [
+        "Review core anatomical landmarks and basic physiological relationships."
+      ],
+      "questionIds": [
+        "asmt-id-femur",
+        "asmt-fn-radius",
+        "asmt-loc-clavicle",
+        "asmt-rel-humerus",
+        "asmt-mc-tibia",
+        "kc-femur-01",
+        "kc-clavicle-01",
+        "asmt-id-diaphragm"
+      ],
+      "estimatedDuration": 8,
+      "assessmentType": "practice",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational practice only — not clinical certification or proctored examination."
+      ]
+    },
+    {
+      "assessmentId": "asmt_topic_cardiovascular",
+      "title": "Cardiovascular Circulation & Heart Valves Topic Check",
+      "description": "Focused topic assessment on pulmonary/systemic circulation and cardiac valves.",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "learningObjectives": [
+        "Trace pulmonary and systemic pathways and identify cardiac valve roles."
+      ],
+      "questionIds": [
+        "asmt-id-svc",
+        "asmt-fn-pulmonary-trunk",
+        "asmt-loc-abdominal-aorta",
+        "asmt-rel-ijv",
+        "q_cv_circ_1",
+        "q_cv_circ_2"
+      ],
+      "estimatedDuration": 7,
+      "assessmentType": "topic_assessment",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational self-assessment only; pending clinical review."
+      ]
+    },
+    {
+      "assessmentId": "asmt_topic_respiratory",
+      "title": "Respiratory Airways & Breathing Mechanics Topic Check",
+      "description": "Focused assessment on conducting airways, diaphragm action, and pleura.",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjectives": [
+        "Sequence airflow through conducting airways and explain quiet inspiration."
+      ],
+      "questionIds": [
+        "asmt-id-trachea",
+        "asmt-fn-epiglottis",
+        "asmt-mc-pleura",
+        "q_resp_airway_1",
+        "q_resp_airway_2",
+        "q_resp_breath_1"
+      ],
+      "estimatedDuration": 7,
+      "assessmentType": "topic_assessment",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational self-assessment only; pending clinical review."
+      ]
+    },
+    {
+      "assessmentId": "asmt_regional_limbs",
+      "title": "Upper & Lower Limb Musculoskeletal Regional Assessment",
+      "description": "Regional assessment combining skeletal landmarks, muscle attachments, and limb motion.",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "intermediate",
+      "learningObjectives": [
+        "Relate limb bones, antagonistic muscle pairs, and tendon attachments."
+      ],
+      "questionIds": [
+        "q_msk_elbow_1",
+        "q_msk_elbow_2",
+        "q_msk_att_1",
+        "q_msk_att_2",
+        "asmt-id-femur",
+        "asmt-fn-radius",
+        "asmt-loc-clavicle",
+        "asmt-rel-humerus"
+      ],
+      "estimatedDuration": 10,
+      "assessmentType": "regional_assessment",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational regional check only; pending clinical review."
+      ]
+    },
+    {
+      "assessmentId": "asmt_system_nervous",
+      "title": "Nervous System Pathways & Reflex Arc Assessment",
+      "description": "System-level assessment covering spinal cord gray matter, reflex arcs, and peripheral nerves.",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjectives": [
+        "Distinguish spinal cord horns and trace major upper/lower limb nerves."
+      ],
+      "questionIds": [
+        "asmt-id-sciatic",
+        "asmt-loc-pons",
+        "asmt-mc-median-nerve",
+        "q_nerv_ref_1",
+        "q_nerv_ref_2",
+        "q_nerv_periph_1"
+      ],
+      "estimatedDuration": 8,
+      "assessmentType": "system_assessment",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational self-assessment only; not a neurological competency exam."
+      ]
+    },
+    {
+      "assessmentId": "asmt_system_digestive",
+      "title": "Digestive Tract & Accessory Organs System Assessment",
+      "description": "System-level assessment covering GI transit, liver bile, pancreas, and absorption.",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjectives": [
+        "Order alimentary canal organs and match digestive functions."
+      ],
+      "questionIds": [
+        "asmt-id-liver",
+        "asmt-fn-pancreas",
+        "asmt-rel-oesophagus",
+        "q_dig_tr_1",
+        "q_dig_tr_2",
+        "q_dig_lp_1"
+      ],
+      "estimatedDuration": 8,
+      "assessmentType": "system_assessment",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational self-assessment only; pending clinical review."
+      ]
+    },
+    {
+      "assessmentId": "asmt_system_urinary",
+      "title": "Urinary Formation & Drainage System Assessment",
+      "description": "System-level assessment covering renal perfusion, nephron processes, and urinary transport.",
+      "anatomicalSystem": "urinary",
+      "difficulty": "intermediate",
+      "learningObjectives": [
+        "Identify filtration, reabsorption, secretion, and urinary drainage structures."
+      ],
+      "questionIds": [
+        "asmt-id-kidney",
+        "asmt-loc-bladder",
+        "q_uri_form_1",
+        "q_uri_form_2",
+        "q_uri_dr_1",
+        "q_uri_dr_2"
+      ],
+      "estimatedDuration": 8,
+      "assessmentType": "system_assessment",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Educational self-assessment only; pending clinical review."
+      ]
+    },
+    {
+      "assessmentId": "asmt_comprehensive_revision",
+      "title": "Comprehensive Multi-System Anatomy Revision",
+      "description": "Broad cross-system revision drawing from skeletal, muscular, cardiovascular, respiratory, nervous, digestive, and urinary domains.",
+      "anatomicalSystem": "multi_system",
+      "difficulty": "intermediate",
+      "learningObjectives": [
+        "Synthesize multi-system anatomical structures, relationships, and functions."
+      ],
+      "questionIds": [
+        "asmt-id-svc",
+        "asmt-fn-pulmonary-trunk",
+        "asmt-loc-abdominal-aorta",
+        "asmt-rel-ijv",
+        "q_cv_circ_1",
+        "q_cv_circ_2",
+        "q_cv_valves_1",
+        "q_cv_valves_2",
+        "kc-ascending-aorta-01",
+        "kc-svc-01",
+        "asmt-id-trachea",
+        "asmt-fn-epiglottis",
+        "asmt-mc-pleura",
+        "q_resp_airway_1",
+        "q_resp_airway_2"
+      ],
+      "estimatedDuration": 18,
+      "assessmentType": "comprehensive_revision",
+      "genderAvailability": "both",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "limitations": [
+        "Local browser self-study revision — does not provide proctored examination or medical certification."
+      ]
+    }
   ]
 }

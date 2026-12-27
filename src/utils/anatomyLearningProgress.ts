@@ -2,6 +2,7 @@ import type { AnatomyRevisionRecord, RecallRating } from '../types/anatomyRevisi
 import type { DissectionLessonProgressRecord } from '../types/anatomyDissection';
 import type { SimulationProgressRecord, SimulationSystemId } from '../types/anatomySimulation';
 import type { CaseProgressRecord, CaseSystemId } from '../types/anatomyCase';
+import type { StructuredAssessmentAttemptRecord } from '../types/anatomyAssessment';
 import { scheduleNextRevision } from './anatomyRevisionEngine';
 
 export interface KnowledgeCheckAttemptRecord {
@@ -53,6 +54,9 @@ export interface AnatomyLearningProgress {
   lastVisitedSimulationId: string | null;
   caseProgressById: Record<string, CaseProgressRecord>;
   lastVisitedCaseId: string | null;
+  structuredAssessmentAttempts: StructuredAssessmentAttemptRecord[];
+  dismissedRecommendationIds: string[];
+  completedStudyPlanItemIds: string[];
   lastUpdated: string;
 }
 
@@ -91,12 +95,15 @@ export function createEmptyLearningProgress(): AnatomyLearningProgress {
     lastVisitedSimulationId: null,
     caseProgressById: {},
     lastVisitedCaseId: null,
+    structuredAssessmentAttempts: [],
+    dismissedRecommendationIds: [],
+    completedStudyPlanItemIds: [],
     lastUpdated: new Date().toISOString(),
   };
 }
 
 /**
- * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17, 1.5.0-stage5b18, 1.6.0-stage5b19)
+ * Safely parses and migrates any prior progress schema (v1.0, v1.1, v1.2, 1.3.0-stage5b14, 1.4.0-stage5b17, 1.5.0-stage5b18, 1.6.0-stage5b19, 1.7.0-stage5b20)
  * without overwriting existing explored structures, quiz attempts, exam history,
  * or curriculum progress. Corrupted JSON falls back cleanly to an empty record.
  */
@@ -106,7 +113,7 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     if (!parsed || typeof parsed !== 'object') return createEmptyLearningProgress();
     return {
-      version: '1.6.0-stage5b19',
+      version: '1.7.0-stage5b20',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -158,6 +165,15 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
           : {},
       lastVisitedCaseId:
         typeof parsed.lastVisitedCaseId === 'string' ? parsed.lastVisitedCaseId : null,
+      structuredAssessmentAttempts: Array.isArray(parsed.structuredAssessmentAttempts)
+        ? parsed.structuredAssessmentAttempts
+        : [],
+      dismissedRecommendationIds: Array.isArray(parsed.dismissedRecommendationIds)
+        ? parsed.dismissedRecommendationIds
+        : [],
+      completedStudyPlanItemIds: Array.isArray(parsed.completedStudyPlanItemIds)
+        ? parsed.completedStudyPlanItemIds
+        : [],
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
   } catch {
@@ -572,6 +588,44 @@ export function resetCaseProgress(
   return {
     ...progress,
     caseProgressById: nextMap,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function recordStructuredAssessmentAttempt(
+  progress: AnatomyLearningProgress,
+  attempt: StructuredAssessmentAttemptRecord
+): AnatomyLearningProgress {
+  const nextAttempts = [attempt, ...(progress.structuredAssessmentAttempts ?? [])].slice(0, 50);
+  return {
+    ...progress,
+    structuredAssessmentAttempts: nextAttempts,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function dismissAdaptiveRecommendation(
+  progress: AnatomyLearningProgress,
+  recommendationId: string
+): AnatomyLearningProgress {
+  const prev = progress.dismissedRecommendationIds ?? [];
+  if (prev.includes(recommendationId)) return progress;
+  return {
+    ...progress,
+    dismissedRecommendationIds: [...prev, recommendationId],
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function toggleStudyPlanItemCompleted(
+  progress: AnatomyLearningProgress,
+  itemId: string
+): AnatomyLearningProgress {
+  const prev = progress.completedStudyPlanItemIds ?? [];
+  const next = prev.includes(itemId) ? prev.filter((i) => i !== itemId) : [...prev, itemId];
+  return {
+    ...progress,
+    completedStudyPlanItemIds: next,
     lastUpdated: new Date().toISOString(),
   };
 }

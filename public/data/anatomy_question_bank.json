@@ -1,0 +1,3120 @@
+{
+  "version": "1.0.0-stage5b20",
+  "generatedAt": "2026-12-27T16:00:00Z",
+  "policyNote": "Phase 5B-20 unified central question bank deduplicating and reusing existing exam, case, and knowledge-check questions. Zero invented anatomy facts; pending qualified clinical review.",
+  "totalQuestions": 64,
+  "reusedQuestionsCount": 64,
+  "newlyAuthoredQuestionsCount": 0,
+  "clinicallyReviewedCount": 0,
+  "countsByOrigin": {
+    "exam_bank": 25,
+    "case_library": 24,
+    "knowledge_check": 15
+  },
+  "countsByType": {
+    "multiple_choice": 10,
+    "structure_identification": 17,
+    "relationship_identification": 9,
+    "sequence_ordering": 5,
+    "concept_explanation": 23
+  },
+  "questions": [
+    {
+      "questionId": "asmt-id-femur",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted 3D skeletal structure in the thigh. Which anatomical structure is shown?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for skeleton:femur.",
+      "canonicalStructureIds": [
+        "skeleton:femur"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Femur"
+        },
+        {
+          "id": "b",
+          "label": "Tibia"
+        },
+        {
+          "id": "c",
+          "label": "Humerus"
+        },
+        {
+          "id": "d",
+          "label": "Fibula"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The femur is the longest and strongest long bone forming the structural axis of the thigh between the hip and knee.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ]
+    },
+    {
+      "questionId": "asmt-id-diaphragm",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted dome-shaped fibromuscular sheet separating thorax and abdomen. Which structure is shown?",
+      "anatomicalSystem": "muscular",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for muscles:diaphragm.",
+      "canonicalStructureIds": [
+        "muscles:diaphragm"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Rectus abdominis"
+        },
+        {
+          "id": "b",
+          "label": "Diaphragm"
+        },
+        {
+          "id": "c",
+          "label": "Latissimus dorsi"
+        },
+        {
+          "id": "d",
+          "label": "Sartorius"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The diaphragm is the dome-shaped fibromuscular sheet forming the floor of the thorax and serving as the primary muscle of inspiration.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch11",
+        "ncbi-statpearls-nbk470471"
+      ]
+    },
+    {
+      "questionId": "asmt-id-svc",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted large valveless vein in the superior mediastinum. Which vessel is shown?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for vessels:superior_vena_cava.",
+      "canonicalStructureIds": [
+        "vessels:superior_vena_cava"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Ascending aorta"
+        },
+        {
+          "id": "b",
+          "label": "Pulmonary trunk"
+        },
+        {
+          "id": "c",
+          "label": "Superior vena cava"
+        },
+        {
+          "id": "d",
+          "label": "Brachial artery"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "The superior vena cava lies to the right of the ascending aorta and returns deoxygenated venous blood from the upper body to the right atrium.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch20"
+      ]
+    },
+    {
+      "questionId": "asmt-id-sciatic",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted large peripheral nerve descending through the posterior thigh. Which nerve is shown?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for nerves:sciatic_nerve.",
+      "canonicalStructureIds": [
+        "nerves:sciatic_nerve"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Median nerve"
+        },
+        {
+          "id": "b",
+          "label": "Optic nerve (II)"
+        },
+        {
+          "id": "c",
+          "label": "Vagus nerve (X)"
+        },
+        {
+          "id": "d",
+          "label": "Sciatic nerve"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "The sciatic nerve is the largest peripheral nerve in the body, arising from L4–S3 and descending through the posterior thigh.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch13"
+      ]
+    },
+    {
+      "questionId": "asmt-id-trachea",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted midline airway tube anterior to the oesophagus. Which respiratory structure is shown?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:trachea.",
+      "canonicalStructureIds": [
+        "organs:trachea"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Trachea"
+        },
+        {
+          "id": "b",
+          "label": "Oesophagus"
+        },
+        {
+          "id": "c",
+          "label": "Epiglottis"
+        },
+        {
+          "id": "d",
+          "label": "Nasopharynx"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The trachea is the cartilaginous airway conduit descending in the midline anterior to the oesophagus to the carina.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch22",
+        "ncbi-statpearls-nbk538497"
+      ]
+    },
+    {
+      "questionId": "asmt-id-liver",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted solid visceral organ in the right upper abdominal quadrant. Which organ is shown?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:liver.",
+      "canonicalStructureIds": [
+        "organs:liver"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Stomach"
+        },
+        {
+          "id": "b",
+          "label": "Liver"
+        },
+        {
+          "id": "c",
+          "label": "Pancreas"
+        },
+        {
+          "id": "d",
+          "label": "Duodenum"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The liver is the largest internal visceral organ, positioned in the right upper quadrant beneath the right dome of the diaphragm.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch23",
+        "ncbi-statpearls-nbk500014"
+      ]
+    },
+    {
+      "questionId": "asmt-id-kidney",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted retroperitoneal bean-shaped organ on the posterior abdominal wall. Which organ is shown?",
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:kidney.",
+      "canonicalStructureIds": [
+        "organs:kidney"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Urinary bladder"
+        },
+        {
+          "id": "b",
+          "label": "Ureter"
+        },
+        {
+          "id": "c",
+          "label": "Kidney"
+        },
+        {
+          "id": "d",
+          "label": "Pancreas"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "The paired kidneys lie retroperitoneally on either side of the vertebral column (T12–L3) and filter blood plasma to form urine.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch25",
+        "ncbi-statpearls-nbk537035"
+      ]
+    },
+    {
+      "questionId": "asmt-id-uterus",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Examine the highlighted hollow pear-shaped pelvic organ between the bladder and rectum. Which organ is shown?",
+      "anatomicalSystem": "reproductive",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:uterus.",
+      "canonicalStructureIds": [
+        "organs:uterus"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Ovary"
+        },
+        {
+          "id": "b",
+          "label": "Urinary bladder"
+        },
+        {
+          "id": "c",
+          "label": "Uterine tube"
+        },
+        {
+          "id": "d",
+          "label": "Uterus"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "The uterus is the thick-walled pear-shaped pelvic organ located between the urinary bladder anteriorly and the rectum posteriorly.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch27",
+        "ncbi-statpearls-nbk526084"
+      ]
+    },
+    {
+      "questionId": "asmt-fn-radius",
+      "questionType": "concept_explanation",
+      "origin": "exam_bank",
+      "questionText": "Which movement is specifically enabled by the radius pivoting around the ulna?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for skeleton:radius.",
+      "canonicalStructureIds": [
+        "skeleton:radius"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Forearm pronation and supination"
+        },
+        {
+          "id": "b",
+          "label": "Knee extension"
+        },
+        {
+          "id": "c",
+          "label": "Thoracic inspiration"
+        },
+        {
+          "id": "d",
+          "label": "Ankle plantarflexion"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The radius pivots around the ulna at the proximal and distal radioulnar joints to enable forearm pronation and supination.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ]
+    },
+    {
+      "questionId": "asmt-fn-soleus",
+      "questionType": "concept_explanation",
+      "origin": "exam_bank",
+      "questionText": "What is the primary action of the soleus muscle at the ankle joint?",
+      "anatomicalSystem": "muscular",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for muscles:soleus_muscle.",
+      "canonicalStructureIds": [
+        "muscles:soleus_muscle"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Dorsiflexion of the foot"
+        },
+        {
+          "id": "b",
+          "label": "Plantarflexion of the foot and maintaining upright standing posture"
+        },
+        {
+          "id": "c",
+          "label": "Flexion of the hip joint"
+        },
+        {
+          "id": "d",
+          "label": "Medial rotation of the humerus"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The soleus joins the gastrocnemius to form the calcaneal tendon, plantarflexing the foot and maintaining standing posture.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch11"
+      ]
+    },
+    {
+      "questionId": "asmt-fn-pulmonary-trunk",
+      "questionType": "concept_explanation",
+      "origin": "exam_bank",
+      "questionText": "What type of blood does the pulmonary trunk transport, and toward which destination?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for vessels:pulmonary_trunk.",
+      "canonicalStructureIds": [
+        "vessels:pulmonary_trunk"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Oxygenated blood toward the systemic circulation"
+        },
+        {
+          "id": "b",
+          "label": "Deoxygenated blood from the right ventricle toward the lungs"
+        },
+        {
+          "id": "c",
+          "label": "Venous blood from the head into the right atrium"
+        },
+        {
+          "id": "d",
+          "label": "Nutrient-rich blood from the gut to the liver"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The pulmonary trunk carries deoxygenated blood from the right ventricle into the right and left pulmonary arteries for pulmonary gas exchange.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch19"
+      ]
+    },
+    {
+      "questionId": "asmt-fn-epiglottis",
+      "questionType": "concept_explanation",
+      "origin": "exam_bank",
+      "questionText": "How does the epiglottis protect the lower respiratory tract during swallowing?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:epiglottis.",
+      "canonicalStructureIds": [
+        "organs:epiglottis"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "It contracts to expand the thoracic cavity"
+        },
+        {
+          "id": "b",
+          "label": "It secretes pleural fluid"
+        },
+        {
+          "id": "c",
+          "label": "It folds posteriorly over the laryngeal inlet to keep food and liquids out of the trachea"
+        },
+        {
+          "id": "d",
+          "label": "It equalizes middle-ear pressure"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "The elastic-cartilage epiglottis folds over the laryngeal opening during deglutition to prevent aspiration into the trachea.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch22"
+      ]
+    },
+    {
+      "questionId": "asmt-fn-pancreas",
+      "questionType": "concept_explanation",
+      "origin": "exam_bank",
+      "questionText": "Which combination accurately describes the dual exocrine and endocrine functions of the pancreas?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for organs:pancreas.",
+      "canonicalStructureIds": [
+        "organs:pancreas"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Secreting alkaline digestive enzymes into the duodenum and releasing insulin and glucagon into the blood"
+        },
+        {
+          "id": "b",
+          "label": "Filtering blood plasma and storing urine"
+        },
+        {
+          "id": "c",
+          "label": "Producing bile and detoxifying portal blood"
+        },
+        {
+          "id": "d",
+          "label": "Synthesizing spermatozoa and testosterone"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Exocrine pancreatic acini secrete enzyme-rich alkaline juice into the duodenum, while endocrine islets release insulin and glucagon.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch23"
+      ]
+    },
+    {
+      "questionId": "asmt-loc-clavicle",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Where is the clavicle positioned in the human skeleton?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for skeleton:clavicle.",
+      "canonicalStructureIds": [
+        "skeleton:clavicle"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Posteriorly over the lower ribs"
+        },
+        {
+          "id": "b",
+          "label": "Horizontally across the anterior base of the neck above the first rib"
+        },
+        {
+          "id": "c",
+          "label": "Along the lateral aspect of the lower leg"
+        },
+        {
+          "id": "d",
+          "label": "Medially within the forearm"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The S-shaped clavicle sits horizontally across the anterior base of the neck above the first rib, forming the anterior pectoral girdle strut.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ]
+    },
+    {
+      "questionId": "asmt-loc-abdominal-aorta",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Along which anatomical plane does the abdominal aorta descend before bifurcating into the common iliac arteries?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for vessels:abdominal_aorta.",
+      "canonicalStructureIds": [
+        "vessels:abdominal_aorta"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Anterior to the lumbar vertebral bodies slightly left of midline in the retroperitoneum"
+        },
+        {
+          "id": "b",
+          "label": "Inside the anterior mediastinum superior to the heart"
+        },
+        {
+          "id": "c",
+          "label": "Within the carotid sheath of the neck"
+        },
+        {
+          "id": "d",
+          "label": "Along the medial border of the humerus"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The abdominal aorta descends retroperitoneally anterior to the lumbar vertebrae slightly left of the midline to approximately L4.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch20"
+      ]
+    },
+    {
+      "questionId": "asmt-loc-pons",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Where is the pons situated within the brainstem?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for nerves:pons.",
+      "canonicalStructureIds": [
+        "nerves:pons"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Inferior to the medulla oblongata"
+        },
+        {
+          "id": "b",
+          "label": "Between the midbrain superiorly and the medulla oblongata inferiorly in the posterior cranial fossa"
+        },
+        {
+          "id": "c",
+          "label": "Inside the carpal tunnel"
+        },
+        {
+          "id": "d",
+          "label": "Superior to the cerebral cortex"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The pons forms the anterior brainstem bulge in the posterior cranial fossa between the midbrain above and medulla oblongata below.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch13"
+      ]
+    },
+    {
+      "questionId": "asmt-loc-bladder",
+      "questionType": "structure_identification",
+      "origin": "exam_bank",
+      "questionText": "Where does the urinary bladder lie within the pelvic cavity?",
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:urinary_bladder.",
+      "canonicalStructureIds": [
+        "organs:urinary_bladder"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Directly posterior to the pubic symphysis in the anterior pelvic cavity"
+        },
+        {
+          "id": "b",
+          "label": "Superior to the right dome of the diaphragm"
+        },
+        {
+          "id": "c",
+          "label": "Posterior to the thoracic vertebral column"
+        },
+        {
+          "id": "d",
+          "label": "Within the scrotum outside the pelvis"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The hollow muscular urinary bladder sits in the anterior pelvic cavity immediately behind the pubic symphysis.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch25"
+      ]
+    },
+    {
+      "questionId": "asmt-rel-humerus",
+      "questionType": "relationship_identification",
+      "origin": "exam_bank",
+      "questionText": "With which skeletal structures does the humerus articulate proximally and distally?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for skeleton:humerus.",
+      "canonicalStructureIds": [
+        "skeleton:humerus"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Proximally with the acetabulum; distally with the tibia"
+        },
+        {
+          "id": "b",
+          "label": "Proximally with the glenoid cavity of the scapula; distally with the radius and ulna"
+        },
+        {
+          "id": "c",
+          "label": "Proximally with the sternum; distally with the clavicle"
+        },
+        {
+          "id": "d",
+          "label": "Proximally with the sacrum; distally with the talus"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The humeral head articulates with the glenoid cavity of the scapula at the shoulder, and its distal condyles articulate with the radius and ulna.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ]
+    },
+    {
+      "questionId": "asmt-rel-ijv",
+      "questionType": "relationship_identification",
+      "origin": "exam_bank",
+      "questionText": "Which structures accompany the internal jugular vein inside the carotid sheath of the neck?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for vessels:internal_jugular_vein.",
+      "canonicalStructureIds": [
+        "vessels:internal_jugular_vein"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Brachial artery and median nerve"
+        },
+        {
+          "id": "b",
+          "label": "Common/internal carotid artery and vagus nerve (CN X)"
+        },
+        {
+          "id": "c",
+          "label": "Renal artery and ureter"
+        },
+        {
+          "id": "d",
+          "label": "Sciatic nerve and piriformis"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "Within the carotid sheath deep to the sternocleidomastoid, the internal jugular vein travels alongside the carotid artery and vagus nerve.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch20"
+      ]
+    },
+    {
+      "questionId": "asmt-rel-oesophagus",
+      "questionType": "relationship_identification",
+      "origin": "exam_bank",
+      "questionText": "How is the thoracic oesophagus positioned relative to the trachea?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:oesophagus.",
+      "canonicalStructureIds": [
+        "organs:oesophagus"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Directly posterior to the trachea"
+        },
+        {
+          "id": "b",
+          "label": "Directly anterior to the sternum"
+        },
+        {
+          "id": "c",
+          "label": "Lateral to the femur"
+        },
+        {
+          "id": "d",
+          "label": "Superior to the nasopharynx"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The fibromuscular oesophagus descends through the posterior mediastinum directly posterior to the trachea before piercing the diaphragm.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch23"
+      ]
+    },
+    {
+      "questionId": "asmt-rel-prostate",
+      "questionType": "relationship_identification",
+      "origin": "exam_bank",
+      "questionText": "Which tubular structure passes directly through the centre of the prostate gland?",
+      "anatomicalSystem": "reproductive",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for organs:prostate.",
+      "canonicalStructureIds": [
+        "organs:prostate"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "The duodenum"
+        },
+        {
+          "id": "b",
+          "label": "The prostatic urethra (and ejaculatory ducts)"
+        },
+        {
+          "id": "c",
+          "label": "The left main bronchus"
+        },
+        {
+          "id": "d",
+          "label": "The hepatic portal vein"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "Located directly inferior to the male urinary bladder and anterior to the rectum, the prostate encircles the prostatic urethra.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch27"
+      ]
+    },
+    {
+      "questionId": "asmt-mc-tibia",
+      "questionType": "multiple_choice",
+      "origin": "exam_bank",
+      "questionText": "Why is the tibia distinguished from the fibula in lower-leg biomechanics?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for skeleton:tibia.",
+      "canonicalStructureIds": [
+        "skeleton:tibia"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "The tibia is the larger, medial bone that bears the primary axial weight of the lower leg"
+        },
+        {
+          "id": "b",
+          "label": "The tibia lies laterally and bears no weight"
+        },
+        {
+          "id": "c",
+          "label": "The tibia articulates directly with the hip bone"
+        },
+        {
+          "id": "d",
+          "label": "The tibia forms the lateral malleolus"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The tibia is the larger, medial long bone bearing primary axial weight between the knee and ankle, whereas the slender lateral fibula stabilizes the ankle mortise.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch8"
+      ]
+    },
+    {
+      "questionId": "asmt-mc-median-nerve",
+      "questionType": "multiple_choice",
+      "origin": "exam_bank",
+      "questionText": "Through which wrist passageway does the median nerve travel into the hand, making it vulnerable to compression?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for nerves:median_nerve.",
+      "canonicalStructureIds": [
+        "nerves:median_nerve"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Greater sciatic foramen"
+        },
+        {
+          "id": "b",
+          "label": "Carpal tunnel deep to the flexor retinaculum"
+        },
+        {
+          "id": "c",
+          "label": "Optic canal"
+        },
+        {
+          "id": "d",
+          "label": "Oesophageal hiatus"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The median nerve passes through the carpal tunnel deep to the flexor retinaculum, where compression produces carpal tunnel syndrome.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch13"
+      ]
+    },
+    {
+      "questionId": "asmt-mc-pleura",
+      "questionType": "multiple_choice",
+      "origin": "exam_bank",
+      "questionText": "Which two layers make up the pleural serous membrane system surrounding each lung?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Verify anatomical knowledge for organs:pleura.",
+      "canonicalStructureIds": [
+        "organs:pleura"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Myometrium and endometrium"
+        },
+        {
+          "id": "b",
+          "label": "Visceral pleura adhering to the lung and parietal pleura lining the thoracic wall"
+        },
+        {
+          "id": "c",
+          "label": "Medulla and pons"
+        },
+        {
+          "id": "d",
+          "label": "Duodenum and jejunum"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The pleura consists of visceral pleura covering the lung surface and parietal pleura lining the thoracic wall, enclosing the lubricated pleural cavity.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch22"
+      ]
+    },
+    {
+      "questionId": "asmt-mc-uterine-tube",
+      "questionType": "multiple_choice",
+      "origin": "exam_bank",
+      "questionText": "Which structure captures the ovulated oocyte via fimbriae and provides the typical site of fertilization?",
+      "anatomicalSystem": "reproductive",
+      "difficulty": "intermediate",
+      "learningObjective": "Verify anatomical knowledge for organs:uterine_tube.",
+      "canonicalStructureIds": [
+        "organs:uterine_tube"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Uterine tube (Fallopian tube)"
+        },
+        {
+          "id": "b",
+          "label": "Ureter"
+        },
+        {
+          "id": "c",
+          "label": "Urethra"
+        },
+        {
+          "id": "d",
+          "label": "Duodenum"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The ciliated uterine tube terminates in finger-like fimbriae near the ovary, captures the ovulated oocyte, and is the typical site of fertilization.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "openstax-ap2e-ch27"
+      ]
+    },
+    {
+      "questionId": "q_resp_airway_1",
+      "questionType": "sequence_ordering",
+      "origin": "case_library",
+      "questionText": "Which sequence correctly orders air movement from the upper airway toward the lungs?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Trace the conducting airway from the epiglottis through the trachea to the main bronchi.",
+      "canonicalStructureIds": [
+        "organs:trachea"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Pharynx → Epiglottis/Larynx → Trachea → Main bronchus"
+        },
+        {
+          "id": "b",
+          "label": "Trachea → Main bronchus → Epiglottis → Pharynx"
+        },
+        {
+          "id": "c",
+          "label": "Main bronchus → Pharynx → Trachea → Epiglottis"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Inspired air passes from the pharynx past the epiglottis/larynx into the trachea and divides into the right and left main bronchi.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+          "relevantSection": "22.1 Organs and Structures of the Respiratory System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Epiglottis",
+            "Trachea",
+            "Main bronchi"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_resp_airway"
+      ]
+    },
+    {
+      "questionId": "q_resp_airway_2",
+      "questionType": "structure_identification",
+      "origin": "case_library",
+      "questionText": "Which anatomical structure branches directly from the inferior trachea to conduct air into each lung?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Trace the conducting airway from the epiglottis through the trachea to the main bronchi.",
+      "canonicalStructureIds": [
+        "organs:main_bronchus"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Main bronchus"
+        },
+        {
+          "id": "b",
+          "label": "Oesophagus"
+        },
+        {
+          "id": "c",
+          "label": "Thoracic aorta"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The trachea bifurcates into the right and left main bronchi entering the hilum of each lung.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+          "relevantSection": "22.1 Organs and Structures of the Respiratory System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Epiglottis",
+            "Trachea",
+            "Main bronchi"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_resp_airway"
+      ]
+    },
+    {
+      "questionId": "q_resp_breath_1",
+      "questionType": "concept_explanation",
+      "origin": "case_library",
+      "questionText": "During quiet inspiration, what happens when the diaphragm contracts and flattens?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Explain how diaphragm contraction increases thoracic volume during inspiration.",
+      "canonicalStructureIds": [
+        "muscles:diaphragm"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Thoracic volume increases and intrapulmonary pressure decreases relative to atmospheric pressure"
+        },
+        {
+          "id": "b",
+          "label": "Thoracic volume decreases and air is forced out of the lungs"
+        },
+        {
+          "id": "c",
+          "label": "Thoracic volume stays constant while blood stops flowing"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Diaphragm contraction enlarges the thoracic cavity, lowering intrapulmonary pressure so air flows inward.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+          "relevantSection": "22.3 The Process of Breathing",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Inspiration",
+            "Expiration",
+            "Diaphragm",
+            "Pleura"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_resp_breathing"
+      ]
+    },
+    {
+      "questionId": "q_resp_breath_2",
+      "questionType": "relationship_identification",
+      "origin": "case_library",
+      "questionText": "Which serous membrane closely invests the lungs and lines the thoracic cavity to couple lung expansion with thoracic wall motion?",
+      "anatomicalSystem": "respiratory",
+      "difficulty": "foundational",
+      "learningObjective": "Explain how diaphragm contraction increases thoracic volume during inspiration.",
+      "canonicalStructureIds": [
+        "organs:pleura"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Pleura"
+        },
+        {
+          "id": "b",
+          "label": "Peritoneum"
+        },
+        {
+          "id": "c",
+          "label": "Calcaneal tendon"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The pleura surrounds the lungs and creates surface coupling with the thoracic wall and diaphragm.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+          "relevantSection": "22.3 The Process of Breathing",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Inspiration",
+            "Expiration",
+            "Diaphragm",
+            "Pleura"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_resp_breathing"
+      ]
+    },
+    {
+      "questionId": "q_cv_circ_1",
+      "questionType": "sequence_ordering",
+      "origin": "case_library",
+      "questionText": "Which pathway correctly sequences blood from systemic venous return to systemic arterial outflow?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "learningObjective": "Distinguish the pulmonary circuit from the systemic circuit.",
+      "canonicalStructureIds": [
+        "vessels:ascending_aorta"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Superior vena cava → Right heart → Pulmonary trunk → Lungs → Left heart → Ascending aorta"
+        },
+        {
+          "id": "b",
+          "label": "Ascending aorta → Right heart → Superior vena cava → Pulmonary trunk"
+        },
+        {
+          "id": "c",
+          "label": "Pulmonary trunk → Superior vena cava → Left heart → Lungs"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Deoxygenated venous blood returns via the venae cavae to the right heart, passes to the lungs via the pulmonary trunk, and returns to the left heart to exit via the ascending aorta.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Pulmonary circuit",
+            "Systemic circuit",
+            "Great vessels"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_cv_circulation"
+      ]
+    },
+    {
+      "questionId": "q_cv_circ_2",
+      "questionType": "multiple_choice",
+      "origin": "case_library",
+      "questionText": "Which great vessel carries deoxygenated blood away from the right ventricle toward the lungs?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "learningObjective": "Distinguish the pulmonary circuit from the systemic circuit.",
+      "canonicalStructureIds": [
+        "vessels:pulmonary_trunk"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Pulmonary trunk"
+        },
+        {
+          "id": "b",
+          "label": "Thoracic aorta"
+        },
+        {
+          "id": "c",
+          "label": "Renal vein"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The pulmonary trunk arises from the right ventricle and divides to supply the lungs.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Pulmonary circuit",
+            "Systemic circuit",
+            "Great vessels"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_cv_circulation"
+      ]
+    },
+    {
+      "questionId": "q_cv_valves_1",
+      "questionType": "multiple_choice",
+      "origin": "case_library",
+      "questionText": "What is the primary functional role of atrioventricular and semilunar heart valves?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "learningObjective": "Identify the role of right and left atrioventricular valve leaflets.",
+      "canonicalStructureIds": [
+        "vessels:anterior_semilunar_leaflet_of_pulmonary_valve"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Maintain unidirectional blood flow and prevent backflow"
+        },
+        {
+          "id": "b",
+          "label": "Generate red blood cells"
+        },
+        {
+          "id": "c",
+          "label": "Conduct inspired air into the alveoli"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Heart valves permit one-way blood flow from atria to ventricles and from ventricles into the great arteries.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Atrioventricular valves",
+            "Semilunar valves",
+            "Unidirectional flow"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_cv_chambers_vessels"
+      ]
+    },
+    {
+      "questionId": "q_cv_valves_2",
+      "questionType": "relationship_identification",
+      "origin": "case_library",
+      "questionText": "Between which two regions is the pulmonary semilunar valve positioned?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "intermediate",
+      "learningObjective": "Identify the role of right and left atrioventricular valve leaflets.",
+      "canonicalStructureIds": [
+        "vessels:anterior_semilunar_leaflet_of_pulmonary_valve"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Right ventricle and pulmonary trunk"
+        },
+        {
+          "id": "b",
+          "label": "Left atrium and superior vena cava"
+        },
+        {
+          "id": "c",
+          "label": "Thoracic aorta and abdominal aorta"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The pulmonary semilunar valve guards the outflow from the right ventricle into the pulmonary trunk.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "relevantSection": "19.1 Heart Anatomy",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Atrioventricular valves",
+            "Semilunar valves",
+            "Unidirectional flow"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_cv_chambers_vessels"
+      ]
+    },
+    {
+      "questionId": "q_nerv_ref_1",
+      "questionType": "sequence_ordering",
+      "origin": "case_library",
+      "questionText": "Which order represents the conceptual pathway of a basic spinal reflex arc?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjective": "Distinguish the sensory role of the posterior horn from the motor role of the anterior horn of the spinal cord.",
+      "canonicalStructureIds": [
+        "nerves:posterior_horn_of_spinal_cord"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Receptor → Sensory neuron → Spinal integration → Motor neuron → Effector"
+        },
+        {
+          "id": "b",
+          "label": "Effector → Motor neuron → Receptor → Sensory neuron"
+        },
+        {
+          "id": "c",
+          "label": "Spinal integration → Receptor → Effector → Sensory neuron"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "A reflex arc begins at a sensory receptor, relays through afferent fibers to spinal integration, and exits via efferent motor fibers to an effector.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+          "relevantSection": "13.2 The Central Nervous System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Posterior horn",
+            "Anterior horn",
+            "Spinal reflex arc"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_nerv_reflex_arc"
+      ]
+    },
+    {
+      "questionId": "q_nerv_ref_2",
+      "questionType": "structure_identification",
+      "origin": "case_library",
+      "questionText": "Which region of spinal cord gray matter contains somatic motor neuron cell bodies that project to skeletal muscle?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjective": "Distinguish the sensory role of the posterior horn from the motor role of the anterior horn of the spinal cord.",
+      "canonicalStructureIds": [
+        "nerves:anterior_horn_of_spinal_cord"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Anterior horn of spinal cord"
+        },
+        {
+          "id": "b",
+          "label": "Posterior horn of spinal cord"
+        },
+        {
+          "id": "c",
+          "label": "Pulmonary trunk"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The anterior (ventral) horn houses somatic motor neuron cell bodies supplying skeletal muscle effectors.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+          "relevantSection": "13.2 The Central Nervous System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Posterior horn",
+            "Anterior horn",
+            "Spinal reflex arc"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_nerv_reflex_arc"
+      ]
+    },
+    {
+      "questionId": "q_nerv_periph_1",
+      "questionType": "relationship_identification",
+      "origin": "case_library",
+      "questionText": "Which major lower-limb nerve divides distally to give rise to the tibial and common fibular nerves?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjective": "Trace the major peripheral nerves of the upper limb (radial, median) and lower limb (sciatic, tibial).",
+      "canonicalStructureIds": [
+        "nerves:sciatic_nerve"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Sciatic nerve"
+        },
+        {
+          "id": "b",
+          "label": "Median nerve"
+        },
+        {
+          "id": "c",
+          "label": "Radial nerve"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The sciatic nerve descends posteriorly in the thigh and divides into the tibial and common fibular nerves.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "relevantSection": "13.4 The Peripheral Nervous System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Peripheral nerves",
+            "Brachial and lumbosacral pathways"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_nerv_peripheral"
+      ]
+    },
+    {
+      "questionId": "q_nerv_periph_2",
+      "questionType": "multiple_choice",
+      "origin": "case_library",
+      "questionText": "Which pair of nerves belongs to the upper limb?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "intermediate",
+      "learningObjective": "Trace the major peripheral nerves of the upper limb (radial, median) and lower limb (sciatic, tibial).",
+      "canonicalStructureIds": [
+        "nerves:radial_nerve"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Radial nerve and Median nerve"
+        },
+        {
+          "id": "b",
+          "label": "Sciatic nerve and Tibial nerve"
+        },
+        {
+          "id": "c",
+          "label": "Femoral nerve and Tibial nerve"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Both the radial and median nerves arise from the brachial plexus to supply the upper limb.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "relevantSection": "13.4 The Peripheral Nervous System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Peripheral nerves",
+            "Brachial and lumbosacral pathways"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_nerv_peripheral"
+      ]
+    },
+    {
+      "questionId": "q_msk_elbow_1",
+      "questionType": "multiple_choice",
+      "origin": "case_library",
+      "questionText": "Which muscle acts as the primary antagonist to biceps brachii during elbow extension?",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Identify the primary anterior flexors and posterior extensor of the elbow.",
+      "canonicalStructureIds": [
+        "muscles:long_head_of_triceps_brachii"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Triceps brachii"
+        },
+        {
+          "id": "b",
+          "label": "Brachialis"
+        },
+        {
+          "id": "c",
+          "label": "Rectus femoris"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Triceps brachii extends the elbow while biceps brachii and brachialis flex it.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+          "relevantSection": "11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Antagonistic muscles",
+            "Elbow lever action"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_msk_elbow"
+      ]
+    },
+    {
+      "questionId": "q_msk_elbow_2",
+      "questionType": "concept_explanation",
+      "origin": "case_library",
+      "questionText": "Why do hinge joints such as the elbow require antagonistic muscle groups?",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Identify the primary anterior flexors and posterior extensor of the elbow.",
+      "canonicalStructureIds": [
+        "muscles:long_head_of_biceps_brachii"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Skeletal muscles can only pull (shorten), so opposing muscles are needed to reverse joint movement"
+        },
+        {
+          "id": "b",
+          "label": "Skeletal muscles actively push bones apart when relaxing"
+        },
+        {
+          "id": "c",
+          "label": "Bones move independently without tendon attachments"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Because contracting muscle fibers only generate tensile pull, an opposing muscle group is required to reverse the joint angle.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+          "relevantSection": "11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Antagonistic muscles",
+            "Elbow lever action"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_msk_elbow"
+      ]
+    },
+    {
+      "questionId": "q_msk_att_1",
+      "questionType": "relationship_identification",
+      "origin": "case_library",
+      "questionText": "Onto which tarsal bone does the calcaneal tendon insert?",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "intermediate",
+      "learningObjective": "Distinguish proximal muscle origin from distal tendon insertion.",
+      "canonicalStructureIds": [
+        "muscles:calcaneal_tendon"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Calcaneus"
+        },
+        {
+          "id": "b",
+          "label": "Patella"
+        },
+        {
+          "id": "c",
+          "label": "Clavicle"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The calcaneal tendon attaches the posterior leg muscles (gastrocnemius and soleus) to the posterior calcaneus.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Muscle origin",
+            "Tendon insertion",
+            "Scapula",
+            "Calcaneus"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_msk_attachments"
+      ]
+    },
+    {
+      "questionId": "q_msk_att_2",
+      "questionType": "structure_identification",
+      "origin": "case_library",
+      "questionText": "From which bone of the pectoral girdle do both heads of biceps brachii originate?",
+      "anatomicalSystem": "musculoskeletal",
+      "difficulty": "intermediate",
+      "learningObjective": "Distinguish proximal muscle origin from distal tendon insertion.",
+      "canonicalStructureIds": [
+        "skeleton:scapula"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Scapula"
+        },
+        {
+          "id": "b",
+          "label": "Ulna"
+        },
+        {
+          "id": "c",
+          "label": "Femur"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Both the long and short heads of biceps brachii originate from bony landmarks on the scapula.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "relevantSection": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Muscle origin",
+            "Tendon insertion",
+            "Scapula",
+            "Calcaneus"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_msk_attachments"
+      ]
+    },
+    {
+      "questionId": "q_dig_tr_1",
+      "questionType": "sequence_ordering",
+      "origin": "case_library",
+      "questionText": "Which sequence correctly orders gastrointestinal transit?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Order the major organs of the alimentary canal.",
+      "canonicalStructureIds": [
+        "organs:stomach"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Oesophagus → Stomach → Duodenum → Jejunum → Colon"
+        },
+        {
+          "id": "b",
+          "label": "Stomach → Oesophagus → Colon → Duodenum"
+        },
+        {
+          "id": "c",
+          "label": "Colon → Jejunum → Stomach → Oesophagus"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Ingested food travels down the oesophagus into the stomach, then through the duodenum and jejunum into the colon.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+          "relevantSection": "23.1 Overview of the Digestive System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Alimentary canal sequence",
+            "Nutrient and water absorption"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_dig_transit"
+      ]
+    },
+    {
+      "questionId": "q_dig_tr_2",
+      "questionType": "multiple_choice",
+      "origin": "case_library",
+      "questionText": "Which segment is primarily responsible for absorbing remaining water and electrolytes from indigestible chyme?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Order the major organs of the alimentary canal.",
+      "canonicalStructureIds": [
+        "organs:ascending_colon"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Large intestine (colon)"
+        },
+        {
+          "id": "b",
+          "label": "Oesophagus"
+        },
+        {
+          "id": "c",
+          "label": "Trachea"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The colon absorbs water and electrolytes while compacting indigestible residue.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+          "relevantSection": "23.1 Overview of the Digestive System",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Alimentary canal sequence",
+            "Nutrient and water absorption"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_dig_transit"
+      ]
+    },
+    {
+      "questionId": "q_dig_lp_1",
+      "questionType": "concept_explanation",
+      "origin": "case_library",
+      "questionText": "How do the liver and gallbladder contribute to chemical digestion in the duodenum?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "intermediate",
+      "learningObjective": "Identify the anatomical relationship of the liver, gallbladder, and pancreas to the duodenum.",
+      "canonicalStructureIds": [
+        "organs:liver"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "The liver produces bile (concentrated in the gallbladder) which emulsifies lipids in the duodenum"
+        },
+        {
+          "id": "b",
+          "label": "Food passes directly through the liver before entering the stomach"
+        },
+        {
+          "id": "c",
+          "label": "The gallbladder filters urine from the bloodstream"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Bile synthesized by the liver and stored in the gallbladder is released into the duodenum to emulsify dietary fats.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+          "relevantSection": "23.6 Accessory Organs in Digestion",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Liver",
+            "Gallbladder",
+            "Pancreas",
+            "Duodenum"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_dig_liver_pancreas"
+      ]
+    },
+    {
+      "questionId": "q_dig_lp_2",
+      "questionType": "relationship_identification",
+      "origin": "case_library",
+      "questionText": "Into which initial segment of the small intestine do bile and pancreatic secretions empty?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "intermediate",
+      "learningObjective": "Identify the anatomical relationship of the liver, gallbladder, and pancreas to the duodenum.",
+      "canonicalStructureIds": [
+        "organs:duodenum"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Duodenum"
+        },
+        {
+          "id": "b",
+          "label": "Oesophagus"
+        },
+        {
+          "id": "c",
+          "label": "Ascending colon"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Both biliary and pancreatic ducts empty into the duodenum to aid chemical digestion.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+          "relevantSection": "23.6 Accessory Organs in Digestion",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Liver",
+            "Gallbladder",
+            "Pancreas",
+            "Duodenum"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_dig_liver_pancreas"
+      ]
+    },
+    {
+      "questionId": "q_uri_form_1",
+      "questionType": "multiple_choice",
+      "origin": "case_library",
+      "questionText": "Which three core processes convert blood plasma filtrate into urine along the nephron?",
+      "anatomicalSystem": "urinary",
+      "difficulty": "intermediate",
+      "learningObjective": "Identify the renal artery and renal vein supplying and draining the kidney.",
+      "canonicalStructureIds": [
+        "organs:kidney"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Filtration, reabsorption, and secretion"
+        },
+        {
+          "id": "b",
+          "label": "Mastication, peristalsis, and emulsification"
+        },
+        {
+          "id": "c",
+          "label": "Inspiration, expiration, and flexion"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Nephrons form urine through glomerular filtration, tubular reabsorption, and tubular secretion.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+          "relevantSection": "25.5 Physiology of Urine Formation",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Filtration",
+            "Reabsorption",
+            "Secretion",
+            "Renal vessels"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_uri_formation"
+      ]
+    },
+    {
+      "questionId": "q_uri_form_2",
+      "questionType": "structure_identification",
+      "origin": "case_library",
+      "questionText": "Which blood vessel delivers oxygenated blood directly from the abdominal aorta into the kidney?",
+      "anatomicalSystem": "urinary",
+      "difficulty": "intermediate",
+      "learningObjective": "Identify the renal artery and renal vein supplying and draining the kidney.",
+      "canonicalStructureIds": [
+        "vessels:renal_artery"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Renal artery"
+        },
+        {
+          "id": "b",
+          "label": "Hepatic portal vein"
+        },
+        {
+          "id": "c",
+          "label": "Pulmonary trunk"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The renal arteries branch from the abdominal aorta to perfuse the kidneys.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+          "relevantSection": "25.5 Physiology of Urine Formation",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Filtration",
+            "Reabsorption",
+            "Secretion",
+            "Renal vessels"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_uri_formation"
+      ]
+    },
+    {
+      "questionId": "q_uri_dr_1",
+      "questionType": "sequence_ordering",
+      "origin": "case_library",
+      "questionText": "Which sequence correctly orders urine drainage from the kidney to elimination?",
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "learningObjective": "Trace the anatomical sequence from kidney to ureter, urinary bladder, and urethra.",
+      "canonicalStructureIds": [
+        "organs:ureter"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Kidney → Ureter → Urinary bladder → Urethra"
+        },
+        {
+          "id": "b",
+          "label": "Urinary bladder → Ureter → Kidney → Urethra"
+        },
+        {
+          "id": "c",
+          "label": "Urethra → Urinary bladder → Ureter → Kidney"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Urine flows from the kidney through the ureter into the urinary bladder and exits via the urethra.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+          "relevantSection": "25.2 Gross Anatomy of Urine Transport",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Kidney",
+            "Ureter",
+            "Urinary bladder",
+            "Urethra"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_uri_drainage"
+      ]
+    },
+    {
+      "questionId": "q_uri_dr_2",
+      "questionType": "structure_identification",
+      "origin": "case_library",
+      "questionText": "Which muscular tube conducts urine from the kidney downward to the urinary bladder?",
+      "anatomicalSystem": "urinary",
+      "difficulty": "foundational",
+      "learningObjective": "Trace the anatomical sequence from kidney to ureter, urinary bladder, and urethra.",
+      "canonicalStructureIds": [
+        "organs:ureter"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Ureter"
+        },
+        {
+          "id": "b",
+          "label": "Trachea"
+        },
+        {
+          "id": "c",
+          "label": "Oesophagus"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Each ureter transports urine from its corresponding kidney to the urinary bladder.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+          "relevantSection": "25.2 Gross Anatomy of Urine Transport",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Kidney",
+            "Ureter",
+            "Urinary bladder",
+            "Urethra"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "case:case_uri_drainage"
+      ]
+    },
+    {
+      "questionId": "kc-femur-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Which statement best describes the primary mechanical role of the femur?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of skeleton:femur.",
+      "canonicalStructureIds": [
+        "skeleton:femur"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Transmitting body weight from the pelvis to the tibia during standing and locomotion"
+        },
+        {
+          "id": "b",
+          "label": "Forming the anterior strut of the pectoral girdle"
+        },
+        {
+          "id": "c",
+          "label": "Pivoting around the ulna during forearm pronation"
+        },
+        {
+          "id": "d",
+          "label": "Stabilizing the lateral ankle mortise without bearing axial weight"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The femur is the longest and strongest bone of the thigh, transmitting body weight from the pelvis to the tibia while providing broad muscular attachment surfaces.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-femur-01"
+      ]
+    },
+    {
+      "questionId": "kc-clavicle-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "With which two bones does the clavicle articulate?",
+      "anatomicalSystem": "skeletal",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of skeleton:clavicle.",
+      "canonicalStructureIds": [
+        "skeleton:clavicle"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "The humerus medially and the ribs laterally"
+        },
+        {
+          "id": "b",
+          "label": "The manubrium of the sternum medially and the acromion of the scapula laterally"
+        },
+        {
+          "id": "c",
+          "label": "The thoracic vertebrae medially and the radius laterally"
+        },
+        {
+          "id": "d",
+          "label": "The body of the sternum medially and the coracoid process laterally"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The clavicle forms the anterior strut of the pectoral girdle, articulating medially with the manubrium of the sternum and laterally with the acromion of the scapula.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-clavicle-01"
+      ]
+    },
+    {
+      "questionId": "kc-diaphragm-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "What is the primary physiological function of the thoracic diaphragm?",
+      "anatomicalSystem": "muscular",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of muscles:diaphragm.",
+      "canonicalStructureIds": [
+        "muscles:diaphragm"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Flexing the lumbar vertebral column"
+        },
+        {
+          "id": "b",
+          "label": "Serving as the primary muscle of inspiration by expanding thoracic volume when it contracts"
+        },
+        {
+          "id": "c",
+          "label": "Plantarflexing the foot at the ankle joint"
+        },
+        {
+          "id": "d",
+          "label": "Rotating the head toward the contralateral side"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "Contraction of the dome-shaped diaphragm flattens its dome, increasing thoracic volume and drawing air into the lungs during inspiration.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-diaphragm-01"
+      ]
+    },
+    {
+      "questionId": "kc-rectus-femoris-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Because rectus femoris crosses both the hip and knee joints, which actions does it perform?",
+      "anatomicalSystem": "muscular",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of muscles:rectus_femoris_muscle.",
+      "canonicalStructureIds": [
+        "muscles:rectus_femoris_muscle"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Extends the knee and assists in flexing the thigh at the hip"
+        },
+        {
+          "id": "b",
+          "label": "Flexes the knee and extends the hip"
+        },
+        {
+          "id": "c",
+          "label": "Abducts the shoulder and flexes the elbow"
+        },
+        {
+          "id": "d",
+          "label": "Compresses the abdominal viscera and flexes the trunk"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Rectus femoris is the biarticular superficial muscle of the quadriceps femoris group, extending the leg at the knee and assisting thigh flexion at the hip.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-rectus-femoris-01"
+      ]
+    },
+    {
+      "questionId": "kc-ascending-aorta-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "From which cardiac chamber does the ascending aorta directly arise, and what key vessels branch from it?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of vessels:ascending_aorta.",
+      "canonicalStructureIds": [
+        "vessels:ascending_aorta"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Right atrium; pulmonary arteries"
+        },
+        {
+          "id": "b",
+          "label": "Right ventricle; brachiocephalic veins"
+        },
+        {
+          "id": "c",
+          "label": "Left ventricle; left and right coronary arteries"
+        },
+        {
+          "id": "d",
+          "label": "Left atrium; renal arteries"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "The ascending aorta emerges directly from the left ventricle at the aortic valve and gives rise to the left and right coronary arteries before continuing into the aortic arch.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-ascending-aorta-01"
+      ]
+    },
+    {
+      "questionId": "kc-svc-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Into which chamber of the heart does the superior vena cava return venous blood?",
+      "anatomicalSystem": "cardiovascular",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of vessels:superior_vena_cava.",
+      "canonicalStructureIds": [
+        "vessels:superior_vena_cava"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Left ventricle"
+        },
+        {
+          "id": "b",
+          "label": "Right atrium"
+        },
+        {
+          "id": "c",
+          "label": "Left atrium"
+        },
+        {
+          "id": "d",
+          "label": "Right ventricle"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The superior vena cava returns deoxygenated venous blood from the head, neck, upper limbs, and superior thoracic wall directly into the right atrium.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-svc-01"
+      ]
+    },
+    {
+      "questionId": "kc-vagus-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Which major autonomic role is carried out by the vagus nerve (cranial nerve X)?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of nerves:vagus_nerve_x.",
+      "canonicalStructureIds": [
+        "nerves:vagus_nerve_x"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Transmitting visual impulses from the retina"
+        },
+        {
+          "id": "b",
+          "label": "Providing extensive parasympathetic innervation to the heart, lungs, and digestive tract"
+        },
+        {
+          "id": "c",
+          "label": "Innervating the posterior thigh and lower leg muscles"
+        },
+        {
+          "id": "d",
+          "label": "Supplying only the thenar muscles of the thumb"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "Cranial nerve X (vagus nerve) is the longest cranial nerve and provides major parasympathetic regulation to the heart, lungs, and digestive tract, plus pharyngeal and laryngeal supply.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-vagus-01"
+      ]
+    },
+    {
+      "questionId": "kc-medulla-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Which vital functions are regulated by centres located in the medulla oblongata?",
+      "anatomicalSystem": "nervous",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of nerves:medulla_oblongata.",
+      "canonicalStructureIds": [
+        "nerves:medulla_oblongata"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Heart rate, blood pressure, and respiratory rhythm"
+        },
+        {
+          "id": "b",
+          "label": "Bile secretion and lipid emulsification"
+        },
+        {
+          "id": "c",
+          "label": "Oocyte maturation and ovulation"
+        },
+        {
+          "id": "d",
+          "label": "Forearm pronation and supination"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The medulla oblongata is the inferior-most segment of the brainstem and houses vital autonomic centres controlling heart rate, blood pressure, and breathing rhythm.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-medulla-01"
+      ]
+    },
+    {
+      "questionId": "kc-trachea-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "How is the trachea anatomically positioned relative to the oesophagus?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:trachea.",
+      "canonicalStructureIds": [
+        "organs:trachea"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Directly posterior to the oesophagus"
+        },
+        {
+          "id": "b",
+          "label": "Directly anterior to the oesophagus"
+        },
+        {
+          "id": "c",
+          "label": "Inferior to the diaphragm"
+        },
+        {
+          "id": "d",
+          "label": "Lateral to the clavicle"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The trachea descends in the midline directly anterior to the oesophagus before bifurcating at the carina into the right and left main bronchi.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-trachea-01"
+      ]
+    },
+    {
+      "questionId": "kc-epiglottis-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "What is the primary protective function of the epiglottis during swallowing?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:epiglottis.",
+      "canonicalStructureIds": [
+        "organs:epiglottis"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Pumping oxygenated blood into the pulmonary trunk"
+        },
+        {
+          "id": "b",
+          "label": "Folding posteriorly over the laryngeal inlet to prevent food and liquids from entering the trachea"
+        },
+        {
+          "id": "c",
+          "label": "Producing serous fluid inside the pleural cavity"
+        },
+        {
+          "id": "d",
+          "label": "Equalizing middle-ear pressure via the auditory tube"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "During swallowing, the elastic-cartilage epiglottis folds over the laryngeal opening to keep food and liquids out of the lower respiratory airway.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-epiglottis-01"
+      ]
+    },
+    {
+      "questionId": "kc-liver-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Which two major vessels provide the dual blood supply to the liver?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:liver.",
+      "canonicalStructureIds": [
+        "organs:liver"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Renal artery and renal vein"
+        },
+        {
+          "id": "b",
+          "label": "Proper hepatic artery and hepatic portal vein"
+        },
+        {
+          "id": "c",
+          "label": "Pulmonary trunk and superior vena cava"
+        },
+        {
+          "id": "d",
+          "label": "Brachial artery and internal jugular vein"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The liver receives dual blood supply from the proper hepatic artery (oxygenated blood) and the hepatic portal vein (nutrient-rich venous blood from the digestive tract).",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-liver-01"
+      ]
+    },
+    {
+      "questionId": "kc-pancreas-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Why is the pancreas classified as a mixed exocrine and endocrine gland?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:pancreas.",
+      "canonicalStructureIds": [
+        "organs:pancreas"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "It secretes digestive pancreatic juice into the duodenum and releases insulin and glucagon into the blood"
+        },
+        {
+          "id": "b",
+          "label": "It stores urine and contracts during micturition"
+        },
+        {
+          "id": "c",
+          "label": "It conducts nerve impulses from the retina to the brain"
+        },
+        {
+          "id": "d",
+          "label": "It connects the pharynx directly to the stomach"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The pancreas has exocrine acinar tissue secreting alkaline enzyme-rich juice into the duodenum and endocrine pancreatic islets secreting insulin and glucagon to regulate blood glucose.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-pancreas-01"
+      ]
+    },
+    {
+      "questionId": "kc-kidney-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Where are the kidneys anatomically located?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:kidney.",
+      "canonicalStructureIds": [
+        "organs:kidney"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Intraperitoneally inside the anterior thoracic cavity"
+        },
+        {
+          "id": "b",
+          "label": "Retroperitoneally on the posterior abdominal wall on either side of the vertebral column"
+        },
+        {
+          "id": "c",
+          "label": "Directly anterior to the pubic symphysis"
+        },
+        {
+          "id": "d",
+          "label": "Inside the middle cranial fossa"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The paired kidneys lie retroperitoneally against the posterior abdominal wall (approximately T12–L3), with the right kidney slightly lower due to the liver.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-kidney-01"
+      ]
+    },
+    {
+      "questionId": "kc-bladder-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "What is the primary function of the urinary bladder?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:urinary_bladder.",
+      "canonicalStructureIds": [
+        "organs:urinary_bladder"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Filtering metabolic wastes from blood plasma via nephrons"
+        },
+        {
+          "id": "b",
+          "label": "Storing urine at low pressure and contracting via detrusor muscle to expel urine through the urethra"
+        },
+        {
+          "id": "c",
+          "label": "Producing bile for lipid emulsification"
+        },
+        {
+          "id": "d",
+          "label": "Propelling food boluses from the pharynx to the stomach"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The distensible urinary bladder stores urine safely at low pressure and contracts its smooth detrusor muscle during micturition to expel urine.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-bladder-01"
+      ]
+    },
+    {
+      "questionId": "kc-uterus-01",
+      "questionType": "concept_explanation",
+      "origin": "knowledge_check",
+      "questionText": "Between which two pelvic structures is the uterus centrally positioned?",
+      "anatomicalSystem": "digestive",
+      "difficulty": "foundational",
+      "learningObjective": "Check core understanding of organs:uterus.",
+      "canonicalStructureIds": [
+        "organs:uterus"
+      ],
+      "answerOptions": [
+        {
+          "id": "a",
+          "label": "Between the urinary bladder anteriorly and the rectum posteriorly"
+        },
+        {
+          "id": "b",
+          "label": "Between the trachea anteriorly and the oesophagus posteriorly"
+        },
+        {
+          "id": "c",
+          "label": "Between the liver superiorly and the stomach inferiorly"
+        },
+        {
+          "id": "d",
+          "label": "Between the clavicle anteriorly and the scapula posteriorly"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The uterus lies centrally within the female pelvic cavity between the urinary bladder anteriorly and the rectum posteriorly.",
+      "evidenceReferences": [
+        {
+          "title": "Anatomy and Physiology 2e",
+          "authorOrOrganization": "OpenStax (Rice University)",
+          "editionOrPublication": "2nd Edition (2022)",
+          "directUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+          "relevantSection": "Core Human Anatomy and Physiology Reference",
+          "accessDate": "2026-12-27",
+          "conceptsSupported": [
+            "Core anatomical structure and function"
+          ]
+        }
+      ],
+      "reviewStatus": "pending_clinical_review",
+      "sourceReferences": [
+        "knowledge_check:kc-uterus-01"
+      ]
+    }
+  ]
+}

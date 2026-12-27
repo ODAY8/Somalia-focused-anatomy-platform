@@ -1944,3 +1944,91 @@ test('Phase 5B-19: Fictional educational case library (12 cases), engine, simula
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-20: Unified 64-Q bank, structured assessments, adaptive learning, analytics & governance safeguards', () => {
+  const bankDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_question_bank.json'), 'utf8')
+  );
+  const asmtDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_assessments.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const activeConcepts = new Set();
+  for (const [cid, c] of Object.entries(registry.concepts || {})) {
+    if (c.lifecycleStatus !== 'archived_rollback' && !cid.startsWith('legacy_ecorche:')) {
+      activeConcepts.add(cid);
+    }
+  }
+
+  // 1. Unified question bank integrity (64 deduplicated reused questions, 0 clinically reviewed)
+  assert.equal(bankDb.totalQuestions, 64);
+  assert.equal(bankDb.questions.length, 64);
+  assert.equal(bankDb.clinicallyReviewedCount, 0);
+  const qIds = new Set();
+  const qTypes = new Set();
+  for (const q of bankDb.questions) {
+    assert.ok(!qIds.has(q.questionId), `Duplicate bank questionId: ${q.questionId}`);
+    qIds.add(q.questionId);
+    qTypes.add(q.questionType);
+    assert.equal(q.reviewStatus, 'pending_clinical_review');
+    assert.ok(q.answerOptions.some((o) => o.id === q.correctAnswer));
+    assert.ok(q.evidenceReferences.length >= 1);
+    for (const cid of q.canonicalStructureIds) {
+      assert.ok(activeConcepts.has(cid), `Invalid bank canonicalStructureId: ${cid}`);
+    }
+  }
+  for (const qt of ['multiple_choice', 'structure_identification', 'relationship_identification', 'sequence_ordering', 'concept_explanation']) {
+    assert.ok(qTypes.has(qt), `Missing unified questionType: ${qt}`);
+  }
+
+  // 2. Structured assessments integrity (all 5 assessmentType categories, reusing bank IDs)
+  assert.ok(Array.isArray(asmtDb.assessments) && asmtDb.assessments.length >= 8);
+  const seenAsmtIds = new Set();
+  const seenAsmtTypes = new Set();
+  for (const a of asmtDb.assessments) {
+    assert.ok(!seenAsmtIds.has(a.assessmentId), `Duplicate assessmentId: ${a.assessmentId}`);
+    seenAsmtIds.add(a.assessmentId);
+    seenAsmtTypes.add(a.assessmentType);
+    assert.equal(a.reviewStatus, 'pending_clinical_review');
+    assert.ok(a.questionIds.length >= 4);
+    for (const qid of a.questionIds) {
+      assert.ok(qIds.has(qid), `Assessment ${a.assessmentId} references unknown questionId: ${qid}`);
+    }
+  }
+  for (const at of ['practice', 'topic_assessment', 'regional_assessment', 'system_assessment', 'comprehensive_revision']) {
+    assert.ok(seenAsmtTypes.has(at), `Missing assessmentType: ${at}`);
+  }
+
+  // 3. Engine, adaptive rules, analytics, weak-topic >=2 rule, progress & UI safeguards
+  const asmtEngSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyAssessmentEngine.ts'), 'utf8');
+  const adaptSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyAdaptiveLearning.ts'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const wsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyAssessmentWorkspace.tsx'), 'utf8');
+  const resSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyAssessmentResults.tsx'), 'utf8');
+  const weakSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyWeakTopicsPanel.tsx'), 'utf8');
+  const planSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyPersonalStudyPlan.tsx'), 'utf8');
+  const perfSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyPerformanceDashboard.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  assert.match(asmtEngSrc, /evaluateStructuredAssessment/);
+  assert.match(adaptSrc, /if \(stats\.attempts < 2\) continue/);
+  assert.match(adaptSrc, /buildAdaptiveRecommendations/);
+  assert.match(adaptSrc, /buildPersonalStudyPlan/);
+  assert.match(adaptSrc, /computeStudentAnalytics/);
+  assert.match(progSrc, /structuredAssessmentAttempts/);
+  assert.match(progSrc, /dismissAdaptiveRecommendation/);
+  assert.match(wsSrc, /answers hidden until submit/);
+  assert.match(resSrc, /Does not certify clinical/);
+  assert.match(weakSrc, /single missed question never flags/);
+  assert.match(planSrc, /dismiss-rec-/);
+  assert.match(perfSrc, /Missing historical data is never fabricated/);
+  assert.match(appSrc, /anatomy_question_bank\.json/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});
