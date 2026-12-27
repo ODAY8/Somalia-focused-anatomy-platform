@@ -1124,7 +1124,7 @@ test('Phase 5B-9: Interactive single-structure anatomical callout, explanation p
   assert.match(appSrc, /toggle-callout-btn/);
   assert.match(appSrc, /toggle-explanation-btn/);
   assert.match(appSrc, /restore-model-btn/);
-  assert.match(appSrc, /AnatomyExplanationPanel/);
+  assert.match(appSrc, /AnatomyLearningPanel/);
 });
 
 test('Phase 5B-10: 50-structure anatomical explanation database, source integrity, independent governance & collapsible citations', () => {
@@ -1218,4 +1218,80 @@ test('Phase 5B-10: 50-structure anatomical explanation database, source integrit
   assert.match(explanationSrc, /data-testid="explanation-sources-toggle"/);
   assert.match(explanationSrc, /data-testid="explanation-content-badge"/);
   assert.match(appSrc, /anatomy_explanations\.json/);
+});
+
+test('Phase 5B-11: Guided Study Mode, 15 evidence-backed knowledge checks, local progress & dashboard safeguards', () => {
+  const kcDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_knowledge_checks.json'), 'utf8')
+  );
+  const expDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_explanations.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. Exact 15 questions, each backed by an authored explanation record & valid sourceId
+  assert.equal(kcDb.totalQuestions, 15);
+  assert.equal(kcDb.questions.length, 15);
+
+  const seenQIds = new Set();
+  const seenCIds = new Set();
+  for (const q of kcDb.questions) {
+    assert.ok(q.questionId && !seenQIds.has(q.questionId), `Duplicate questionId: ${q.questionId}`);
+    seenQIds.add(q.questionId);
+    assert.ok(!seenCIds.has(q.canonicalConceptId), `Duplicate concept question: ${q.canonicalConceptId}`);
+    seenCIds.add(q.canonicalConceptId);
+
+    // Unsupported question prevention: concept MUST exist in BOTH terminology_registry & anatomy_explanations
+    assert.ok(registry.concepts[q.canonicalConceptId], `Unknown canonicalConceptId: ${q.canonicalConceptId}`);
+    const exp = expDb.records[q.canonicalConceptId];
+    assert.ok(exp, `Unsupported question without explanation record: ${q.canonicalConceptId}`);
+    assert.ok(exp[q.supportedByField], `Explanation missing supportedByField ${q.supportedByField} on ${q.canonicalConceptId}`);
+    assert.ok(
+      exp.sourceReferences.some((s) => s.sourceId === q.sourceId),
+      `Question sourceId ${q.sourceId} not cited on ${q.canonicalConceptId}`
+    );
+
+    // 4 options, valid answer index, non-empty explanation, never marked clinically authoritative
+    assert.equal(q.options.length, 4);
+    assert.ok(q.correctOptionIndex >= 0 && q.correctOptionIndex < 4);
+    assert.ok(q.prompt.length > 10 && q.explanation.length > 20);
+    assert.equal(q.clinicalReviewStatus, 'not_started');
+  }
+
+  // 2. Component & progress utility safeguards
+  const progressSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'),
+    'utf8'
+  );
+  const kcSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'components', 'AnatomyKnowledgeCheck.tsx'),
+    'utf8'
+  );
+  const learningSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'components', 'AnatomyLearningPanel.tsx'),
+    'utf8'
+  );
+
+  assert.match(progressSrc, /virtual_anatomy_lab_study_progress_v1/);
+  assert.match(progressSrc, /computeLearningMetrics/);
+  assert.match(kcSrc, /data-testid="kc-retry-btn"/);
+  assert.match(kcSrc, /not clinically validated or proof of medical competency/);
+  assert.match(learningSrc, /1\. Overview/);
+  assert.match(learningSrc, /2\. Anatomical Location/);
+  assert.match(learningSrc, /3\. Primary Function/);
+  assert.match(learningSrc, /4\. Anatomical Relationships/);
+  assert.match(learningSrc, /Information under development\./);
+  assert.match(learningSrc, /Anatomical explanation not yet available\./);
+  assert.match(learningSrc, /Content available \(pending clinical review\)/);
+  assert.match(learningSrc, /does not constitute clinical validation or proof of medical competency/);
+  assert.match(learningSrc, /Translation under review/);
+
+  // 3. Somali localization untouched
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
 });

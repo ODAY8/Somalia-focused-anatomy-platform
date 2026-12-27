@@ -1,0 +1,248 @@
+{
+  "version": "1.0.0-stage5b11",
+  "generatedAt": "2026-12-27T12:45:00Z",
+  "policyNote": "Phase 5B-11 educational self-check pilot: 15 multiple-choice questions strictly grounded in public/data/anatomy_explanations.json. Zero unsupported clinical scenarios; zero clinically_reviewed claims; self-study feedback only.",
+  "totalQuestions": 15,
+  "questions": [
+    {
+      "questionId": "kc-femur-01",
+      "canonicalConceptId": "skeleton:femur",
+      "prompt": "Which statement best describes the primary mechanical role of the femur?",
+      "options": [
+        "Transmitting body weight from the pelvis to the tibia during standing and locomotion",
+        "Forming the anterior strut of the pectoral girdle",
+        "Pivoting around the ulna during forearm pronation",
+        "Stabilizing the lateral ankle mortise without bearing axial weight"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The femur is the longest and strongest bone of the thigh, transmitting body weight from the pelvis to the tibia while providing broad muscular attachment surfaces.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch8",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-clavicle-01",
+      "canonicalConceptId": "skeleton:clavicle",
+      "prompt": "With which two bones does the clavicle articulate?",
+      "options": [
+        "The humerus medially and the ribs laterally",
+        "The manubrium of the sternum medially and the acromion of the scapula laterally",
+        "The thoracic vertebrae medially and the radius laterally",
+        "The body of the sternum medially and the coracoid process laterally"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The clavicle forms the anterior strut of the pectoral girdle, articulating medially with the manubrium of the sternum and laterally with the acromion of the scapula.",
+      "supportedByField": "anatomicalRelationships",
+      "sourceId": "openstax-ap2e-ch8",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-diaphragm-01",
+      "canonicalConceptId": "muscles:diaphragm",
+      "prompt": "What is the primary physiological function of the thoracic diaphragm?",
+      "options": [
+        "Flexing the lumbar vertebral column",
+        "Serving as the primary muscle of inspiration by expanding thoracic volume when it contracts",
+        "Plantarflexing the foot at the ankle joint",
+        "Rotating the head toward the contralateral side"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Contraction of the dome-shaped diaphragm flattens its dome, increasing thoracic volume and drawing air into the lungs during inspiration.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "ncbi-statpearls-nbk470471",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-rectus-femoris-01",
+      "canonicalConceptId": "muscles:rectus_femoris_muscle",
+      "prompt": "Because rectus femoris crosses both the hip and knee joints, which actions does it perform?",
+      "options": [
+        "Extends the knee and assists in flexing the thigh at the hip",
+        "Flexes the knee and extends the hip",
+        "Abducts the shoulder and flexes the elbow",
+        "Compresses the abdominal viscera and flexes the trunk"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Rectus femoris is the biarticular superficial muscle of the quadriceps femoris group, extending the leg at the knee and assisting thigh flexion at the hip.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch11",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-ascending-aorta-01",
+      "canonicalConceptId": "vessels:ascending_aorta",
+      "prompt": "From which cardiac chamber does the ascending aorta directly arise, and what key vessels branch from it?",
+      "options": [
+        "Right atrium; pulmonary arteries",
+        "Right ventricle; brachiocephalic veins",
+        "Left ventricle; left and right coronary arteries",
+        "Left atrium; renal arteries"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "The ascending aorta emerges directly from the left ventricle at the aortic valve and gives rise to the left and right coronary arteries before continuing into the aortic arch.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch19",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-svc-01",
+      "canonicalConceptId": "vessels:superior_vena_cava",
+      "prompt": "Into which chamber of the heart does the superior vena cava return venous blood?",
+      "options": [
+        "Left ventricle",
+        "Right atrium",
+        "Left atrium",
+        "Right ventricle"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The superior vena cava returns deoxygenated venous blood from the head, neck, upper limbs, and superior thoracic wall directly into the right atrium.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch20",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-vagus-01",
+      "canonicalConceptId": "nerves:vagus_nerve_x",
+      "prompt": "Which major autonomic role is carried out by the vagus nerve (cranial nerve X)?",
+      "options": [
+        "Transmitting visual impulses from the retina",
+        "Providing extensive parasympathetic innervation to the heart, lungs, and digestive tract",
+        "Innervating the posterior thigh and lower leg muscles",
+        "Supplying only the thenar muscles of the thumb"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Cranial nerve X (vagus nerve) is the longest cranial nerve and provides major parasympathetic regulation to the heart, lungs, and digestive tract, plus pharyngeal and laryngeal supply.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "ncbi-statpearls-nbk537171",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-medulla-01",
+      "canonicalConceptId": "nerves:medulla_oblongata",
+      "prompt": "Which vital functions are regulated by centres located in the medulla oblongata?",
+      "options": [
+        "Heart rate, blood pressure, and respiratory rhythm",
+        "Bile secretion and lipid emulsification",
+        "Oocyte maturation and ovulation",
+        "Forearm pronation and supination"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The medulla oblongata is the inferior-most segment of the brainstem and houses vital autonomic centres controlling heart rate, blood pressure, and breathing rhythm.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch13",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-trachea-01",
+      "canonicalConceptId": "organs:trachea",
+      "prompt": "How is the trachea anatomically positioned relative to the oesophagus?",
+      "options": [
+        "Directly posterior to the oesophagus",
+        "Directly anterior to the oesophagus",
+        "Inferior to the diaphragm",
+        "Lateral to the clavicle"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The trachea descends in the midline directly anterior to the oesophagus before bifurcating at the carina into the right and left main bronchi.",
+      "supportedByField": "anatomicalRelationships",
+      "sourceId": "ncbi-statpearls-nbk538497",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-epiglottis-01",
+      "canonicalConceptId": "organs:epiglottis",
+      "prompt": "What is the primary protective function of the epiglottis during swallowing?",
+      "options": [
+        "Pumping oxygenated blood into the pulmonary trunk",
+        "Folding posteriorly over the laryngeal inlet to prevent food and liquids from entering the trachea",
+        "Producing serous fluid inside the pleural cavity",
+        "Equalizing middle-ear pressure via the auditory tube"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "During swallowing, the elastic-cartilage epiglottis folds over the laryngeal opening to keep food and liquids out of the lower respiratory airway.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch22",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-liver-01",
+      "canonicalConceptId": "organs:liver",
+      "prompt": "Which two major vessels provide the dual blood supply to the liver?",
+      "options": [
+        "Renal artery and renal vein",
+        "Proper hepatic artery and hepatic portal vein",
+        "Pulmonary trunk and superior vena cava",
+        "Brachial artery and internal jugular vein"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The liver receives dual blood supply from the proper hepatic artery (oxygenated blood) and the hepatic portal vein (nutrient-rich venous blood from the digestive tract).",
+      "supportedByField": "bloodSupply",
+      "sourceId": "ncbi-statpearls-nbk500014",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-pancreas-01",
+      "canonicalConceptId": "organs:pancreas",
+      "prompt": "Why is the pancreas classified as a mixed exocrine and endocrine gland?",
+      "options": [
+        "It secretes digestive pancreatic juice into the duodenum and releases insulin and glucagon into the blood",
+        "It stores urine and contracts during micturition",
+        "It conducts nerve impulses from the retina to the brain",
+        "It connects the pharynx directly to the stomach"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The pancreas has exocrine acinar tissue secreting alkaline enzyme-rich juice into the duodenum and endocrine pancreatic islets secreting insulin and glucagon to regulate blood glucose.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch23",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-kidney-01",
+      "canonicalConceptId": "organs:kidney",
+      "prompt": "Where are the kidneys anatomically located?",
+      "options": [
+        "Intraperitoneally inside the anterior thoracic cavity",
+        "Retroperitoneally on the posterior abdominal wall on either side of the vertebral column",
+        "Directly anterior to the pubic symphysis",
+        "Inside the middle cranial fossa"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The paired kidneys lie retroperitoneally against the posterior abdominal wall (approximately T12–L3), with the right kidney slightly lower due to the liver.",
+      "supportedByField": "anatomicalLocation",
+      "sourceId": "ncbi-statpearls-nbk537035",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-bladder-01",
+      "canonicalConceptId": "organs:urinary_bladder",
+      "prompt": "What is the primary function of the urinary bladder?",
+      "options": [
+        "Filtering metabolic wastes from blood plasma via nephrons",
+        "Storing urine at low pressure and contracting via detrusor muscle to expel urine through the urethra",
+        "Producing bile for lipid emulsification",
+        "Propelling food boluses from the pharynx to the stomach"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The distensible urinary bladder stores urine safely at low pressure and contracts its smooth detrusor muscle during micturition to expel urine.",
+      "supportedByField": "primaryFunction",
+      "sourceId": "openstax-ap2e-ch25",
+      "clinicalReviewStatus": "not_started"
+    },
+    {
+      "questionId": "kc-uterus-01",
+      "canonicalConceptId": "organs:uterus",
+      "prompt": "Between which two pelvic structures is the uterus centrally positioned?",
+      "options": [
+        "Between the urinary bladder anteriorly and the rectum posteriorly",
+        "Between the trachea anteriorly and the oesophagus posteriorly",
+        "Between the liver superiorly and the stomach inferiorly",
+        "Between the clavicle anteriorly and the scapula posteriorly"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The uterus lies centrally within the female pelvic cavity between the urinary bladder anteriorly and the rectum posteriorly.",
+      "supportedByField": "anatomicalLocation",
+      "sourceId": "ncbi-statpearls-nbk526084",
+      "clinicalReviewStatus": "not_started"
+    }
+  ]
+}

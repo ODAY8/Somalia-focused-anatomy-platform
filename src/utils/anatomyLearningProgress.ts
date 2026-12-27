@@ -1,0 +1,183 @@
+export interface KnowledgeCheckAttemptRecord {
+  attempts: number;
+  correctCount: number;
+  lastCorrect: boolean;
+  lastAnsweredAt: string;
+}
+
+export interface AnatomyLearningProgress {
+  version: string;
+  exploredConceptIds: string[];
+  completedSectionsByConcept: Record<string, string[]>;
+  attemptsByQuestionId: Record<string, KnowledgeCheckAttemptRecord>;
+  recentConceptIds: string[];
+  studySessionsCount: number;
+  lastUpdated: string;
+}
+
+export interface LearningDashboardMetrics {
+  structuresExploredCount: number;
+  authoredExploredCount: number;
+  completionPercent: number;
+  questionsAttemptedCount: number;
+  questionsCorrectCount: number;
+  quizAccuracyPercent: number;
+  studySessionsCount: number;
+}
+
+const STORAGE_KEY = 'virtual_anatomy_lab_study_progress_v1';
+const MAX_RECENT = 10;
+
+export function createEmptyLearningProgress(): AnatomyLearningProgress {
+  return {
+    version: '1.0.0-stage5b11',
+    exploredConceptIds: [],
+    completedSectionsByConcept: {},
+    attemptsByQuestionId: {},
+    recentConceptIds: [],
+    studySessionsCount: 0,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function loadLearningProgress(): AnatomyLearningProgress {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return createEmptyLearningProgress();
+    }
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createEmptyLearningProgress();
+    const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
+    return {
+      version: '1.0.0-stage5b11',
+      exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
+      completedSectionsByConcept:
+        parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
+          ? parsed.completedSectionsByConcept
+          : {},
+      attemptsByQuestionId:
+        parsed.attemptsByQuestionId && typeof parsed.attemptsByQuestionId === 'object'
+          ? parsed.attemptsByQuestionId
+          : {},
+      recentConceptIds: Array.isArray(parsed.recentConceptIds) ? parsed.recentConceptIds : [],
+      studySessionsCount:
+        typeof parsed.studySessionsCount === 'number' && parsed.studySessionsCount >= 0
+          ? parsed.studySessionsCount
+          : 0,
+      lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
+    };
+  } catch {
+    return createEmptyLearningProgress();
+  }
+}
+
+export function saveLearningProgress(progress: AnatomyLearningProgress): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Non-fatal in private browsing or restricted storage environments
+  }
+}
+
+export function recordStudySessionStart(progress: AnatomyLearningProgress): AnatomyLearningProgress {
+  return {
+    ...progress,
+    studySessionsCount: progress.studySessionsCount + 1,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function recordConceptExplored(
+  progress: AnatomyLearningProgress,
+  canonicalConceptId: string
+): AnatomyLearningProgress {
+  if (!canonicalConceptId) return progress;
+  const explored = progress.exploredConceptIds.includes(canonicalConceptId)
+    ? progress.exploredConceptIds
+    : [...progress.exploredConceptIds, canonicalConceptId];
+  const recent = [
+    canonicalConceptId,
+    ...progress.recentConceptIds.filter((id) => id !== canonicalConceptId),
+  ].slice(0, MAX_RECENT);
+
+  return {
+    ...progress,
+    exploredConceptIds: explored,
+    recentConceptIds: recent,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function toggleSectionCompleted(
+  progress: AnatomyLearningProgress,
+  canonicalConceptId: string,
+  sectionKey: string
+): AnatomyLearningProgress {
+  const prev = progress.completedSectionsByConcept[canonicalConceptId] ?? [];
+  const nextSections = prev.includes(sectionKey)
+    ? prev.filter((s) => s !== sectionKey)
+    : [...prev, sectionKey];
+
+  return {
+    ...progress,
+    completedSectionsByConcept: {
+      ...progress.completedSectionsByConcept,
+      [canonicalConceptId]: nextSections,
+    },
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function recordKnowledgeCheckAttempt(
+  progress: AnatomyLearningProgress,
+  questionId: string,
+  isCorrect: boolean
+): AnatomyLearningProgress {
+  const prev = progress.attemptsByQuestionId[questionId];
+  const nextRecord: KnowledgeCheckAttemptRecord = {
+    attempts: (prev?.attempts ?? 0) + 1,
+    correctCount: (prev?.correctCount ?? 0) + (isCorrect ? 1 : 0),
+    lastCorrect: isCorrect,
+    lastAnsweredAt: new Date().toISOString(),
+  };
+  return {
+    ...progress,
+    attemptsByQuestionId: {
+      ...progress.attemptsByQuestionId,
+      [questionId]: nextRecord,
+    },
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function computeLearningMetrics(
+  progress: AnatomyLearningProgress,
+  authoredConceptIds: Set<string>
+): LearningDashboardMetrics {
+  const structuresExploredCount = progress.exploredConceptIds.length;
+  const authoredExploredCount = progress.exploredConceptIds.filter((id) =>
+    authoredConceptIds.has(id)
+  ).length;
+  const totalAuthored = authoredConceptIds.size;
+  const completionPercent =
+    totalAuthored > 0 ? Math.round((authoredExploredCount / totalAuthored) * 100) : 0;
+
+  const attemptEntries = Object.values(progress.attemptsByQuestionId);
+  const questionsAttemptedCount = attemptEntries.length;
+  const questionsCorrectCount = attemptEntries.filter((a) => a.lastCorrect).length;
+  const quizAccuracyPercent =
+    questionsAttemptedCount > 0
+      ? Math.round((questionsCorrectCount / questionsAttemptedCount) * 100)
+      : 0;
+
+  return {
+    structuresExploredCount,
+    authoredExploredCount,
+    completionPercent,
+    questionsAttemptedCount,
+    questionsCorrectCount,
+    quizAccuracyPercent,
+    studySessionsCount: progress.studySessionsCount,
+  };
+}

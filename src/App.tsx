@@ -24,12 +24,25 @@ import { LayerControls } from './components/LayerControls';
 import { ClinicalInspector } from './components/ClinicalInspector';
 import { AboutPage } from './components/AboutPage';
 import { SomaliReviewModal } from './components/SomaliReviewModal';
-import { AnatomyExplanationPanel } from './components/AnatomyExplanationPanel';
+import { AnatomyLearningPanel } from './components/AnatomyLearningPanel';
+import type {
+  AnatomyKnowledgeCheckQuestion,
+  AnatomyKnowledgeChecksDatabase,
+} from './components/AnatomyKnowledgeCheck';
 import type {
   AnatomyExplanationRecord,
   AnatomyExplanationsDatabase,
 } from './types/anatomyExplanation';
-import { BookOpen, EyeOff, RotateCcw, Tag } from 'lucide-react';
+import {
+  loadLearningProgress,
+  recordConceptExplored,
+  recordKnowledgeCheckAttempt,
+  recordStudySessionStart,
+  saveLearningProgress,
+  toggleSectionCompleted,
+  type AnatomyLearningProgress,
+} from './utils/anatomyLearningProgress';
+import { BarChart3, BookOpen, EyeOff, RotateCcw, Tag } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -51,7 +64,14 @@ export const App: React.FC = () => {
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
+  const [registryConcepts, setRegistryConcepts] = useState<TerminologyRegistryDatabase['concepts']>({});
   const [explanationsMap, setExplanationsMap] = useState<Record<string, AnatomyExplanationRecord>>({});
+  const [questionsByConcept, setQuestionsByConcept] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
+  const [totalQuestionsCount, setTotalQuestionsCount] = useState<number>(0);
+  const [learningPanelMode, setLearningPanelMode] = useState<'study' | 'dashboard'>('study');
+  const [learningProgress, setLearningProgress] = useState<AnatomyLearningProgress>(() =>
+    recordStudySessionStart(loadLearningProgress())
+  );
   const [citations, setCitations] = useState<Record<string, SourceCitation>>({});
   const [languageMode, setLanguageMode] = useState<LanguageMode>('en');
   const [somaliDb, setSomaliDb] = useState<SomaliLocalizationDatabase | null>(null);
@@ -112,6 +132,7 @@ export const App: React.FC = () => {
         }
         setArchivedIds(archived);
         setRegistryRecords(reg.records);
+        setRegistryConcepts(reg.concepts ?? {});
       })
       .catch(() => {
         // Non-fatal: viewer retains full anatomy_data.json compatibility if registry is absent
@@ -135,6 +156,21 @@ export const App: React.FC = () => {
       })
       .catch(() => {
         // Non-fatal fallback: panel displays "Anatomical explanation not yet available."
+      });
+
+    fetch('/data/anatomy_knowledge_checks.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((kcDb: AnatomyKnowledgeChecksDatabase | null) => {
+        if (!active || !kcDb?.questions) return;
+        const map: Record<string, AnatomyKnowledgeCheckQuestion> = {};
+        for (const q of kcDb.questions) {
+          map[q.canonicalConceptId] = q;
+        }
+        setQuestionsByConcept(map);
+        setTotalQuestionsCount(kcDb.questions.length);
+      })
+      .catch(() => {
+        // Non-fatal fallback
       });
     return () => {
       active = false;
@@ -197,6 +233,7 @@ export const App: React.FC = () => {
       setSelectedId(id);
       setSelectedSystem(system);
       setSelectedAnchorWorld(worldPoint ?? null);
+      setLearningPanelMode('study');
       setShowExplanation(true);
     },
     []
@@ -243,6 +280,7 @@ export const App: React.FC = () => {
     setSelectedId(structure.id);
     setSelectedSystem(structure.system);
     setSelectedAnchorWorld(null);
+    setLearningPanelMode('study');
     setShowExplanation(true);
     setCameraFocusTarget({
       target: structure.center,
@@ -287,9 +325,73 @@ export const App: React.FC = () => {
   const structures = db?.structures ?? {};
   const selectedStructure = selectedId ? structures[selectedId] ?? null : null;
   const selectedRegistryRecord = selectedId ? registryRecords[selectedId] ?? null : null;
-  const selectedExplanationRecord = selectedRegistryRecord?.canonicalConceptId
-    ? explanationsMap[selectedRegistryRecord.canonicalConceptId] ?? null
+  const selectedCanonicalId = selectedRegistryRecord?.canonicalConceptId ?? null;
+  const selectedExplanationRecord = selectedCanonicalId
+    ? explanationsMap[selectedCanonicalId] ?? null
     : null;
+  const selectedQuestion = selectedCanonicalId
+    ? questionsByConcept[selectedCanonicalId] ?? null
+    : null;
+
+  // Persist local learning progress safely whenever it changes
+  useEffect(() => {
+    saveLearningProgress(learningProgress);
+  }, [learningProgress]);
+
+  // Track explored canonical concept whenever a structure is selected
+  useEffect(() => {
+    if (!selectedCanonicalId) return;
+    setLearningProgress((prev) => recordConceptExplored(prev, selectedCanonicalId));
+  }, [selectedCanonicalId]);
+
+  const handleToggleSectionCompleted = useCallback(
+    (canonicalConceptId: string, sectionKey: string) => {
+      setLearningProgress((prev) => toggleSectionCompleted(prev, canonicalConceptId, sectionKey));
+    },
+    []
+  );
+
+  const handleRecordAttempt = useCallback((questionId: string, isCorrect: boolean) => {
+    setLearningProgress((prev) => recordKnowledgeCheckAttempt(prev, questionId, isCorrect));
+  }, []);
+
+  // Navigate to an authored canonical concept ONLY if a mesh exists in the active gender's model
+  const handleNavigateToConcept = useCallback(
+    (canonicalConceptId: string) => {
+      const concept = registryConcepts[canonicalConceptId];
+      const bindings = concept?.meshBindings?.[gender] ?? [];
+      const meshId = bindings.find((id) => Boolean(structures[id]));
+      if (!meshId) return;
+      handleSelectFromSearch(structures[meshId]);
+    },
+    [registryConcepts, gender, structures, handleSelectFromSearch]
+  );
+
+  // Pick next guided authored structure available in the current gender's model
+  const { availableNextConceptId, availableNextConceptName } = React.useMemo(() => {
+    const authoredIds = Object.keys(explanationsMap).filter((cid) => {
+      const bindings = registryConcepts[cid]?.meshBindings?.[gender] ?? [];
+      return bindings.some((id) => Boolean(structures[id]));
+    });
+    if (authoredIds.length === 0) {
+      return { availableNextConceptId: null, availableNextConceptName: null };
+    }
+    const idx = selectedCanonicalId ? authoredIds.indexOf(selectedCanonicalId) : -1;
+    const nextCid = authoredIds[(idx + 1) % authoredIds.length];
+    return {
+      availableNextConceptId: nextCid,
+      availableNextConceptName: explanationsMap[nextCid]?.preferredName ?? null,
+    };
+  }, [explanationsMap, registryConcepts, gender, structures, selectedCanonicalId]);
+
+  const totalActiveConcepts = React.useMemo(() => {
+    let count = 0;
+    for (const c of Object.values(registryConcepts)) {
+      const ids = [...c.meshBindings.male, ...c.meshBindings.female];
+      if (ids.some((id) => registryRecords[id]?.lifecycleStatus === 'active')) count++;
+    }
+    return count || 1343;
+  }, [registryConcepts, registryRecords]);
 
   // Compute callout display name respecting strict Somali approval rules (only reviewed_somali)
   const calloutDisplayName = (() => {
@@ -366,42 +468,67 @@ export const App: React.FC = () => {
           onBackgroundClick={handleClearSelection}
         />
 
-        {/* Compact Educational Callout & Model Restoration Controls */}
-        {(selectedId || isolatedId || hiddenIds.size > 0) && (
-          <div
-            data-testid="callout-controls-bar"
-            className="pointer-events-auto absolute left-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/88 p-1.5 shadow-xl backdrop-blur-md sm:left-4 sm:top-4"
+        {/* Compact Educational Callout, Study Dashboard & Model Restoration Controls */}
+        <div
+          data-testid="callout-controls-bar"
+          className="pointer-events-auto absolute left-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/88 p-1.5 shadow-xl backdrop-blur-md sm:left-4 sm:top-4"
+        >
+          <button
+            type="button"
+            data-testid="open-study-dashboard-btn"
+            onClick={() => {
+              setLearningPanelMode('dashboard');
+              setShowExplanation(true);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              showExplanation && learningPanelMode === 'dashboard'
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
           >
-            {selectedId && (
-              <>
-                <button
-                  type="button"
-                  data-testid="toggle-callout-btn"
-                  onClick={() => setShowCallout((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-                    showCallout
-                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                      : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
-                  }`}
-                >
-                  <Tag className="h-3 w-3" />
-                  {showCallout ? 'Hide Label' : 'Show Label'}
-                </button>
-                <button
-                  type="button"
-                  data-testid="toggle-explanation-btn"
-                  onClick={() => setShowExplanation((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-                    showExplanation
-                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                      : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
-                  }`}
-                >
-                  {showExplanation ? <EyeOff className="h-3 w-3" /> : <BookOpen className="h-3 w-3" />}
-                  {showExplanation ? 'Hide Explanation' : 'Show Explanation'}
-                </button>
-              </>
-            )}
+            <BarChart3 className="h-3 w-3" />
+            Study Dashboard
+          </button>
+          {selectedId && (
+            <>
+              <button
+                type="button"
+                data-testid="toggle-callout-btn"
+                onClick={() => setShowCallout((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                  showCallout
+                    ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                    : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
+                }`}
+              >
+                <Tag className="h-3 w-3" />
+                {showCallout ? 'Hide Label' : 'Show Label'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-explanation-btn"
+                onClick={() => {
+                  if (!showExplanation) setLearningPanelMode('study');
+                  setShowExplanation((v) => !v);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                  showExplanation && learningPanelMode === 'study'
+                    ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                    : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
+                }`}
+              >
+                {showExplanation && learningPanelMode === 'study' ? (
+                  <EyeOff className="h-3 w-3" />
+                ) : (
+                  <BookOpen className="h-3 w-3" />
+                )}
+                {showExplanation && learningPanelMode === 'study'
+                  ? 'Hide Study Guide'
+                  : 'Show Study Guide'}
+              </button>
+            </>
+          )}
+          {(selectedId || isolatedId || hiddenIds.size > 0) && (
             <button
               type="button"
               data-testid="restore-model-btn"
@@ -411,19 +538,31 @@ export const App: React.FC = () => {
               <RotateCcw className="h-3 w-3" />
               Restore Complete Model
             </button>
-          </div>
-        )}
+          )}
+        </div>
 
-        <AnatomyExplanationPanel
+        <AnatomyLearningPanel
+          mode={learningPanelMode}
+          onModeChange={setLearningPanelMode}
+          visible={showExplanation && (learningPanelMode === 'dashboard' || selectedId !== null)}
+          onClose={() => setShowExplanation(false)}
           selectedId={selectedId}
           selectedSystem={selectedSystem}
           structure={selectedStructure}
           registryRecord={selectedRegistryRecord}
           explanationRecord={selectedExplanationRecord}
+          questionForConcept={selectedQuestion}
+          allExplanations={explanationsMap}
+          totalActiveConcepts={totalActiveConcepts}
+          totalQuestionsCount={totalQuestionsCount}
           languageMode={languageMode}
           somaliDb={somaliDb}
-          visible={showExplanation}
-          onClose={() => setShowExplanation(false)}
+          progress={learningProgress}
+          onToggleSectionCompleted={handleToggleSectionCompleted}
+          onRecordAttempt={handleRecordAttempt}
+          onNavigateToConcept={handleNavigateToConcept}
+          availableNextConceptId={availableNextConceptId}
+          availableNextConceptName={availableNextConceptName}
         />
       </main>
 
