@@ -26,6 +26,16 @@ import { AboutPage } from './components/AboutPage';
 import { SomaliReviewModal } from './components/SomaliReviewModal';
 import { AnatomyLearningPanel } from './components/AnatomyLearningPanel';
 import { AnatomyExamMode } from './components/AnatomyExamMode';
+import { AnatomyCurriculumDashboard } from './components/AnatomyCurriculumDashboard';
+import { AnatomyCourseDetail } from './components/AnatomyCourseDetail';
+import { AnatomyLessonView } from './components/AnatomyLessonView';
+import type {
+  AnatomyCurriculumDatabase,
+  CurriculumCourse,
+  CurriculumLesson,
+  CurriculumModule,
+  LearningPathway,
+} from './types/anatomyCurriculum';
 import type {
   AnatomyAssessmentQuestion,
   AnatomyAssessmentsDatabase,
@@ -44,12 +54,15 @@ import {
   recordConceptExplored,
   recordExamAttempt,
   recordKnowledgeCheckAttempt,
+  recordLessonVisited,
   recordStudySessionStart,
   saveLearningProgress,
+  toggleLessonCompleted,
   toggleSectionCompleted,
   type AnatomyLearningProgress,
+  type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { BarChart3, BookOpen, EyeOff, GraduationCap, RotateCcw, Tag } from 'lucide-react';
+import { BarChart3, BookMarked, BookOpen, EyeOff, GraduationCap, RotateCcw, Tag, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -74,8 +87,15 @@ export const App: React.FC = () => {
   const [registryConcepts, setRegistryConcepts] = useState<TerminologyRegistryDatabase['concepts']>({});
   const [explanationsMap, setExplanationsMap] = useState<Record<string, AnatomyExplanationRecord>>({});
   const [questionsByConcept, setQuestionsByConcept] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
+  const [questionsById, setQuestionsById] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
   const [totalQuestionsCount, setTotalQuestionsCount] = useState<number>(0);
   const [assessmentBank, setAssessmentBank] = useState<AnatomyAssessmentQuestion[]>([]);
+  const [curriculumDb, setCurriculumDb] = useState<AnatomyCurriculumDatabase | null>(null);
+  const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
+  const [activePathway, setActivePathway] = useState<LearningPathway | null>(null);
+  const [activeCourse, setActiveCourse] = useState<CurriculumCourse | null>(null);
+  const [activeModule, setActiveModule] = useState<CurriculumModule | null>(null);
+  const [activeLesson, setActiveLesson] = useState<CurriculumLesson | null>(null);
   const [examModeOpen, setExamModeOpen] = useState<boolean>(false);
   const [examBlindfoldActive, setExamBlindfoldActive] = useState<boolean>(false);
   const [learningPanelMode, setLearningPanelMode] = useState<'study' | 'dashboard'>('study');
@@ -172,11 +192,14 @@ export const App: React.FC = () => {
       .then((res) => (res.ok ? res.json() : null))
       .then((kcDb: AnatomyKnowledgeChecksDatabase | null) => {
         if (!active || !kcDb?.questions) return;
-        const map: Record<string, AnatomyKnowledgeCheckQuestion> = {};
+        const mapByConcept: Record<string, AnatomyKnowledgeCheckQuestion> = {};
+        const mapById: Record<string, AnatomyKnowledgeCheckQuestion> = {};
         for (const q of kcDb.questions) {
-          map[q.canonicalConceptId] = q;
+          mapByConcept[q.canonicalConceptId] = q;
+          mapById[q.questionId] = q;
         }
-        setQuestionsByConcept(map);
+        setQuestionsByConcept(mapByConcept);
+        setQuestionsById(mapById);
         setTotalQuestionsCount(kcDb.questions.length);
       })
       .catch(() => {
@@ -188,6 +211,16 @@ export const App: React.FC = () => {
       .then((asmtDb: AnatomyAssessmentsDatabase | null) => {
         if (!active || !asmtDb?.questions) return;
         setAssessmentBank(asmtDb.questions);
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    fetch('/data/anatomy_curriculum.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((curDb: AnatomyCurriculumDatabase | null) => {
+        if (!active || !curDb?.pathways) return;
+        setCurriculumDb(curDb);
       })
       .catch(() => {
         // Non-fatal fallback
@@ -373,6 +406,42 @@ export const App: React.FC = () => {
 
   const handleRecordAttempt = useCallback((questionId: string, isCorrect: boolean) => {
     setLearningProgress((prev) => recordKnowledgeCheckAttempt(prev, questionId, isCorrect));
+  }, []);
+
+  const handleOpenCurriculumLesson = useCallback(
+    (pw: LearningPathway, crs: CurriculumCourse, mod: CurriculumModule, les: CurriculumLesson) => {
+      setActivePathway(pw);
+      setActiveCourse(crs);
+      setActiveModule(mod);
+      setActiveLesson(les);
+      setLearningProgress((prev) =>
+        recordLessonVisited(prev, {
+          pathwayId: pw.pathwayId,
+          courseId: crs.courseId,
+          moduleId: mod.moduleId,
+          lessonId: les.lessonId,
+        })
+      );
+    },
+    []
+  );
+
+  const handleContinueLearning = useCallback(
+    (ref: LastVisitedLessonRef) => {
+      if (!curriculumDb) return;
+      const pw = curriculumDb.pathways.find((p) => p.pathwayId === ref.pathwayId);
+      const crs = pw?.courses.find((c) => c.courseId === ref.courseId);
+      const mod = crs?.modules.find((m) => m.moduleId === ref.moduleId);
+      const les = mod?.lessons.find((l) => l.lessonId === ref.lessonId);
+      if (pw && crs && mod && les) {
+        handleOpenCurriculumLesson(pw, crs, mod, les);
+      }
+    },
+    [curriculumDb, handleOpenCurriculumLesson]
+  );
+
+  const handleToggleLessonCompleted = useCallback((lessonId: string) => {
+    setLearningProgress((prev) => toggleLessonCompleted(prev, lessonId));
   }, []);
 
   // Canonical concepts that have an active 3D mesh bound for the current gender
@@ -566,8 +635,26 @@ export const App: React.FC = () => {
         >
           <button
             type="button"
+            data-testid="open-curriculum-btn"
+            onClick={() => {
+              setExamModeOpen(false);
+              setExamBlindfoldActive(false);
+              setCurriculumOpen((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+              curriculumOpen
+                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+            }`}
+          >
+            <BookMarked className="h-3 w-3" />
+            Curriculum
+          </button>
+          <button
+            type="button"
             data-testid="open-study-dashboard-btn"
             onClick={() => {
+              setCurriculumOpen(false);
               setExamModeOpen(false);
               setExamBlindfoldActive(false);
               setLearningPanelMode('dashboard');
@@ -586,6 +673,7 @@ export const App: React.FC = () => {
             type="button"
             data-testid="open-exam-mode-btn"
             onClick={() => {
+              setCurriculumOpen(false);
               setExamModeOpen((prev) => {
                 const next = !prev;
                 if (!next) setExamBlindfoldActive(false);
@@ -653,7 +741,95 @@ export const App: React.FC = () => {
           )}
         </div>
 
-        {examModeOpen ? (
+        {curriculumOpen && curriculumDb ? (
+          <section
+            data-testid="curriculum-drawer"
+            aria-label="Anatomical Learning Pathways & Curriculum"
+            className="pointer-events-auto absolute inset-3 top-14 z-40 flex flex-col overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950/97 shadow-2xl backdrop-blur-xl sm:inset-4 sm:top-16"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-4 py-2.5">
+              <div className="flex items-center gap-2">
+                <BookMarked className="h-4 w-4 text-cyan-400" />
+                <span className="text-xs font-semibold text-slate-100">
+                  Anatomical Learning Pathways &amp; Curriculum
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCurriculumOpen(false)}
+                aria-label="Close curriculum"
+                className="rounded-lg border border-slate-800 bg-slate-900 p-1 text-slate-400 hover:border-slate-700 hover:text-slate-100"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4">
+              {activePathway && activeCourse && activeModule && activeLesson ? (
+                (() => {
+                  const flat = activeCourse.modules.flatMap((m) =>
+                    m.lessons.map((l) => ({ mod: m, lesson: l }))
+                  );
+                  const idx = flat.findIndex((x) => x.lesson.lessonId === activeLesson.lessonId);
+                  return (
+                    <AnatomyLessonView
+                      course={activeCourse}
+                      module={activeModule}
+                      lesson={activeLesson}
+                      gender={gender}
+                      availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+                      explanationsMap={explanationsMap}
+                      questionsById={questionsById}
+                      progress={learningProgress}
+                      prevLesson={idx > 0 ? flat[idx - 1] : null}
+                      nextLesson={idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null}
+                      onBackToCourse={() => {
+                        setActiveModule(null);
+                        setActiveLesson(null);
+                      }}
+                      onSelectLesson={(m, l) =>
+                        handleOpenCurriculumLesson(activePathway, activeCourse, m, l)
+                      }
+                      onOpenIn3DModel={(cid) => {
+                        setCurriculumOpen(false);
+                        handleNavigateToConcept(cid);
+                      }}
+                      onToggleLessonCompleted={handleToggleLessonCompleted}
+                      onRecordAttempt={handleRecordAttempt}
+                    />
+                  );
+                })()
+              ) : activePathway && activeCourse ? (
+                <AnatomyCourseDetail
+                  pathway={activePathway}
+                  course={activeCourse}
+                  progress={learningProgress}
+                  onBack={() => {
+                    setActivePathway(null);
+                    setActiveCourse(null);
+                  }}
+                  onOpenLesson={(m, l) =>
+                    handleOpenCurriculumLesson(activePathway, activeCourse, m, l)
+                  }
+                  onStartCourseAssessment={() => {
+                    setCurriculumOpen(false);
+                    setExamModeOpen(true);
+                  }}
+                />
+              ) : (
+                <AnatomyCurriculumDashboard
+                  curriculum={curriculumDb}
+                  progress={learningProgress}
+                  onSelectCourse={(pw, crs) => {
+                    setActivePathway(pw);
+                    setActiveCourse(crs);
+                  }}
+                  onContinueLearning={handleContinueLearning}
+                />
+              )}
+            </div>
+          </section>
+        ) : examModeOpen ? (
           <AnatomyExamMode
             questionsBank={assessmentBank}
             availableCanonicalIdsForGender={availableCanonicalIdsForGender}

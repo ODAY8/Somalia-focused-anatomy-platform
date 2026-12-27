@@ -19,6 +19,13 @@ export interface ExamAttemptSummary {
   missedSystems: string[];
 }
 
+export interface LastVisitedLessonRef {
+  pathwayId: string;
+  courseId: string;
+  moduleId: string;
+  lessonId: string;
+}
+
 export interface AnatomyLearningProgress {
   version: string;
   exploredConceptIds: string[];
@@ -28,6 +35,11 @@ export interface AnatomyLearningProgress {
   studySessionsCount: number;
   examHistory: ExamAttemptSummary[];
   missedCountBySystem: Record<string, number>;
+  startedPathwayIds: string[];
+  startedCourseIds: string[];
+  completedLessonIds: string[];
+  lessonCompletedAt: Record<string, string>;
+  lastVisitedLesson: LastVisitedLessonRef | null;
   lastUpdated: string;
 }
 
@@ -46,7 +58,7 @@ const MAX_RECENT = 10;
 
 export function createEmptyLearningProgress(): AnatomyLearningProgress {
   return {
-    version: '1.1.0-stage5b12',
+    version: '1.2.0-stage5b13',
     exploredConceptIds: [],
     completedSectionsByConcept: {},
     attemptsByQuestionId: {},
@@ -54,6 +66,11 @@ export function createEmptyLearningProgress(): AnatomyLearningProgress {
     studySessionsCount: 0,
     examHistory: [],
     missedCountBySystem: {},
+    startedPathwayIds: [],
+    startedCourseIds: [],
+    completedLessonIds: [],
+    lessonCompletedAt: {},
+    lastVisitedLesson: null,
     lastUpdated: new Date().toISOString(),
   };
 }
@@ -67,7 +84,7 @@ export function loadLearningProgress(): AnatomyLearningProgress {
     if (!raw) return createEmptyLearningProgress();
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     return {
-      version: '1.1.0-stage5b12',
+      version: '1.2.0-stage5b13',
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -87,6 +104,17 @@ export function loadLearningProgress(): AnatomyLearningProgress {
         parsed.missedCountBySystem && typeof parsed.missedCountBySystem === 'object'
           ? parsed.missedCountBySystem
           : {},
+      startedPathwayIds: Array.isArray(parsed.startedPathwayIds) ? parsed.startedPathwayIds : [],
+      startedCourseIds: Array.isArray(parsed.startedCourseIds) ? parsed.startedCourseIds : [],
+      completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
+      lessonCompletedAt:
+        parsed.lessonCompletedAt && typeof parsed.lessonCompletedAt === 'object'
+          ? parsed.lessonCompletedAt
+          : {},
+      lastVisitedLesson:
+        parsed.lastVisitedLesson && typeof parsed.lastVisitedLesson === 'object'
+          ? parsed.lastVisitedLesson
+          : null,
       lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : new Date().toISOString(),
     };
   } catch {
@@ -189,6 +217,60 @@ export function recordExamAttempt(
     missedCountBySystem: nextMissed,
     lastUpdated: new Date().toISOString(),
   };
+}
+
+export function recordLessonVisited(
+  progress: AnatomyLearningProgress,
+  ref: LastVisitedLessonRef
+): AnatomyLearningProgress {
+  const startedPathways = progress.startedPathwayIds.includes(ref.pathwayId)
+    ? progress.startedPathwayIds
+    : [...progress.startedPathwayIds, ref.pathwayId];
+  const startedCourses = progress.startedCourseIds.includes(ref.courseId)
+    ? progress.startedCourseIds
+    : [...progress.startedCourseIds, ref.courseId];
+
+  return {
+    ...progress,
+    startedPathwayIds: startedPathways,
+    startedCourseIds: startedCourses,
+    lastVisitedLesson: ref,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function toggleLessonCompleted(
+  progress: AnatomyLearningProgress,
+  lessonId: string
+): AnatomyLearningProgress {
+  const exists = progress.completedLessonIds.includes(lessonId);
+  const nextCompleted = exists
+    ? progress.completedLessonIds.filter((id) => id !== lessonId)
+    : [...progress.completedLessonIds, lessonId];
+  const nextTimestamps = { ...(progress.lessonCompletedAt ?? {}) };
+  if (exists) {
+    delete nextTimestamps[lessonId];
+  } else {
+    nextTimestamps[lessonId] = new Date().toISOString();
+  }
+
+  return {
+    ...progress,
+    completedLessonIds: nextCompleted,
+    lessonCompletedAt: nextTimestamps,
+    lastUpdated: new Date().toISOString(),
+  };
+}
+
+export function computeCourseProgress(
+  lessonIds: string[],
+  completedLessonIds: string[]
+): { completed: number; total: number; percent: number } {
+  const doneSet = new Set(completedLessonIds);
+  const completed = lessonIds.filter((id) => doneSet.has(id)).length;
+  const total = lessonIds.length;
+  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+  return { completed, total, percent };
 }
 
 export function computeLearningMetrics(

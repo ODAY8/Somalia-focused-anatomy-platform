@@ -1363,3 +1363,100 @@ test('Phase 5B-12: Assessment bank (25 Qs), 3D blindfolded identification, Exam 
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-13: 9-pathway curriculum hierarchy, reference integrity, gender availability & progress preservation', () => {
+  const curDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_curriculum.json'), 'utf8')
+  );
+  const regDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const expDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_explanations.json'), 'utf8')
+  );
+  const kcDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_knowledge_checks.json'), 'utf8')
+  );
+  const asmtDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'anatomy_assessments.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  const validKcIds = new Set(kcDb.questions.map((q) => q.questionId));
+  const validAsmtIds = new Set(asmtDb.questions.map((q) => q.questionId));
+
+  // 1-9. Unique IDs & valid cross-references across all 9 pathways
+  assert.equal(curDb.accreditationStatus, 'unaccredited_self_study');
+  assert.equal(curDb.summary.totalPathways, 9);
+  assert.equal(curDb.summary.lessonsClinicallyReviewed, 0);
+  assert.ok(curDb.summary.lessonsNotYetDeveloped >= 1);
+
+  const pwIds = new Set();
+  const crsIds = new Set();
+  const modIds = new Set();
+  const lesIds = new Set();
+  const allLessons = [];
+
+  for (const pw of curDb.pathways) {
+    assert.ok(pw.pathwayId && !pwIds.has(pw.pathwayId));
+    pwIds.add(pw.pathwayId);
+    for (const crs of pw.courses) {
+      assert.ok(crs.courseId && !crsIds.has(crs.courseId));
+      crsIds.add(crs.courseId);
+      for (const mod of crs.modules) {
+        assert.ok(mod.moduleId && !modIds.has(mod.moduleId));
+        modIds.add(mod.moduleId);
+        for (const les of mod.lessons) {
+          assert.ok(les.lessonId && !lesIds.has(les.lessonId));
+          lesIds.add(les.lessonId);
+          allLessons.push(les);
+          for (const cid of les.canonicalConceptIds) {
+            assert.ok(regDb.concepts[cid], `Invalid canonicalConceptId in curriculum: ${cid}`);
+          }
+          for (const er of les.explanationReferences) {
+            assert.ok(expDb.records[er], `Invalid explanationReference: ${er}`);
+          }
+          for (const kid of les.knowledgeCheckIds) {
+            assert.ok(validKcIds.has(kid), `Invalid knowledgeCheckId: ${kid}`);
+          }
+          for (const aid of les.assessmentReferences) {
+            assert.ok(validAsmtIds.has(aid), `Invalid assessmentReference: ${aid}`);
+          }
+          assert.notEqual(les.contentStatus, 'clinically_reviewed');
+        }
+      }
+    }
+  }
+  for (const les of allLessons) {
+    for (const pre of les.prerequisites) {
+      assert.ok(lesIds.has(pre), `Invalid prerequisite lessonId: ${pre}`);
+    }
+  }
+
+  assert.equal(pwIds.size, curDb.summary.totalPathways);
+  assert.equal(crsIds.size, curDb.summary.totalCourses);
+  assert.equal(modIds.size, curDb.summary.totalModules);
+  assert.equal(lesIds.size, curDb.summary.totalLessons);
+
+  // 10-18. UI components, progress persistence, gender checks & Somali safeguard
+  const dashSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCurriculumDashboard.tsx'), 'utf8');
+  const crsSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCourseDetail.tsx'), 'utf8');
+  const lesSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyLessonView.tsx'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  assert.match(dashSrc, /Unaccredited self-study curriculum/);
+  assert.match(dashSrc, /Continue Learning/);
+  assert.match(crsSrc, /Take Practice Assessment/);
+  assert.match(lesSrc, /Open in 3D Model/);
+  assert.match(lesSrc, /Not available in \{gender\} 3D model/);
+  assert.match(lesSrc, /have not yet been developed/);
+  assert.match(progSrc, /recordLessonVisited/);
+  assert.match(progSrc, /toggleLessonCompleted/);
+  assert.match(progSrc, /computeCourseProgress/);
+  assert.match(appSrc, /anatomy_curriculum\.json/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

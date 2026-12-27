@@ -1,0 +1,911 @@
+{
+  "version": "1.0.0-stage5b13",
+  "generatedAt": "2026-12-27T13:10:00Z",
+  "policyNote": "Phase 5B-13 structured anatomy curriculum across 9 learning pathways. References existing canonicalConceptIds, anatomy_explanations.json, anatomy_knowledge_checks.json, and anatomy_assessments.json without duplicating explanations. Unaccredited self-study curriculum; zero clinically reviewed claims.",
+  "accreditationStatus": "unaccredited_self_study",
+  "summary": {
+    "totalPathways": 9,
+    "totalCourses": 9,
+    "totalModules": 14,
+    "totalLessons": 19,
+    "lessonsAvailablePendingClinicalReview": 18,
+    "lessonsClinicallyReviewed": 0,
+    "lessonsNotYetDeveloped": 1
+  },
+  "pathways": [
+    {
+      "pathwayId": "pw-intro-anatomy",
+      "title": "1. Introduction to Human Anatomy",
+      "description": "Foundational orientation to major body systems, 3D spatial exploration, and core visceral and musculoskeletal landmarks.",
+      "order": 1,
+      "anatomicalSystem": "multidisciplinary",
+      "courses": [
+        {
+          "courseId": "crs-intro-foundations",
+          "title": "Foundations of Human Structural Anatomy",
+          "description": "Learn how skeletal, muscular, and visceral systems organize the human body using interactive 3D models.",
+          "learningObjectives": [
+            "Navigate 3D anatomical layers and canonical structure identifiers.",
+            "Compare major weight-bearing bones, respiratory muscles, and central organs."
+          ],
+          "anatomicalSystem": "multidisciplinary",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 25,
+          "modules": [
+            {
+              "moduleId": "mod-intro-orientation",
+              "title": "Body Organization & Major Landmarks",
+              "description": "Core multi-system landmarks across limbs, thorax, and abdomen.",
+              "lessons": [
+                {
+                  "lessonId": "les-intro-landmarks",
+                  "title": "Core Musculoskeletal & Thoracic Landmarks",
+                  "description": "Explore foundational skeletal and muscular landmarks including the femur, clavicle, and diaphragm.",
+                  "learningObjectives": [
+                    "Identify the femur, clavicle, and diaphragm in 3D space.",
+                    "Relate structural form to mechanical and respiratory function."
+                  ],
+                  "anatomicalSystem": "multidisciplinary",
+                  "canonicalConceptIds": [
+                    "skeleton:femur",
+                    "skeleton:clavicle",
+                    "muscles:diaphragm"
+                  ],
+                  "explanationReferences": [
+                    "skeleton:femur",
+                    "skeleton:clavicle",
+                    "muscles:diaphragm"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-femur-01",
+                    "kc-clavicle-01",
+                    "kc-diaphragm-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-femur",
+                    "asmt-loc-clavicle",
+                    "asmt-id-diaphragm"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                },
+                {
+                  "lessonId": "les-intro-viscera",
+                  "title": "Major Internal Organs Overview",
+                  "description": "Orient to key thoracic, abdominal, and retroperitoneal organs: trachea, liver, and kidney.",
+                  "learningObjectives": [
+                    "Locate the trachea, liver, and kidney across body cavities.",
+                    "Distinguish intraperitoneal from retroperitoneal organ placement."
+                  ],
+                  "anatomicalSystem": "multidisciplinary",
+                  "canonicalConceptIds": [
+                    "organs:trachea",
+                    "organs:liver",
+                    "organs:kidney"
+                  ],
+                  "explanationReferences": [
+                    "organs:trachea",
+                    "organs:liver",
+                    "organs:kidney"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-trachea-01",
+                    "kc-liver-01",
+                    "kc-kidney-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-trachea",
+                    "asmt-id-liver",
+                    "asmt-id-kidney"
+                  ],
+                  "estimatedDurationMinutes": 10,
+                  "difficulty": "foundational",
+                  "prerequisites": [
+                    "les-intro-landmarks"
+                  ],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-skeletal",
+      "title": "2. Skeletal System",
+      "description": "Structured study of the appendicular skeleton, joint articulations, and load-bearing biomechanics.",
+      "order": 2,
+      "anatomicalSystem": "skeletal",
+      "courses": [
+        {
+          "courseId": "crs-skeletal-appendicular",
+          "title": "Appendicular Skeleton & Limb Osteology",
+          "description": "Examine the pectoral girdle, upper limb bones, and weight-bearing lower limb bones.",
+          "learningObjectives": [
+            "Identify major bones of the pectoral girdle, upper limb, and lower limb.",
+            "Explain proximal and distal articulations and common fracture landmarks."
+          ],
+          "anatomicalSystem": "skeletal",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 40,
+          "modules": [
+            {
+              "moduleId": "mod-skel-upper",
+              "title": "Pectoral Girdle & Upper Limb Bones",
+              "description": "Clavicle, scapula, humerus, radius, and ulna.",
+              "lessons": [
+                {
+                  "lessonId": "les-skel-pectoral",
+                  "title": "Clavicle, Scapula & Humerus",
+                  "description": "Study the anterior pectoral strut, shoulder blade, and upper arm bone.",
+                  "learningObjectives": [
+                    "Describe clavicle and scapular articulations.",
+                    "Relate humeral landmarks to shoulder and elbow mechanics."
+                  ],
+                  "anatomicalSystem": "skeletal",
+                  "canonicalConceptIds": [
+                    "skeleton:clavicle",
+                    "skeleton:scapula",
+                    "skeleton:humerus"
+                  ],
+                  "explanationReferences": [
+                    "skeleton:clavicle",
+                    "skeleton:scapula",
+                    "skeleton:humerus"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-clavicle-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-loc-clavicle",
+                    "asmt-rel-humerus"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                },
+                {
+                  "lessonId": "les-skel-forearm",
+                  "title": "Radius & Ulna Forearm Mechanics",
+                  "description": "Compare the lateral pivoting radius and medial stabilizing ulna.",
+                  "learningObjectives": [
+                    "Explain how the radius enables pronation and supination.",
+                    "Identify the olecranon hinge of the ulna."
+                  ],
+                  "anatomicalSystem": "skeletal",
+                  "canonicalConceptIds": [
+                    "skeleton:radius",
+                    "skeleton:ulna"
+                  ],
+                  "explanationReferences": [
+                    "skeleton:radius",
+                    "skeleton:ulna"
+                  ],
+                  "knowledgeCheckIds": [],
+                  "assessmentReferences": [
+                    "asmt-fn-radius"
+                  ],
+                  "estimatedDurationMinutes": 10,
+                  "difficulty": "foundational",
+                  "prerequisites": [
+                    "les-skel-pectoral"
+                  ],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            },
+            {
+              "moduleId": "mod-skel-lower",
+              "title": "Lower Limb Weight-Bearing Bones",
+              "description": "Femur, tibia, fibula, and roadmap for axial osteology.",
+              "lessons": [
+                {
+                  "lessonId": "les-skel-lower-limb",
+                  "title": "Femur, Tibia & Fibula",
+                  "description": "Compare axial weight transmission through the femur and tibia against lateral fibular stabilization.",
+                  "learningObjectives": [
+                    "Identify the femur, tibia, and fibula in 3D.",
+                    "Distinguish weight-bearing versus stabilizing roles."
+                  ],
+                  "anatomicalSystem": "skeletal",
+                  "canonicalConceptIds": [
+                    "skeleton:femur",
+                    "skeleton:tibia",
+                    "skeleton:fibula"
+                  ],
+                  "explanationReferences": [
+                    "skeleton:femur",
+                    "skeleton:tibia",
+                    "skeleton:fibula"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-femur-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-femur",
+                    "asmt-mc-tibia"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                },
+                {
+                  "lessonId": "les-skel-axial-roadmap",
+                  "title": "Axial Skeleton & Cranial Osteology (Planned)",
+                  "description": "Planned curriculum module covering skull bones, sternum, and vertebral column once structured explanations are authored.",
+                  "learningObjectives": [
+                    "Curriculum placeholder — structured explanations not yet developed."
+                  ],
+                  "anatomicalSystem": "skeletal",
+                  "canonicalConceptIds": [
+                    "skeleton:frontal_bone",
+                    "skeleton:mandible"
+                  ],
+                  "explanationReferences": [],
+                  "knowledgeCheckIds": [],
+                  "assessmentReferences": [],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "contentStatus": "not_yet_developed"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-muscular",
+      "title": "3. Muscular System",
+      "description": "Functional anatomy of major trunk, respiratory, neck, and lower-limb skeletal muscles.",
+      "order": 3,
+      "anatomicalSystem": "muscular",
+      "courses": [
+        {
+          "courseId": "crs-muscular-functional",
+          "title": "Functional Myology of Trunk & Limbs",
+          "description": "Explore major skeletal muscles, their attachments, actions, and clinical landmarks.",
+          "learningObjectives": [
+            "Explain respiratory and trunk-stabilizing muscle mechanics.",
+            "Identify major gluteal, thigh, and posterior leg muscles in 3D."
+          ],
+          "anatomicalSystem": "muscular",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 35,
+          "modules": [
+            {
+              "moduleId": "mod-musc-trunk",
+              "title": "Respiratory, Neck & Trunk Musculature",
+              "description": "Diaphragm, rectus abdominis, sternocleidomastoid, and latissimus dorsi.",
+              "lessons": [
+                {
+                  "lessonId": "les-musc-respiratory-trunk",
+                  "title": "Diaphragm & Anterior Abdominal Wall",
+                  "description": "Study the primary muscle of inspiration and the segmented rectus abdominis.",
+                  "learningObjectives": [
+                    "Describe diaphragmatic hiatuses and phrenic innervation.",
+                    "Identify rectus abdominis within the anterior abdominal wall."
+                  ],
+                  "anatomicalSystem": "muscular",
+                  "canonicalConceptIds": [
+                    "muscles:diaphragm",
+                    "muscles:rectus_abdominis_muscle"
+                  ],
+                  "explanationReferences": [
+                    "muscles:diaphragm",
+                    "muscles:rectus_abdominis_muscle"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-diaphragm-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-diaphragm"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                },
+                {
+                  "lessonId": "les-musc-neck-back",
+                  "title": "Sternocleidomastoid & Latissimus Dorsi",
+                  "description": "Examine superficial neck and posterior trunk landmarks.",
+                  "learningObjectives": [
+                    "Locate the sternocleidomastoid relative to the carotid sheath.",
+                    "Describe humeral actions of latissimus dorsi."
+                  ],
+                  "anatomicalSystem": "muscular",
+                  "canonicalConceptIds": [
+                    "muscles:sternocleidomastoid_muscle",
+                    "muscles:latissimus_dorsi_muscle"
+                  ],
+                  "explanationReferences": [
+                    "muscles:sternocleidomastoid_muscle",
+                    "muscles:latissimus_dorsi_muscle"
+                  ],
+                  "knowledgeCheckIds": [],
+                  "assessmentReferences": [],
+                  "estimatedDurationMinutes": 10,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            },
+            {
+              "moduleId": "mod-musc-lower",
+              "title": "Lower Limb Locomotor Muscles",
+              "description": "Rectus femoris, sartorius, gluteus maximus, and soleus.",
+              "lessons": [
+                {
+                  "lessonId": "les-musc-thigh-calf",
+                  "title": "Gluteal, Anterior Thigh & Calf Muscles",
+                  "description": "Study hip extension, biarticular knee extension, and ankle plantarflexion.",
+                  "learningObjectives": [
+                    "Identify rectus femoris, sartorius, gluteus maximus, and soleus.",
+                    "Relate biarticular muscle anatomy to joint movement."
+                  ],
+                  "anatomicalSystem": "muscular",
+                  "canonicalConceptIds": [
+                    "muscles:rectus_femoris_muscle",
+                    "muscles:sartorius_muscle",
+                    "muscles:gluteus_maximus_muscle",
+                    "muscles:soleus_muscle"
+                  ],
+                  "explanationReferences": [
+                    "muscles:rectus_femoris_muscle",
+                    "muscles:sartorius_muscle",
+                    "muscles:gluteus_maximus_muscle",
+                    "muscles:soleus_muscle"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-rectus-femoris-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-fn-soleus"
+                  ],
+                  "estimatedDurationMinutes": 10,
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-cardiovascular",
+      "title": "4. Cardiovascular System",
+      "description": "Great vessels of the thorax, systemic aortic pathways, and major venous and limb conduits.",
+      "order": 4,
+      "anatomicalSystem": "cardiovascular",
+      "courses": [
+        {
+          "courseId": "crs-cardio-vessels",
+          "title": "Great Vessels & Systemic Circulation",
+          "description": "Trace blood flow through the ascending, thoracic, and abdominal aorta, pulmonary trunk, and major systemic veins.",
+          "learningObjectives": [
+            "Trace systemic arterial outflow from the left ventricle to the abdominal bifurcation.",
+            "Identify major mediastinal, cervical, and upper-limb blood vessels."
+          ],
+          "anatomicalSystem": "cardiovascular",
+          "difficulty": "intermediate",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 30,
+          "modules": [
+            {
+              "moduleId": "mod-cardio-great",
+              "title": "Great Vessels of the Mediastinum",
+              "description": "Ascending aorta, pulmonary trunk, and superior vena cava.",
+              "lessons": [
+                {
+                  "lessonId": "les-cardio-mediastinal",
+                  "title": "Ascending Aorta, Pulmonary Trunk & SVC",
+                  "description": "Compare systemic arterial outflow, pulmonary arterial outflow, and upper-body venous return.",
+                  "learningObjectives": [
+                    "Identify the ascending aorta, pulmonary trunk, and superior vena cava.",
+                    "State the cardiac chamber connected to each great vessel."
+                  ],
+                  "anatomicalSystem": "cardiovascular",
+                  "canonicalConceptIds": [
+                    "vessels:ascending_aorta",
+                    "vessels:pulmonary_trunk",
+                    "vessels:superior_vena_cava"
+                  ],
+                  "explanationReferences": [
+                    "vessels:ascending_aorta",
+                    "vessels:pulmonary_trunk",
+                    "vessels:superior_vena_cava"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-ascending-aorta-01",
+                    "kc-svc-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-fn-pulmonary-trunk",
+                    "asmt-id-svc"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            },
+            {
+              "moduleId": "mod-cardio-systemic",
+              "title": "Descending Aorta & Peripheral Vessels",
+              "description": "Thoracic/abdominal aorta, internal jugular vein, and brachial artery.",
+              "lessons": [
+                {
+                  "lessonId": "les-cardio-aorta-peripheral",
+                  "title": "Descending Aorta, Jugular & Brachial Vessels",
+                  "description": "Follow the descending aorta through thorax and abdomen and inspect cervical and brachial landmarks.",
+                  "learningObjectives": [
+                    "Distinguish thoracic and abdominal aortic courses.",
+                    "Identify clinical landmarks of the internal jugular vein and brachial artery."
+                  ],
+                  "anatomicalSystem": "cardiovascular",
+                  "canonicalConceptIds": [
+                    "vessels:thoracic_aorta",
+                    "vessels:abdominal_aorta",
+                    "vessels:internal_jugular_vein",
+                    "vessels:brachial_artery"
+                  ],
+                  "explanationReferences": [
+                    "vessels:thoracic_aorta",
+                    "vessels:abdominal_aorta",
+                    "vessels:internal_jugular_vein",
+                    "vessels:brachial_artery"
+                  ],
+                  "knowledgeCheckIds": [],
+                  "assessmentReferences": [
+                    "asmt-loc-abdominal-aorta",
+                    "asmt-rel-ijv"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "intermediate",
+                  "prerequisites": [
+                    "les-cardio-mediastinal"
+                  ],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-nervous",
+      "title": "5. Nervous System",
+      "description": "Brainstem organization, key cranial nerves, and major peripheral nerves of the upper and lower limbs.",
+      "order": 5,
+      "anatomicalSystem": "nervous",
+      "courses": [
+        {
+          "courseId": "crs-nervous-core",
+          "title": "Brainstem, Cranial & Peripheral Neuroanatomy",
+          "description": "Study midbrain, pons, medulla oblongata, optic and vagus nerves, and sciatic and median nerves.",
+          "learningObjectives": [
+            "Compare anatomical regions and vital functions of the brainstem.",
+            "Trace major cranial and peripheral nerve pathways and compression sites."
+          ],
+          "anatomicalSystem": "nervous",
+          "difficulty": "intermediate",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 30,
+          "modules": [
+            {
+              "moduleId": "mod-nerv-brainstem",
+              "title": "Brainstem & Cranial Nerves",
+              "description": "Midbrain, pons, medulla oblongata, CN II, and CN X.",
+              "lessons": [
+                {
+                  "lessonId": "les-nerv-brainstem",
+                  "title": "Midbrain, Pons & Medulla Oblongata",
+                  "description": "Examine the three brainstem segments and their autonomic and relay functions.",
+                  "learningObjectives": [
+                    "Order the midbrain, pons, and medulla from superior to inferior.",
+                    "Identify vital cardiorespiratory centres in the medulla oblongata."
+                  ],
+                  "anatomicalSystem": "nervous",
+                  "canonicalConceptIds": [
+                    "nerves:midbrain",
+                    "nerves:pons",
+                    "nerves:medulla_oblongata"
+                  ],
+                  "explanationReferences": [
+                    "nerves:midbrain",
+                    "nerves:pons",
+                    "nerves:medulla_oblongata"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-medulla-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-loc-pons"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                },
+                {
+                  "lessonId": "les-nerv-cranial-peripheral",
+                  "title": "Optic, Vagus, Median & Sciatic Nerves",
+                  "description": "Compare special sensory, parasympathetic cranial, and major limb peripheral nerves.",
+                  "learningObjectives": [
+                    "Describe parasympathetic distribution of the vagus nerve (CN X).",
+                    "Locate carpal tunnel and gluteal pathways of the median and sciatic nerves."
+                  ],
+                  "anatomicalSystem": "nervous",
+                  "canonicalConceptIds": [
+                    "nerves:optic_nerve_ii",
+                    "nerves:vagus_nerve_x",
+                    "nerves:median_nerve",
+                    "nerves:sciatic_nerve"
+                  ],
+                  "explanationReferences": [
+                    "nerves:optic_nerve_ii",
+                    "nerves:vagus_nerve_x",
+                    "nerves:median_nerve",
+                    "nerves:sciatic_nerve"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-vagus-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-mc-median-nerve",
+                    "asmt-id-sciatic"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-respiratory",
+      "title": "6. Respiratory System",
+      "description": "Upper and lower conducting airways and pleural mechanics of ventilation.",
+      "order": 6,
+      "anatomicalSystem": "respiratory",
+      "courses": [
+        {
+          "courseId": "crs-resp-airways",
+          "title": "Conducting Airways & Pleural Cavities",
+          "description": "Study the nasopharynx, epiglottis, trachea, main bronchus, and pleural membranes.",
+          "learningObjectives": [
+            "Trace airflow from the nasopharynx through the trachea and main bronchi.",
+            "Explain airway protection by the epiglottis and pleural pressure mechanics."
+          ],
+          "anatomicalSystem": "respiratory",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 20,
+          "modules": [
+            {
+              "moduleId": "mod-resp-conducting",
+              "title": "Upper & Lower Airway Anatomy",
+              "description": "Nasopharynx, epiglottis, trachea, main bronchus, and pleura.",
+              "lessons": [
+                {
+                  "lessonId": "les-resp-upper-lower",
+                  "title": "Airway Conduits & Pleural Membranes",
+                  "description": "Inspect the conducting respiratory pathway and serous pleural layers.",
+                  "learningObjectives": [
+                    "Explain how the epiglottis prevents aspiration.",
+                    "Identify the trachea, main bronchus, and pleura in 3D."
+                  ],
+                  "anatomicalSystem": "respiratory",
+                  "canonicalConceptIds": [
+                    "organs:nasopharynx",
+                    "organs:epiglottis",
+                    "organs:trachea",
+                    "organs:main_bronchus",
+                    "organs:pleura"
+                  ],
+                  "explanationReferences": [
+                    "organs:nasopharynx",
+                    "organs:epiglottis",
+                    "organs:trachea",
+                    "organs:main_bronchus",
+                    "organs:pleura"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-epiglottis-01",
+                    "kc-trachea-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-fn-epiglottis",
+                    "asmt-id-trachea",
+                    "asmt-mc-pleura"
+                  ],
+                  "estimatedDurationMinutes": 20,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-digestive",
+      "title": "7. Digestive System",
+      "description": "Gastrointestinal tract anatomy and major accessory digestive glands.",
+      "order": 7,
+      "anatomicalSystem": "digestive",
+      "courses": [
+        {
+          "courseId": "crs-digestive-gi",
+          "title": "Upper GI Tract & Accessory Organs",
+          "description": "Explore the oesophagus, stomach, duodenum, jejunum, liver, and pancreas.",
+          "learningObjectives": [
+            "Trace bolus transit from the oesophagus through the stomach and proximal small intestine.",
+            "Explain hepatic dual blood supply and mixed exocrine-endocrine pancreatic function."
+          ],
+          "anatomicalSystem": "digestive",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 25,
+          "modules": [
+            {
+              "moduleId": "mod-dig-tract",
+              "title": "Upper GI & Small Intestine",
+              "description": "Oesophagus, stomach, duodenum, and jejunum.",
+              "lessons": [
+                {
+                  "lessonId": "les-dig-upper-gi",
+                  "title": "Oesophagus, Stomach, Duodenum & Jejunum",
+                  "description": "Follow mechanical and chemical digestion across the upper gastrointestinal tract.",
+                  "learningObjectives": [
+                    "Locate the oesophagus posterior to the trachea.",
+                    "Distinguish digestive roles of the stomach, duodenum, and jejunum."
+                  ],
+                  "anatomicalSystem": "digestive",
+                  "canonicalConceptIds": [
+                    "organs:oesophagus",
+                    "organs:stomach",
+                    "organs:duodenum",
+                    "organs:jejunum"
+                  ],
+                  "explanationReferences": [
+                    "organs:oesophagus",
+                    "organs:stomach",
+                    "organs:duodenum",
+                    "organs:jejunum"
+                  ],
+                  "knowledgeCheckIds": [],
+                  "assessmentReferences": [
+                    "asmt-rel-oesophagus"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            },
+            {
+              "moduleId": "mod-dig-accessory",
+              "title": "Accessory Digestive Glands",
+              "description": "Liver and pancreas.",
+              "lessons": [
+                {
+                  "lessonId": "les-dig-liver-pancreas",
+                  "title": "Liver & Pancreas",
+                  "description": "Study the largest internal metabolic organ and the retroperitoneal exocrine-endocrine pancreas.",
+                  "learningObjectives": [
+                    "Identify the dual blood supply of the liver.",
+                    "Contrast exocrine and endocrine functions of the pancreas."
+                  ],
+                  "anatomicalSystem": "digestive",
+                  "canonicalConceptIds": [
+                    "organs:liver",
+                    "organs:pancreas"
+                  ],
+                  "explanationReferences": [
+                    "organs:liver",
+                    "organs:pancreas"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-liver-01",
+                    "kc-pancreas-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-liver",
+                    "asmt-fn-pancreas"
+                  ],
+                  "estimatedDurationMinutes": 10,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-urinary",
+      "title": "8. Urinary System",
+      "description": "Renal filtration, ureteric transport, bladder storage, and urethral outflow.",
+      "order": 8,
+      "anatomicalSystem": "urinary",
+      "courses": [
+        {
+          "courseId": "crs-urinary-tract",
+          "title": "Renal & Urinary Tract Anatomy",
+          "description": "Examine the kidneys, ureters, urinary bladder, and urethra.",
+          "learningObjectives": [
+            "Describe retroperitoneal positioning and filtration functions of the kidneys.",
+            "Trace urine transport through ureters, urinary bladder, and urethra."
+          ],
+          "anatomicalSystem": "urinary",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 20,
+          "modules": [
+            {
+              "moduleId": "mod-urin-core",
+              "title": "Kidneys & Urinary Outflow Tract",
+              "description": "Kidney, ureter, urinary bladder, and urethra.",
+              "lessons": [
+                {
+                  "lessonId": "les-urin-complete",
+                  "title": "Kidneys, Ureters, Bladder & Urethra",
+                  "description": "Explore the complete urinary tract from retroperitoneal filtration to pelvic storage and outflow.",
+                  "learningObjectives": [
+                    "Locate the kidneys retroperitoneally at T12–L3.",
+                    "Explain detrusor function of the urinary bladder and sex-based urethral differences."
+                  ],
+                  "anatomicalSystem": "urinary",
+                  "canonicalConceptIds": [
+                    "organs:kidney",
+                    "organs:ureter",
+                    "organs:urinary_bladder",
+                    "organs:urethra"
+                  ],
+                  "explanationReferences": [
+                    "organs:kidney",
+                    "organs:ureter",
+                    "organs:urinary_bladder",
+                    "organs:urethra"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-kidney-01",
+                    "kc-bladder-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-kidney",
+                    "asmt-loc-bladder"
+                  ],
+                  "estimatedDurationMinutes": 20,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pathwayId": "pw-reproductive",
+      "title": "9. Reproductive System",
+      "description": "Sex-specific female and male reproductive anatomy with honest gender-model availability.",
+      "order": 9,
+      "anatomicalSystem": "reproductive",
+      "courses": [
+        {
+          "courseId": "crs-repro-systems",
+          "title": "Female & Male Reproductive Anatomy",
+          "description": "Study the uterus, ovaries, and uterine tubes (Female 3D model) alongside the prostate and testes (Male 3D model).",
+          "learningObjectives": [
+            "Identify female pelvic reproductive organs in the Female 3D model.",
+            "Identify male reproductive organs in the Male 3D model."
+          ],
+          "anatomicalSystem": "reproductive",
+          "difficulty": "foundational",
+          "prerequisites": [],
+          "estimatedDurationMinutes": 25,
+          "modules": [
+            {
+              "moduleId": "mod-repro-female",
+              "title": "Female Reproductive Anatomy",
+              "description": "Uterus, ovary, and uterine tube (switch to Female 3D model to view meshes).",
+              "lessons": [
+                {
+                  "lessonId": "les-repro-female",
+                  "title": "Uterus, Ovary & Uterine Tube",
+                  "description": "Examine female pelvic reproductive structures and fertilization pathways.",
+                  "learningObjectives": [
+                    "Describe pelvic relationships of the uterus between bladder and rectum.",
+                    "Explain oocyte capture and transport in the uterine tube."
+                  ],
+                  "anatomicalSystem": "reproductive",
+                  "canonicalConceptIds": [
+                    "organs:uterus",
+                    "organs:ovary",
+                    "organs:uterine_tube"
+                  ],
+                  "explanationReferences": [
+                    "organs:uterus",
+                    "organs:ovary",
+                    "organs:uterine_tube"
+                  ],
+                  "knowledgeCheckIds": [
+                    "kc-uterus-01"
+                  ],
+                  "assessmentReferences": [
+                    "asmt-id-uterus",
+                    "asmt-mc-uterine-tube"
+                  ],
+                  "estimatedDurationMinutes": 15,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            },
+            {
+              "moduleId": "mod-repro-male",
+              "title": "Male Reproductive Anatomy",
+              "description": "Prostate and testis (switch to Male 3D model to view meshes).",
+              "lessons": [
+                {
+                  "lessonId": "les-repro-male",
+                  "title": "Prostate & Testis",
+                  "description": "Examine male gonadal and accessory gland anatomy.",
+                  "learningObjectives": [
+                    "Identify the prostate encircling the prostatic urethra.",
+                    "Explain spermatogenic and endocrine functions of the testis."
+                  ],
+                  "anatomicalSystem": "reproductive",
+                  "canonicalConceptIds": [
+                    "organs:prostate",
+                    "organs:testis"
+                  ],
+                  "explanationReferences": [
+                    "organs:prostate",
+                    "organs:testis"
+                  ],
+                  "knowledgeCheckIds": [],
+                  "assessmentReferences": [
+                    "asmt-rel-prostate"
+                  ],
+                  "estimatedDurationMinutes": 10,
+                  "difficulty": "foundational",
+                  "prerequisites": [],
+                  "contentStatus": "available_pending_clinical_review"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
