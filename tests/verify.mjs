@@ -2086,8 +2086,17 @@ test('Phase 5B-22: Local-first IndexedDB storage adapter, lossless migration, ba
   assert.match(rlsSql, /is_active_institution_admin/);
   assert.match(rlsSql, /is_authorized_teacher_for_student/);
   assert.match(rlsSql, /profiles_update_own_safe/);
-  assert.match(rlsTestSql, /Student A1 CANNOT self-escalate role/);
-  assert.match(rlsTestSql, /Unauthenticated access denied/);
+  const hardeningSql = fs.readFileSync(
+    path.join(ROOT, 'supabase', 'migrations', '202612270003_rls_security_hardening.sql'),
+    'utf8'
+  );
+  assert.match(hardeningSql, /CREATE SCHEMA IF NOT EXISTS app_private/);
+  assert.match(hardeningSql, /SET search_path = ''/);
+  assert.match(hardeningSql, /FORCE ROW LEVEL SECURITY/);
+  assert.match(hardeningSql, /DROP FUNCTION IF EXISTS public\.current_actor_id\(\)/);
+  assert.match(rlsTestSql, /SCENARIO 5: Student A1 cannot escalate/);
+  assert.match(rlsTestSql, /SCENARIO 1: anon denied SELECT/);
+  assert.match(rlsTestSql, /request\.jwt\.claims/);
 
   // 5. URL routing & honest UI auth placeholders (no live auth or public registration)
   for (const r of ['/anatomy-lab', '/learning', '/assessments', '/account', '/sign-in', '/register']) {

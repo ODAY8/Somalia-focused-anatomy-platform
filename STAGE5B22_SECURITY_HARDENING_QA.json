@@ -1,0 +1,50 @@
+{
+  "phase": "5B-22-security-hardening",
+  "timestamp": "2026-12-27T21:59:00Z",
+  "baselineCheckpoint": "6575c00",
+  "rollbackTag": "pre-stage-5b22-hardening",
+  "targetDatabase": {
+    "container": "supabase_db_medical_system",
+    "port": 55322,
+    "postgresVersion": "17.12"
+  },
+  "hirgalStackUntouched": true,
+  "deployedOrPushed": false,
+  "migrationApplied": {
+    "file": "supabase/migrations/202612270003_rls_security_hardening.sql",
+    "status": "applied_cleanly"
+  },
+  "liveRlsTests": {
+    "file": "supabase/tests/rls_security_tests.sql",
+    "rolesUsed": ["anon", "authenticated"],
+    "identityMechanism": "request.jwt.claims + auth.uid()",
+    "totalScenarios": 12,
+    "executed": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "rolledBackCleanly": true
+  },
+  "catalogVerification": {
+    "tablesWithRlsEnabled": 9,
+    "tablesWithForceRls": 9,
+    "anonPrivilegesRemaining": 0,
+    "authenticatedTruncatePrivilegesRemaining": 0,
+    "publicSchemaHelperFunctionsRemaining": 0,
+    "appPrivateSecDefFunctionsWithEmptySearchPath": 7,
+    "policiesBoundToAuthenticated": 16
+  },
+  "supabaseDbLint": {
+    "publicSchemaIssues": 0,
+    "appPrivateSchemaIssues": 0,
+    "upstreamSystemExtensionIssues": 1,
+    "upstreamNote": "extensions.apply_pg_net_grants (SQLSTATE 42883 — stock Supabase image issue when pg_net is not installed; system schemas untouched)"
+  },
+  "regressionChecks": {
+    "npmTest": { "passed": 31, "total": 31, "failed": 0 },
+    "typescriptTypecheck": { "errors": 0 },
+    "viteBuild": { "status": "pass", "seconds": 13.7 },
+    "protectedChecksums": { "verifiedIdentical": 16, "mismatched": 0 }
+  },
+  "pass": true
+}
