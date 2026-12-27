@@ -5,9 +5,12 @@ import {
   ClipboardCheck,
   FileText,
   Filter,
+  GitBranch,
+  Library,
   Search,
   ShieldAlert,
   Tag,
+  Users,
 } from 'lucide-react';
 import type { SourceCitation } from '../types/terminology';
 import {
@@ -16,6 +19,7 @@ import {
   type SomaliReviewQueueRecord,
   type SomaliReviewStatus,
   type SomaliTerminologyReviewQueueDatabase,
+  type SomaliTerminologySourcesDatabase,
 } from '../types/terminologyReview';
 
 interface SomaliReviewModalProps {
@@ -75,12 +79,96 @@ function loadReviewQueueOnce(): Promise<SomaliTerminologyReviewQueueDatabase> {
   return cachedReviewQueuePromise;
 }
 
+let cachedSourcesPromise: Promise<SomaliTerminologySourcesDatabase> | null = null;
+function loadSourcesRegistryOnce(): Promise<SomaliTerminologySourcesDatabase> {
+  if (!cachedSourcesPromise) {
+    cachedSourcesPromise = fetch('/data/somali_terminology_sources.json').then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<SomaliTerminologySourcesDatabase>;
+    });
+  }
+  return cachedSourcesPromise;
+}
+
+const REVIEWER_ROLES = [
+  {
+    roleId: 'somali_medical_reviewer',
+    title: '1. Somali Medical Reviewer',
+    qualifications:
+      'Accredited medical, dental, nursing, or anatomical sciences degree (MD/MBBS/MSc/PhD) with professional fluency in Somali and English medical terminology and clinical/teaching experience.',
+    responsibilities:
+      'Verifies exact anatomical alignment against English preferred term and TA2/FMA context; prevents lay conflation; signs off pending_medical_review → pending_language_review.',
+  },
+  {
+    roleId: 'somali_language_reviewer',
+    title: '2. Somali Language Reviewer',
+    qualifications:
+      'Qualification in Somali linguistics, education, or certified Somali medical translation/interpretation with mastery of standard 1972 Somali Latin orthography.',
+    responsibilities:
+      'Verifies spelling, vowel length, grammar, readability, and separation of regional alternatives; rejects literal machine calques.',
+  },
+  {
+    roleId: 'regional_terminology_contributor',
+    title: '3. Regional Terminology Contributor',
+    qualifications:
+      'Healthcare worker, educator, student, or bilingual Somali linguist with verified regional clinical vocabulary knowledge.',
+    responsibilities:
+      'Submits draft_community proposals and regionalAlternatives with region notes. Cannot approve terms or bypass medical/linguistic review.',
+  },
+  {
+    roleId: 'final_terminology_approver',
+    title: '4. Final Terminology Approver',
+    qualifications:
+      'Senior Somali medical educator or designated clinical terminology governance lead meeting Medical Reviewer qualifications with editorial sign-off authority.',
+    responsibilities:
+      'Verifies completion of Medical + Language reviews, inspectable evidence, real reviewer identity/date, and independent track safety before approving reviewed_somali.',
+  },
+] as const;
+
+const WORKFLOW_STAGES = [
+  { stage: '1. untranslated', desc: 'Initial baseline state. Displays English preferred term + "Translation under review".' },
+  { stage: '2. draft_community', desc: 'Optional contributor proposal or regional variant. Excluded from student Somali search.' },
+  { stage: '3. pending_medical_review', desc: 'Assigned to Role 1 (Somali Medical Reviewer) for anatomical & clinical accuracy check.' },
+  { stage: '4. pending_language_review', desc: 'Assigned to Role 2 (Somali Language Reviewer) for orthography, grammar & regional check.' },
+  { stage: '5. reviewed_somali', desc: 'Final approval by Role 4 with verified evidence, reviewer identity, qualification & date.' },
+  { stage: '6. rejected', desc: 'Declined with mandatory rejectionReason and preserved in append-only reviewHistory.' },
+] as const;
+
+const ONBOARDING_DOCS = [
+  {
+    file: 'docs/somali_terminology/REVIEWER_QUALIFICATION_POLICY.md',
+    title: 'Reviewer Qualification Policy',
+    summary: 'Defines the four formal roles, minimum credentials, separation of duties, and independent verification tracks.',
+  },
+  {
+    file: 'docs/somali_terminology/REVIEWER_ONBOARDING_GUIDE.md',
+    title: 'Reviewer Onboarding Guide',
+    summary: 'Covers invitation-based onboarding, Git/PR proposal workflow, evidence tiers, version control, and reviewer privacy.',
+  },
+  {
+    file: 'docs/somali_terminology/TERMINOLOGY_REVIEW_PROTOCOL.md',
+    title: 'Terminology Review Protocol',
+    summary: 'Specifies medical review, linguistic review, regional alternatives, disagreement escalation, rejection handling, and laterality gating.',
+  },
+] as const;
+
+const ACCESS_STATUS_BADGE: Record<string, string> = {
+  accessible_online: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200',
+  print_library_only: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
+  institutional_outreach_required: 'border-sky-500/40 bg-sky-500/15 text-sky-200',
+  not_available_in_somali: 'border-slate-600 bg-slate-800 text-slate-300',
+  excluded_by_policy: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
+};
+
 export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
   citations,
   onClose,
 }) => {
+  const [activeTab, setActiveTab] = useState<'queue' | 'preparation'>('queue');
   const [queue, setQueue] = useState<SomaliTerminologyReviewQueueDatabase | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [sourcesDb, setSourcesDb] = useState<SomaliTerminologySourcesDatabase | null>(null);
+  const [sourcesError, setSourcesError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [groupFilter, setGroupFilter] = useState<ReviewDomainGroup | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<SomaliReviewStatus | 'all'>('all');
@@ -109,6 +197,25 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
       active = false;
     };
   }, []);
+
+  // Lazy-load Somali terminology source registry only when Reviewer Preparation tab is opened
+  useEffect(() => {
+    if (activeTab !== 'preparation' || sourcesDb) return;
+    let active = true;
+    loadSourcesRegistryOnce()
+      .then((data) => {
+        if (active) setSourcesDb(data);
+      })
+      .catch((err) => {
+        cachedSourcesPromise = null;
+        if (active) {
+          setSourcesError(err instanceof Error ? err.message : 'Failed to load source registry');
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeTab, sourcesDb]);
 
   const filteredRecords = useMemo(() => {
     if (!queue) return [];
@@ -162,14 +269,45 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-100 transition hover:border-cyan-500/50 hover:bg-slate-800 hover:text-cyan-200"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to 3D Viewer
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-0.5 text-xs" role="tablist" aria-label="Review Console Sections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'queue'}
+              onClick={() => setActiveTab('queue')}
+              className={`rounded-md px-2.5 py-1 font-medium transition ${
+                activeTab === 'queue'
+                  ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Review Queue ({queue?.totalCanonicalConcepts ?? 1367})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'preparation'}
+              onClick={() => setActiveTab('preparation')}
+              className={`rounded-md px-2.5 py-1 font-medium transition ${
+                activeTab === 'preparation'
+                  ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Reviewer Preparation &amp; Sources
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-100 transition hover:border-cyan-500/50 hover:bg-slate-800 hover:text-cyan-200"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to 3D Viewer
+          </button>
+        </div>
       </header>
 
       {/* Governance Notice & Laterality Status Strip */}
@@ -190,19 +328,156 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
         </div>
       </div>
 
-      {loadError && (
+      {activeTab === 'preparation' ? (
+        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+          {/* Reviewer Roles & Qualifications */}
+          <section className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <Users className="h-4 w-4 text-cyan-400" />
+                Reviewer Roles &amp; Qualification Requirements
+              </h2>
+              <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-[10px] text-slate-300">
+                0 reviewers enrolled · Read-only preparation mode
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              {REVIEWER_ROLES.map((role) => (
+                <div key={role.roleId} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+                  <div className="text-xs font-semibold text-cyan-200">{role.title}</div>
+                  <div className="text-[11px] text-slate-300">
+                    <span className="font-medium text-slate-400">Qualifications: </span>
+                    {role.qualifications}
+                  </div>
+                  <div className="text-[11px] text-slate-300">
+                    <span className="font-medium text-slate-400">Responsibilities: </span>
+                    {role.responsibilities}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Review Stages & Evidence Requirements */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5">
+              <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <GitBranch className="h-3.5 w-3.5 text-cyan-400" />
+                Review Workflow Stages (Strict Ordering)
+              </h2>
+              <ol className="space-y-2 text-xs">
+                {WORKFLOW_STAGES.map((st) => (
+                  <li key={st.stage} className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-2.5">
+                    <div className="font-mono text-[11px] font-semibold text-slate-100">{st.stage}</div>
+                    <div className="mt-0.5 text-[11px] text-slate-400">{st.desc}</div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+              <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <FileText className="h-3.5 w-3.5 text-cyan-400" />
+                Evidence Requirements &amp; Onboarding Documentation
+              </h2>
+              <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+                <li>Anchor every Somali term to its exact <code className="text-cyan-300">canonicalConceptId</code> and TA2/FMA anatomical identity.</li>
+                <li>Cite at least one inspectable published Somali dictionary, clinical patient-education publication, medical textbook, or qualified Somali clinician consensus.</li>
+                <li>Never cite unverified internet wordlists (Scribd/Reddit/Preply) or literal machine translations as approval evidence.</li>
+                <li>Keep Somali laterality labels gated (<code className="text-amber-300">lateralityLabelsReviewed: false</code>) until separately reviewed.</li>
+              </ul>
+              <div className="border-t border-slate-800 pt-3 space-y-2">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  Governance &amp; Onboarding Documents
+                </div>
+                {ONBOARDING_DOCS.map((doc) => (
+                  <div key={doc.file} className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-2.5">
+                    <div className="text-xs font-medium text-slate-100">{doc.title}</div>
+                    <div className="font-mono text-[10px] text-cyan-300/90">{doc.file}</div>
+                    <div className="mt-0.5 text-[11px] text-slate-400">{doc.summary}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          {/* Source Registry */}
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <Library className="h-4 w-4 text-cyan-400" />
+                Somali Medical Terminology Source Registry
+              </h2>
+              {sourcesDb && (
+                <span className="text-[11px] text-slate-400">
+                  {sourcesDb.summary.totalCatalogedSources} cataloged · {sourcesDb.summary.accessibleOnlineCount} accessible online · {sourcesDb.summary.inaccessibleOrAcquisitionRequiredCount} print/outreach/unavailable · {sourcesDb.summary.excludedUnverifiedCount} excluded
+                </span>
+              )}
+            </div>
+
+            {sourcesError && (
+              <div className="rounded-lg border border-rose-500/40 bg-rose-950/60 p-3 text-xs text-rose-200">
+                Failed to load source registry: {sourcesError}
+              </div>
+            )}
+
+            {!sourcesDb && !sourcesError && (
+              <div className="text-xs text-slate-400">Loading source registry…</div>
+            )}
+
+            {sourcesDb && (
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                {sourcesDb.sources.map((src) => (
+                  <div key={src.sourceId} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-semibold text-slate-100">{src.name}</div>
+                        <div className="text-[11px] text-slate-400">{src.institution}</div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                          ACCESS_STATUS_BADGE[src.accessStatus] ?? 'border-slate-700 bg-slate-800 text-slate-300'
+                        }`}
+                      >
+                        {src.accessStatus.replace(/_/g, ' ')}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-300">{src.terminologyCoverage}</div>
+                    <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-400">
+                      <div>
+                        <span className="uppercase text-slate-500">Licence: </span>
+                        <span className="text-slate-300">{src.licenceClassification}</span>
+                      </div>
+                      <div>
+                        <span className="uppercase text-slate-500">Citation Link: </span>
+                        <span className="font-mono text-cyan-300/90">{src.linkedCitationId ?? 'none'}</span>
+                      </div>
+                    </div>
+                    <div className="text-[10px] text-slate-400">
+                      <span className="font-medium text-slate-300">Permitted use: </span>
+                      {src.permittedUse}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      ) : null}
+
+      {activeTab === 'queue' && loadError && (
         <div className="m-5 rounded-lg border border-rose-500/40 bg-rose-950/60 p-4 text-xs text-rose-200">
           Failed to load Somali terminology review queue: {loadError}
         </div>
       )}
 
-      {!queue && !loadError && (
+      {activeTab === 'queue' && !queue && !loadError && (
         <div className="flex flex-1 items-center justify-center text-xs text-slate-400">
           Loading 1,367 canonical concepts…
         </div>
       )}
 
-      {queue && (
+      {activeTab === 'queue' && queue && (
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           {/* Left Pane: Filters & Concept List */}
           <div className="flex w-full flex-col border-b border-slate-800/80 md:w-96 md:border-b-0 md:border-r">

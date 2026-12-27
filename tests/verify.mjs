@@ -595,3 +595,149 @@ test('Stage 5B-5 Somali terminology review workflow: 1,367-concept queue schema,
   assert.match(modalSrc, /somali_terminology_review_queue\.json/);
   assert.match(modalSrc, /No public approval controls active/);
 });
+
+test('Phase 5B-6: Somali source registry, reviewer onboarding policy, Priority 100 & preparation UI', () => {
+  const sourcesDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_sources.json'), 'utf8')
+  );
+  const citationsDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'citations.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const queue = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_review_queue.json'), 'utf8')
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+  const priority100 = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'asset_evaluation', 'stage5b6', 'STAGE5B6_RESEARCH_PRIORITY_LIST.json'),
+      'utf8'
+    )
+  );
+
+  // 1. Source registry schema, unique IDs, valid citation links, valid licences
+  assert.ok(Array.isArray(sourcesDb.sources) && sourcesDb.sources.length >= 10);
+  assert.equal(sourcesDb.summary.totalCatalogedSources, sourcesDb.sources.length);
+
+  const validLicences = new Set(['reference_only', 'reproducible_attributed', 'excluded_unverified']);
+  const validAccessStatuses = new Set([
+    'accessible_online',
+    'print_library_only',
+    'institutional_outreach_required',
+    'not_available_in_somali',
+    'excluded_by_policy',
+  ]);
+  const validCitations = new Set(Object.keys(citationsDb.citations));
+  const seenSourceIds = new Set();
+
+  for (const src of sourcesDb.sources) {
+    assert.ok(src.sourceId && !seenSourceIds.has(src.sourceId), `Duplicate or empty sourceId: ${src.sourceId}`);
+    seenSourceIds.add(src.sourceId);
+    assert.ok(src.name && src.institution && src.publicationTitle && src.permittedUse);
+    assert.ok(validLicences.has(src.licenceClassification), `Invalid licenceClassification: ${src.licenceClassification}`);
+    assert.ok(validAccessStatuses.has(src.accessStatus), `Invalid accessStatus: ${src.accessStatus}`);
+    if (src.linkedCitationId !== null) {
+      assert.ok(
+        validCitations.has(src.linkedCitationId),
+        `Source ${src.sourceId} links unknown citationId: ${src.linkedCitationId}`
+      );
+    }
+  }
+
+  // 2. Three governance & onboarding documentation files exist with required 4 roles & strict workflow order
+  const policyDoc = fs.readFileSync(
+    path.join(ROOT, 'docs', 'somali_terminology', 'REVIEWER_QUALIFICATION_POLICY.md'),
+    'utf8'
+  );
+  const onboardingDoc = fs.readFileSync(
+    path.join(ROOT, 'docs', 'somali_terminology', 'REVIEWER_ONBOARDING_GUIDE.md'),
+    'utf8'
+  );
+  const protocolDoc = fs.readFileSync(
+    path.join(ROOT, 'docs', 'somali_terminology', 'TERMINOLOGY_REVIEW_PROTOCOL.md'),
+    'utf8'
+  );
+
+  for (const roleName of [
+    'Somali Medical Reviewer',
+    'Somali Language Reviewer',
+    'Regional Terminology Contributor',
+    'Final Terminology Approver',
+  ]) {
+    assert.ok(policyDoc.includes(roleName), `Policy doc missing role: ${roleName}`);
+  }
+  assert.match(onboardingDoc, /REVIEWER_QUALIFICATION_POLICY\.md/);
+  assert.match(onboardingDoc, /TERMINOLOGY_REVIEW_PROTOCOL\.md/);
+  assert.match(onboardingDoc, /Reviewer Privacy/i);
+
+  // Strict workflow order check in protocol doc
+  const orderTokens = [
+    'untranslated',
+    'draft_community',
+    'pending_medical_review',
+    'pending_language_review',
+    'reviewed_somali',
+  ];
+  let lastIdx = -1;
+  for (const tok of orderTokens) {
+    const idx = protocolDoc.indexOf(tok, lastIdx + 1);
+    assert.ok(idx > lastIdx, `Protocol doc missing ordered stage token: ${tok}`);
+    lastIdx = idx;
+  }
+
+  // 3. First 100 priority research list: 100 unique active canonical IDs, 0 archived, 0 invented Somali translations
+  assert.equal(priority100.totalPriorityConcepts, 100);
+  assert.equal(priority100.concepts.length, 100);
+  const queueById = new Map(queue.records.map((r) => [r.canonicalConceptId, r]));
+  const seenPriorityIds = new Set();
+  const requiredDomains = [
+    'bones_skeletal_landmarks',
+    'muscles_muscle_groups',
+    'cardiovascular_system',
+    'nervous_system',
+    'respiratory_system',
+    'digestive_system',
+    'urinary_reproductive_systems',
+    'joints_ligaments_connective',
+  ];
+  for (const dom of requiredDomains) {
+    assert.ok((priority100.countsByDomainGroup[dom] || 0) >= 10, `Insufficient priority coverage for ${dom}`);
+  }
+
+  for (const item of priority100.concepts) {
+    assert.ok(
+      !seenPriorityIds.has(item.canonicalConceptId),
+      `Duplicate priority canonicalConceptId: ${item.canonicalConceptId}`
+    );
+    seenPriorityIds.add(item.canonicalConceptId);
+    assert.ok(
+      registry.concepts[item.canonicalConceptId],
+      `Priority concept missing from terminology_registry: ${item.canonicalConceptId}`
+    );
+    const qRec = queueById.get(item.canonicalConceptId);
+    assert.ok(qRec, `Priority concept missing from review queue: ${item.canonicalConceptId}`);
+    assert.equal(
+      qRec.anatomicalContext.lifecycleStatus,
+      'active',
+      `Archived rollback concept leaked into Priority 100: ${item.canonicalConceptId}`
+    );
+    assert.equal(item.somaliProposedTerm, null, `Invented Somali term in Priority 100: ${item.canonicalConceptId}`);
+    assert.equal(item.researchStatus, 'pending_research');
+  }
+
+  // 4. Existing localization & no fabricated reviewers/translations preserved
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(queue.countsByStatus.reviewed_somali, 0);
+  assert.equal(queue.countsByStatus.draft_community, 0);
+
+  // 5. SomaliReviewModal Reviewer Preparation UI checks (lazy-loads sources, read-only)
+  const modalSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'SomaliReviewModal.tsx'), 'utf8');
+  assert.match(modalSrc, /somali_terminology_sources\.json/);
+  assert.match(modalSrc, /Reviewer Preparation &amp; Sources/);
+  assert.match(modalSrc, /0 reviewers enrolled · Read-only preparation mode/);
+});

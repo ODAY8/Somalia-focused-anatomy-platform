@@ -116,3 +116,67 @@ export interface SomaliTerminologyReviewQueueDatabase {
   countsByStatus: Record<SomaliReviewStatus, number>;
   records: SomaliReviewQueueRecord[];
 }
+
+export type SomaliSourceCategory =
+  | 'somali_health_education'
+  | 'somali_medical_dictionary'
+  | 'somali_university_institution'
+  | 'international_anatomical_nomenclature'
+  | 'peer_reviewed_or_clinical_glossary'
+  | 'baseline_3d_nomenclature'
+  | 'unverified_community_excluded';
+
+export type SomaliSourceAccessStatus =
+  | 'accessible_online'
+  | 'print_library_only'
+  | 'institutional_outreach_required'
+  | 'not_available_in_somali'
+  | 'excluded_by_policy';
+
+export type SomaliSourceLicenceClassification =
+  | 'reference_only'
+  | 'reproducible_attributed'
+  | 'excluded_unverified';
+
+export type SomaliSourceVerificationStatus =
+  | 'verified_reference_only'
+  | 'verified_reproducible_attributed'
+  | 'cataloged_acquisition_required'
+  | 'institutional_outreach_pending'
+  | 'not_available_in_somali'
+  | 'excluded_unverified';
+
+export interface SomaliTerminologySource {
+  sourceId: string;
+  sourceCategory: SomaliSourceCategory;
+  name: string;
+  institution: string;
+  author: string;
+  publicationTitle: string;
+  publicationDate: string;
+  urlOrReference: string;
+  accessDate: string;
+  language: string[];
+  terminologyCoverage: string;
+  reliability: string;
+  accessStatus: SomaliSourceAccessStatus;
+  accessNotes: string;
+  licenceClassification: SomaliSourceLicenceClassification;
+  permittedUse: string;
+  verificationStatus: SomaliSourceVerificationStatus;
+  linkedCitationId: string | null;
+}
+
+export interface SomaliTerminologySourcesDatabase {
+  version: string;
+  generatedAt: string;
+  policyNote: string;
+  summary: {
+    totalCatalogedSources: number;
+    accessibleOnlineCount: number;
+    inaccessibleOrAcquisitionRequiredCount: number;
+    excludedUnverifiedCount: number;
+    linkedToCitationsRegistryCount: number;
+  };
+  sources: SomaliTerminologySource[];
+}
