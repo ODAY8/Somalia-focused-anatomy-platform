@@ -954,3 +954,129 @@ test('Phase 5B-7 Correction Pass: source traceability, Caloosha ambiguity, 4 ana
   assert.equal(correctionAudit.approvedSomaliTranslations, 0);
   assert.equal(Object.keys(locSo.entries).length, 0);
 });
+
+test('Phase 5B-8: 80-concept research expansion, enhanced evidence, recruitment templates & read-only Research Dashboard', () => {
+  const expansionDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_expansion.json'), 'utf8')
+  );
+  const evalExpansionDb = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'asset_evaluation', 'stage5b8', 'STAGE5B8_RESEARCH_EXPANSION_DATA.json'),
+      'utf8'
+    )
+  );
+  const pilotDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_pilot.json'), 'utf8')
+  );
+  const sourcesDb = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_sources.json'), 'utf8')
+  );
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'terminology_registry.json'), 'utf8')
+  );
+  const queue = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'somali_terminology_review_queue.json'), 'utf8')
+  );
+  const priority100 = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'asset_evaluation', 'stage5b6', 'STAGE5B6_RESEARCH_PRIORITY_LIST.json'),
+      'utf8'
+    )
+  );
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  assert.deepEqual(expansionDb, evalExpansionDb, 'Public & eval expansion datasets must match 1:1');
+
+  const validSourceIds = new Set(sourcesDb.sources.map((s) => s.sourceId));
+  const pilotIds = new Set(pilotDb.records.map((r) => r.canonicalConceptId));
+  const priorityIds = new Set(priority100.concepts.map((c) => c.canonicalConceptId));
+  const queueById = new Map(queue.records.map((r) => [r.canonicalConceptId, r]));
+
+  // 1-4. Exact 80 remaining unique active concepts, 0 overlap with 20 pilot, 0 archived
+  assert.equal(expansionDb.expansionConceptCount, 80);
+  assert.equal(expansionDb.records.length, 80);
+  assert.equal(expansionDb.totalResearchedConcepts, 100);
+  assert.equal(expansionDb.totalActiveCanonicalConcepts, 1343);
+  assert.equal(expansionDb.excludedArchivedRollbackConcepts, 24);
+  assert.equal(expansionDb.humanReviewersEnrolled, 0);
+
+  const seenExpIds = new Set();
+  for (const rec of expansionDb.records) {
+    assert.ok(!seenExpIds.has(rec.canonicalConceptId), `Duplicate expansion concept: ${rec.canonicalConceptId}`);
+    seenExpIds.add(rec.canonicalConceptId);
+    assert.ok(!pilotIds.has(rec.canonicalConceptId), `Pilot concept duplicated in expansion: ${rec.canonicalConceptId}`);
+    assert.ok(priorityIds.has(rec.canonicalConceptId), `Non-Priority-100 concept in expansion: ${rec.canonicalConceptId}`);
+    assert.ok(registry.concepts[rec.canonicalConceptId], `Missing from terminology_registry: ${rec.canonicalConceptId}`);
+    const qRec = queueById.get(rec.canonicalConceptId);
+    assert.ok(qRec && qRec.anatomicalContext.lifecycleStatus === 'active', `Archived concept leaked: ${rec.canonicalConceptId}`);
+
+    // 5-6. Source provenance & enhanced evidence completeness
+    assert.ok(Array.isArray(rec.sourceReferences) && rec.sourceReferences.length > 0);
+    for (const sid of rec.sourceReferences) {
+      assert.ok(validSourceIds.has(sid), `Unknown sourceId ${sid} on ${rec.canonicalConceptId}`);
+    }
+    for (const ev of rec.sourceEvidence) {
+      assert.ok(validSourceIds.has(ev.sourceId));
+      assert.ok(ev.documentTitle && ev.directUrl && ev.directUrlStatus && ev.pageOrSectionReference);
+      assert.ok(ev.originalContext && /^\d{4}-\d{2}-\d{2}$/.test(ev.accessDate));
+      assert.ok(ev.sourceLicence && ev.permittedUse && ev.evidenceQuality && ev.researcherNotes);
+      assert.ok(Array.isArray(ev.conflictingTerminology));
+    }
+
+    // 7, 9, 10. Status separation, zero fabricated reviewers, zero fabricated Somali terms
+    assert.equal(rec.reviewerIdentity, null);
+    assert.notEqual(rec.researchStatus, 'reviewed_somali');
+    assert.notEqual(rec.medicalReviewStatus, 'approved');
+    assert.notEqual(rec.languageReviewStatus, 'approved');
+    if (rec.sourceEvidence.length === 0) {
+      assert.equal(rec.researchStatus, 'insufficient_evidence');
+      assert.equal(rec.somaliProposedTerm, null);
+    } else {
+      assert.equal(rec.researchStatus, 'proposal_pending_review');
+      assert.ok(rec.somaliProposedTerm && rec.somaliProposedTerm.length > 0);
+    }
+  }
+
+  // 8. Recruitment plan & invitation templates integrity
+  const recPlan = fs.readFileSync(
+    path.join(ROOT, 'docs', 'somali_terminology', 'REVIEWER_RECRUITMENT_PLAN.md'),
+    'utf8'
+  );
+  const medInv = fs.readFileSync(
+    path.join(ROOT, 'docs', 'somali_terminology', 'MEDICAL_REVIEWER_INVITATION.md'),
+    'utf8'
+  );
+  const langInv = fs.readFileSync(
+    path.join(ROOT, 'docs', 'somali_terminology', 'LANGUAGE_REVIEWER_INVITATION.md'),
+    'utf8'
+  );
+  assert.match(recPlan, /Conflict-of-Interest/i);
+  assert.match(recPlan, /Privacy/i);
+  assert.match(medInv, /Template Notice/i);
+  assert.match(medInv, /Somali Medical Reviewer/);
+  assert.match(langInv, /Template Notice/i);
+  assert.match(langInv, /Somali Language Reviewer/);
+
+  // 11. Dashboard count reconciliation (80 expansion + 20 pilot = 100 combined)
+  const sumVals = (obj) => Object.values(obj).reduce((a, b) => a + b, 0);
+  assert.equal(sumVals(expansionDb.expansionCounts.byResearchStatus), 80);
+  assert.equal(sumVals(expansionDb.expansionCounts.byMedicalReviewStatus), 80);
+  assert.equal(sumVals(expansionDb.expansionCounts.byLanguageReviewStatus), 80);
+  assert.equal(sumVals(expansionDb.combinedPriority100Summary.byResearchStatus), 100);
+  assert.equal(sumVals(expansionDb.combinedPriority100Summary.byMedicalReviewStatus), 100);
+  assert.equal(sumVals(expansionDb.combinedPriority100Summary.byLanguageReviewStatus), 100);
+  assert.equal(expansionDb.combinedPriority100Summary.byResearchStatus.reviewed_somali, 0);
+
+  // 12-13. Student localization unchanged & search excludes expansion dataset
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+  for (const rel of ['src/components/LayerControls.tsx', 'src/App.tsx', 'src/components/ClinicalInspector.tsx']) {
+    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.doesNotMatch(content, /somali_terminology_expansion\.json/);
+  }
+  const modalSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'SomaliReviewModal.tsx'), 'utf8');
+  assert.match(modalSrc, /somali_terminology_expansion\.json/);
+  assert.match(modalSrc, /Research Dashboard/);
+});

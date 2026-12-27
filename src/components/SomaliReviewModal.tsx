@@ -20,6 +20,7 @@ import {
   type SomaliPilotResearchStatus,
   type SomaliReviewQueueRecord,
   type SomaliReviewStatus,
+  type SomaliTerminologyExpansionDatabase,
   type SomaliTerminologyPilotDatabase,
   type SomaliTerminologyReviewQueueDatabase,
   type SomaliTerminologySourcesDatabase,
@@ -102,6 +103,17 @@ function loadPilotResearchOnce(): Promise<SomaliTerminologyPilotDatabase> {
     });
   }
   return cachedPilotPromise;
+}
+
+let cachedExpansionPromise: Promise<SomaliTerminologyExpansionDatabase> | null = null;
+function loadExpansionResearchOnce(): Promise<SomaliTerminologyExpansionDatabase> {
+  if (!cachedExpansionPromise) {
+    cachedExpansionPromise = fetch('/data/somali_terminology_expansion.json').then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<SomaliTerminologyExpansionDatabase>;
+    });
+  }
+  return cachedExpansionPromise;
 }
 
 const PILOT_STATUS_META: Record<SomaliPilotResearchStatus, { label: string; cls: string }> = {
@@ -189,13 +201,15 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
   citations,
   onClose,
 }) => {
-  const [activeTab, setActiveTab] = useState<'queue' | 'pilot' | 'preparation'>('queue');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'queue' | 'pilot' | 'preparation'>('queue');
   const [queue, setQueue] = useState<SomaliTerminologyReviewQueueDatabase | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sourcesDb, setSourcesDb] = useState<SomaliTerminologySourcesDatabase | null>(null);
   const [sourcesError, setSourcesError] = useState<string | null>(null);
   const [pilotDb, setPilotDb] = useState<SomaliTerminologyPilotDatabase | null>(null);
   const [pilotError, setPilotError] = useState<string | null>(null);
+  const [expansionDb, setExpansionDb] = useState<SomaliTerminologyExpansionDatabase | null>(null);
+  const [expansionError, setExpansionError] = useState<string | null>(null);
   const [pilotFilter, setPilotFilter] = useState<'all' | 'proposal_pending_review' | 'insufficient_evidence'>('all');
   const [search, setSearch] = useState('');
   const [groupFilter, setGroupFilter] = useState<ReviewDomainGroup | 'all'>('all');
@@ -264,6 +278,25 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
     };
   }, [activeTab, pilotDb]);
 
+  // Lazy-load Phase 5B-8 80-concept expansion + combined 100-concept dashboard dataset only when Dashboard tab is opened
+  useEffect(() => {
+    if (activeTab !== 'dashboard' || expansionDb) return;
+    let active = true;
+    loadExpansionResearchOnce()
+      .then((data) => {
+        if (active) setExpansionDb(data);
+      })
+      .catch((err) => {
+        cachedExpansionPromise = null;
+        if (active) {
+          setExpansionError(err instanceof Error ? err.message : 'Failed to load expansion research data');
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeTab, expansionDb]);
+
   const filteredPilotRecords: SomaliPilotRecord[] = useMemo(() => {
     if (!pilotDb) return [];
     if (pilotFilter === 'all') return pilotDb.records;
@@ -324,6 +357,19 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-0.5 text-xs" role="tablist" aria-label="Review Console Sections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'dashboard'}
+              onClick={() => setActiveTab('dashboard')}
+              className={`rounded-md px-2.5 py-1 font-medium transition ${
+                activeTab === 'dashboard'
+                  ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Research Dashboard
+            </button>
             <button
               type="button"
               role="tab"
@@ -393,6 +439,170 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
           </span>
         </div>
       </div>
+
+      {activeTab === 'dashboard' ? (
+        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-100">
+                Somali Terminology Research &amp; Review Dashboard
+              </h2>
+              <p className="text-[11px] text-slate-400">
+                Internal read-only progress metrics derived directly from Priority 100 (20 pilot + 80 expansion). Research status, medical review, and language review remain strictly independent.
+              </p>
+            </div>
+            <span className="rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-medium text-amber-200">
+              Approved Somali: {expansionDb?.combinedPriority100Summary.byResearchStatus.reviewed_somali ?? 0} · Reviewers Enrolled: {expansionDb?.humanReviewersEnrolled ?? 0}
+            </span>
+          </div>
+
+          {expansionError && (
+            <div className="rounded-lg border border-rose-500/40 bg-rose-950/60 p-3 text-xs text-rose-200">
+              Failed to load expansion dashboard dataset: {expansionError}
+            </div>
+          )}
+
+          {!expansionDb && !expansionError && (
+            <div className="text-xs text-slate-400">Loading research dashboard metrics…</div>
+          )}
+
+          {expansionDb && (
+            <>
+              {/* Top KPI Cards — Data-Derived Counts */}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="text-[10px] uppercase text-slate-500">Active Concepts</div>
+                  <div className="mt-1 text-lg font-semibold text-slate-100">
+                    {expansionDb.totalActiveCanonicalConcepts}
+                  </div>
+                  <div className="text-[10px] text-slate-400">
+                    {expansionDb.excludedArchivedRollbackConcepts} archived excl.
+                  </div>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="text-[10px] uppercase text-slate-500">Researched</div>
+                  <div className="mt-1 text-lg font-semibold text-cyan-200">
+                    {expansionDb.totalResearchedConcepts}
+                  </div>
+                  <div className="text-[10px] text-slate-400">
+                    {expansionDb.pilotConceptCount} pilot + {expansionDb.expansionConceptCount} exp.
+                  </div>
+                </div>
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+                  <div className="text-[10px] uppercase text-amber-300/80">With Evidence</div>
+                  <div className="mt-1 text-lg font-semibold text-amber-200">
+                    {expansionDb.combinedPriority100Summary.byResearchStatus.proposal_pending_review}
+                  </div>
+                  <div className="text-[10px] text-amber-200/80">Unapproved proposals</div>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="text-[10px] uppercase text-slate-500">Insufficient Evid.</div>
+                  <div className="mt-1 text-lg font-semibold text-slate-200">
+                    {expansionDb.combinedPriority100Summary.byResearchStatus.insufficient_evidence}
+                  </div>
+                  <div className="text-[10px] text-slate-400">Evidence gaps</div>
+                </div>
+                <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3">
+                  <div className="text-[10px] uppercase text-sky-300/80">Pending Medical</div>
+                  <div className="mt-1 text-lg font-semibold text-sky-200">
+                    {expansionDb.combinedPriority100Summary.byMedicalReviewStatus.medical_review_pending}
+                  </div>
+                  <div className="text-[10px] text-sky-200/80">Role 1 queue</div>
+                </div>
+                <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-3">
+                  <div className="text-[10px] uppercase text-violet-300/80">Pending Language</div>
+                  <div className="mt-1 text-lg font-semibold text-violet-200">
+                    {expansionDb.combinedPriority100Summary.byLanguageReviewStatus.language_review_pending}
+                  </div>
+                  <div className="text-[10px] text-violet-200/80">Role 2 queue</div>
+                </div>
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+                  <div className="text-[10px] uppercase text-emerald-300/80">Approved SO</div>
+                  <div className="mt-1 text-lg font-semibold text-emerald-200">
+                    {expansionDb.combinedPriority100Summary.byResearchStatus.reviewed_somali}
+                  </div>
+                  <div className="text-[10px] text-emerald-200/80">Student-facing</div>
+                </div>
+              </div>
+
+              {/* Progress by Anatomical System */}
+              <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Research Progress by Anatomical System (Priority 100)
+                </h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+                        <th className="py-1.5 pr-3">System</th>
+                        <th className="py-1.5 pr-3">Researched</th>
+                        <th className="py-1.5 pr-3">With Evidence (Unapproved)</th>
+                        <th className="py-1.5 pr-3">Insufficient Evidence</th>
+                        <th className="py-1.5">Approved</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/70">
+                      {Object.entries(expansionDb.combinedPriority100Summary.progressBySystem).map(([sys, st]) => (
+                        <tr key={sys} className="text-slate-200">
+                          <td className="py-1.5 pr-3 font-medium capitalize">{sys}</td>
+                          <td className="py-1.5 pr-3">{st.researched}</td>
+                          <td className="py-1.5 pr-3 text-amber-200">{st.withEvidence}</td>
+                          <td className="py-1.5 pr-3 text-slate-400">{st.insufficientEvidence}</td>
+                          <td className="py-1.5 text-emerald-300">{st.approved}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              {/* Expansion Proposals & Outstanding Gaps */}
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    New Expansion Proposals (Unapproved · {expansionDb.expansionCounts.byResearchStatus.proposal_pending_review})
+                  </h3>
+                  <div className="space-y-2">
+                    {expansionDb.records
+                      .filter((r) => r.researchStatus === 'proposal_pending_review')
+                      .map((r) => (
+                        <div key={r.canonicalConceptId} className="rounded-lg border border-slate-800 bg-slate-950/60 p-2.5 text-xs">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-slate-100">{r.englishPreferredTerm}</span>
+                            <span className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[9px] text-amber-200">
+                              Unapproved Proposal
+                            </span>
+                          </div>
+                          <div className="mt-0.5 text-amber-200">Proposed: {r.somaliProposedTerm}</div>
+                          <div className="mt-0.5 text-[10px] text-slate-400">
+                            Medical: {r.medicalReviewStatus.replace(/_/g, ' ')} · Language: {r.languageReviewStatus.replace(/_/g, ' ')}
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </section>
+
+                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Outstanding Evidence Gaps &amp; Recruitment Readiness
+                  </h3>
+                  <ul className="list-disc space-y-1.5 pl-4 text-xs text-slate-300">
+                    <li>
+                      <strong>93 / 100</strong> researched Priority concepts lack verified online clinical Somali equivalents (primarily specific bones, individual muscles, named vessels, nerves, and ligaments).
+                    </li>
+                    <li>
+                      Physical inspection of <strong>Anwar Maxamed Diiriye&apos;s print Medical Dictionary</strong> and qualified Somali medical/language reviewers are required before any term can be approved.
+                    </li>
+                    <li>
+                      Recruitment plan &amp; invitation templates prepared in <code className="text-cyan-300">docs/somali_terminology/</code> (<code className="text-slate-200">REVIEWER_RECRUITMENT_PLAN.md</code>, <code className="text-slate-200">MEDICAL_REVIEWER_INVITATION.md</code>, <code className="text-slate-200">LANGUAGE_REVIEWER_INVITATION.md</code>). Zero outreach sent; zero reviewers enrolled.
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </>
+          )}
+        </div>
+      ) : null}
 
       {activeTab === 'pilot' ? (
         <div className="flex-1 overflow-y-auto p-5 space-y-4">

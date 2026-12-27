@@ -286,3 +286,73 @@ export interface SomaliTerminologyPilotDatabase {
   countsByDomainGroup: Partial<Record<ReviewDomainGroup, number>>;
   records: SomaliPilotRecord[];
 }
+
+export interface SomaliExpansionSourceEvidence {
+  originalSomaliTerm: string;
+  sourceId: string;
+  documentTitle: string;
+  directUrl: string;
+  directUrlStatus: string;
+  pageOrSectionReference: string;
+  originalContext: string;
+  accessDate: string;
+  sourceLicence: string;
+  permittedUse: string;
+  evidenceQuality: string;
+  researcherNotes: string;
+  conflictingTerminology: string[];
+  unresolvedAnatomicalAmbiguity: string | null;
+}
+
+export interface SomaliExpansionRecord {
+  canonicalConceptId: string;
+  englishPreferredTerm: string;
+  verifiedLatinTerm: string | null;
+  anatomicalSystem: SystemKey;
+  domainGroup: ReviewDomainGroup;
+  bodyRegion: string;
+  laterality: 'Bilateral' | 'Left' | 'Right' | 'Midline';
+  researchPriority: 'P1' | 'P2';
+  researchStatus: SomaliPilotResearchStatus;
+  somaliProposedTerm: string | null;
+  somaliExplanation: string | null;
+  requiredSourceTypes: string[];
+  sourceReferences: string[];
+  sourceEvidence: SomaliExpansionSourceEvidence[];
+  regionalAlternatives: SomaliPilotRegionalAlternative[];
+  medicalReviewStatus: SomaliPilotIndependentReviewStatus;
+  languageReviewStatus: SomaliPilotIndependentReviewStatus;
+  reviewerIdentity: string | null;
+  researchConfidence: 'high' | 'medium' | 'low' | 'insufficient';
+  researchGaps: string;
+  lastUpdated: string;
+}
+
+export interface SomaliTerminologyExpansionDatabase {
+  version: string;
+  generatedAt: string;
+  policyNote: string;
+  totalActiveCanonicalConcepts: number;
+  excludedArchivedRollbackConcepts: number;
+  expansionConceptCount: number;
+  pilotConceptCount: number;
+  totalResearchedConcepts: number;
+  humanReviewersEnrolled: number;
+  expansionCounts: {
+    byResearchStatus: Record<SomaliPilotResearchStatus, number>;
+    byMedicalReviewStatus: Record<'not_started' | 'medical_review_pending' | 'approved' | 'rejected', number>;
+    byLanguageReviewStatus: Record<'not_started' | 'language_review_pending' | 'approved' | 'rejected', number>;
+    byDomainGroup: Partial<Record<ReviewDomainGroup, number>>;
+  };
+  combinedPriority100Summary: {
+    totalResearched: number;
+    byResearchStatus: Record<SomaliPilotResearchStatus, number>;
+    byMedicalReviewStatus: Record<'not_started' | 'medical_review_pending' | 'approved' | 'rejected', number>;
+    byLanguageReviewStatus: Record<'not_started' | 'language_review_pending' | 'approved' | 'rejected', number>;
+    progressBySystem: Record<
+      string,
+      { researched: number; withEvidence: number; insufficientEvidence: number; approved: number }
+    >;
+  };
+  records: SomaliExpansionRecord[];
+}

@@ -1,0 +1,2671 @@
+{
+  "version": "1.0.0-stage5b8",
+  "generatedAt": "2026-12-27T12:15:00Z",
+  "policyNote": "Phase 5B-8 Somali terminology research expansion covering the remaining 80 active canonical concepts from the Priority 100 list (combined with the 20-concept pilot = 100 researched active concepts). Zero invented terms, zero fabricated reviewers, zero auto-approved translations.",
+  "totalActiveCanonicalConcepts": 1343,
+  "excludedArchivedRollbackConcepts": 24,
+  "expansionConceptCount": 80,
+  "pilotConceptCount": 20,
+  "totalResearchedConcepts": 100,
+  "humanReviewersEnrolled": 0,
+  "expansionCounts": {
+    "byResearchStatus": {
+      "not_researched": 0,
+      "research_in_progress": 0,
+      "evidence_found": 0,
+      "proposal_pending_review": 3,
+      "insufficient_evidence": 77,
+      "medical_review_pending": 0,
+      "language_review_pending": 0,
+      "reviewed_somali": 0
+    },
+    "byMedicalReviewStatus": {
+      "not_started": 77,
+      "medical_review_pending": 3,
+      "approved": 0,
+      "rejected": 0
+    },
+    "byLanguageReviewStatus": {
+      "not_started": 77,
+      "language_review_pending": 3,
+      "approved": 0,
+      "rejected": 0
+    },
+    "byDomainGroup": {
+      "bones_skeletal_landmarks": 13,
+      "muscles_muscle_groups": 13,
+      "cardiovascular_system": 11,
+      "nervous_system": 11,
+      "respiratory_system": 8,
+      "digestive_system": 8,
+      "urinary_reproductive_systems": 8,
+      "joints_ligaments_connective": 8
+    }
+  },
+  "combinedPriority100Summary": {
+    "totalResearched": 100,
+    "byResearchStatus": {
+      "not_researched": 0,
+      "research_in_progress": 0,
+      "evidence_found": 0,
+      "proposal_pending_review": 7,
+      "insufficient_evidence": 93,
+      "medical_review_pending": 0,
+      "language_review_pending": 0,
+      "reviewed_somali": 0
+    },
+    "byMedicalReviewStatus": {
+      "not_started": 93,
+      "medical_review_pending": 7,
+      "approved": 0,
+      "rejected": 0
+    },
+    "byLanguageReviewStatus": {
+      "not_started": 93,
+      "language_review_pending": 7,
+      "approved": 0,
+      "rejected": 0
+    },
+    "progressBySystem": {
+      "skeleton": {
+        "researched": 16,
+        "withEvidence": 0,
+        "insufficientEvidence": 16,
+        "approved": 0
+      },
+      "muscles": {
+        "researched": 26,
+        "withEvidence": 0,
+        "insufficientEvidence": 26,
+        "approved": 0
+      },
+      "vessels": {
+        "researched": 14,
+        "withEvidence": 0,
+        "insufficientEvidence": 14,
+        "approved": 0
+      },
+      "nerves": {
+        "researched": 14,
+        "withEvidence": 0,
+        "insufficientEvidence": 14,
+        "approved": 0
+      },
+      "organs": {
+        "researched": 30,
+        "withEvidence": 7,
+        "insufficientEvidence": 23,
+        "approved": 0
+      }
+    }
+  },
+  "records": [
+    {
+      "canonicalConceptId": "skeleton:tibia",
+      "englishPreferredTerm": "Tibia",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:fibula",
+      "englishPreferredTerm": "Fibula",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:radius",
+      "englishPreferredTerm": "Radius",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:ulna",
+      "englishPreferredTerm": "Ulna",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:body_of_sternum",
+      "englishPreferredTerm": "Body of sternum",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:scapula",
+      "englishPreferredTerm": "Scapula",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:sacrum",
+      "englishPreferredTerm": "Sacrum",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:mandible",
+      "englishPreferredTerm": "Mandible",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:frontal_bone",
+      "englishPreferredTerm": "Frontal bone",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:parietal_bone",
+      "englishPreferredTerm": "Parietal bone",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:occipital_bone",
+      "englishPreferredTerm": "Occipital bone",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:temporal_bone",
+      "englishPreferredTerm": "Temporal bone",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "skeleton:patella",
+      "englishPreferredTerm": "Patella",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "skeleton",
+      "domainGroup": "bones_skeletal_landmarks",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali public-health sheets do not list individual bone terms; requires physical inspection of Diiriye's print Medical Dictionary and Role 1 Somali anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:long_head_of_triceps_brachii",
+      "englishPreferredTerm": "Long head of triceps brachii",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:acromial_part_of_deltoid_muscle",
+      "englishPreferredTerm": "Acromial part of deltoid muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:clavicular_head_of_pectoralis_major_muscle",
+      "englishPreferredTerm": "Clavicular head of pectoralis major muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:latissimus_dorsi_muscle",
+      "englishPreferredTerm": "Latissimus dorsi muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:ascending_part_of_trapezius_muscle",
+      "englishPreferredTerm": "Ascending part of trapezius muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:rectus_femoris_muscle",
+      "englishPreferredTerm": "Rectus femoris muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:gluteus_maximus_muscle",
+      "englishPreferredTerm": "Gluteus maximus muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:medial_head_of_gastrocnemius",
+      "englishPreferredTerm": "Medial head of gastrocnemius",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:soleus_muscle",
+      "englishPreferredTerm": "Soleus muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:sternocleidomastoid_muscle",
+      "englishPreferredTerm": "Sternocleidomastoid muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:sartorius_muscle",
+      "englishPreferredTerm": "Sartorius muscle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:adductor_magnus",
+      "englishPreferredTerm": "Adductor magnus",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:long_head_of_biceps_femoris",
+      "englishPreferredTerm": "Long head of biceps femoris",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "muscles_muscle_groups",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali clinical materials reference general 'muruqyada' (muscles) without individual muscle or muscle-head terminology; requires print dictionary & Role 1 educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:thoracic_aorta",
+      "englishPreferredTerm": "Thoracic aorta",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:abdominal_aorta",
+      "englishPreferredTerm": "Abdominal aorta",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:inferior_vena_cava_thoracic_part",
+      "englishPreferredTerm": "Inferior vena cava (thoracic part)",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:pulmonary_trunk",
+      "englishPreferredTerm": "Pulmonary trunk",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:pulmonary_artery",
+      "englishPreferredTerm": "Left pulmonary artery",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:inferior_pulmonary_vein",
+      "englishPreferredTerm": "Left inferior pulmonary vein",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:common_carotid_artery",
+      "englishPreferredTerm": "Left common carotid artery",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:internal_jugular_vein",
+      "englishPreferredTerm": "Internal jugular vein",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:subclavian_artery",
+      "englishPreferredTerm": "Left subclavian artery",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:brachial_artery",
+      "englishPreferredTerm": "Brachial artery",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "vessels:radial_artery",
+      "englishPreferredTerm": "Radial artery",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "vessels",
+      "domainGroup": "cardiovascular_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials discuss general 'wadnaha' (heart) and 'xididdada' (blood vessels) without named branch/vessel specificity; requires print dictionary & cardiology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:tonsil_of_cerebellum",
+      "englishPreferredTerm": "Tonsil of cerebellum",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:pons",
+      "englishPreferredTerm": "Pons",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:medulla_oblongata",
+      "englishPreferredTerm": "Medulla oblongata",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:white_matter_of_spinal_cord",
+      "englishPreferredTerm": "White matter of spinal cord",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:vagus_nerve_x",
+      "englishPreferredTerm": "Vagus nerve (X)",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:trigeminal_nerve_v",
+      "englishPreferredTerm": "Trigeminal nerve (V)",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:facial_nerve_vii",
+      "englishPreferredTerm": "Facial nerve (VII)",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:median_nerve",
+      "englishPreferredTerm": "Median nerve",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:ulnar_nerve",
+      "englishPreferredTerm": "Ulnar nerve",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:radial_nerve",
+      "englishPreferredTerm": "Radial nerve",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "nerves:femoral_nerve",
+      "englishPreferredTerm": "Femoral nerve",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "nerves",
+      "domainGroup": "nervous_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials reference general 'maskaxda' (brain) and 'dareemayaasha' (nerves) without named cranial/peripheral nerve or brainstem-segment terms; requires print dictionary & neurology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:middle_lobe_of_right_lung",
+      "englishPreferredTerm": "Middle lobe of right lung",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:inferior_lobe_of_right_lung",
+      "englishPreferredTerm": "Inferior lobe of right lung",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:inferior_lobe_of_left_lung",
+      "englishPreferredTerm": "Inferior lobe of left lung",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:oropharynx",
+      "englishPreferredTerm": "Oropharynx",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:main_bronchus",
+      "englishPreferredTerm": "Left main bronchus",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:epiglottis",
+      "englishPreferredTerm": "Epiglottis",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:mucosa_of_nasal_cavity",
+      "englishPreferredTerm": "Mucosa of nasal cavity",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:nasopharynx",
+      "englishPreferredTerm": "Nasopharynx",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "respiratory_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-mdh-somali-health",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials attest general 'sambabada' (lungs) without specific lobe/cartilage/airway sub-part terminology; requires print dictionary & pulmonology educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:pancreas",
+      "englishPreferredTerm": "Pancreas",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:oesophagus",
+      "englishPreferredTerm": "Oesophagus",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:duodenum",
+      "englishPreferredTerm": "Duodenum",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:jejunum",
+      "englishPreferredTerm": "Jejunum",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:mesocolon",
+      "englishPreferredTerm": "Mesocolon",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:ascending_colon",
+      "englishPreferredTerm": "Ascending colon",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:transverse_colon",
+      "englishPreferredTerm": "Transverse colon",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:descending_colon",
+      "englishPreferredTerm": "Descending colon",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "digestive_system",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-medlineplus-somali",
+        "src-diiriye-medical-dictionary-print"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Accessible online Somali materials lack verified direct PDF evidence for specific intestinal segments, oesophagus disambiguation, and pancreas; requires direct document archival, Diiriye print dictionary, and Role 1 review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:ureter",
+      "englishPreferredTerm": "Ureter",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Not attested as a standalone verified Somali anatomical noun in inspected online clinical sheets (e.g., EthnoMed retains English 'Prostate' with Somali explanation); requires print dictionary & Role 1 urology/reproductive review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:urethra",
+      "englishPreferredTerm": "Urethra",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Not attested as a standalone verified Somali anatomical noun in inspected online clinical sheets (e.g., EthnoMed retains English 'Prostate' with Somali explanation); requires print dictionary & Role 1 urology/reproductive review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:uterus",
+      "englishPreferredTerm": "Uterus",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P1",
+      "researchStatus": "proposal_pending_review",
+      "somaliProposedTerm": "Ilmo-galeenka",
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health",
+        "src-ta2-fipat-2019"
+      ],
+      "sourceEvidence": [
+        {
+          "originalSomaliTerm": "Ilmo-galeenka",
+          "sourceId": "src-ethnomed-jirkayga-repro",
+          "documentTitle": "Jirkayga: Habdhiska Taranka Jirka Bini-aadamka (My Body: Human Reproductive Anatomy — EthnoMed / WellShare International)",
+          "directUrl": "https://ethnomed.org/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Female reproductive anatomy glossary — Uterus (Womb) entry (exact PDF page number not available)",
+          "originalContext": "Listed as 'Ilmo-galeenka / Riximka — Uterus (Womb)' in EthnoMed bilingual reproductive anatomy guide.",
+          "accessDate": "2026-12-27",
+          "sourceLicence": "reference_only",
+          "permittedUse": "Reference-only clinical terminology verification and citation; no bulk reproduction.",
+          "evidenceQuality": "high_clinical_patient_education",
+          "researcherNotes": "Corroborated across both EthnoMed and MDH Somali reproductive health materials; 'Riximka' is documented as an attested alternative without pre-selecting a preferred form.",
+          "conflictingTerminology": [
+            "Riximka (attested synonym alongside Ilmo-galeenka in EthnoMed Jirkayga)"
+          ],
+          "unresolvedAnatomicalAmbiguity": null
+        },
+        {
+          "originalSomaliTerm": "Ilmo-galeenka",
+          "sourceId": "src-mdh-somali-health",
+          "documentTitle": "MDH Somali Translated Reproductive Health, STI (Trichomoniasis / PID) & Family Planning (IUD) Fact Sheets",
+          "directUrl": "https://www.health.state.mn.us/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Female reproductive organs & PID / IUD sections (exact PDF page number not available)",
+          "originalContext": "'xubnaha taranka dumarka sida ilmo-galeenka, ugxan-sidaha, iyo tuubooyinka' (female reproductive organs such as uterus, ovary, and tubes).",
+          "accessDate": "2026-12-27",
+          "sourceLicence": "reference_only",
+          "permittedUse": "Reference-only terminology verification; check per-document attribution notices.",
+          "evidenceQuality": "high_public_health_agency",
+          "researcherNotes": "Independent public-health corroboration of 'ilmo-galeenka' in clinical Somali.",
+          "conflictingTerminology": [],
+          "unresolvedAnatomicalAmbiguity": null
+        }
+      ],
+      "regionalAlternatives": [
+        {
+          "term": "Riximka",
+          "regionOrVariety": "Arabic-loan clinical/common synonym (EthnoMed Jirkayga)",
+          "sourceId": "src-ethnomed-jirkayga-repro",
+          "context": "Listed alongside 'Ilmo-galeenka' for Uterus (Womb) in EthnoMed Jirkayga.",
+          "reviewStatus": "pending_review"
+        }
+      ],
+      "medicalReviewStatus": "medical_review_pending",
+      "languageReviewStatus": "language_review_pending",
+      "reviewerIdentity": null,
+      "researchConfidence": "high",
+      "researchGaps": "Requires Role 1 medical and Role 2 linguistic confirmation of primary headword ('Ilmo-galeenka' vs. 'Riximka') and exact PDF page archival.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:ovary",
+      "englishPreferredTerm": "Ovary",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "proposal_pending_review",
+      "somaliProposedTerm": "Ugxan-sidaha",
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health",
+        "src-ta2-fipat-2019"
+      ],
+      "sourceEvidence": [
+        {
+          "originalSomaliTerm": "Ugxan-sidaha",
+          "sourceId": "src-ethnomed-jirkayga-repro",
+          "documentTitle": "Jirkayga: Habdhiska Taranka Jirka Bini-aadamka (My Body: Human Reproductive Anatomy — EthnoMed / WellShare International)",
+          "directUrl": "https://ethnomed.org/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Female reproductive anatomy glossary — Ovary entry (exact PDF page number not available)",
+          "originalContext": "Listed as 'Ugxan-sidaha — Ovary' in EthnoMed bilingual reproductive anatomy guide.",
+          "accessDate": "2026-12-27",
+          "sourceLicence": "reference_only",
+          "permittedUse": "Reference-only clinical terminology verification and citation; no bulk reproduction.",
+          "evidenceQuality": "high_clinical_patient_education",
+          "researcherNotes": "Corroborated in MDH Somali PID / STI patient sheets ('ilmo-galeenka, ugxan-sidaha, iyo tuubooyinka').",
+          "conflictingTerminology": [],
+          "unresolvedAnatomicalAmbiguity": null
+        }
+      ],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "medical_review_pending",
+      "languageReviewStatus": "language_review_pending",
+      "reviewerIdentity": null,
+      "researchConfidence": "high",
+      "researchGaps": "Requires Role 1 medical and Role 2 linguistic confirmation of singular/definite lemma ('Ugxan-sidaha') and exact PDF page archival.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:uterine_tube",
+      "englishPreferredTerm": "Uterine tube",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "proposal_pending_review",
+      "somaliProposedTerm": "Tuubada ugxan-sidaha",
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health",
+        "src-ta2-fipat-2019"
+      ],
+      "sourceEvidence": [
+        {
+          "originalSomaliTerm": "Tuubada ugxan-sidaha",
+          "sourceId": "src-ethnomed-jirkayga-repro",
+          "documentTitle": "Jirkayga: Habdhiska Taranka Jirka Bini-aadamka (My Body: Human Reproductive Anatomy — EthnoMed / WellShare International)",
+          "directUrl": "https://ethnomed.org/",
+          "directUrlStatus": "portal_url_only_direct_pdf_url_not_available_in_search_index",
+          "pageOrSectionReference": "Female reproductive anatomy glossary — Uterine / Fallopian tube entry (exact PDF page number not available)",
+          "originalContext": "Listed as 'Tuubada ugxan-sidaha (Tuubada fallopian) — Uterine tube / Fallopian tube'.",
+          "accessDate": "2026-12-27",
+          "sourceLicence": "reference_only",
+          "permittedUse": "Reference-only clinical terminology verification and citation; no bulk reproduction.",
+          "evidenceQuality": "high_clinical_patient_education",
+          "researcherNotes": "MDH Somali PID sheets also reference plural 'tuubooyinka' in reproductive-tract context.",
+          "conflictingTerminology": [
+            "Tuubada fallopian (clinical loanword variant attested in EthnoMed Jirkayga)"
+          ],
+          "unresolvedAnatomicalAmbiguity": null
+        }
+      ],
+      "regionalAlternatives": [
+        {
+          "term": "Tuubada fallopian",
+          "regionOrVariety": "Clinical loanword variant (EthnoMed Jirkayga)",
+          "sourceId": "src-ethnomed-jirkayga-repro",
+          "context": "Provided in parentheses alongside 'Tuubada ugxan-sidaha' in EthnoMed Jirkayga.",
+          "reviewStatus": "pending_review"
+        }
+      ],
+      "medicalReviewStatus": "medical_review_pending",
+      "languageReviewStatus": "language_review_pending",
+      "reviewerIdentity": null,
+      "researchConfidence": "high",
+      "researchGaps": "Requires Role 1 medical and Role 2 linguistic confirmation of primary term vs. 'Tuubada fallopian' and exact PDF page archival.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:prostate",
+      "englishPreferredTerm": "Prostate",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Not attested as a standalone verified Somali anatomical noun in inspected online clinical sheets (e.g., EthnoMed retains English 'Prostate' with Somali explanation); requires print dictionary & Role 1 urology/reproductive review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:testis",
+      "englishPreferredTerm": "Testis",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Not attested as a standalone verified Somali anatomical noun in inspected online clinical sheets (e.g., EthnoMed retains English 'Prostate' with Somali explanation); requires print dictionary & Role 1 urology/reproductive review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "organs:epididymis",
+      "englishPreferredTerm": "Epididymis",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "organs",
+      "domainGroup": "urinary_reproductive_systems",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-ethnomed-jirkayga-repro",
+        "src-mdh-somali-health"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "Not attested as a standalone verified Somali anatomical noun in inspected online clinical sheets (e.g., EthnoMed retains English 'Prostate' with Somali explanation); requires print dictionary & Role 1 urology/reproductive review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:middle_layer_of_thoracolumbar_fascia",
+      "englishPreferredTerm": "Middle layer of thoracolumbar fascia",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:iliotibial_tract",
+      "englishPreferredTerm": "Iliotibial tract",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:plantar_aponeurosis",
+      "englishPreferredTerm": "Plantar aponeurosis",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P1",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:palmar_aponeurosis",
+      "englishPreferredTerm": "Palmar aponeurosis",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:linea_alba",
+      "englishPreferredTerm": "Linea alba",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Midline",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:flexor_retinaculum_of_ankle",
+      "englishPreferredTerm": "Flexor retinaculum of ankle",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:extensor_retinaculum_of_wrist",
+      "englishPreferredTerm": "Extensor retinaculum of wrist",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    },
+    {
+      "canonicalConceptId": "muscles:fascia_lata",
+      "englishPreferredTerm": "Fascia lata",
+      "verifiedLatinTerm": null,
+      "anatomicalSystem": "muscles",
+      "domainGroup": "joints_ligaments_connective",
+      "bodyRegion": "unassigned_pending_curation",
+      "laterality": "Bilateral",
+      "researchPriority": "P2",
+      "researchStatus": "insufficient_evidence",
+      "somaliProposedTerm": null,
+      "somaliExplanation": null,
+      "requiredSourceTypes": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceReferences": [
+        "src-ta2-fipat-2019",
+        "src-diiriye-medical-dictionary-print",
+        "src-somali-university-medical-faculties"
+      ],
+      "sourceEvidence": [],
+      "regionalAlternatives": [],
+      "medicalReviewStatus": "not_started",
+      "languageReviewStatus": "not_started",
+      "reviewerIdentity": null,
+      "researchConfidence": "insufficient",
+      "researchGaps": "No accessible online Somali clinical source documents specific ligaments, fasciae, retinacula, or aponeuroses; requires print dictionary & orthopaedics/anatomy educator review.",
+      "lastUpdated": "2026-12-27T12:15:00Z"
+    }
+  ]
+}
