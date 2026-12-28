@@ -227,6 +227,18 @@ self.addEventListener('message', (event) => {
   }
 });
 
+// Phase 5B-24E: Background Sync trigger (notifies active app clients; auth tokens remain strictly outside SW)
+self.addEventListener('sync', (event) => {
+  if (event.tag !== 'val-sync-outbox') return;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: false }).then((clients) => {
+      for (const client of clients) {
+        client.postMessage({ type: 'VAL_BACKGROUND_SYNC_TRIGGER' });
+      }
+    })
+  );
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);

@@ -48,7 +48,6 @@ import {
   getUserScopeId,
   migrateAnonymousProgressToAccount,
   previewAnonymousProgress,
-  syncAccountProgressToCloud,
   type AnonymousMigrationPreview,
 } from './services/accountSyncService';
 import type { SyncStatus } from './types/platform';
@@ -56,6 +55,11 @@ import { getCurrentAppRoute, navigateToRoute, type AppRouteKey } from './utils/a
 import { usePwaFoundation } from './services/pwaCapabilities';
 import { useServiceWorkerManager } from './services/swRegistration';
 import { useOfflineStatusManager } from './services/offlineStatus';
+import {
+  enqueueLearningOutboxOperations,
+  getOutboxSummaryForUser,
+  processPendingOutbox,
+} from './services/backgroundSyncService';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -158,6 +162,9 @@ export const App: React.FC = () => {
   );
   const [activeProgressScope, setActiveProgressScope] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local_only');
+  const [pendingOutboxCount, setPendingOutboxCount] = useState<number>(0);
+  const activeUserIdRef = useRef<string | null>(null);
+  activeUserIdRef.current = auth.user?.id ?? null;
   const offlineStatus = useOfflineStatusManager({
     activeBackend: storageDiagnostics.activeBackend,
     indexedDbAvailable: storageDiagnostics.indexedDbAvailable,
@@ -405,25 +412,101 @@ export const App: React.FC = () => {
   }, [auth.user?.id]);
 
   // Persist progress strictly within the verified activeProgressScope (zero cross-account leakage)
+  // and enqueue durable outbox operations for authenticated users (never anonymous)
   useEffect(() => {
     const scopeId = getUserScopeId(auth.user?.id);
     if (activeProgressScope !== scopeId) return;
 
-    void storageAdapter.writeProgress(learningProgress, scopeId).then((res) => {
+    void storageAdapter.writeProgress(learningProgress, scopeId).then(async (res) => {
       offlineStatus.reportLocalSaveResult(res);
       setStorageDiagnostics(storageAdapter.getDiagnostics(scopeId));
+      if (auth.user?.id && res.ok) {
+        const enq = await enqueueLearningOutboxOperations({
+          userId: auth.user.id,
+          institutionId: auth.profile?.institution_id ?? null,
+          progress: learningProgress,
+        });
+        setPendingOutboxCount(enq.summary.totalCount);
+        if (offlineStatus.snapshot.networkState !== 'online') {
+          setSyncStatus('offline');
+        } else if (enq.summary.totalCount > 0) {
+          setSyncStatus('sync_pending');
+        }
+      }
     });
 
-    if (auth.user) {
-      if (offlineStatus.snapshot.networkState !== 'online') {
-        setSyncStatus('offline');
-      } else {
-        setSyncStatus((prev) => (prev === 'synced' ? 'sync_pending' : prev));
-      }
-    } else {
+    if (!auth.user) {
+      setPendingOutboxCount(0);
       setSyncStatus('local_only');
     }
-  }, [learningProgress, auth.user, activeProgressScope, offlineStatus.reportLocalSaveResult, offlineStatus.snapshot.networkState]);
+  }, [
+    learningProgress,
+    auth.user,
+    auth.profile?.institution_id,
+    activeProgressScope,
+    offlineStatus.reportLocalSaveResult,
+    offlineStatus.snapshot.networkState,
+  ]);
+
+  // Phase 5B-24E: Event-driven durable sync triggers (startup, online, visibilitychange, SW sync message — zero polling!)
+  const runDurableOutboxSync = useCallback(
+    async (forceManual = false) => {
+      const uid = auth.user?.id;
+      if (!uid) {
+        setPendingOutboxCount(0);
+        setSyncStatus('local_only');
+        return;
+      }
+      setSyncStatus('syncing');
+      const res = await processPendingOutbox({
+        activeUserId: uid,
+        forceManual,
+        getCurrentUserId: () => activeUserIdRef.current,
+      });
+      setPendingOutboxCount(res.remainingPendingCount + res.needsAttentionCount);
+      setSyncStatus(res.syncStatus);
+      offlineStatus.reportServerUnreachable(res.syncStatus === 'sync_failed');
+    },
+    [auth.user?.id, offlineStatus.reportServerUnreachable]
+  );
+
+  useEffect(() => {
+    const uid = auth.user?.id;
+    if (!uid) {
+      setPendingOutboxCount(0);
+      return;
+    }
+    let active = true;
+    void getOutboxSummaryForUser(uid).then((summary) => {
+      if (!active) return;
+      setPendingOutboxCount(summary.totalCount);
+      if (summary.totalCount > 0 && navigator.onLine !== false) {
+        void runDurableOutboxSync(false);
+      }
+    });
+
+    const onOnline = () => void runDurableOutboxSync(false);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void runDurableOutboxSync(false);
+      }
+    };
+    const onSwMessage = (ev: MessageEvent) => {
+      if (ev.data && typeof ev.data === 'object' && ev.data.type === 'VAL_BACKGROUND_SYNC_TRIGGER') {
+        void runDurableOutboxSync(false);
+      }
+    };
+
+    window.addEventListener('online', onOnline);
+    document.addEventListener('visibilitychange', onVisibility);
+    navigator.serviceWorker?.addEventListener?.('message', onSwMessage);
+    return () => {
+      active = false;
+      window.removeEventListener('online', onOnline);
+      document.removeEventListener('visibilitychange', onVisibility);
+      navigator.serviceWorker?.removeEventListener?.('message', onSwMessage);
+    };
+  }, [auth.user?.id, runDurableOutboxSync]);
 
   // Detect anonymous local progress when a user signs in (ask before migrating; never auto-overwrite!)
   useEffect(() => {
@@ -1908,6 +1991,7 @@ export const App: React.FC = () => {
           progress={learningProgress}
           diagnostics={storageDiagnostics}
           syncStatus={syncStatus}
+          pendingOutboxCount={pendingOutboxCount}
           pendingMigrationPreview={pendingMigrationPreview}
           onConfirmAnonymousMigration={async () => {
             if (!auth.user) return;
@@ -1925,13 +2009,12 @@ export const App: React.FC = () => {
           onDismissAnonymousMigration={() => setPendingMigrationPreview(null)}
           onSyncNow={async () => {
             if (!auth.user) return;
-            setSyncStatus('syncing');
-            const res = await syncAccountProgressToCloud(
-              auth.user.id,
-              auth.profile?.institution_id ?? null,
-              learningProgress
-            );
-            setSyncStatus(res.syncStatus);
+            await enqueueLearningOutboxOperations({
+              userId: auth.user.id,
+              institutionId: auth.profile?.institution_id ?? null,
+              progress: learningProgress,
+            });
+            await runDurableOutboxSync(true);
           }}
           onNavigateRoute={(r) => {
             navigateToRoute(r);

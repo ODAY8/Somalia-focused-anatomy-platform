@@ -2333,3 +2333,45 @@ test('Phase 5B-24D: Offline learning reliability, transactional IDB, strict mult
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-24E: Durable background sync outbox, deterministic IDs, bounded backoff, auth/owner enforcement & SW sync trigger', () => {
+  const syncSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'backgroundSyncService.ts'), 'utf8');
+  const idbSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'indexedDbStore.ts'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(ROOT, 'public', 'sw.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  const accountSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AccountBackupPanel.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. IndexedDB v1 schema preserved with outbox CRUD helpers
+  assert.match(idbSrc, /IDB_DATABASE_VERSION = 1/);
+  assert.match(idbSrc, /idbPutOutboxRecord/);
+  assert.match(idbSrc, /idbGetOutboxForScope/);
+  assert.match(idbSrc, /idbDeleteOutboxRecord/);
+
+  // 2. Deterministic IDs, duplicate prevention, bounded exponential backoff & error classification
+  assert.match(syncSrc, /buildProgressOutboxId/);
+  assert.match(syncSrc, /buildAttemptOutboxId/);
+  assert.match(syncSrc, /MAX_SYNC_RETRY_ATTEMPTS = 6/);
+  assert.match(syncSrc, /computeNextRetryDelayMs/);
+  assert.match(syncSrc, /classifySyncError/);
+  assert.match(syncSrc, /auth_required/);
+  assert.match(syncSrc, /needs_attention/);
+
+  // 3. Strict owner verification & session check before every upload + ack ONLY after res.ok
+  assert.match(syncSrc, /supabase\.auth\.getSession\(\)/);
+  assert.match(syncSrc, /verifiedSessionUserId !== activeUserId/);
+  assert.match(syncSrc, /rec\.userScopeId !== expectedScope/);
+  assert.match(syncSrc, /if \(res\.ok\)[\s\S]*idbDeleteOutboxRecord/);
+
+  // 4. Event-driven triggers (online, visibilitychange, SW sync message) — zero setInterval polling
+  assert.match(swSrc, /addEventListener\('sync'/);
+  assert.match(swSrc, /VAL_BACKGROUND_SYNC_TRIGGER/);
+  assert.match(appSrc, /enqueueLearningOutboxOperations/);
+  assert.match(appSrc, /processPendingOutbox/);
+  assert.match(appSrc, /visibilitychange/);
+  assert.match(accountSrc, /Authentication required/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

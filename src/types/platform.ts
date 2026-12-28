@@ -8,6 +8,7 @@ export type SyncStatus =
   | 'syncing'
   | 'synced'
   | 'sync_failed'
+  | 'auth_required'
   | 'offline';
 
 export interface UserProfileRecord {

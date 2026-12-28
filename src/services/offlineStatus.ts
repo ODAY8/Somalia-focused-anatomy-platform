@@ -27,11 +27,14 @@ export function deriveCloudSyncMessage(
   if (networkState !== 'online' || syncStatus === 'offline') {
     return 'Your cloud synchronisation is waiting for an internet connection.';
   }
+  if (syncStatus === 'auth_required') {
+    return 'Authentication required. Please sign in again to synchronize your saved progress.';
+  }
   if (syncStatus === 'sync_pending') {
-    return 'Changes saved locally on this device. Cloud sync pending.';
+    return 'Changes saved locally on this device. Synchronization pending.';
   }
   if (syncStatus === 'sync_failed') {
-    return 'Cloud sync could not reach the server. Your progress remains safely saved on this device.';
+    return 'Synchronization failed. Your progress remains safely saved on this device.';
   }
   return null;
 }

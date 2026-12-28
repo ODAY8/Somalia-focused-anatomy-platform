@@ -179,13 +179,19 @@ export async function fetchCloudProgress(userId: string): Promise<AnatomyLearnin
   return parseLearningProgressSafe(JSON.stringify(data.payload));
 }
 
+export interface CloudWriteResult {
+  ok: boolean;
+  error?: string;
+  statusCode?: number;
+}
+
 export async function upsertCloudProgress(
   userId: string,
   institutionId: string | null,
   progress: AnatomyLearningProgress
-): Promise<{ ok: boolean; error?: string }> {
+): Promise<CloudWriteResult> {
   if (!supabase) return { ok: false, error: 'Not configured' };
-  const { error } = await supabase.from('learning_progress').upsert(
+  const { error, status } = await supabase.from('learning_progress').upsert(
     {
       user_id: userId,
       institution_id: institutionId,
@@ -196,7 +202,7 @@ export async function upsertCloudProgress(
     },
     { onConflict: 'user_id,client_record_id' }
   );
-  if (error) return { ok: false, error: error.message };
+  if (error) return { ok: false, error: error.message, statusCode: status };
 
   // Also upsert structured assessment attempts with dedup key (user_id, client_attempt_id)
   const attempts = progress.structuredAssessmentAttempts ?? [];
@@ -215,12 +221,39 @@ export async function upsertCloudProgress(
       completed_at: att.completedAt,
       updated_at: new Date().toISOString(),
     }));
-    const { error: attErr } = await supabase
+    const { error: attErr, status: attStatus } = await supabase
       .from('assessment_attempts')
       .upsert(rows, { onConflict: 'user_id,client_attempt_id' });
-    if (attErr) return { ok: false, error: attErr.message };
+    if (attErr) return { ok: false, error: attErr.message, statusCode: attStatus };
   }
 
+  return { ok: true };
+}
+
+export async function upsertSingleAssessmentAttempt(
+  userId: string,
+  institutionId: string | null,
+  attempt: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>[number]
+): Promise<CloudWriteResult> {
+  if (!supabase) return { ok: false, error: 'Not configured' };
+  const { error, status } = await supabase.from('assessment_attempts').upsert(
+    {
+      user_id: userId,
+      institution_id: institutionId,
+      client_attempt_id: attempt.attemptId,
+      assessment_id: attempt.assessmentId,
+      assessment_type: attempt.assessmentType,
+      total_questions: attempt.totalQuestions,
+      correct_count: attempt.correctCount,
+      accuracy_percent: attempt.accuracyPercent,
+      time_spent_seconds: attempt.timeSpentSeconds,
+      payload: attempt,
+      completed_at: attempt.completedAt,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,client_attempt_id' }
+  );
+  if (error) return { ok: false, error: error.message, statusCode: status };
   return { ok: true };
 }
 

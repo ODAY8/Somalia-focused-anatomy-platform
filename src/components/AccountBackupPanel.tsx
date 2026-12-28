@@ -38,6 +38,7 @@ interface AccountBackupPanelProps {
   progress: AnatomyLearningProgress;
   diagnostics: StorageDiagnostics;
   syncStatus: SyncStatus;
+  pendingOutboxCount?: number;
   pendingMigrationPreview: AnonymousMigrationPreview | null;
   onConfirmAnonymousMigration: () => Promise<void>;
   onDismissAnonymousMigration: () => void;
@@ -60,11 +61,12 @@ interface AccountBackupPanelProps {
 }
 
 const SYNC_STATUS_LABELS: Record<SyncStatus, string> = {
-  local_only: 'Local only',
-  sync_pending: 'Sync pending',
-  syncing: 'Syncing…',
-  synced: 'Synced',
-  sync_failed: 'Sync failed',
+  local_only: 'Saved locally',
+  sync_pending: 'Synchronization pending',
+  syncing: 'Synchronizing…',
+  synced: 'Synchronized',
+  sync_failed: 'Synchronization failed',
+  auth_required: 'Authentication required',
   offline: 'Offline',
 };
 
@@ -74,6 +76,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
     progress,
     diagnostics,
     syncStatus,
+    pendingOutboxCount = 0,
     pendingMigrationPreview,
     onConfirmAnonymousMigration,
     onDismissAnonymousMigration,
@@ -524,6 +527,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                     Sync:{' '}
                     <strong data-testid="sync-status-badge" className="text-amber-300">
                       {SYNC_STATUS_LABELS[syncStatus]}
+                      {pendingOutboxCount > 0 ? ` (${pendingOutboxCount})` : ''}
                     </strong>
                   </div>
                 </div>

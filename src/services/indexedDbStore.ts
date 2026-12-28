@@ -33,10 +33,15 @@ export interface SyncOutboxRecord {
   userScopeId: string;
   clientRecordId: string;
   entityType: 'learning_progress' | 'assessment_attempt';
+  institutionId?: string | null;
   payload: unknown;
   schemaVersion: string;
   createdAt: string;
+  updatedAt?: string;
   retryCount: number;
+  nextRetryAt?: string | null;
+  lastError?: string | null;
+  failureKind?: 'transient' | 'auth_required' | 'permanent' | null;
   status: 'pending' | 'needs_attention';
 }
 
@@ -190,5 +195,45 @@ export async function idbGetAssessmentsByScope(
       reject(req.error ?? new Error('IndexedDB assessment query by userScopeId failed.'));
     tx.oncomplete = () => db.close();
     tx.onerror = () => db.close();
+  });
+}
+
+export async function idbPutOutboxRecord(record: SyncOutboxRecord): Promise<void> {
+  await idbPut<SyncOutboxRecord>(IDB_STORES.SYNC_OUTBOX, record);
+}
+
+export async function idbGetOutboxRecord(outboxId: string): Promise<SyncOutboxRecord | null> {
+  return idbGet<SyncOutboxRecord>(IDB_STORES.SYNC_OUTBOX, outboxId);
+}
+
+export async function idbGetOutboxForScope(userScopeId: string): Promise<SyncOutboxRecord[]> {
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORES.SYNC_OUTBOX, 'readonly');
+    const store = tx.objectStore(IDB_STORES.SYNC_OUTBOX);
+    const req = store.getAll();
+    req.onsuccess = () => {
+      const all = (req.result as SyncOutboxRecord[] | undefined) ?? [];
+      resolve(all.filter((r) => r.userScopeId === userScopeId));
+    };
+    req.onerror = () => reject(req.error ?? new Error('IndexedDB outbox read failed.'));
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => db.close();
+  });
+}
+
+export async function idbDeleteOutboxRecord(outboxId: string): Promise<void> {
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORES.SYNC_OUTBOX, 'readwrite');
+    tx.objectStore(IDB_STORES.SYNC_OUTBOX).delete(outboxId);
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error('IndexedDB outbox delete failed.'));
+    };
   });
 }
