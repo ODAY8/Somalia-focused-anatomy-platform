@@ -2295,3 +2295,41 @@ test('Phase UX-B: Premium Clinical Light/Dark theme tokens, UI primitives, 5-des
   assert.match(appSrc, /toggle-layers-drawer-btn/);
   assert.match(appSrc, /!showExplanation && !examBlindfoldActive/);
 });
+
+test('Phase 5B-24D: Offline learning reliability, transactional IDB, strict multi-account isolation & graceful error recovery', () => {
+  const idbSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'indexedDbStore.ts'), 'utf8');
+  const adapterSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'storageAdapter.ts'), 'utf8');
+  const offlineSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'offlineStatus.ts'), 'utf8');
+  const canvasSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyCanvas.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. Transactional IndexedDB progress+assessments write (schema version stays 1 — zero breaking migration)
+  assert.match(idbSrc, /IDB_DATABASE_VERSION = 1/);
+  assert.match(idbSrc, /idbWriteProgressBundle/);
+  assert.match(idbSrc, /idbGetAssessmentsByScope/);
+
+  // 2. Strict multi-account isolation in storageAdapter & App.tsx (auth scopes never read/write anonymous localStorage)
+  assert.match(adapterSrc, /if \(userScopeId !== ANONYMOUS_USER_SCOPE\)/);
+  assert.match(adapterSrc, /WriteProgressResult/);
+  assert.match(adapterSrc, /quotaExceeded/);
+  assert.match(appSrc, /activeProgressScope/);
+  assert.match(appSrc, /if \(activeProgressScope !== scopeId\) return/);
+  assert.match(appSrc, /if \(!auth\.user && activeProgressScope === 'anonymous'\)/);
+
+  // 3. Central offline status manager (distinguishes online/offline/server_unreachable, save status, unavailable models)
+  assert.match(offlineSrc, /useOfflineStatusManager/);
+  assert.match(offlineSrc, /server_unreachable/);
+  assert.match(offlineSrc, /deriveCloudSyncMessage/);
+  assert.match(offlineSrc, /waiting for an internet connection/);
+
+  // 4. Graceful uncached 3D layer ErrorBoundary + non-disruptive offline recovery banner
+  assert.match(canvasSrc, /class LayerErrorBoundary/);
+  assert.match(canvasSrc, /onLayerLoadError/);
+  assert.match(appSrc, /offline-status-banner/);
+  assert.match(appSrc, /This anatomy model has not been downloaded yet/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

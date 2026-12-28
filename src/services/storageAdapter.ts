@@ -10,6 +10,7 @@ import {
   idbGet,
   idbPut,
   idbPutBatch,
+  idbWriteProgressBundle,
   isIndexedDbAvailable,
   type StoredAssessmentRecord,
   type StoredMetadataRecord,
@@ -29,6 +30,13 @@ export type MigrationState =
   | 'verified'
   | 'fallback_legacy'
   | 'failed_recovered_to_legacy';
+
+export interface WriteProgressResult {
+  ok: boolean;
+  backend: ActiveStorageBackend;
+  error?: string;
+  quotaExceeded?: boolean;
+}
 
 export interface StorageDiagnostics {
   activeBackend: ActiveStorageBackend;
@@ -182,11 +190,19 @@ export class LocalFirstStorageAdapter {
           this.activeBackend = 'indexeddb';
           return parseLearningProgressSafe(JSON.stringify(rec.progress));
         }
+        // Authenticated account scopes MUST NEVER fall back to anonymous localStorage!
+        if (userScopeId !== ANONYMOUS_USER_SCOPE) {
+          this.activeBackend = 'indexeddb';
+          return this.memoryFallback[userScopeId] ?? createEmptyLearningProgress();
+        }
       } catch {
-        // Fallback below
+        if (userScopeId !== ANONYMOUS_USER_SCOPE) {
+          return this.memoryFallback[userScopeId] ?? createEmptyLearningProgress();
+        }
       }
     }
-    if (typeof window !== 'undefined' && window.localStorage) {
+    // Anonymous-only localStorage fallback
+    if (userScopeId === ANONYMOUS_USER_SCOPE && typeof window !== 'undefined' && window.localStorage) {
       return loadLearningProgress();
     }
     return this.memoryFallback[userScopeId] ?? createEmptyLearningProgress();
@@ -195,30 +211,55 @@ export class LocalFirstStorageAdapter {
   async writeProgress(
     progress: AnatomyLearningProgress,
     userScopeId: string = ANONYMOUS_USER_SCOPE
-  ): Promise<void> {
-    // Always preserve synchronous localStorage mirror for anonymous backward compatibility
+  ): Promise<WriteProgressResult> {
+    let localStorageError: string | undefined;
+    // Preserve synchronous localStorage mirror ONLY for anonymous scope (never leak auth progress into anonymous key!)
     if (userScopeId === ANONYMOUS_USER_SCOPE) {
-      saveLearningProgress(progress);
+      try {
+        saveLearningProgress(progress);
+      } catch (err) {
+        localStorageError = err instanceof Error ? err.message : 'localStorage write failed';
+      }
     }
     this.memoryFallback[userScopeId] = progress;
 
-    if (!isIndexedDbAvailable()) return;
+    if (!isIndexedDbAvailable()) {
+      this.activeBackend =
+        userScopeId === ANONYMOUS_USER_SCOPE && !localStorageError
+          ? 'localstorage_fallback'
+          : 'memory_fallback';
+      return {
+        ok: userScopeId === ANONYMOUS_USER_SCOPE && !localStorageError,
+        backend: this.activeBackend,
+        error: localStorageError ?? 'IndexedDB is unavailable in this browser context.',
+      };
+    }
+
     try {
-      await idbPut<StoredProgressRecord>(IDB_STORES.LEARNING_PROGRESS, {
+      const progressRecord: StoredProgressRecord = {
         userScopeId,
         schemaVersion: progress.version,
         updatedAt: new Date().toISOString(),
         progress,
-      });
+      };
       const attempts: StoredAssessmentRecord[] = (progress.structuredAssessmentAttempts ?? []).map(
         (att) => ({ ...att, userScopeId })
       );
-      if (attempts.length > 0) {
-        await idbPutBatch<StoredAssessmentRecord>(IDB_STORES.ASSESSMENT_RECORDS, attempts);
-      }
+      await idbWriteProgressBundle(progressRecord, attempts);
       this.activeBackend = 'indexeddb';
-    } catch {
-      this.activeBackend = 'localstorage_fallback';
+      return { ok: true, backend: 'indexeddb' };
+    } catch (err) {
+      const errName = err instanceof Error ? err.name : '';
+      const errMsg = err instanceof Error ? err.message : 'IndexedDB write failed';
+      const quotaExceeded = errName === 'QuotaExceededError' || /quota/i.test(errMsg);
+      this.activeBackend =
+        userScopeId === ANONYMOUS_USER_SCOPE ? 'localstorage_fallback' : 'memory_fallback';
+      return {
+        ok: false,
+        backend: this.activeBackend,
+        error: errMsg,
+        quotaExceeded,
+      };
     }
   }
 

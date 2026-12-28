@@ -40,6 +40,39 @@ interface AnatomyCanvasProps {
   } | null;
   onSelect: (id: string, system: SystemKey, worldPoint?: [number, number, number]) => void;
   onBackgroundClick: () => void;
+  onLayerLoadError?: (gender: Gender, system: SystemKey, label: string) => void;
+}
+
+class LayerErrorBoundary extends React.Component<
+  {
+    gender: Gender;
+    system: SystemKey;
+    label: string;
+    onError?: (gender: Gender, system: SystemKey, label: string) => void;
+    children: React.ReactNode;
+  },
+  { hasError: boolean }
+> {
+  constructor(props: {
+    gender: Gender;
+    system: SystemKey;
+    label: string;
+    onError?: (gender: Gender, system: SystemKey, label: string) => void;
+    children: React.ReactNode;
+  }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch() {
+    this.props.onError?.(this.props.gender, this.props.system, this.props.label);
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
 }
 
 const CameraRig: React.FC<{
@@ -315,6 +348,7 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
   cameraFocusTarget,
   onSelect,
   onBackgroundClick,
+  onLayerLoadError,
 }) => {
   const hoverStore = useMemo(() => createHoverStore(), []);
   const isOrbitingRef = useRef(false);
@@ -457,30 +491,38 @@ export const AnatomyCanvas: React.FC<AnatomyCanvasProps> = ({
               layerVisibility[cfg.key] && (cfg.key === 'skin' || !isSkinFullyOpaque);
 
             return (
-              <Suspense key={`${gender}-${cfg.key}`} fallback={<LayerLoaderFallback label={cfg.shortLabel} />}>
-                <LayerModel
-                  gender={gender}
-                  system={cfg.key}
-                  visible={isLayerVisible}
-                  opacity={layerOpacity[cfg.key]}
-                  selectedId={selectedId}
-                  hiddenIds={hiddenIds}
-                  isolatedId={isolatedId}
-                  muscleSubcategoryVisibility={
-                    gender === 'male' && cfg.key === 'muscles'
-                      ? muscleSubcategoryVisibility
-                      : undefined
-                  }
-                  clippingPlane={activeClippingPlane}
-                  clippingRevision={clippingRevision}
-                  dimSurrounding={dimSurrounding}
-                  relatedHighlightIds={hideNamesForExam ? undefined : relatedHighlightIds}
-                  structures={structures}
-                  hoverStore={hoverStore}
-                  isOrbitingRef={isOrbitingRef}
-                  onSelect={onSelect}
-                />
-              </Suspense>
+              <LayerErrorBoundary
+                key={`${gender}-${cfg.key}`}
+                gender={gender}
+                system={cfg.key}
+                label={`${gender === 'male' ? 'Male' : 'Female'} ${cfg.shortLabel}`}
+                onError={onLayerLoadError}
+              >
+                <Suspense fallback={<LayerLoaderFallback label={cfg.shortLabel} />}>
+                  <LayerModel
+                    gender={gender}
+                    system={cfg.key}
+                    visible={isLayerVisible}
+                    opacity={layerOpacity[cfg.key]}
+                    selectedId={selectedId}
+                    hiddenIds={hiddenIds}
+                    isolatedId={isolatedId}
+                    muscleSubcategoryVisibility={
+                      gender === 'male' && cfg.key === 'muscles'
+                        ? muscleSubcategoryVisibility
+                        : undefined
+                    }
+                    clippingPlane={activeClippingPlane}
+                    clippingRevision={clippingRevision}
+                    dimSurrounding={dimSurrounding}
+                    relatedHighlightIds={hideNamesForExam ? undefined : relatedHighlightIds}
+                    structures={structures}
+                    hoverStore={hoverStore}
+                    isOrbitingRef={isOrbitingRef}
+                    onSelect={onSelect}
+                  />
+                </Suspense>
+              </LayerErrorBoundary>
             );
           })}
         </group>

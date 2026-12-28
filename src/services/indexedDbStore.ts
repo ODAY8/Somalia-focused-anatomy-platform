@@ -136,3 +136,59 @@ export async function idbPutBatch<T>(storeName: string, values: T[]): Promise<vo
     };
   });
 }
+
+/**
+ * Atomically writes a user's progress snapshot and its structured assessment attempts
+ * within a single IndexedDB readwrite transaction (no schema version bump required).
+ */
+export async function idbWriteProgressBundle(
+  progressRecord: StoredProgressRecord,
+  assessments: StoredAssessmentRecord[]
+): Promise<void> {
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(
+      [IDB_STORES.LEARNING_PROGRESS, IDB_STORES.ASSESSMENT_RECORDS],
+      'readwrite'
+    );
+    const progStore = tx.objectStore(IDB_STORES.LEARNING_PROGRESS);
+    progStore.put(progressRecord);
+
+    if (assessments.length > 0) {
+      const asmtStore = tx.objectStore(IDB_STORES.ASSESSMENT_RECORDS);
+      for (const att of assessments) {
+        asmtStore.put(att);
+      }
+    }
+
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error('IndexedDB transactional progress write failed.'));
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error ?? new Error('IndexedDB transactional progress write aborted.'));
+    };
+  });
+}
+
+export async function idbGetAssessmentsByScope(
+  userScopeId: string
+): Promise<StoredAssessmentRecord[]> {
+  const db = await openAnatomyDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORES.ASSESSMENT_RECORDS, 'readonly');
+    const store = tx.objectStore(IDB_STORES.ASSESSMENT_RECORDS);
+    const index = store.index('by_userScopeId');
+    const req = index.getAll(userScopeId);
+    req.onsuccess = () => resolve((req.result as StoredAssessmentRecord[] | undefined) ?? []);
+    req.onerror = () =>
+      reject(req.error ?? new Error('IndexedDB assessment query by userScopeId failed.'));
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => db.close();
+  });
+}

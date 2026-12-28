@@ -119,6 +119,39 @@ export async function clearAnatomyAssetCaches(): Promise<number> {
   return results.filter(Boolean).length;
 }
 
+async function warmCurrentAppShellBundles(): Promise<void> {
+  if (typeof document === 'undefined' || typeof caches === 'undefined') return;
+  try {
+    const assetUrls = new Set<string>();
+    document
+      .querySelectorAll<HTMLScriptElement>('script[src^="/assets/"]')
+      .forEach((el) => {
+        const src = el.getAttribute('src');
+        if (src) assetUrls.add(src);
+      });
+    document
+      .querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href^="/assets/"]')
+      .forEach((el) => {
+        const href = el.getAttribute('href');
+        if (href) assetUrls.add(href);
+      });
+    if (assetUrls.size === 0) return;
+    const cache = await caches.open(VAL_CACHE_NAMES.appShell);
+    await Promise.all(
+      Array.from(assetUrls).map(async (url) => {
+        const existing = await cache.match(url);
+        if (existing) return;
+        const res = await fetch(url);
+        if (res.ok && res.status === 200) {
+          await cache.put(url, res.clone());
+        }
+      })
+    );
+  } catch {
+    // Non-fatal; normal SW fetch handler also caches /assets/* on demand
+  }
+}
+
 export function registerProductionServiceWorker(): Promise<ServiceWorkerRegistration> | null {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
     return null;
@@ -210,7 +243,9 @@ export function useServiceWorkerManager() {
           reg.addEventListener('updatefound', handleUpdateFound);
           cleanupUpdateFound = () => reg.removeEventListener('updatefound', handleUpdateFound);
 
-          void refreshDiagnostics();
+          void navigator.serviceWorker.ready
+            .then(() => warmCurrentAppShellBundles())
+            .then(() => refreshDiagnostics());
         })
         .catch((err: unknown) => {
           if (cancelled) return;

@@ -55,6 +55,7 @@ import type { SyncStatus } from './types/platform';
 import { getCurrentAppRoute, navigateToRoute, type AppRouteKey } from './utils/appRouter';
 import { usePwaFoundation } from './services/pwaCapabilities';
 import { useServiceWorkerManager } from './services/swRegistration';
+import { useOfflineStatusManager } from './services/offlineStatus';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -155,7 +156,15 @@ export const App: React.FC = () => {
   const [storageDiagnostics, setStorageDiagnostics] = useState<StorageDiagnostics>(() =>
     storageAdapter.getDiagnostics()
   );
+  const [activeProgressScope, setActiveProgressScope] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local_only');
+  const offlineStatus = useOfflineStatusManager({
+    activeBackend: storageDiagnostics.activeBackend,
+    indexedDbAvailable: storageDiagnostics.indexedDbAvailable,
+    isAuthenticated: Boolean(auth.user),
+    syncStatus,
+    totalCachedEntries: sw.diagnostics.totalCachedEntries,
+  });
   const [pendingMigrationPreview, setPendingMigrationPreview] =
     useState<AnonymousMigrationPreview | null>(null);
   const [roleDashboardOpen, setRoleDashboardOpen] = useState<boolean>(false);
@@ -367,31 +376,54 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Phase 5B-22: Initialize IndexedDB & run idempotent lossless migration from localStorage
+  // Phase 5B-22 + 5B-24D: Strict userScopeId isolation on startup, sign-in, sign-out & account switch.
+  // Never leaks anonymous or previous-user progress into a newly signed-in account.
   useEffect(() => {
     let active = true;
-    storageAdapter.initializeAndMigrate().then(({ progress, diagnostics }) => {
-      if (!active) return;
-      setStorageDiagnostics(diagnostics);
-      setLearningProgress((prev) =>
-        prev.lastUpdated > progress.lastUpdated ? prev : progress
-      );
-    });
+    const targetScope = getUserScopeId(auth.user?.id);
+    setActiveProgressScope(null);
+
+    if (targetScope === 'anonymous') {
+      storageAdapter.initializeAndMigrate('anonymous').then(({ progress, diagnostics }) => {
+        if (!active) return;
+        setStorageDiagnostics(diagnostics);
+        setLearningProgress(progress);
+        setActiveProgressScope('anonymous');
+      });
+    } else {
+      storageAdapter.readProgress(targetScope).then((accountProgress) => {
+        if (!active) return;
+        setStorageDiagnostics(storageAdapter.getDiagnostics(targetScope));
+        setLearningProgress(accountProgress);
+        setActiveProgressScope(targetScope);
+      });
+    }
+
     return () => {
       active = false;
     };
-  }, []);
+  }, [auth.user?.id]);
 
-  // Mirror progress updates asynchronously into IndexedDB via StorageAdapter (scoped by user or anonymous)
+  // Persist progress strictly within the verified activeProgressScope (zero cross-account leakage)
   useEffect(() => {
     const scopeId = getUserScopeId(auth.user?.id);
-    void storageAdapter.writeProgress(learningProgress, scopeId);
+    if (activeProgressScope !== scopeId) return;
+
+    void storageAdapter.writeProgress(learningProgress, scopeId).then((res) => {
+      offlineStatus.reportLocalSaveResult(res);
+      setStorageDiagnostics(storageAdapter.getDiagnostics(scopeId));
+    });
+
     if (auth.user) {
-      setSyncStatus((prev) => (prev === 'synced' ? 'sync_pending' : prev));
+      if (offlineStatus.snapshot.networkState !== 'online') {
+        setSyncStatus('offline');
+      } else {
+        setSyncStatus((prev) => (prev === 'synced' ? 'sync_pending' : prev));
+      }
     } else {
       setSyncStatus('local_only');
     }
-  }, [learningProgress, auth.user]);
+  }, [learningProgress, auth.user, activeProgressScope, offlineStatus.reportLocalSaveResult, offlineStatus.snapshot.networkState]);
 
   // Detect anonymous local progress when a user signs in (ask before migrating; never auto-overwrite!)
   useEffect(() => {
@@ -660,10 +692,12 @@ export const App: React.FC = () => {
     ? questionsByConcept[selectedCanonicalId] ?? null
     : null;
 
-  // Persist local learning progress safely whenever it changes
+  // Persist anonymous legacy localStorage mirror ONLY when in anonymous scope (never leak auth progress!)
   useEffect(() => {
-    saveLearningProgress(learningProgress);
-  }, [learningProgress]);
+    if (!auth.user && activeProgressScope === 'anonymous') {
+      saveLearningProgress(learningProgress);
+    }
+  }, [learningProgress, auth.user, activeProgressScope]);
 
   // Track explored canonical concept whenever a structure is selected
   useEffect(() => {
@@ -1086,7 +1120,52 @@ export const App: React.FC = () => {
           cameraFocusTarget={cameraFocusTarget}
           onSelect={handleSelectMesh}
           onBackgroundClick={handleClearSelection}
+          onLayerLoadError={(_g, _sys, label) => offlineStatus.reportUnavailableModel(label)}
         />
+
+        {/* Calm, Non-Disruptive Offline & Storage Recovery Strip (visible only when needed) */}
+        {(offlineStatus.snapshot.networkState !== 'online' ||
+          offlineStatus.snapshot.lastSaveState === 'save_failed' ||
+          offlineStatus.snapshot.unavailableOfflineModels.length > 0) && (
+          <div
+            data-testid="offline-status-banner"
+            role="status"
+            aria-live="polite"
+            className="pointer-events-auto absolute bottom-16 left-3 right-3 z-30 mx-auto max-w-xl rounded-xl border border-amber-500/40 bg-[var(--bg-surface)]/95 px-3.5 py-2 text-xs text-[var(--text-primary)] shadow-lg backdrop-blur-md flex items-center justify-between gap-2 lg:bottom-4"
+          >
+            <div className="space-y-0.5">
+              {offlineStatus.snapshot.networkState === 'offline' && (
+                <div>
+                  You are offline. Your saved learning content is still available.
+                  {offlineStatus.snapshot.cloudSyncMessage
+                    ? ` ${offlineStatus.snapshot.cloudSyncMessage}`
+                    : ' Your progress is saved on this device.'}
+                </div>
+              )}
+              {offlineStatus.snapshot.unavailableOfflineModels.length > 0 && (
+                <div data-testid="offline-model-unavailable-msg" className="text-amber-600 dark:text-amber-300 font-medium">
+                  This anatomy model has not been downloaded yet:{' '}
+                  {offlineStatus.snapshot.unavailableOfflineModels.join(', ')}.
+                </div>
+              )}
+              {offlineStatus.snapshot.lastSaveState === 'save_failed' && (
+                <div data-testid="local-save-error-msg" className="text-rose-600 dark:text-rose-300 font-medium">
+                  {offlineStatus.snapshot.lastSaveError}
+                </div>
+              )}
+            </div>
+            {offlineStatus.snapshot.unavailableOfflineModels.length > 0 && (
+              <button
+                type="button"
+                onClick={offlineStatus.clearUnavailableModels}
+                aria-label="Dismiss offline notice"
+                className="rounded border border-[var(--border-default)] px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
+              >
+                Dismiss
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Dedicated Premium Clinical Home Dashboard Overlay (keeps 3D canvas mounted underneath) */}
         {activeNavDestination === 'home' && (
@@ -1591,7 +1670,7 @@ export const App: React.FC = () => {
           onRecordRegionExplored={(regionId) => {
             setLearningProgress((prev) => {
               const next = recordRegionExplored(prev, regionId);
-              saveLearningProgress(next);
+              if (!auth.user) saveLearningProgress(next);
               return next;
             });
           }}
@@ -1605,7 +1684,7 @@ export const App: React.FC = () => {
                 totalSteps,
                 options
               );
-              saveLearningProgress(next);
+              if (!auth.user) saveLearningProgress(next);
               return next;
             });
           }}
@@ -1648,7 +1727,7 @@ export const App: React.FC = () => {
           onRecordStepExplored={(simId, sys, stepId, totalSteps) => {
             setLearningProgress((prev) => {
               const next = recordSimulationStepExplored(prev, simId, sys, stepId, totalSteps);
-              saveLearningProgress(next);
+              if (!auth.user) saveLearningProgress(next);
               return next;
             });
           }}
@@ -1692,7 +1771,7 @@ export const App: React.FC = () => {
                   activeCase.caseSections.length,
                   markCompleted
                 );
-                saveLearningProgress(next);
+                if (!auth.user) saveLearningProgress(next);
                 return next;
               });
             }}
@@ -1706,14 +1785,14 @@ export const App: React.FC = () => {
                   questionId,
                   isCorrect
                 );
-                saveLearningProgress(next);
+                if (!auth.user) saveLearningProgress(next);
                 return next;
               });
             }}
             onRestartCase={() => {
               setLearningProgress((prev) => {
                 const next = resetCaseProgress(prev, activeCase.caseId);
-                saveLearningProgress(next);
+                if (!auth.user) saveLearningProgress(next);
                 return next;
               });
             }}
@@ -1742,7 +1821,7 @@ export const App: React.FC = () => {
                   c.caseSections.length,
                   false
                 );
-                saveLearningProgress(next);
+                if (!auth.user) saveLearningProgress(next);
                 return next;
               });
             }}
@@ -1761,21 +1840,21 @@ export const App: React.FC = () => {
           onRecordAttempt={(attempt) => {
             setLearningProgress((prev) => {
               const next = recordStructuredAssessmentAttempt(prev, attempt);
-              saveLearningProgress(next);
+              if (!auth.user) saveLearningProgress(next);
               return next;
             });
           }}
           onDismissRecommendation={(recId) => {
             setLearningProgress((prev) => {
               const next = dismissAdaptiveRecommendation(prev, recId);
-              saveLearningProgress(next);
+              if (!auth.user) saveLearningProgress(next);
               return next;
             });
           }}
           onToggleStudyPlanTarget={(targetId) => {
             setLearningProgress((prev) => {
               const next = toggleStudyPlanItemCompleted(prev, targetId);
-              saveLearningProgress(next);
+              if (!auth.user) saveLearningProgress(next);
               return next;
             });
           }}
@@ -1865,7 +1944,7 @@ export const App: React.FC = () => {
           }}
           onApplyImportedProgress={(merged) => {
             setLearningProgress(merged);
-            saveLearningProgress(merged);
+            if (!auth.user) saveLearningProgress(merged);
             void storageAdapter.writeProgress(merged, getUserScopeId(auth.user?.id));
           }}
           pwaCapabilities={pwa.capabilities}

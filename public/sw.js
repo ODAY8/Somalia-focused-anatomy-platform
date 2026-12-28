@@ -115,7 +115,7 @@ async function matchIfCacheExists(cacheName, request) {
   const exists = await caches.has(cacheName);
   if (!exists) return undefined;
   const cache = await caches.open(cacheName);
-  return cache.match(request);
+  return cache.match(request, { ignoreVary: true });
 }
 
 async function cacheFirstStatic(request, cacheName, pathname, requireJson = false) {

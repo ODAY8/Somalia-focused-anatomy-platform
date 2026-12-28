@@ -1,0 +1,400 @@
+{
+  "phase": "5B-24D",
+  "timestamp": "2026-12-28T16:43:08.977Z",
+  "totalCases": 23,
+  "passedCases": 23,
+  "failedCases": 0,
+  "runtimeExceptions": [],
+  "consoleErrors": [
+    "Error: Could not load /models/male/organs.glb: fetch for \"http://127.0.0.1:4173/models/male/organs.glb\" responded with 503: Service Unavailable\n    at http://127.0.0.1:4173/assets/index-CAFbvob1.js:3901:22721\n    at Object.o [as onError] (http://127.0.0.1:4173/assets/index-CAFbvob1.js:4019:16685)\n    at http://127.0.0.1:4173/assets/index-CAFbvob1.js:3867:169624",
+    "Error: Could not load /models/male/skin.glb: fetch for \"http://127.0.0.1:4173/models/male/skin.glb\" responded with 503: Service Unavailable\n    at http://127.0.0.1:4173/assets/index-CAFbvob1.js:3901:22721\n    at Object.o [as onError] (http://127.0.0.1:4173/assets/index-CAFbvob1.js:4019:16685)\n    at http://127.0.0.1:4173/assets/index-CAFbvob1.js:3867:169624"
+  ],
+  "allChecksPassed": true,
+  "cases": [
+    {
+      "id": 1,
+      "name": "Online application startup & SW caching",
+      "status": "PASS",
+      "evidence": {
+        "controller": true,
+        "hasCanvas": true
+      }
+    },
+    {
+      "id": 2,
+      "name": "Offline application startup after shell caching",
+      "status": "PASS",
+      "evidence": {
+        "title": "Virtual Anatomy Lab",
+        "hasRoot": true,
+        "rootHtmlLen": 26041,
+        "hasCanvas": true,
+        "scriptSrc": "/assets/index-CAFbvob1.js",
+        "scriptFetch": {
+          "status": 200,
+          "type": "text/javascript",
+          "len": 1861721
+        },
+        "resources": [
+          {
+            "name": "/assets/index-CAFbvob1.js",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/assets/index-D9OteRaC.css",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/manifest.webmanifest",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/data/anatomy_data.json",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/data/anatomy_assessments.json",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/data/anatomy_question_bank.json",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/data/anatomy_simulations.json",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/data/anatomy_cases.json",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/icons/icon-192.png",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/models/male/skeleton.glb",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/models/male/muscles.glb",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/draco/draco_wasm_wrapper.js",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/draco/draco_decoder.wasm",
+            "status": 200,
+            "size": 0
+          },
+          {
+            "name": "/assets/index-CAFbvob1.js",
+            "status": 200,
+            "size": 0
+          }
+        ],
+        "shellKeys": [
+          "/",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/icons/icon-192.png",
+          "/icons/icon-512.png",
+          "/icons/icon-512-maskable.png",
+          "/assets/index-D9OteRaC.css",
+          "/assets/index-CAFbvob1.js"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cached skeletal model loading offline",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "bytes": 1965168
+      }
+    },
+    {
+      "id": 4,
+      "name": "Cached muscular model loading offline",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "bytes": 4772660
+      }
+    },
+    {
+      "id": 5,
+      "name": "Cached anatomy JSON access offline",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "structures": 2426
+      }
+    },
+    {
+      "id": 6,
+      "name": "Cached Draco decoder access offline",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "bytes": 192420
+      }
+    },
+    {
+      "id": 7,
+      "name": "Uncached model failure handling offline",
+      "status": "PASS",
+      "evidence": {
+        "status": 503,
+        "contentType": "application/json; charset=utf-8",
+        "offlineMiss": "1",
+        "isHtml": false
+      }
+    },
+    {
+      "id": 8,
+      "name": "Lesson completion while offline (deduplicated)",
+      "status": "PASS",
+      "evidence": {
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "Offline examination datasets accessible",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "count": 8
+      }
+    },
+    {
+      "id": 12,
+      "name": "Assessment answer/attempt persistence (deduplicated)",
+      "status": "PASS",
+      "evidence": {
+        "studentAAttempts": 1
+      }
+    },
+    {
+      "id": 14,
+      "name": "Case progress persistence offline",
+      "status": "PASS",
+      "evidence": {
+        "casesCount": 12
+      }
+    },
+    {
+      "id": 15,
+      "name": "Spaced repetition persistence offline",
+      "status": "PASS",
+      "evidence": {
+        "nextReviewAt": "2026-12-29T16:00:00.000Z"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Simulation progress persistence offline",
+      "status": "PASS",
+      "evidence": {
+        "simsCount": 7
+      }
+    },
+    {
+      "id": 9,
+      "name": "Lesson progress persistence after offline refresh",
+      "status": "PASS",
+      "evidence": {
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ],
+        "anonAsmtCount": 1,
+        "aLessons": [
+          "lesson_student_a_only"
+        ],
+        "bLessons": [
+          "lesson_student_b_only"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "Assessment result recovery after offline refresh",
+      "status": "PASS",
+      "evidence": {
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ],
+        "anonAsmtCount": 1,
+        "aLessons": [
+          "lesson_student_a_only"
+        ],
+        "bLessons": [
+          "lesson_student_b_only"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "Lesson progress persistence after full browser restart (offline)",
+      "status": "PASS",
+      "evidence": {
+        "scopes": [
+          "anonymous",
+          "user:student-a-qa",
+          "user:student-b-qa"
+        ],
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ],
+        "studentALessons": [
+          "lesson_student_a_only"
+        ],
+        "studentBLessons": [
+          "lesson_student_b_only"
+        ],
+        "assessmentsByScope": {
+          "anonymous": 1,
+          "user:student-a-qa": 1,
+          "user:student-b-qa": 1
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "IndexedDB error/quota safety (no progress deletion)",
+      "status": "PASS",
+      "evidence": {
+        "scopes": [
+          "anonymous",
+          "user:student-a-qa",
+          "user:student-b-qa"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "name": "Anonymous progress isolation",
+      "status": "PASS",
+      "evidence": {
+        "scopes": [
+          "anonymous",
+          "user:student-a-qa",
+          "user:student-b-qa"
+        ],
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ],
+        "studentALessons": [
+          "lesson_student_a_only"
+        ],
+        "studentBLessons": [
+          "lesson_student_b_only"
+        ],
+        "assessmentsByScope": {
+          "anonymous": 1,
+          "user:student-a-qa": 1,
+          "user:student-b-qa": 1
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Student A and Student B strict IndexedDB isolation",
+      "status": "PASS",
+      "evidence": {
+        "scopes": [
+          "anonymous",
+          "user:student-a-qa",
+          "user:student-b-qa"
+        ],
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ],
+        "studentALessons": [
+          "lesson_student_a_only"
+        ],
+        "studentBLessons": [
+          "lesson_student_b_only"
+        ],
+        "assessmentsByScope": {
+          "anonymous": 1,
+          "user:student-a-qa": 1,
+          "user:student-b-qa": 1
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Logout & account switching preserves isolated scopes across restart",
+      "status": "PASS",
+      "evidence": {
+        "scopes": [
+          "anonymous",
+          "user:student-a-qa",
+          "user:student-b-qa"
+        ],
+        "anonLessons": [
+          "lesson_offline_anon_1"
+        ],
+        "studentALessons": [
+          "lesson_student_a_only"
+        ],
+        "studentBLessons": [
+          "lesson_student_b_only"
+        ],
+        "assessmentsByScope": {
+          "anonymous": 1,
+          "user:student-a-qa": 1,
+          "user:student-b-qa": 1
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Service Worker cache cleanup preserves IndexedDB progress",
+      "status": "PASS",
+      "evidence": {
+        "remainingCaches": [
+          "val-app-shell-v1"
+        ],
+        "idbProgressRecordsRemaining": 3
+      }
+    },
+    {
+      "id": 22,
+      "name": "Existing backup export/import functionality intact",
+      "status": "PASS",
+      "evidence": {
+        "hasExportBtn": true,
+        "hasImportTextarea": true
+      }
+    },
+    {
+      "id": 23,
+      "name": "Recovery when internet returns (previously unavailable model loads)",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "bytes": 5410824
+      }
+    }
+  ]
+}
