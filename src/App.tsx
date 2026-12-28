@@ -39,7 +39,17 @@ import { AnatomyCaseWorkspace } from './components/AnatomyCaseWorkspace';
 import type { AnatomyCaseDefinition, AnatomyCasesDatabase } from './types/anatomyCase';
 import { AnatomyAssessmentDashboard } from './components/AnatomyAssessmentDashboard';
 import { AccountBackupPanel } from './components/AccountBackupPanel';
+import { RolePlatformDashboard } from './components/RolePlatformDashboard';
+import { useAuth } from './contexts/AuthContext';
 import { storageAdapter, type StorageDiagnostics } from './services/storageAdapter';
+import {
+  getUserScopeId,
+  migrateAnonymousProgressToAccount,
+  previewAnonymousProgress,
+  syncAccountProgressToCloud,
+  type AnonymousMigrationPreview,
+} from './services/accountSyncService';
+import type { SyncStatus } from './types/platform';
 import { getCurrentAppRoute, navigateToRoute, type AppRouteKey } from './utils/appRouter';
 import {
   AnatomyViewControls,
@@ -115,6 +125,7 @@ const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
 );
 
 export const App: React.FC = () => {
+  const auth = useAuth();
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
@@ -135,6 +146,10 @@ export const App: React.FC = () => {
   const [storageDiagnostics, setStorageDiagnostics] = useState<StorageDiagnostics>(() =>
     storageAdapter.getDiagnostics()
   );
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('local_only');
+  const [pendingMigrationPreview, setPendingMigrationPreview] =
+    useState<AnonymousMigrationPreview | null>(null);
+  const [roleDashboardOpen, setRoleDashboardOpen] = useState<boolean>(false);
   const [curriculumDb, setCurriculumDb] = useState<AnatomyCurriculumDatabase | null>(null);
   const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
   const [activePathway, setActivePathway] = useState<LearningPathway | null>(null);
@@ -358,10 +373,35 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Mirror progress updates asynchronously into IndexedDB via StorageAdapter
+  // Mirror progress updates asynchronously into IndexedDB via StorageAdapter (scoped by user or anonymous)
   useEffect(() => {
-    void storageAdapter.writeProgress(learningProgress);
-  }, [learningProgress]);
+    const scopeId = getUserScopeId(auth.user?.id);
+    void storageAdapter.writeProgress(learningProgress, scopeId);
+    if (auth.user) {
+      setSyncStatus((prev) => (prev === 'synced' ? 'sync_pending' : prev));
+    } else {
+      setSyncStatus('local_only');
+    }
+  }, [learningProgress, auth.user]);
+
+  // Detect anonymous local progress when a user signs in (ask before migrating; never auto-overwrite!)
+  useEffect(() => {
+    if (!auth.user) {
+      setPendingMigrationPreview(null);
+      setRoleDashboardOpen(false);
+      setSyncStatus('local_only');
+      return;
+    }
+    let active = true;
+    storageAdapter.readProgress('anonymous').then((anonProg) => {
+      if (!active) return;
+      const prev = previewAnonymousProgress(anonProg);
+      setPendingMigrationPreview(prev.hasData ? prev : null);
+    });
+    return () => {
+      active = false;
+    };
+  }, [auth.user]);
 
   // Lightweight History API routing (supports direct URL load + browser back/forward)
   useEffect(() => {
@@ -1670,20 +1710,65 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {accountPanelOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && (
+      {roleDashboardOpen && auth.user && (
+        <RolePlatformDashboard
+          progress={learningProgress}
+          onOpenModule={(target) => {
+            setRoleDashboardOpen(false);
+            if (target === 'curriculum') setCurriculumOpen(true);
+            else if (target === 'assessments') setAssessmentCentreOpen(true);
+            else if (target === 'cases') setCasesOpen(true);
+            else if (target === 'simulations') setSimulationsOpen(true);
+            else if (target === 'dissection') setDissectionOpen(true);
+          }}
+          onClose={() => setRoleDashboardOpen(false)}
+        />
+      )}
+
+      {accountPanelOpen && !roleDashboardOpen && !examModeOpen && !revisionOpen && !curriculumOpen && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && (
         <AccountBackupPanel
           route={appRoute === 'sign_in' || appRoute === 'register' ? appRoute : 'account'}
           progress={learningProgress}
           diagnostics={storageDiagnostics}
+          syncStatus={syncStatus}
+          pendingMigrationPreview={pendingMigrationPreview}
+          onConfirmAnonymousMigration={async () => {
+            if (!auth.user) return;
+            setSyncStatus('syncing');
+            const anonProg = await storageAdapter.readProgress('anonymous');
+            const res = await migrateAnonymousProgressToAccount(
+              auth.user.id,
+              auth.profile?.institution_id ?? null,
+              anonProg
+            );
+            setLearningProgress(res.mergedProgress);
+            setSyncStatus(res.syncStatus);
+            if (res.ok) setPendingMigrationPreview(null);
+          }}
+          onDismissAnonymousMigration={() => setPendingMigrationPreview(null)}
+          onSyncNow={async () => {
+            if (!auth.user) return;
+            setSyncStatus('syncing');
+            const res = await syncAccountProgressToCloud(
+              auth.user.id,
+              auth.profile?.institution_id ?? null,
+              learningProgress
+            );
+            setSyncStatus(res.syncStatus);
+          }}
           onNavigateRoute={(r) => {
             navigateToRoute(r);
             setAppRoute(r);
             if (r === 'anatomy_lab') setAccountPanelOpen(false);
           }}
+          onOpenRoleDashboard={() => {
+            setAccountPanelOpen(false);
+            setRoleDashboardOpen(true);
+          }}
           onApplyImportedProgress={(merged) => {
             setLearningProgress(merged);
             saveLearningProgress(merged);
-            void storageAdapter.writeProgress(merged);
+            void storageAdapter.writeProgress(merged, getUserScopeId(auth.user?.id));
           }}
           onClose={() => {
             setAccountPanelOpen(false);
@@ -1693,7 +1778,7 @@ export const App: React.FC = () => {
         />
       )}
 
-      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && (
+      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && !roleDashboardOpen && (
         <ClinicalInspector
           gender={gender}
           languageMode={languageMode}

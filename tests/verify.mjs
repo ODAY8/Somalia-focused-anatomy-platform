@@ -2098,13 +2098,60 @@ test('Phase 5B-22: Local-first IndexedDB storage adapter, lossless migration, ba
   assert.match(rlsTestSql, /SCENARIO 1: anon denied SELECT/);
   assert.match(rlsTestSql, /request\.jwt\.claims/);
 
-  // 5. URL routing & honest UI auth placeholders (no live auth or public registration)
+  // 5. URL routing & account/auth foundation
   for (const r of ['/anatomy-lab', '/learning', '/assessments', '/account', '/sign-in', '/register']) {
     assert.match(routerSrc, new RegExp(r));
   }
-  assert.match(accountSrc, /Sign-In UI Foundation \(Placeholder\)/);
-  assert.match(accountSrc, /Public Registration Disabled/);
-  assert.match(accountSrc, /Cloud Sync:/);
+  assert.match(accountSrc, /account-backup-panel/);
+  assert.match(accountSrc, /auth-signin-form/);
+  assert.match(accountSrc, /auth-register-form/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});
+
+test('Phase 5B-23: Multi-user Supabase Auth, trusted profile trigger, class/assignment RLS & local-first migration', () => {
+  const mig01 = fs.readFileSync(
+    path.join(ROOT, 'supabase', 'migrations', '202612280001_auth_profile_provisioning.sql'),
+    'utf8'
+  );
+  const mig02 = fs.readFileSync(
+    path.join(ROOT, 'supabase', 'migrations', '202612280002_class_membership_assignment_policies.sql'),
+    'utf8'
+  );
+  const supaClientSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'supabaseClient.ts'), 'utf8');
+  const authCtxSrc = fs.readFileSync(path.join(ROOT, 'src', 'contexts', 'AuthContext.tsx'), 'utf8');
+  const syncSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'accountSyncService.ts'), 'utf8');
+  const roleDashSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'RolePlatformDashboard.tsx'), 'utf8');
+  const gitignoreSrc = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. Trusted auth.users trigger hardcodes student role & SET search_path = ''
+  assert.match(mig01, /app_private\.handle_new_auth_user/);
+  assert.match(mig01, /SET search_path = ''/);
+  assert.match(mig01, /'student'/);
+  assert.match(mig01, /REVOKE ALL ON FUNCTION app_private\.handle_new_auth_user\(\) FROM PUBLIC, anon, authenticated/);
+
+  // 2. Narrowly scoped class_memberships, teacher_assignments & admin_manage_institution_member RPC
+  assert.match(mig02, /class_memberships_manage_admin_or_teacher/);
+  assert.match(mig02, /assignments_manage_admin_or_teacher/);
+  assert.match(mig02, /admin_manage_institution_member/);
+  assert.match(mig02, /new_role NOT IN \('student', 'teacher'\)/);
+
+  // 3. Frontend uses ONLY VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY (never service_role)
+  assert.match(supaClientSrc, /VITE_SUPABASE_URL/);
+  assert.match(supaClientSrc, /VITE_SUPABASE_ANON_KEY/);
+  assert.ok(!supaClientSrc.includes('SERVICE_ROLE'));
+  assert.match(gitignoreSrc, /\.env\.local/);
+
+  // 4. AuthContext, Local-First migration & Role-Based Dashboard safeguards
+  assert.match(authCtxSrc, /onAuthStateChange/);
+  assert.match(syncSrc, /migrateAnonymousProgressToAccount/);
+  assert.match(syncSrc, /virtual_anatomy_lab_pre_account_backup_/);
+  assert.match(roleDashSrc, /Institution Admin Dashboard/);
+  assert.match(roleDashSrc, /Teacher Dashboard/);
+  assert.match(roleDashSrc, /Student Dashboard/);
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });

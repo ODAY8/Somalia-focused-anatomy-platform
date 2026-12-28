@@ -20,3 +20,8 @@ public/data/skin_and_female_metadata.json
 .DS_Store
 Thumbs.db
 *.log
+
+# Local environment files (never commit keys/secrets)
+.env
+.env.local
+.env*.local

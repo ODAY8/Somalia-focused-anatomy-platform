@@ -232,4 +232,91 @@ DO $$ DECLARE c_inst int; c_dept int; c_audit int; updated_rows int; BEGIN
   RAISE NOTICE 'PASS S11: Institution Admin A strictly isolated to Institution A (0 cross-tenant rows)';
 END $$;
 
+-- =============================================================================
+-- SCENARIO 13 (5B-23B): auth.users trigger auto-provisions student & ignores spoofed role
+-- =============================================================================
+RESET ROLE;
+INSERT INTO auth.users (id, instance_id, aud, role, email, raw_user_meta_data, created_at, updated_at)
+VALUES (
+  'ffffffff-ffff-ffff-ffff-fffffffffff1',
+  '00000000-0000-0000-0000-000000000000',
+  'authenticated',
+  'authenticated',
+  'spoof_attempt@example.com',
+  '{"display_name":"Spoof Tester","role":"platform_admin","institution_id":"11111111-1111-1111-1111-111111111111"}'::jsonb,
+  now(),
+  now()
+);
+DO $$ DECLARE r text; inst uuid; BEGIN
+  SELECT role, institution_id INTO r, inst FROM public.profiles WHERE user_id = 'ffffffff-ffff-ffff-ffff-fffffffffff1';
+  IF r <> 'student' OR inst IS NOT NULL THEN
+    RAISE EXCEPTION 'FAIL S13: Trigger trusted client metadata (role=%, inst=%)', r, inst;
+  END IF;
+  RAISE NOTICE 'PASS S13: auth.users trigger forced role=student & institution_id=NULL';
+END $$;
+
+-- =============================================================================
+-- SCENARIO 14 (5B-23E): Student denied self-enrollment; Teacher A1 allowed same-inst enrollment
+-- =============================================================================
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claims = '{"sub":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2","role":"authenticated"}';
+DO $$ BEGIN
+  INSERT INTO public.class_memberships (institution_id, class_id, user_id, member_role)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'dddddddd-dddd-dddd-dddd-ddddddddddd1', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2', 'student');
+  RAISE EXCEPTION 'FAIL S14a: Student A2 enrolled themselves into class!';
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'PASS S14a: Student A2 denied self-enrollment';
+END $$;
+
+SET LOCAL request.jwt.claims = '{"sub":"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1","role":"authenticated"}';
+DO $$ BEGIN
+  INSERT INTO public.class_memberships (institution_id, class_id, user_id, member_role)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'dddddddd-dddd-dddd-dddd-ddddddddddd1', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2', 'student');
+  RAISE NOTICE 'PASS S14b: Teacher A1 enrolled same-institution Student A2';
+END $$;
+
+-- =============================================================================
+-- SCENARIO 15 (5B-23F): Teacher A1 creates assignment; Teacher B1 denied cross-inst assignment
+-- =============================================================================
+DO $$ BEGIN
+  INSERT INTO public.teacher_assignments (institution_id, class_id, created_by_user_id, resource_type, resource_id, title)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'dddddddd-dddd-dddd-dddd-ddddddddddd1', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', 'case', 'case_resp_airway', 'Airway Case Study');
+  RAISE NOTICE 'PASS S15a: Teacher A1 created assignment for own class';
+END $$;
+
+SET LOCAL request.jwt.claims = '{"sub":"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2","role":"authenticated"}';
+DO $$ BEGIN
+  INSERT INTO public.teacher_assignments (institution_id, class_id, created_by_user_id, resource_type, resource_id, title)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'dddddddd-dddd-dddd-dddd-ddddddddddd1', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', 'case', 'case_resp_airway', 'Cross-Inst Assignment');
+  RAISE EXCEPTION 'FAIL S15b: Teacher B1 created cross-institution assignment!';
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'PASS S15b: Teacher B1 denied cross-institution assignment';
+END $$;
+
+-- =============================================================================
+-- SCENARIO 16 (5B-23C): Admin A manages own member role; denied platform_admin & cross-inst
+-- =============================================================================
+SET LOCAL request.jwt.claims = '{"sub":"cccccccc-cccc-cccc-cccc-ccccccccccc1","role":"authenticated"}';
+DO $$ DECLARE r text; audit_cnt int; BEGIN
+  PERFORM public.admin_manage_institution_member('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2', 'teacher', 'active');
+  SELECT role INTO r FROM public.profiles WHERE user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2';
+  SELECT count(*) INTO audit_cnt FROM public.audit_events WHERE action = 'admin_manage_institution_member';
+  IF r <> 'teacher' OR audit_cnt < 1 THEN RAISE EXCEPTION 'FAIL S16a: Role update or audit failed'; END IF;
+  RAISE NOTICE 'PASS S16a: Admin A promoted own student to teacher with audit event';
+END $$;
+
+DO $$ BEGIN
+  PERFORM public.admin_manage_institution_member('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2', 'platform_admin', 'active');
+  RAISE EXCEPTION 'FAIL S16b: Admin A granted platform_admin!';
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'PASS S16b: Admin A denied granting platform_admin';
+END $$;
+
+DO $$ BEGIN
+  PERFORM public.admin_manage_institution_member('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', 'student', 'revoked');
+  RAISE EXCEPTION 'FAIL S16c: Admin A modified Institution B member!';
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'PASS S16c: Admin A denied managing Institution B member';
+END $$;
+
 ROLLBACK;

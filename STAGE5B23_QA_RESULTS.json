@@ -1,0 +1,37 @@
+{
+  "phase": "5B-23",
+  "timestamp": "2026-12-28T13:35:00Z",
+  "baselineCheckpoint": "8e1f4b2",
+  "rollbackTag": "pre-stage-5b23",
+  "targetStack": {
+    "apiUrl": "http://127.0.0.1:55321",
+    "dbContainer": "supabase_db_medical_system",
+    "dbPort": 55322
+  },
+  "hirgalStackUntouched": true,
+  "deployedOrPushed": false,
+  "cloudProjectLinked": false,
+  "migrationsApplied": [
+    "supabase/migrations/202612280001_auth_profile_provisioning.sql",
+    "supabase/migrations/202612280002_class_membership_assignment_policies.sql"
+  ],
+  "liveRlsSecurityTests": {
+    "totalScenarios": 16,
+    "passed": 16,
+    "failed": 0,
+    "rolledBackCleanly": true
+  },
+  "liveSupabaseAuthTests": {
+    "totalTests": 9,
+    "passed": 9,
+    "failed": 0,
+    "testUserCleanedUp": true
+  },
+  "regressionChecks": {
+    "npmTest": { "passed": 32, "total": 32, "failed": 0 },
+    "typescriptTypecheck": { "errors": 0 },
+    "viteBuild": { "status": "pass", "modules": 2329, "seconds": 16.56 },
+    "protectedChecksums": { "verifiedIdentical": 16, "mismatched": 0 }
+  },
+  "pass": true
+}
