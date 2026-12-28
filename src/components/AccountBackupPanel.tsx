@@ -26,6 +26,8 @@ import {
 import type { AnonymousMigrationPreview } from '../services/accountSyncService';
 import type { AppRouteKey } from '../utils/appRouter';
 import { useAuth } from '../contexts/AuthContext';
+import type { PwaCapabilities, PwaInstallStatus } from '../services/pwaCapabilities';
+import { PwaInstallCard } from './PwaInstallCard';
 
 interface AccountBackupPanelProps {
   route: AppRouteKey;
@@ -39,6 +41,11 @@ interface AccountBackupPanelProps {
   onNavigateRoute: (route: 'anatomy_lab' | 'account' | 'sign_in' | 'register') => void;
   onOpenRoleDashboard: () => void;
   onApplyImportedProgress: (merged: AnatomyLearningProgress) => void;
+  pwaCapabilities: PwaCapabilities;
+  pwaInstallStatus: PwaInstallStatus;
+  canPromptInstall: boolean;
+  onTriggerInstall: () => Promise<'accepted' | 'dismissed' | 'unavailable'>;
+  onDismissInstall: () => void;
   onClose: () => void;
 }
 
@@ -64,6 +71,11 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
     onNavigateRoute,
     onOpenRoleDashboard,
     onApplyImportedProgress,
+    pwaCapabilities,
+    pwaInstallStatus,
+    canPromptInstall,
+    onTriggerInstall,
+    onDismissInstall,
     onClose,
   }) => {
     const auth = useAuth();
@@ -500,6 +512,15 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                   </div>
                 </div>
               </div>
+
+              {/* PWA Foundation & Install Readiness */}
+              <PwaInstallCard
+                capabilities={pwaCapabilities}
+                installStatus={pwaInstallStatus}
+                canPromptInstall={canPromptInstall}
+                onTriggerInstall={onTriggerInstall}
+                onDismissInstall={onDismissInstall}
+              />
 
               {/* Export Backup */}
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-3 space-y-2">

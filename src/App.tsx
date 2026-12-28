@@ -51,6 +51,7 @@ import {
 } from './services/accountSyncService';
 import type { SyncStatus } from './types/platform';
 import { getCurrentAppRoute, navigateToRoute, type AppRouteKey } from './utils/appRouter';
+import { usePwaFoundation } from './services/pwaCapabilities';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -126,6 +127,7 @@ const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
 
 export const App: React.FC = () => {
   const auth = useAuth();
+  const pwa = usePwaFoundation();
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
@@ -1770,6 +1772,11 @@ export const App: React.FC = () => {
             saveLearningProgress(merged);
             void storageAdapter.writeProgress(merged, getUserScopeId(auth.user?.id));
           }}
+          pwaCapabilities={pwa.capabilities}
+          pwaInstallStatus={pwa.installStatus}
+          canPromptInstall={pwa.canPromptInstall}
+          onTriggerInstall={pwa.triggerInstallPrompt}
+          onDismissInstall={pwa.dismissInstallBanner}
           onClose={() => {
             setAccountPanelOpen(false);
             navigateToRoute('anatomy_lab');

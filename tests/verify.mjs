@@ -2155,3 +2155,48 @@ test('Phase 5B-23: Multi-user Supabase Auth, trusted profile trigger, class/assi
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-24B: PWA manifest validity, verified PNG icons (192/512/maskable), capability detection & no SW yet', () => {
+  const manifestPath = path.join(ROOT, 'public', 'manifest.webmanifest');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const pwaSvc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'pwaCapabilities.ts'), 'utf8');
+  const pwaCard = fs.readFileSync(path.join(ROOT, 'src', 'components', 'PwaInstallCard.tsx'), 'utf8');
+
+  // 1. Manifest fields
+  assert.equal(manifest.name, 'Virtual Anatomy Lab');
+  assert.equal(manifest.short_name, 'Anatomy Lab');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.theme_color, '#020617');
+  assert.equal(manifest.background_color, '#020617');
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length === 3);
+
+  // 2. Verify actual PNG magic bytes & IHDR dimensions for all 3 icons
+  const expectedIcons = [
+    { src: '/icons/icon-192.png', dim: 192, purpose: 'any' },
+    { src: '/icons/icon-512.png', dim: 512, purpose: 'any' },
+    { src: '/icons/icon-512-maskable.png', dim: 512, purpose: 'maskable' },
+  ];
+  for (const exp of expectedIcons) {
+    const entry = manifest.icons.find((i) => i.src === exp.src);
+    assert.ok(entry, `Missing manifest icon entry: ${exp.src}`);
+    assert.equal(entry.purpose, exp.purpose);
+    const buf = fs.readFileSync(path.join(ROOT, 'public', exp.src.replace(/^\//, '')));
+    assert.equal(buf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `Invalid PNG signature: ${exp.src}`);
+    const w = buf.readUInt32BE(16);
+    const h = buf.readUInt32BE(20);
+    assert.equal(w, exp.dim, `Width mismatch for ${exp.src}`);
+    assert.equal(h, exp.dim, `Height mismatch for ${exp.src}`);
+  }
+
+  // 3. index.html manifest + theme-color + capability detection + no premature SW
+  assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
+  assert.match(html, /name="theme-color" content="#020617"/);
+  assert.match(pwaSvc, /beforeinstallprompt/);
+  assert.match(pwaSvc, /appinstalled/);
+  assert.match(pwaSvc, /removeEventListener\('beforeinstallprompt'/);
+  assert.match(pwaCard, /pwa-foundation-card/);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'sw.js')), 'Service Worker must not be added until 5B-24C');
+});

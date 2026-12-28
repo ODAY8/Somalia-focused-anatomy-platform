@@ -1,0 +1,37 @@
+{
+  "phase": "5B-24B",
+  "timestamp": "2026-12-28T14:07:36.446Z",
+  "manifest": {
+    "url": "http://127.0.0.1:4173/manifest.webmanifest",
+    "parseErrors": [],
+    "hasData": true
+  },
+  "icons": {
+    "/icons/icon-192.png": {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    "/icons/icon-512.png": {
+      "status": 200,
+      "contentType": "image/png"
+    },
+    "/icons/icon-512-maskable.png": {
+      "status": 200,
+      "contentType": "image/png"
+    }
+  },
+  "desktop": {
+    "cardVisible": true,
+    "beforeInstallPromptCaptured": true,
+    "cardText": "App Installation & PWA Readiness\nOnline\nInstall Virtual Anatomy Lab\nNot now\nManifest: Detected\nSW API: Supported\nBg Sync: Supported\nQuota API: Supported\n\nPWA Foundation active (Subphase 5B-24B). Full Service Worker offline caching is scheduled for Subphase 5B-24C.",
+    "installBtnHiddenAfterDismiss": true,
+    "manualFallbackVisibleAfterDismiss": true,
+    "consoleErrors": []
+  },
+  "mobile": {
+    "cardVisible": true,
+    "docScrollWidth": 390,
+    "consoleErrors": []
+  },
+  "pass": true
+}
