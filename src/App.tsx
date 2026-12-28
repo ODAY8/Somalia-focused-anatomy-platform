@@ -21,10 +21,9 @@ import {
 } from './utils/muscleCategories';
 import { AnatomyCanvas } from './components/AnatomyCanvas';
 import { LayerControls } from './components/LayerControls';
-import { ClinicalInspector } from './components/ClinicalInspector';
+import { StructureInspector } from './components/StructureInspector';
 import { AboutPage } from './components/AboutPage';
 import { SomaliReviewModal } from './components/SomaliReviewModal';
-import { AnatomyLearningPanel } from './components/AnatomyLearningPanel';
 import { AnatomyExamMode } from './components/AnatomyExamMode';
 import { AnatomyCurriculumDashboard } from './components/AnatomyCurriculumDashboard';
 import { AnatomyCourseDetail } from './components/AnatomyCourseDetail';
@@ -144,7 +143,7 @@ export const App: React.FC = () => {
   const [explanationsMap, setExplanationsMap] = useState<Record<string, AnatomyExplanationRecord>>({});
   const [questionsByConcept, setQuestionsByConcept] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
   const [questionsById, setQuestionsById] = useState<Record<string, AnatomyKnowledgeCheckQuestion>>({});
-  const [totalQuestionsCount, setTotalQuestionsCount] = useState<number>(0);
+  const [, setTotalQuestionsCount] = useState<number>(0);
   const [assessmentBank, setAssessmentBank] = useState<AnatomyAssessmentQuestion[]>([]);
   const [structuredAssessments, setStructuredAssessments] = useState<StructuredAssessmentDefinition[]>([]);
   const [questionBankDb, setQuestionBankDb] = useState<AnatomyQuestionBankDatabase | null>(null);
@@ -982,15 +981,6 @@ export const App: React.FC = () => {
     };
   }, [explanationsMap, registryConcepts, gender, structures, selectedCanonicalId]);
 
-  const totalActiveConcepts = React.useMemo(() => {
-    let count = 0;
-    for (const c of Object.values(registryConcepts)) {
-      const ids = [...c.meshBindings.male, ...c.meshBindings.female];
-      if (ids.some((id) => registryRecords[id]?.lifecycleStatus === 'active')) count++;
-    }
-    return count || 1343;
-  }, [registryConcepts, registryRecords]);
-
   // Build O(1) indexed relationship graph once on load
   const relationshipGraph = React.useMemo(
     () => buildRelationshipGraphIndex(relationshipsDb),
@@ -1666,44 +1656,7 @@ export const App: React.FC = () => {
               setExamBlindfoldActive(false);
             }}
           />
-        ) : (
-          <AnatomyLearningPanel
-            mode={learningPanelMode}
-            onModeChange={setLearningPanelMode}
-            visible={
-              activeNavDestination === 'explore' &&
-              showExplanation &&
-              (learningPanelMode === 'dashboard' || selectedId !== null)
-            }
-            onClose={() => setShowExplanation(false)}
-            gender={gender}
-            selectedId={selectedId}
-            selectedSystem={selectedSystem}
-            structure={selectedStructure}
-            registryRecord={selectedRegistryRecord}
-            explanationRecord={selectedExplanationRecord}
-            questionForConcept={selectedQuestion}
-            allExplanations={explanationsMap}
-            relationshipGraph={relationshipGraph}
-            availableCanonicalIdsForGender={availableCanonicalIdsForGender}
-            highlightedRelatedConceptId={highlightedRelatedConceptId}
-            originConceptId={originConceptId}
-            resolveConceptLabel={resolveConceptLabel}
-            onHighlightRelatedConcept={handleHighlightRelatedConcept}
-            onFocusAndInspectRelated={handleFocusAndInspectRelated}
-            onReturnToOriginal={handleReturnToOriginalStructure}
-            totalActiveConcepts={totalActiveConcepts}
-            totalQuestionsCount={totalQuestionsCount}
-            languageMode={languageMode}
-            somaliDb={somaliDb}
-            progress={learningProgress}
-            onToggleSectionCompleted={handleToggleSectionCompleted}
-            onRecordAttempt={handleRecordAttempt}
-            onNavigateToConcept={handleNavigateToConcept}
-            availableNextConceptId={availableNextConceptId}
-            availableNextConceptName={availableNextConceptName}
-          />
-        )}
+        ) : null}
       </main>
 
       {dissectionOpen && !examModeOpen && !revisionOpen && !curriculumOpen && (
@@ -2049,23 +2002,41 @@ export const App: React.FC = () => {
         />
       )}
 
-      {activeNavDestination === 'explore' && !showExplanation && !examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && !roleDashboardOpen && (
-        <ClinicalInspector
+      {activeNavDestination === 'explore' && selectedId !== null && !examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && !roleDashboardOpen && (
+        <StructureInspector
           gender={gender}
           languageMode={languageMode}
           selectedId={selectedId}
           selectedSystem={selectedSystem}
           structure={selectedStructure}
           registryRecord={selectedRegistryRecord}
+          explanationRecord={selectedExplanationRecord}
+          questionForConcept={selectedQuestion}
+          relationshipGraph={relationshipGraph}
+          availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+          highlightedRelatedConceptId={highlightedRelatedConceptId}
+          originConceptId={originConceptId}
+          resolveConceptLabel={resolveConceptLabel}
           somaliDb={somaliDb}
           somaliLoadError={somaliLoadError}
           citations={citations}
+          progress={learningProgress}
           isHidden={selectedId ? hiddenIds.has(selectedId) : false}
           isIsolated={selectedId !== null && isolatedId === selectedId}
+          showCallout={showCallout}
+          availableNextConceptId={availableNextConceptId}
+          availableNextConceptName={availableNextConceptName}
           onClose={handleClearSelection}
           onToggleHide={handleToggleHide}
           onToggleIsolate={handleToggleIsolate}
           onFocusStructure={handleFocusStructure}
+          onToggleCallout={() => setShowCallout((v) => !v)}
+          onToggleSectionCompleted={handleToggleSectionCompleted}
+          onRecordAttempt={handleRecordAttempt}
+          onHighlightRelatedConcept={handleHighlightRelatedConcept}
+          onFocusAndInspectRelated={handleFocusAndInspectRelated}
+          onReturnToOriginal={handleReturnToOriginalStructure}
+          onNavigateToConcept={handleNavigateToConcept}
         />
       )}
 

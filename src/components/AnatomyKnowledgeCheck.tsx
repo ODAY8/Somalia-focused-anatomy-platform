@@ -56,21 +56,21 @@ export const AnatomyKnowledgeCheck: React.FC<AnatomyKnowledgeCheckProps> = React
       <div
         data-testid="anatomy-knowledge-check"
         data-question-id={question.questionId}
-        className="rounded-lg border border-cyan-500/30 bg-slate-900/70 p-3 space-y-2.5"
+        className="rounded-xl border border-[var(--accent-border)] bg-[var(--bg-subtle)] p-3.5 space-y-2.5"
       >
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
             <HelpCircle className="h-3.5 w-3.5" />
             <span>Knowledge Check</span>
           </div>
           {attemptRecord && (
-            <span className="text-[10px] text-slate-400">
+            <span className="text-[11px] text-[var(--text-muted)]">
               Attempts: {attemptRecord.attempts} ({attemptRecord.correctCount} correct)
             </span>
           )}
         </div>
 
-        <p className="text-xs font-medium leading-snug text-slate-100">{question.prompt}</p>
+        <p className="text-xs font-medium leading-snug text-[var(--text-primary)]">{question.prompt}</p>
 
         <div className="space-y-1.5" role="radiogroup" aria-label="Knowledge check options">
           {question.options.map((opt, idx) => {
@@ -78,13 +78,16 @@ export const AnatomyKnowledgeCheck: React.FC<AnatomyKnowledgeCheckProps> = React
             const showCorrect = submitted && idx === question.correctOptionIndex;
             const showWrong = submitted && picked && idx !== question.correctOptionIndex;
 
-            let btnCls = 'border-slate-800 bg-slate-950/60 text-slate-200 hover:border-slate-700';
+            let btnCls =
+              'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]';
             if (showCorrect) {
-              btnCls = 'border-emerald-500/60 bg-emerald-500/15 text-emerald-100';
+              btnCls =
+                'border-emerald-500/60 bg-emerald-500/15 text-emerald-800 dark:text-emerald-100';
             } else if (showWrong) {
-              btnCls = 'border-rose-500/60 bg-rose-500/15 text-rose-100';
+              btnCls = 'border-rose-500/60 bg-rose-500/15 text-rose-800 dark:text-rose-100';
             } else if (picked) {
-              btnCls = 'border-cyan-500/60 bg-cyan-500/15 text-cyan-100';
+              btnCls =
+                'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]';
             }
 
             return (
@@ -96,9 +99,9 @@ export const AnatomyKnowledgeCheck: React.FC<AnatomyKnowledgeCheckProps> = React
                 disabled={submitted}
                 data-testid={`kc-option-${idx}`}
                 onClick={() => setSelectedOption(idx)}
-                className={`flex w-full items-start gap-2 rounded-lg border px-2.5 py-2 text-left text-[11px] leading-snug transition ${btnCls}`}
+                className={`flex w-full min-h-[38px] items-start gap-2 rounded-lg border px-2.5 py-2 text-left text-xs leading-snug transition ${btnCls}`}
               >
-                <span className="mt-0.5 font-mono text-[10px] text-slate-400">
+                <span className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                   {String.fromCharCode(65 + idx)}.
                 </span>
                 <span>{opt}</span>
@@ -113,29 +116,29 @@ export const AnatomyKnowledgeCheck: React.FC<AnatomyKnowledgeCheckProps> = React
             data-testid="kc-submit-btn"
             disabled={selectedOption === null}
             onClick={handleSubmit}
-            className="w-full rounded-lg border border-cyan-500/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-medium text-cyan-100 transition hover:bg-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-45"
+            className="w-full min-h-[38px] rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45"
           >
             Check Answer
           </button>
         ) : (
           <div
             data-testid="kc-feedback"
-            className={`rounded-lg border p-2.5 text-[11px] space-y-1.5 ${
+            className={`rounded-lg border p-2.5 text-xs space-y-1.5 ${
               isCorrect
-                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100'
-                : 'border-rose-500/40 bg-rose-500/10 text-rose-100'
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-100'
+                : 'border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-100'
             }`}
           >
             <div className="flex items-center justify-between gap-2 font-semibold">
               <span className="inline-flex items-center gap-1.5">
                 {isCorrect ? (
                   <>
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                     Correct
                   </>
                 ) : (
                   <>
-                    <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                    <XCircle className="h-3.5 w-3.5 text-rose-500" />
                     Not quite — review the explanation below
                   </>
                 )}
@@ -144,14 +147,14 @@ export const AnatomyKnowledgeCheck: React.FC<AnatomyKnowledgeCheckProps> = React
                 type="button"
                 data-testid="kc-retry-btn"
                 onClick={handleRetry}
-                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-medium text-slate-200 hover:text-cyan-200"
+                className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
               >
-                <RotateCcw className="h-2.5 w-2.5" />
+                <RotateCcw className="h-3 w-3" />
                 Retry
               </button>
             </div>
-            <p className="leading-relaxed text-slate-200">{question.explanation}</p>
-            <p className="text-[10px] italic text-slate-400">
+            <p className="leading-relaxed text-[var(--text-secondary)]">{question.explanation}</p>
+            <p className="text-[11px] italic text-[var(--text-muted)]">
               Self-study check grounded in {question.sourceId} — not clinically validated or proof of medical competency.
             </p>
           </div>

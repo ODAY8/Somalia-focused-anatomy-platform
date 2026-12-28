@@ -1124,7 +1124,7 @@ test('Phase 5B-9: Interactive single-structure anatomical callout, explanation p
   assert.match(appSrc, /toggle-callout-btn/);
   assert.match(appSrc, /toggle-explanation-btn/);
   assert.match(appSrc, /restore-model-btn/);
-  assert.match(appSrc, /AnatomyLearningPanel/);
+  assert.match(appSrc, /AnatomyLearningPanel|StructureInspector/);
 });
 
 test('Phase 5B-10: 50-structure anatomical explanation database, source integrity, independent governance & collapsible citations', () => {
@@ -2293,7 +2293,7 @@ test('Phase UX-B: Premium Clinical Light/Dark theme tokens, UI primitives, 5-des
   assert.match(appSrc, /AppShellNav/);
   assert.match(appSrc, /HomeDashboard/);
   assert.match(appSrc, /toggle-layers-drawer-btn/);
-  assert.match(appSrc, /!showExplanation && !examBlindfoldActive/);
+  assert.match(appSrc, /!examBlindfoldActive/);
 });
 
 test('Phase 5B-24D: Offline learning reliability, transactional IDB, strict multi-account isolation & graceful error recovery', () => {
@@ -2372,6 +2372,47 @@ test('Phase 5B-24E: Durable background sync outbox, deterministic IDs, bounded b
   assert.match(appSrc, /processPendingOutbox/);
   assert.match(appSrc, /visibilitychange/);
   assert.match(accountSrc, /Authentication required/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});
+
+test('Phase UX-C2: Unified 4-tab StructureInspector, single header, mobile bottom sheet, Light/Dark Explore theming & blindfold guard', () => {
+  const inspSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'StructureInspector.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  const kcSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyKnowledgeCheck.tsx'), 'utf8');
+  const viewSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomyViewControls.tsx'), 'utf8');
+  const secSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnatomySectionalControls.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. Unified 4-tab StructureInspector (Overview, Learn, Relationships, Clinical)
+  for (const tid of ['inspector-tab-overview', 'inspector-tab-learn', 'inspector-tab-relationships', 'inspector-tab-clinical']) {
+    assert.match(inspSrc, new RegExp(tid));
+  }
+  assert.match(inspSrc, /inspector-structure-title/);
+  assert.match(inspSrc, /inspector-minimize-btn/);
+  assert.match(inspSrc, /inspector-expand-btn/);
+  assert.match(inspSrc, /inspector-close-btn/);
+  assert.match(inspSrc, /inspector-minimized-chip/);
+  assert.match(inspSrc, /inspector-provenance-details/);
+
+  // 2. Mobile 55vh / 85vh bottom sheet & desktop 380px docked aside
+  assert.match(inspSrc, /h-\[55vh\]/);
+  assert.match(inspSrc, /h-\[85vh\]/);
+  assert.match(inspSrc, /lg:w-\[380px\]/);
+
+  // 3. Semantic Light/Dark variables across inspector & Explore controls
+  assert.match(inspSrc, /var\(--bg-surface\)/);
+  assert.match(kcSrc, /var\(--bg-subtle\)/);
+  assert.match(viewSrc, /var\(--bg-surface\)/);
+  assert.match(secSrc, /var\(--bg-surface\)/);
+
+  // 4. Preserved legacy files on disk, single StructureInspector wired in App.tsx & exam blindfold guard
+  assert.ok(fs.existsSync(path.join(ROOT, 'src', 'components', 'ClinicalInspector.tsx')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'src', 'components', 'AnatomyLearningPanel.tsx')));
+  assert.match(appSrc, /<StructureInspector/);
+  assert.match(appSrc, /!examBlindfoldActive/);
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });

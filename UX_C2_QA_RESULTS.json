@@ -1,0 +1,116 @@
+{
+  "phase": "UX-C2",
+  "timestamp": "2026-12-28T17:25:50.741Z",
+  "selectFemur": {
+    "inspectorCount": 1,
+    "legacyLearningPanelCount": 0,
+    "title": "Greater omentum",
+    "widthPx": 380,
+    "hasOverview": true
+  },
+  "tabFlow": {
+    "hasLearn": true,
+    "hasRel": true,
+    "hasClin": true,
+    "provOpen": true
+  },
+  "lightAndSwitch": {
+    "theme": "light",
+    "inspBg": "rgb(255, 255, 255)",
+    "newTitle": "Medial head of gastrocnemius (Left)",
+    "tabPersistedAcrossSwitch": true
+  },
+  "vpMetrics": {
+    "desktop_1440x900": {
+      "overflowPx": 0,
+      "inspectorRect": {
+        "width": 380,
+        "height": 900
+      },
+      "minBtnSize": {
+        "w": 36,
+        "h": 36
+      },
+      "closeBtnSize": {
+        "w": 36,
+        "h": 36
+      }
+    },
+    "laptop_1366x768": {
+      "overflowPx": 0,
+      "inspectorRect": {
+        "width": 380,
+        "height": 768
+      },
+      "minBtnSize": {
+        "w": 36,
+        "h": 36
+      },
+      "closeBtnSize": {
+        "w": 36,
+        "h": 36
+      }
+    },
+    "tablet_768x1024": {
+      "overflowPx": 0,
+      "inspectorRect": {
+        "width": 768,
+        "height": 1024
+      },
+      "minBtnSize": {
+        "w": 44,
+        "h": 44
+      },
+      "closeBtnSize": {
+        "w": 44,
+        "h": 44
+      }
+    },
+    "mobile_390x844": {
+      "overflowPx": 0,
+      "inspectorRect": {
+        "width": 390,
+        "height": 464
+      },
+      "minBtnSize": {
+        "w": 44,
+        "h": 44
+      },
+      "closeBtnSize": {
+        "w": 44,
+        "h": 44
+      }
+    },
+    "small_mobile_360x800": {
+      "overflowPx": 0,
+      "inspectorRect": {
+        "width": 360,
+        "height": 440
+      },
+      "minBtnSize": {
+        "w": 44,
+        "h": 44
+      },
+      "closeBtnSize": {
+        "w": 44,
+        "h": 44
+      }
+    }
+  },
+  "mobileSheetFlow": {
+    "peekH": 440,
+    "expandedH": 680,
+    "expandedTallerThanPeek": true,
+    "hasMinChip": true,
+    "restored": true,
+    "closed": true
+  },
+  "runtimeExceptions": [],
+  "screenshotsCaptured": [
+    "01_uxc2_desktop_1440_dark_overview.png",
+    "02_uxc2_desktop_1440_dark_clinical.png",
+    "03_uxc2_desktop_1440_light_overview.png",
+    "04_uxc2_mobile_390_light_peek.png"
+  ],
+  "allChecksPassed": true
+}

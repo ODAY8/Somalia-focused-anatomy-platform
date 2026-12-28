@@ -111,19 +111,19 @@ export const AnatomyCalloutLayer: React.FC<AnatomyCalloutLayerProps> = React.mem
             maxWidth: `${labelMaxWidth}px`,
             transform: 'translateY(-50%)',
           }}
-          className="absolute rounded-lg border border-cyan-400/55 bg-slate-950/92 px-3 py-1.5 shadow-xl backdrop-blur-md"
+          className="absolute rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)]/95 px-3 py-1.5 shadow-xl backdrop-blur-md"
         >
           <div className="flex items-center gap-2">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
               style={{ backgroundColor: accentColor }}
             />
-            <span className="truncate text-xs font-semibold tracking-tight text-slate-50 sm:text-[13px]">
+            <span className="truncate text-xs font-semibold tracking-tight text-[var(--text-primary)] sm:text-[13px]">
               {displayName}
             </span>
           </div>
           {systemLabel && (
-            <div className="mt-0.5 pl-4 text-[10px] font-medium uppercase tracking-wider text-cyan-300/80">
+            <div className="mt-0.5 pl-4 text-[10px] font-medium uppercase tracking-wider text-[var(--accent-primary)]">
               {systemLabel}
             </div>
           )}

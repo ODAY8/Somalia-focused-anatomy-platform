@@ -76,33 +76,33 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
           data-testid="toggle-view-controls-btn"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
             open
-              ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-              : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+              : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-border)]'
           }`}
         >
-          <Camera className="h-3 w-3" />
+          <Camera className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
           <span>Views &amp; Depth</span>
-          {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+          {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
 
         {open && (
           <div
             data-testid="anatomy-view-controls-popover"
-            className="absolute right-0 top-9 z-40 w-64 rounded-xl border border-slate-700/90 bg-slate-950/96 p-3 text-xs text-slate-100 shadow-2xl backdrop-blur-xl space-y-3 sm:left-0 sm:right-auto"
+            className="absolute right-0 top-10 z-40 w-64 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 text-xs text-[var(--text-primary)] shadow-2xl space-y-3 sm:left-0 sm:right-auto"
           >
             {/* Camera View Presets */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 <span>Camera Views</span>
                 <button
                   type="button"
                   data-testid="camera-reset-btn"
                   onClick={onResetCamera}
-                  className="inline-flex items-center gap-1 text-[10px] font-medium normal-case text-cyan-300 hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium normal-case text-[var(--accent-primary)] hover:underline"
                 >
-                  <RotateCcw className="h-2.5 w-2.5" /> Reset
+                  <RotateCcw className="h-3 w-3" /> Reset
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-1">
@@ -112,7 +112,7 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
                     type="button"
                     data-testid={`camera-preset-${p.id}`}
                     onClick={() => onSelectCameraPreset(p.id)}
-                    className="rounded-md border border-slate-800 bg-slate-900 py-1 text-[11px] font-medium text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-200"
+                    className="min-h-[32px] rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] py-1 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
                   >
                     {p.label}
                   </button>
@@ -121,9 +121,9 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
             </div>
 
             {/* Spatial Exploration System Presets */}
-            <div className="space-y-1.5 border-t border-slate-800 pt-2.5">
-              <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                <Layers className="h-3 w-3 text-cyan-400" />
+            <div className="space-y-1.5 border-t border-[var(--border-default)] pt-2.5">
+              <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <Layers className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
                 <span>Exploration Presets</span>
               </div>
               <div className="grid grid-cols-2 gap-1">
@@ -133,7 +133,7 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
                     type="button"
                     data-testid={`spatial-preset-${p.id}`}
                     onClick={() => onApplySpatialPreset(p.id)}
-                    className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-left text-[11px] text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-200"
+                    className="min-h-[32px] rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1 text-left text-xs text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
                   >
                     {p.label}
                   </button>
@@ -142,25 +142,25 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
             </div>
 
             {/* Depth & Layer Restoration */}
-            <div className="space-y-1.5 border-t border-slate-800 pt-2.5">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="space-y-1.5 border-t border-[var(--border-default)] pt-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Depth &amp; Transparency
               </div>
               <button
                 type="button"
                 data-testid="toggle-dim-surrounding-btn"
                 onClick={onToggleDimSurrounding}
-                className={`flex w-full items-center justify-between rounded-md border px-2.5 py-1.5 text-[11px] font-medium transition ${
+                className={`flex w-full min-h-[34px] items-center justify-between rounded-md border px-2.5 py-1.5 text-xs font-medium transition ${
                   dimSurrounding
-                    ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-100'
-                    : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Contrast className="h-3 w-3" />
+                  <Contrast className="h-3.5 w-3.5" />
                   Dim Surrounding{hasSelection ? '' : ' (on select)'}
                 </span>
-                <span className="text-[10px]">{dimSurrounding ? 'ON' : 'OFF'}</span>
+                <span className="text-[11px]">{dimSurrounding ? 'ON' : 'OFF'}</span>
               </button>
 
               <div className="grid grid-cols-2 gap-1">
@@ -168,7 +168,7 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
                   type="button"
                   data-testid="restore-opacity-btn"
                   onClick={onRestoreOriginalOpacity}
-                  className="rounded-md border border-slate-800 bg-slate-900 py-1 text-[10px] text-slate-300 hover:border-cyan-500/40 hover:text-cyan-200"
+                  className="min-h-[32px] rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] py-1 text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
                 >
                   Restore Opacity
                 </button>
@@ -176,7 +176,7 @@ export const AnatomyViewControls: React.FC<AnatomyViewControlsProps> = React.mem
                   type="button"
                   data-testid="restore-all-layers-btn"
                   onClick={onRestoreAllLayers}
-                  className="rounded-md border border-slate-800 bg-slate-900 py-1 text-[10px] text-slate-300 hover:border-cyan-500/40 hover:text-cyan-200"
+                  className="min-h-[32px] rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] py-1 text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
                 >
                   Restore Layers
                 </button>

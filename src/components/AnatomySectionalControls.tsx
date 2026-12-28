@@ -35,24 +35,24 @@ export const AnatomySectionalControls: React.FC<AnatomySectionalControlsProps> =
           data-testid="toggle-sectional-controls-btn"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
             clipping.enabled || open
-              ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-              : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
+              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+              : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-border)]'
           }`}
         >
-          <Scissors className="h-3 w-3" />
+          <Scissors className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
           <span>Sectional{clipping.enabled ? ` (${activeSpec.label})` : ''}</span>
-          {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+          {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
 
         {open && (
           <div
             data-testid="sectional-controls-popover"
-            className="absolute right-0 top-9 z-40 w-64 rounded-xl border border-slate-700/90 bg-slate-950/96 p-3 text-xs text-slate-100 shadow-2xl backdrop-blur-xl space-y-3 sm:left-0 sm:right-auto"
+            className="absolute right-0 top-10 z-40 w-64 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3 text-xs text-[var(--text-primary)] shadow-2xl space-y-3 sm:left-0 sm:right-auto"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Anatomical Sectioning
               </span>
               <button
@@ -61,10 +61,10 @@ export const AnatomySectionalControls: React.FC<AnatomySectionalControlsProps> =
                 onClick={() =>
                   onChangeClipping({ ...clipping, enabled: !clipping.enabled })
                 }
-                className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
                   clipping.enabled
-                    ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-100'
-                    : 'border-slate-700 bg-slate-900 text-slate-400'
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-muted)]'
                 }`}
               >
                 {clipping.enabled ? 'Active' : 'Enable'}
@@ -81,10 +81,10 @@ export const AnatomySectionalControls: React.FC<AnatomySectionalControlsProps> =
                   onClick={() =>
                     onChangeClipping({ ...clipping, plane: p, enabled: true })
                   }
-                  className={`rounded-md border py-1 text-[11px] font-medium transition ${
+                  className={`min-h-[32px] rounded-md border py-1 text-xs font-medium transition ${
                     clipping.plane === p
-                      ? 'border-cyan-500/60 bg-cyan-500/20 text-cyan-100'
-                      : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                      : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                   }`}
                 >
                   {PLANE_AXIS_SPEC[p].label}
@@ -92,15 +92,15 @@ export const AnatomySectionalControls: React.FC<AnatomySectionalControlsProps> =
               ))}
             </div>
 
-            <div className="rounded-md border border-slate-800 bg-slate-900/60 px-2 py-1 text-[10px] text-slate-400">
+            <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] text-[var(--text-muted)]">
               Axis {activeSpec.axisName}: {activeSpec.anatomicalOrientation}
             </div>
 
             {/* Position Slider */}
             <label className="block space-y-1">
-              <div className="flex items-center justify-between text-[10px] text-slate-400">
+              <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                 <span>Section Position</span>
-                <span className="font-mono text-slate-200">
+                <span className="font-mono text-[var(--text-primary)]">
                   {Math.round(clipping.position * 100)}%
                 </span>
               </div>
@@ -118,7 +118,7 @@ export const AnatomySectionalControls: React.FC<AnatomySectionalControlsProps> =
                     position: parseFloat(e.target.value),
                   })
                 }
-                className="w-full accent-cyan-400"
+                className="clinical-slider w-full"
               />
             </label>
 
@@ -134,22 +134,22 @@ export const AnatomySectionalControls: React.FC<AnatomySectionalControlsProps> =
                     reversed: !clipping.reversed,
                   })
                 }
-                className={`inline-flex items-center justify-center gap-1 rounded-md border py-1 text-[10px] font-medium transition ${
+                className={`inline-flex min-h-[32px] items-center justify-center gap-1 rounded-md border py-1 text-[11px] font-medium transition ${
                   clipping.reversed
-                    ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                    : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                 }`}
               >
-                <ArrowLeftRight className="h-3 w-3" />
+                <ArrowLeftRight className="h-3.5 w-3.5" />
                 Reverse
               </button>
               <button
                 type="button"
                 data-testid="section-reset-btn"
                 onClick={() => onChangeClipping(INITIAL_CLIPPING_STATE)}
-                className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-800 bg-slate-900 py-1 text-[10px] font-medium text-slate-300 hover:border-cyan-500/40 hover:text-cyan-200"
+                className="inline-flex min-h-[32px] items-center justify-center gap-1 rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcw className="h-3.5 w-3.5" />
                 Reset
               </button>
             </div>
