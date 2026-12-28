@@ -52,6 +52,7 @@ import {
 import type { SyncStatus } from './types/platform';
 import { getCurrentAppRoute, navigateToRoute, type AppRouteKey } from './utils/appRouter';
 import { usePwaFoundation } from './services/pwaCapabilities';
+import { useServiceWorkerManager } from './services/swRegistration';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -128,6 +129,7 @@ const INITIAL_OPACITY: Record<SystemKey, number> = SYSTEM_CONFIGS.reduce(
 export const App: React.FC = () => {
   const auth = useAuth();
   const pwa = usePwaFoundation();
+  const sw = useServiceWorkerManager();
   const [db, setDb] = useState<AnatomyDatabase | null>(null);
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => new Set());
   const [registryRecords, setRegistryRecords] = useState<Record<string, TerminologyRegistryRecord>>({});
@@ -1777,6 +1779,12 @@ export const App: React.FC = () => {
           canPromptInstall={pwa.canPromptInstall}
           onTriggerInstall={pwa.triggerInstallPrompt}
           onDismissInstall={pwa.dismissInstallBanner}
+          swStatus={sw.status}
+          swError={sw.error}
+          cacheDiagnostics={sw.diagnostics}
+          onApplySwUpdate={sw.applyWaitingUpdate}
+          onRefreshCacheDiagnostics={sw.refreshDiagnostics}
+          onClearAnatomyCaches={sw.clearAnatomyAssetCaches}
           onClose={() => {
             setAccountPanelOpen(false);
             navigateToRoute('anatomy_lab');

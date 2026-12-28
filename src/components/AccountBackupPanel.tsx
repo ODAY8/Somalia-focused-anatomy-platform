@@ -27,6 +27,10 @@ import type { AnonymousMigrationPreview } from '../services/accountSyncService';
 import type { AppRouteKey } from '../utils/appRouter';
 import { useAuth } from '../contexts/AuthContext';
 import type { PwaCapabilities, PwaInstallStatus } from '../services/pwaCapabilities';
+import type {
+  CacheStorageDiagnostics,
+  ServiceWorkerStatus,
+} from '../services/swRegistration';
 import { PwaInstallCard } from './PwaInstallCard';
 
 interface AccountBackupPanelProps {
@@ -46,6 +50,12 @@ interface AccountBackupPanelProps {
   canPromptInstall: boolean;
   onTriggerInstall: () => Promise<'accepted' | 'dismissed' | 'unavailable'>;
   onDismissInstall: () => void;
+  swStatus: ServiceWorkerStatus;
+  swError: string | null;
+  cacheDiagnostics: CacheStorageDiagnostics;
+  onApplySwUpdate: () => void;
+  onRefreshCacheDiagnostics: () => Promise<void>;
+  onClearAnatomyCaches: () => Promise<void>;
   onClose: () => void;
 }
 
@@ -76,6 +86,12 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
     canPromptInstall,
     onTriggerInstall,
     onDismissInstall,
+    swStatus,
+    swError,
+    cacheDiagnostics,
+    onApplySwUpdate,
+    onRefreshCacheDiagnostics,
+    onClearAnatomyCaches,
     onClose,
   }) => {
     const auth = useAuth();
@@ -513,13 +529,19 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 </div>
               </div>
 
-              {/* PWA Foundation & Install Readiness */}
+              {/* PWA Foundation, Service Worker & Offline Cache */}
               <PwaInstallCard
                 capabilities={pwaCapabilities}
                 installStatus={pwaInstallStatus}
                 canPromptInstall={canPromptInstall}
                 onTriggerInstall={onTriggerInstall}
                 onDismissInstall={onDismissInstall}
+                swStatus={swStatus}
+                swError={swError}
+                cacheDiagnostics={cacheDiagnostics}
+                onApplySwUpdate={onApplySwUpdate}
+                onRefreshCacheDiagnostics={onRefreshCacheDiagnostics}
+                onClearAnatomyCaches={onClearAnatomyCaches}
               />
 
               {/* Export Backup */}

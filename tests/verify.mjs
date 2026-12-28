@@ -2055,12 +2055,11 @@ test('Phase 5B-22: Local-first IndexedDB storage adapter, lossless migration, ba
     fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
   );
 
-  // 1. IndexedDB database & 4 object stores (no service worker introduced)
+  // 1. IndexedDB database & 4 object stores
   assert.match(idbSrc, /virtual_anatomy_lab_db/);
   for (const store of ['learning_progress', 'progress_metadata', 'assessment_records', 'sync_outbox']) {
     assert.match(idbSrc, new RegExp(store));
   }
-  assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'sw.js')), 'Must not introduce a service worker in Phase 5B-22');
 
   // 2. Lossless migration: immutable backup snapshot, equivalence verification before verified, never deletes legacy key
   assert.match(adapterSrc, /virtual_anatomy_lab_study_progress_v1_backup_pre_idb/);
@@ -2191,12 +2190,65 @@ test('Phase 5B-24B: PWA manifest validity, verified PNG icons (192/512/maskable)
     assert.equal(h, exp.dim, `Height mismatch for ${exp.src}`);
   }
 
-  // 3. index.html manifest + theme-color + capability detection + no premature SW
+  // 3. index.html manifest + theme-color + capability detection
   assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
   assert.match(html, /name="theme-color" content="#020617"/);
   assert.match(pwaSvc, /beforeinstallprompt/);
   assert.match(pwaSvc, /appinstalled/);
   assert.match(pwaSvc, /removeEventListener\('beforeinstallprompt'/);
   assert.match(pwaCard, /pwa-foundation-card/);
-  assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'sw.js')), 'Service Worker must not be added until 5B-24C');
+});
+
+test('Phase 5B-24C: Versioned Service Worker, 4 isolated caches, private API exclusions, safe update lifecycle & UI', () => {
+  const swPath = path.join(ROOT, 'public', 'sw.js');
+  assert.ok(fs.existsSync(swPath), 'public/sw.js must exist in Phase 5B-24C');
+  const swSrc = fs.readFileSync(swPath, 'utf8');
+  const regSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'swRegistration.ts'), 'utf8');
+  const pwaCard = fs.readFileSync(path.join(ROOT, 'src', 'components', 'PwaInstallCard.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. Four strictly separated versioned caches
+  assert.match(swSrc, /val-app-shell-/);
+  assert.match(swSrc, /val-anatomy-assets-/);
+  assert.match(swSrc, /val-anatomy-data-/);
+  assert.match(swSrc, /val-anatomy-draco-/);
+
+  // 2. Install precaches ONLY essential shell — never precaches all GLB models or large JSONs
+  assert.match(swSrc, /ESSENTIAL_APP_SHELL_URLS/);
+  assert.ok(!swSrc.includes('/models/male/muscles.glb'), 'Must not precache GLB models on install');
+  assert.ok(!swSrc.includes('/data/anatomy_data.json'), 'Must not precache large JSON datasets on install');
+
+  // 3. Safe update lifecycle: no automatic skipWaiting() inside install; only via VAL_APPLY_UPDATE message
+  const installBlock = swSrc.match(/addEventListener\('install'[\s\S]*?\}\);/);
+  const installNoComments = installBlock ? installBlock[0].replace(/\/\/.*$/gm, '') : '';
+  assert.ok(installBlock && !installNoComments.includes('skipWaiting'), 'Must not call skipWaiting() automatically in install');
+  assert.match(swSrc, /VAL_APPLY_UPDATE/);
+  assert.match(swSrc, /self\.skipWaiting\(\)/);
+
+  // 4. Obsolete cache cleanup deletes ONLY app-owned val-* caches
+  assert.match(swSrc, /OWNED_CACHE_PATTERN/);
+  assert.match(swSrc, /OWNED_CACHE_PATTERN\.test\(name\) && !ACTIVE_CACHES\.has\(name\)/);
+
+  // 5. Private & non-cacheable request exclusions (non-GET, cross-origin, Auth/apikey headers, Supabase v1 routes)
+  assert.match(swSrc, /request\.method !== 'GET'/);
+  assert.match(swSrc, /url\.origin !== self\.location\.origin/);
+  assert.match(swSrc, /auth\|rest\|storage\|realtime\|functions/);
+  assert.match(swSrc, /request\.headers\.has\('authorization'\)/);
+  assert.match(swSrc, /isValidStaticResponse/);
+  assert.match(swSrc, /QuotaExceededError/);
+  assert.match(swSrc, /X-VAL-Offline-Miss/);
+
+  // 6. Production-only registration, storage diagnostics & safe cache clearing (never touches IndexedDB)
+  assert.match(regSrc, /import\.meta\.env\.PROD/);
+  assert.match(regSrc, /navigator\.serviceWorker\.register\('\/sw\.js'/);
+  assert.match(regSrc, /navigator\.storage\?\.estimate/);
+  assert.match(regSrc, /clearAnatomyAssetCaches/);
+  assert.ok(!regSrc.includes('deleteDatabase'), 'Cache clearing must never delete IndexedDB');
+  assert.match(pwaCard, /sw-apply-update-btn/);
+  assert.match(pwaCard, /sw-clear-caches-btn/);
+  assert.match(pwaCard, /sw-cache-diagnostics/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
 });

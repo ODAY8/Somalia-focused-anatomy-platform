@@ -1,0 +1,148 @@
+{
+  "phase": "5B-24C",
+  "timestamp": "2026-12-28T15:59:33.907Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:4173",
+    "headlessChrome": true,
+    "offlineMethod": "preview_server_stopped_physically"
+  },
+  "swActivation": {
+    "hasController": true,
+    "controllerScript": "http://127.0.0.1:4173/sw.js",
+    "cacheNames": [
+      "val-app-shell-v1",
+      "val-anatomy-data-v1",
+      "val-anatomy-assets-v1",
+      "val-anatomy-draco-v1"
+    ],
+    "details": {
+      "val-app-shell-v1": [
+        "/",
+        "/manifest.webmanifest",
+        "/icons/icon-192.png",
+        "/icons/icon-512.png",
+        "/icons/icon-512-maskable.png",
+        "/index.html",
+        "/assets/index-BVF6uaW9.css",
+        "/assets/index-BBNa-4tD.js"
+      ],
+      "val-anatomy-data-v1": [
+        "/data/citations.json",
+        "/data/anatomy_explanations.json",
+        "/data/anatomy_knowledge_checks.json",
+        "/data/anatomy_assessments.json",
+        "/data/anatomy_question_bank.json",
+        "/data/anatomy_curriculum.json",
+        "/data/anatomy_simulations.json",
+        "/data/anatomy_cases.json",
+        "/data/anatomy_relationships.json",
+        "/data/anatomy_dissection_regions.json",
+        "/data/anatomy_data.json",
+        "/data/terminology_registry.json"
+      ],
+      "val-anatomy-assets-v1": [
+        "/models/male/skeleton.glb",
+        "/models/male/skin.glb",
+        "/models/male/organs.glb",
+        "/models/male/muscles.glb"
+      ],
+      "val-anatomy-draco-v1": [
+        "/draco/draco_wasm_wrapper.js",
+        "/draco/draco_decoder.wasm"
+      ]
+    }
+  },
+  "onlineCaching": {
+    "onlineModelBytes": 1965168,
+    "onlineDataStructures": 2426,
+    "onlineDracoBytes": 192420,
+    "cacheBucketsPopulated": [
+      "val-app-shell-v1",
+      "val-anatomy-data-v1",
+      "val-anatomy-assets-v1",
+      "val-anatomy-draco-v1",
+      "unrelated-browser-cache-v1"
+    ],
+    "modelsCachedCount": 4,
+    "dataCachedCount": 12,
+    "dracoCachedCount": 2,
+    "idbExists": {
+      "exists": true,
+      "stores": [
+        "assessment_records",
+        "learning_progress",
+        "progress_metadata",
+        "sync_outbox"
+      ]
+    }
+  },
+  "uiOnline": {
+    "hasCanvas": true,
+    "swStatusText": "SW: Active (v1)",
+    "cacheDiagText": "On-Demand Offline Cache26 filesApp shell: 83D models: 4Data JSON: 12Draco: 2RefreshClear Cached AssetsClearing cached 3D models & datasets frees browser storage without deleting your IndexedDB learning progress. Private auth and database APIs are never cached.",
+    "networkBadgeText": "Online"
+  },
+  "offlineTests": {
+    "cachedModel": {
+      "status": 200,
+      "bytes": 1965168,
+      "contentType": "model/gltf-binary"
+    },
+    "cachedData": {
+      "status": 200,
+      "structureCount": 2426,
+      "contentType": "application/json"
+    },
+    "cachedDraco": {
+      "status": 200,
+      "bytes": 192420,
+      "contentType": "application/wasm"
+    },
+    "uncachedGlb": {
+      "status": 503,
+      "contentType": "application/json; charset=utf-8",
+      "offlineMissHeader": "1",
+      "isHtml": false
+    },
+    "uncachedJson": {
+      "status": 503,
+      "contentType": "application/json; charset=utf-8",
+      "isHtml": false
+    },
+    "cachedShell": {
+      "status": 200,
+      "contentType": "text/html",
+      "hasTitle": true
+    }
+  },
+  "offlineNavigation": {
+    "pathname": "/anatomy-lab",
+    "title": "Virtual Anatomy Lab",
+    "hasRootContent": true,
+    "hasCanvas": true
+  },
+  "securityTests": {
+    "probes": {
+      "supabaseAuthHealthStatus": 200,
+      "sameOriginAuthStatus": 200,
+      "sameOriginRestStatus": 200,
+      "authHeaderStatus": 200
+    },
+    "leakedPrivateUrls": [],
+    "privateRequestsZeroCacheLeak": true
+  },
+  "clearCacheTest": {
+    "remainingCaches": [
+      "val-app-shell-v1",
+      "unrelated-browser-cache-v1"
+    ],
+    "unrelatedPreserved": true,
+    "appShellPreserved": true,
+    "anatomyAssetsCleared": true,
+    "anatomyDataCleared": true,
+    "dracoCleared": true,
+    "idbStillIntact": true
+  },
+  "runtimeExceptions": [],
+  "allChecksPassed": true
+}
