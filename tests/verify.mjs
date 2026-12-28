@@ -2252,3 +2252,46 @@ test('Phase 5B-24C: Versioned Service Worker, 4 isolated caches, private API exc
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase UX-B: Premium Clinical Light/Dark theme tokens, UI primitives, 5-destination nav shell, HomeDashboard & mobile drawer', () => {
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const themeSrc = fs.readFileSync(path.join(ROOT, 'src', 'contexts', 'ThemeContext.tsx'), 'utf8');
+  const navSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AppShellNav.tsx'), 'utf8');
+  const homeSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'HomeDashboard.tsx'), 'utf8');
+  const layersSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LayerControls.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  // 1. Dual theme tokens (Light + Dark) & focus-visible accessibility
+  assert.match(cssSrc, /\[data-theme="dark"\]/);
+  assert.match(cssSrc, /\[data-theme="light"\]/);
+  assert.match(cssSrc, /:focus-visible/);
+  assert.match(cssSrc, /prefers-reduced-motion/);
+  assert.ok(!htmlSrc.includes('select-none'), 'Body must not block text selection of anatomical terms');
+  assert.match(themeSrc, /ThemeProvider/);
+  assert.match(themeSrc, /toggleTheme/);
+
+  // 2. Reusable UI primitives exist
+  for (const uiFile of ['Button.tsx', 'Card.tsx', 'Badge.tsx', 'Tabs.tsx']) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'src', 'components', 'ui', uiFile)), `Missing UI primitive: ${uiFile}`);
+  }
+
+  // 3. 5-destination navigation + mobile bottom nav + HomeDashboard
+  for (const dest of ['nav-dest-home', 'nav-dest-explore', 'nav-dest-learn', 'nav-dest-assess', 'nav-dest-profile']) {
+    assert.match(navSrc, new RegExp(dest));
+  }
+  assert.match(navSrc, /desktop-primary-nav/);
+  assert.match(navSrc, /mobile-bottom-nav/);
+  assert.match(navSrc, /theme-toggle-btn/);
+  assert.match(homeSrc, /home-dashboard/);
+  assert.match(homeSrc, /home-launch-male-btn/);
+  assert.match(homeSrc, /home-launch-female-btn/);
+
+  // 4. Responsive LayerControls drawer + accessible search label + single-inspector gating
+  assert.match(layersSrc, /aria-label="Search anatomical structures"/);
+  assert.match(layersSrc, /mobileOpen/);
+  assert.match(appSrc, /AppShellNav/);
+  assert.match(appSrc, /HomeDashboard/);
+  assert.match(appSrc, /toggle-layers-drawer-btn/);
+  assert.match(appSrc, /!showExplanation && !examBlindfoldActive/);
+});

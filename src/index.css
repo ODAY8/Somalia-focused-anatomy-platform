@@ -1,5 +1,57 @@
 @import "tailwindcss";
 
+/*
+ * Virtual Anatomy Lab — Premium Clinical Design System Tokens (Phase UX-B)
+ * Supports both Light Mode ([data-theme="light"]) and Dark Mode ([data-theme="dark"]).
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #090e1a;
+  --bg-surface: #111827;
+  --bg-elevated: #172033;
+  --bg-subtle: #1e293b;
+  --bg-stage: radial-gradient(circle at 50% 42%, #131c31 0%, #090e1a 68%, #04070f 100%);
+  --border-default: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #22d3ee;
+  --accent-primary-hover: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --accent-border: rgba(34, 211, 238, 0.42);
+  --accent-text: #cffafe;
+  --focus-ring: #38bdf8;
+  --scrollbar-track: rgba(15, 23, 42, 0.45);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.55);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.78);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-stage: radial-gradient(circle at 50% 42%, #f8fafc 0%, #e2e8f0 74%, #cbd5e1 100%);
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-soft: #e0f2fe;
+  --accent-border: #7dd3fc;
+  --accent-text: #0369a1;
+  --focus-ring: #0284c7;
+  --scrollbar-track: rgba(226, 232, 240, 0.65);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.7);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.9);
+}
+
 @layer base {
   html,
   body,
@@ -8,54 +60,107 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #020617;
-    color: #f1f5f9;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
-/* Subtle clinical dark scrollbar */
+/* Semantic clinical surface helpers */
+.val-app-bg {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+.val-surface {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.val-surface-subtle {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.val-stage-bg {
+  background: var(--bg-stage);
+}
+
+.val-text-primary {
+  color: var(--text-primary);
+}
+
+.val-text-secondary {
+  color: var(--text-secondary);
+}
+
+.val-text-muted {
+  color: var(--text-muted);
+}
+
+/* Subtle clinical scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.4);
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.6);
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.8);
+  background: var(--scrollbar-thumb-hover);
 }
 
-/* Custom range slider */
+/* Accessible clinical range slider */
 input[type="range"].clinical-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 5px;
+  height: 6px;
   border-radius: 9999px;
-  background: rgba(51, 65, 85, 0.8);
-  outline: none;
+  background: var(--border-strong);
 }
 
 input[type="range"].clinical-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 9999px;
-  background: #22d3ee;
-  border: 2px solid #0f172a;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+  box-shadow: 0 1px 4px rgba(2, 6, 23, 0.35);
   transition: transform 0.12s ease;
 }
 
 input[type="range"].clinical-slider::-webkit-slider-thumb:hover {
   transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

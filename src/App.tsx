@@ -40,6 +40,8 @@ import type { AnatomyCaseDefinition, AnatomyCasesDatabase } from './types/anatom
 import { AnatomyAssessmentDashboard } from './components/AnatomyAssessmentDashboard';
 import { AccountBackupPanel } from './components/AccountBackupPanel';
 import { RolePlatformDashboard } from './components/RolePlatformDashboard';
+import { AppShellNav, type PrimaryNavDestination } from './components/AppShellNav';
+import { HomeDashboard } from './components/HomeDashboard';
 import { useAuth } from './contexts/AuthContext';
 import { storageAdapter, type StorageDiagnostics } from './services/storageAdapter';
 import {
@@ -108,7 +110,7 @@ import {
   type AnatomyLearningProgress,
   type LastVisitedLessonRef,
 } from './utils/anatomyLearningProgress';
-import { Activity, Award, BarChart3, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, RotateCcw, Tag, User, X } from 'lucide-react';
+import { Activity, Award, BookMarked, BookOpen, Brain, Compass, EyeOff, FileText, GraduationCap, Layers, RotateCcw, Tag, X } from 'lucide-react';
 
 const INITIAL_VISIBILITY: Record<SystemKey, boolean> = SYSTEM_CONFIGS.reduce(
   (acc, cfg) => {
@@ -143,6 +145,9 @@ export const App: React.FC = () => {
   const [questionBankDb, setQuestionBankDb] = useState<AnatomyQuestionBankDatabase | null>(null);
   const [assessmentCentreOpen, setAssessmentCentreOpen] = useState<boolean>(false);
   const [appRoute, setAppRoute] = useState<AppRouteKey>(() => getCurrentAppRoute());
+  const [homeOpen, setHomeOpen] = useState<boolean>(() => getCurrentAppRoute() === 'home');
+  const [layersMobileOpen, setLayersMobileOpen] = useState<boolean>(false);
+  const [layersDesktopOpen, setLayersDesktopOpen] = useState<boolean>(true);
   const [accountPanelOpen, setAccountPanelOpen] = useState<boolean>(() => {
     const r = getCurrentAppRoute();
     return r === 'account' || r === 'sign_in' || r === 'register';
@@ -411,19 +416,28 @@ export const App: React.FC = () => {
   useEffect(() => {
     const applyRoute = (r: AppRouteKey) => {
       setAppRoute(r);
-      if (r === 'learning') {
+      if (r === 'home') {
+        setHomeOpen(true);
+        setCurriculumOpen(false);
+        setAssessmentCentreOpen(false);
+        setAccountPanelOpen(false);
+      } else if (r === 'learning') {
+        setHomeOpen(false);
         setCurriculumOpen(true);
         setAssessmentCentreOpen(false);
         setAccountPanelOpen(false);
       } else if (r === 'assessments') {
+        setHomeOpen(false);
         setAssessmentCentreOpen(true);
         setCurriculumOpen(false);
         setAccountPanelOpen(false);
       } else if (r === 'account' || r === 'sign_in' || r === 'register') {
+        setHomeOpen(false);
         setAccountPanelOpen(true);
         setCurriculumOpen(false);
         setAssessmentCentreOpen(false);
       } else {
+        setHomeOpen(false);
         setAccountPanelOpen(false);
       }
     };
@@ -942,36 +956,109 @@ export const App: React.FC = () => {
     return englishName;
   })();
 
+  const closeAllFeaturePanels = useCallback(() => {
+    setCurriculumOpen(false);
+    setRevisionOpen(false);
+    setExamModeOpen(false);
+    setExamBlindfoldActive(false);
+    setDissectionOpen(false);
+    setSimulationsOpen(false);
+    setCasesOpen(false);
+    setAssessmentCentreOpen(false);
+    setAccountPanelOpen(false);
+    setRoleDashboardOpen(false);
+  }, []);
+
+  const activeNavDestination: PrimaryNavDestination = roleDashboardOpen
+    ? 'role_workspace'
+    : accountPanelOpen
+      ? 'profile'
+      : assessmentCentreOpen || examModeOpen || casesOpen
+        ? 'assess'
+        : curriculumOpen || dissectionOpen || simulationsOpen || revisionOpen
+          ? 'learn'
+          : homeOpen
+            ? 'home'
+            : 'explore';
+
+  const handleSelectNavDestination = useCallback(
+    (dest: PrimaryNavDestination) => {
+      closeAllFeaturePanels();
+      setLayersMobileOpen(false);
+      if (dest === 'home') {
+        setHomeOpen(true);
+        navigateToRoute('home');
+        setAppRoute('home');
+      } else if (dest === 'explore') {
+        setHomeOpen(false);
+        navigateToRoute('anatomy_lab');
+        setAppRoute('anatomy_lab');
+      } else if (dest === 'learn') {
+        setHomeOpen(false);
+        setCurriculumOpen(true);
+        navigateToRoute('learning');
+        setAppRoute('learning');
+      } else if (dest === 'assess') {
+        setHomeOpen(false);
+        setAssessmentCentreOpen(true);
+        navigateToRoute('assessments');
+        setAppRoute('assessments');
+      } else if (dest === 'profile') {
+        setHomeOpen(false);
+        setAccountPanelOpen(true);
+        navigateToRoute('account');
+        setAppRoute('account');
+      } else if (dest === 'role_workspace') {
+        setHomeOpen(false);
+        setRoleDashboardOpen(true);
+      }
+    },
+    [closeAllFeaturePanels]
+  );
+
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
-      <LayerControls
-        gender={gender}
-        onGenderChange={handleGenderChange}
-        languageMode={languageMode}
-        onLanguageModeChange={setLanguageMode}
-        layerVisibility={layerVisibility}
-        onToggleLayer={handleToggleLayer}
-        layerOpacity={layerOpacity}
-        onOpacityChange={handleOpacityChange}
-        muscleSubcategoryVisibility={muscleSubcategoryVisibility}
-        onToggleMuscleSubcategory={handleToggleMuscleSubcategory}
-        structures={structures}
-        archivedIds={archivedIds}
-        registryRecords={registryRecords}
-        somaliDb={somaliDb}
-        citations={citations}
-        selectedId={selectedId}
-        hiddenIds={hiddenIds}
-        isolatedId={isolatedId}
-        onSelectFromSearch={handleSelectFromSearch}
-        onRestoreAllHidden={() => setHiddenIds(new Set())}
-        onExitIsolation={() => setIsolatedId(null)}
-        onResetCamera={handleResetCamera}
-        onOpenAbout={() => setShowAbout(true)}
-        onOpenReviewQueue={() => setShowReviewQueue(true)}
+    <div className="flex h-screen w-screen overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)]">
+      <AppShellNav
+        activeDestination={activeNavDestination}
+        onSelectDestination={handleSelectNavDestination}
+        userRole={auth.profile?.role ?? null}
+        userDisplayName={auth.profile?.display_name ?? auth.user?.email ?? null}
+        compactDesktop={activeNavDestination === 'explore'}
       />
 
-      <main className="relative flex-1 overflow-hidden">
+      {activeNavDestination === 'explore' && (
+        <LayerControls
+          gender={gender}
+          onGenderChange={handleGenderChange}
+          languageMode={languageMode}
+          onLanguageModeChange={setLanguageMode}
+          layerVisibility={layerVisibility}
+          onToggleLayer={handleToggleLayer}
+          layerOpacity={layerOpacity}
+          onOpacityChange={handleOpacityChange}
+          muscleSubcategoryVisibility={muscleSubcategoryVisibility}
+          onToggleMuscleSubcategory={handleToggleMuscleSubcategory}
+          structures={structures}
+          archivedIds={archivedIds}
+          registryRecords={registryRecords}
+          somaliDb={somaliDb}
+          citations={citations}
+          selectedId={selectedId}
+          hiddenIds={hiddenIds}
+          isolatedId={isolatedId}
+          onSelectFromSearch={handleSelectFromSearch}
+          onRestoreAllHidden={() => setHiddenIds(new Set())}
+          onExitIsolation={() => setIsolatedId(null)}
+          onResetCamera={handleResetCamera}
+          onOpenAbout={() => setShowAbout(true)}
+          onOpenReviewQueue={() => setShowReviewQueue(true)}
+          mobileOpen={layersMobileOpen}
+          onCloseMobile={() => setLayersMobileOpen(false)}
+          desktopOpen={layersDesktopOpen}
+        />
+      )}
+
+      <main className="relative flex-1 overflow-hidden val-stage-bg pb-14 lg:pb-0">
         {dbError && (
           <div className="absolute left-4 top-4 z-30 rounded-lg border border-red-500/40 bg-red-950/90 px-3 py-2 text-xs text-red-200">
             Failed to load anatomy terminology database: {dbError}
@@ -1001,282 +1088,285 @@ export const App: React.FC = () => {
           onBackgroundClick={handleClearSelection}
         />
 
-        {/* Compact Educational Callout, Study Dashboard & Model Restoration Controls */}
-        <div
-          data-testid="callout-controls-bar"
-          className="pointer-events-auto absolute left-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/88 p-1.5 shadow-xl backdrop-blur-md sm:left-4 sm:top-4"
-        >
-          <button
-            type="button"
-            data-testid="open-curriculum-btn"
-            onClick={() => {
-              setExamModeOpen(false);
-              setRevisionOpen(false);
-              setExamBlindfoldActive(false);
-              setCurriculumOpen((prev) => !prev);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              curriculumOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
+        {/* Dedicated Premium Clinical Home Dashboard Overlay (keeps 3D canvas mounted underneath) */}
+        {activeNavDestination === 'home' && (
+          <div className="absolute inset-0 z-30">
+            <HomeDashboard
+              gender={gender}
+              progress={learningProgress}
+              userDisplayName={auth.profile?.display_name ?? auth.user?.email ?? null}
+              userRole={auth.profile?.role ?? null}
+              isOnline={pwa.capabilities.isOnline}
+              onLaunchAtlas={(selectedGender) => {
+                handleGenderChange(selectedGender);
+                handleSelectNavDestination('explore');
+              }}
+              onOpenLearnTab={(tab) => {
+                closeAllFeaturePanels();
+                setHomeOpen(false);
+                navigateToRoute('learning');
+                setAppRoute('learning');
+                if (tab === 'curriculum') setCurriculumOpen(true);
+                else if (tab === 'dissection') setDissectionOpen(true);
+                else if (tab === 'simulations') setSimulationsOpen(true);
+                else if (tab === 'revision') setRevisionOpen(true);
+              }}
+              onOpenAssessTab={(tab) => {
+                closeAllFeaturePanels();
+                setHomeOpen(false);
+                navigateToRoute('assessments');
+                setAppRoute('assessments');
+                if (tab === 'assessments') setAssessmentCentreOpen(true);
+                else if (tab === 'exam') setExamModeOpen(true);
+                else if (tab === 'cases') setCasesOpen(true);
+              }}
+              onOpenProfile={() => handleSelectNavDestination('profile')}
+            />
+          </div>
+        )}
+
+        {/* Contextual Learn Hub Sub-Navigation Bar */}
+        {activeNavDestination === 'learn' && (
+          <div
+            data-testid="learn-hub-subbar"
+            role="tablist"
+            aria-label="Learn workspaces"
+            className="pointer-events-auto absolute left-3 right-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]/95 p-1.5 shadow-lg backdrop-blur-md"
           >
-            <BookMarked className="h-3 w-3" />
-            Curriculum
-          </button>
-          <button
-            type="button"
-            data-testid="open-revision-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setExamModeOpen(false);
-              setRevisionFocusConcepts(null);
-              setRevisionOpen((prev) => {
-                const next = !prev;
-                if (!next) setExamBlindfoldActive(false);
-                return next;
-              });
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              revisionOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <Brain className="h-3 w-3" />
-            Revision
-          </button>
-          <button
-            type="button"
-            data-testid="open-study-dashboard-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setExamModeOpen(false);
-              setRevisionOpen(false);
-              setExamBlindfoldActive(false);
-              setLearningPanelMode('dashboard');
-              setShowExplanation(true);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              !examModeOpen && showExplanation && learningPanelMode === 'dashboard'
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <BarChart3 className="h-3 w-3" />
-            Study Dashboard
-          </button>
-          <button
-            type="button"
-            data-testid="open-exam-mode-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setRevisionOpen(false);
-              setExamModeOpen((prev) => {
-                const next = !prev;
-                if (!next) setExamBlindfoldActive(false);
-                return next;
-              });
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              examModeOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <GraduationCap className="h-3 w-3" />
-            Exam Mode
-          </button>
-          <button
-            type="button"
-            data-testid="toggle-dissection-workspace-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setRevisionOpen(false);
-              setExamModeOpen(false);
-              setExamBlindfoldActive(false);
-              setSimulationsOpen(false);
-              setDissectionOpen((prev) => !prev);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              dissectionOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <Compass className="h-3 w-3" />
-            Dissection Lab
-          </button>
-          <button
-            type="button"
-            data-testid="toggle-simulations-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setRevisionOpen(false);
-              setExamModeOpen(false);
-              setExamBlindfoldActive(false);
-              setDissectionOpen(false);
-              setCasesOpen(false);
-              setLaunchSimulationId(null);
-              setReturnCaseFromSim(null);
-              setSimulationsOpen((prev) => !prev);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              simulationsOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <Activity className="h-3 w-3" />
-            Simulations
-          </button>
-          <button
-            type="button"
-            data-testid="toggle-cases-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setRevisionOpen(false);
-              setExamModeOpen(false);
-              setExamBlindfoldActive(false);
-              setDissectionOpen(false);
-              setSimulationsOpen(false);
-              setAssessmentCentreOpen(false);
-              setCasesOpen((prev) => !prev);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              casesOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <FileText className="h-3 w-3" />
-            Cases
-          </button>
-          <button
-            type="button"
-            data-testid="toggle-assessment-centre-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setRevisionOpen(false);
-              setExamModeOpen(false);
-              setExamBlindfoldActive(false);
-              setDissectionOpen(false);
-              setSimulationsOpen(false);
-              setCasesOpen(false);
-              setAccountPanelOpen(false);
-              setAssessmentCentreOpen((prev) => {
-                const next = !prev;
-                navigateToRoute(next ? 'assessments' : 'anatomy_lab');
-                setAppRoute(next ? 'assessments' : 'anatomy_lab');
-                return next;
-              });
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              assessmentCentreOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <Award className="h-3 w-3" />
-            Assessments
-          </button>
-          <button
-            type="button"
-            data-testid="toggle-account-panel-btn"
-            onClick={() => {
-              setCurriculumOpen(false);
-              setRevisionOpen(false);
-              setExamModeOpen(false);
-              setExamBlindfoldActive(false);
-              setDissectionOpen(false);
-              setSimulationsOpen(false);
-              setCasesOpen(false);
-              setAssessmentCentreOpen(false);
-              setAccountPanelOpen((prev) => {
-                const next = !prev;
-                navigateToRoute(next ? 'account' : 'anatomy_lab');
-                setAppRoute(next ? 'account' : 'anatomy_lab');
-                return next;
-              });
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-              accountPanelOpen
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200'
-            }`}
-          >
-            <User className="h-3 w-3" />
-            Account
-          </button>
-          <AnatomyViewControls
-            onSelectCameraPreset={handleSelectCameraPreset}
-            onResetCamera={handleResetCamera}
-            onApplySpatialPreset={handleApplySpatialPreset}
-            dimSurrounding={dimSurrounding}
-            onToggleDimSurrounding={() => setDimSurrounding((v) => !v)}
-            onRestoreOriginalOpacity={() => setLayerOpacity(INITIAL_OPACITY)}
-            onRestoreAllLayers={() => {
-              setLayerVisibility(INITIAL_VISIBILITY);
-              setHiddenIds(new Set());
-              setIsolatedId(null);
-            }}
-            hasSelection={selectedId !== null}
-          />
-          <AnatomySectionalControls
-            clipping={clippingState}
-            onChangeClipping={setClippingState}
-          />
-          {selectedId && (
-            <>
-              <button
-                type="button"
-                data-testid="toggle-callout-btn"
-                onClick={() => setShowCallout((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-                  showCallout
-                    ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                    : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
-                }`}
-              >
-                <Tag className="h-3 w-3" />
-                {showCallout ? 'Hide Label' : 'Show Label'}
-              </button>
-              <button
-                type="button"
-                data-testid="toggle-explanation-btn"
-                onClick={() => {
-                  if (!showExplanation) setLearningPanelMode('study');
-                  setShowExplanation((v) => !v);
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-                  showExplanation && learningPanelMode === 'study'
-                    ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                    : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-slate-100'
-                }`}
-              >
-                {showExplanation && learningPanelMode === 'study' ? (
-                  <EyeOff className="h-3 w-3" />
-                ) : (
-                  <BookOpen className="h-3 w-3" />
-                )}
-                {showExplanation && learningPanelMode === 'study'
-                  ? 'Hide Study Guide'
-                  : 'Show Study Guide'}
-              </button>
-            </>
-          )}
-          {(selectedId || isolatedId || hiddenIds.size > 0) && (
             <button
               type="button"
-              data-testid="restore-model-btn"
-              onClick={handleRestoreCompleteModel}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-200"
+              role="tab"
+              aria-selected={curriculumOpen}
+              data-testid="open-curriculum-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setCurriculumOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                curriculumOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
             >
-              <RotateCcw className="h-3 w-3" />
-              Restore Complete Model
+              <BookMarked className="h-3.5 w-3.5" />
+              Curriculum
             </button>
-          )}
-        </div>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={dissectionOpen}
+              data-testid="toggle-dissection-workspace-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setDissectionOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                dissectionOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
+            >
+              <Compass className="h-3.5 w-3.5" />
+              Dissection Lab
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={simulationsOpen}
+              data-testid="toggle-simulations-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setLaunchSimulationId(null);
+                setReturnCaseFromSim(null);
+                setSimulationsOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                simulationsOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
+            >
+              <Activity className="h-3.5 w-3.5" />
+              Simulations
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={revisionOpen}
+              data-testid="open-revision-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setRevisionFocusConcepts(null);
+                setRevisionOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                revisionOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
+            >
+              <Brain className="h-3.5 w-3.5" />
+              Revision
+            </button>
+          </div>
+        )}
+
+        {/* Contextual Assess Hub Sub-Navigation Bar */}
+        {activeNavDestination === 'assess' && (
+          <div
+            data-testid="assess-hub-subbar"
+            role="tablist"
+            aria-label="Assessment workspaces"
+            className="pointer-events-auto absolute left-3 right-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]/95 p-1.5 shadow-lg backdrop-blur-md"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={assessmentCentreOpen}
+              data-testid="toggle-assessment-centre-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setAssessmentCentreOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                assessmentCentreOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
+            >
+              <Award className="h-3.5 w-3.5" />
+              Assessments &amp; Analytics
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={examModeOpen}
+              data-testid="open-exam-mode-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setExamModeOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                examModeOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              3D Exam Mode
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={casesOpen}
+              data-testid="toggle-cases-btn"
+              onClick={() => {
+                closeAllFeaturePanels();
+                setCasesOpen(true);
+              }}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                casesOpen
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+              }`}
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Clinical Cases
+            </button>
+          </div>
+        )}
+
+        {/* Clean Contextual 3D Explore Controls (No Global Nav Clutter!) */}
+        {activeNavDestination === 'explore' && (
+          <div
+            data-testid="callout-controls-bar"
+            className="pointer-events-auto absolute left-3 top-3 z-30 flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]/92 p-1.5 shadow-lg backdrop-blur-md"
+          >
+            <button
+              type="button"
+              data-testid="toggle-layers-drawer-btn"
+              onClick={() => {
+                if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                  setLayersMobileOpen((v) => !v);
+                } else {
+                  setLayersDesktopOpen((v) => !v);
+                }
+              }}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
+            >
+              <Layers className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+              Layers
+            </button>
+            <AnatomyViewControls
+              onSelectCameraPreset={handleSelectCameraPreset}
+              onResetCamera={handleResetCamera}
+              onApplySpatialPreset={handleApplySpatialPreset}
+              dimSurrounding={dimSurrounding}
+              onToggleDimSurrounding={() => setDimSurrounding((v) => !v)}
+              onRestoreOriginalOpacity={() => setLayerOpacity(INITIAL_OPACITY)}
+              onRestoreAllLayers={() => {
+                setLayerVisibility(INITIAL_VISIBILITY);
+                setHiddenIds(new Set());
+                setIsolatedId(null);
+              }}
+              hasSelection={selectedId !== null}
+            />
+            <AnatomySectionalControls
+              clipping={clippingState}
+              onChangeClipping={setClippingState}
+            />
+            {selectedId && (
+              <>
+                <button
+                  type="button"
+                  data-testid="toggle-callout-btn"
+                  onClick={() => setShowCallout((v) => !v)}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                    showCallout
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                      : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <Tag className="h-3.5 w-3.5" />
+                  {showCallout ? 'Hide Label' : 'Show Label'}
+                </button>
+                <button
+                  type="button"
+                  data-testid="toggle-explanation-btn"
+                  onClick={() => {
+                    if (!showExplanation) setLearningPanelMode('study');
+                    setShowExplanation((v) => !v);
+                  }}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                    showExplanation && learningPanelMode === 'study'
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                      : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                  }`}
+                >
+                  {showExplanation && learningPanelMode === 'study' ? (
+                    <EyeOff className="h-3.5 w-3.5" />
+                  ) : (
+                    <BookOpen className="h-3.5 w-3.5" />
+                  )}
+                  {showExplanation && learningPanelMode === 'study'
+                    ? 'Technical View'
+                    : 'Study Guide'}
+                </button>
+              </>
+            )}
+            {(selectedId || isolatedId || hiddenIds.size > 0) && (
+              <button
+                type="button"
+                data-testid="restore-model-btn"
+                onClick={handleRestoreCompleteModel}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset
+              </button>
+            )}
+          </div>
+        )}
 
         {curriculumOpen && curriculumDb ? (
           <section
@@ -1418,7 +1508,11 @@ export const App: React.FC = () => {
           <AnatomyLearningPanel
             mode={learningPanelMode}
             onModeChange={setLearningPanelMode}
-            visible={showExplanation && (learningPanelMode === 'dashboard' || selectedId !== null)}
+            visible={
+              activeNavDestination === 'explore' &&
+              showExplanation &&
+              (learningPanelMode === 'dashboard' || selectedId !== null)
+            }
             onClose={() => setShowExplanation(false)}
             gender={gender}
             selectedId={selectedId}
@@ -1793,7 +1887,7 @@ export const App: React.FC = () => {
         />
       )}
 
-      {!examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && !roleDashboardOpen && (
+      {activeNavDestination === 'explore' && !showExplanation && !examBlindfoldActive && !dissectionOpen && !simulationsOpen && !casesOpen && !assessmentCentreOpen && !accountPanelOpen && !roleDashboardOpen && (
         <ClinicalInspector
           gender={gender}
           languageMode={languageMode}

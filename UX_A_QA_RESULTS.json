@@ -1,0 +1,231 @@
+{
+  "phase": "UX-A",
+  "mode": "AUDIT_ONLY_NO_SOURCE_MODIFICATIONS",
+  "timestamp": "2026-12-28T16:04:16.868Z",
+  "baselineCommit": "5e6b376",
+  "viewportMetrics": {
+    "desktop_1440x900": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflowPx": 0,
+      "htmlClass": "dark",
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "asideWidthPx": 256,
+      "mainWidthPx": 1184,
+      "canvasRect": {
+        "width": 1184,
+        "height": 900,
+        "percentViewportWidth": 82
+      },
+      "toolbar": {
+        "heightPx": 73,
+        "widthPx": 1168,
+        "childControlsCount": 11
+      },
+      "visibleButtonsCount": 30,
+      "smallTouchTargetsUnder44px": 30,
+      "smallTouchTargetsUnder32px": 23,
+      "inputsCount": 5,
+      "inputsWithoutAccessibleLabel": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "Search part…"
+        }
+      ],
+      "elementsWithSub12pxFont": 34,
+      "landmarks": {
+        "main": 1,
+        "nav": 0,
+        "aside": 1,
+        "header": 0,
+        "h1": 1
+      }
+    },
+    "laptop_1366x768": {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalOverflowPx": 0,
+      "htmlClass": "dark",
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "asideWidthPx": 256,
+      "mainWidthPx": 1110,
+      "canvasRect": {
+        "width": 1110,
+        "height": 768,
+        "percentViewportWidth": 81
+      },
+      "toolbar": {
+        "heightPx": 73,
+        "widthPx": 1094,
+        "childControlsCount": 11
+      },
+      "visibleButtonsCount": 30,
+      "smallTouchTargetsUnder44px": 30,
+      "smallTouchTargetsUnder32px": 23,
+      "inputsCount": 5,
+      "inputsWithoutAccessibleLabel": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "Search part…"
+        }
+      ],
+      "elementsWithSub12pxFont": 34,
+      "landmarks": {
+        "main": 1,
+        "nav": 0,
+        "aside": 1,
+        "header": 0,
+        "h1": 1
+      }
+    },
+    "tablet_768x1024": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflowPx": 0,
+      "htmlClass": "dark",
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "asideWidthPx": 256,
+      "mainWidthPx": 512,
+      "canvasRect": {
+        "width": 512,
+        "height": 1024,
+        "percentViewportWidth": 67
+      },
+      "toolbar": {
+        "heightPx": 106,
+        "widthPx": 496,
+        "childControlsCount": 11
+      },
+      "visibleButtonsCount": 30,
+      "smallTouchTargetsUnder44px": 30,
+      "smallTouchTargetsUnder32px": 23,
+      "inputsCount": 5,
+      "inputsWithoutAccessibleLabel": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "Search part…"
+        }
+      ],
+      "elementsWithSub12pxFont": 34,
+      "landmarks": {
+        "main": 1,
+        "nav": 0,
+        "aside": 1,
+        "header": 0,
+        "h1": 1
+      }
+    },
+    "mobile_390x844": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflowPx": 0,
+      "htmlClass": "dark",
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "asideWidthPx": 256,
+      "mainWidthPx": 134,
+      "canvasRect": {
+        "width": 134,
+        "height": 844,
+        "percentViewportWidth": 34
+      },
+      "toolbar": {
+        "heightPx": 415,
+        "widthPx": 122,
+        "childControlsCount": 11
+      },
+      "visibleButtonsCount": 30,
+      "smallTouchTargetsUnder44px": 30,
+      "smallTouchTargetsUnder32px": 20,
+      "inputsCount": 5,
+      "inputsWithoutAccessibleLabel": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "Search part…"
+        }
+      ],
+      "elementsWithSub12pxFont": 33,
+      "landmarks": {
+        "main": 1,
+        "nav": 0,
+        "aside": 1,
+        "header": 0,
+        "h1": 1
+      }
+    },
+    "small_mobile_360x800": {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "horizontalOverflowPx": 0,
+      "htmlClass": "dark",
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "asideWidthPx": 256,
+      "mainWidthPx": 104,
+      "canvasRect": {
+        "width": 104,
+        "height": 800,
+        "percentViewportWidth": 29
+      },
+      "toolbar": {
+        "heightPx": 415,
+        "widthPx": 117,
+        "childControlsCount": 11
+      },
+      "visibleButtonsCount": 30,
+      "smallTouchTargetsUnder44px": 30,
+      "smallTouchTargetsUnder32px": 20,
+      "inputsCount": 5,
+      "inputsWithoutAccessibleLabel": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "Search part…"
+        }
+      ],
+      "elementsWithSub12pxFont": 33,
+      "landmarks": {
+        "main": 1,
+        "nav": 0,
+        "aside": 1,
+        "header": 0,
+        "h1": 1
+      }
+    }
+  },
+  "structureSelectedState": {
+    "hasCallout": false,
+    "hasLearningPanel": false,
+    "asideCount": 1,
+    "visibleButtonsCount": 30
+  },
+  "screenshotsCaptured": [
+    "01_desktop_1440x900_workspace.png",
+    "02_desktop_1440x900_structure_selected.png",
+    "03_desktop_1440x900_account_pwa.png",
+    "04_desktop_1440x900_curriculum.png",
+    "05_desktop_1440x900_assessments.png",
+    "06_laptop_1366x768_workspace.png",
+    "07_tablet_768x1024_workspace.png",
+    "08_mobile_390x844_workspace.png",
+    "09_small_mobile_360x800_workspace.png"
+  ],
+  "themeAudit": {
+    "lightModeImplemented": false,
+    "darkModeHardcodedOnHtml": true,
+    "hardcodedSlateColorsDetected": true
+  },
+  "sourceFilesModified": 0
+}

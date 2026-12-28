@@ -58,6 +58,9 @@ interface LayerControlsProps {
   onResetCamera: () => void;
   onOpenAbout: () => void;
   onOpenReviewQueue: () => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+  desktopOpen?: boolean;
 }
 
 export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
@@ -85,6 +88,9 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   onResetCamera,
   onOpenAbout,
   onOpenReviewQueue,
+  mobileOpen = false,
+  onCloseMobile,
+  desktopOpen = true,
 }) => {
   const [query, setQuery] = useState('');
 
@@ -118,309 +124,343 @@ export const LayerControls: React.FC<LayerControlsProps> = React.memo(({
   }, [query, searchableStructures, registryRecords, somaliDb, citations, languageMode]);
 
   return (
-    <aside className="z-20 flex h-full w-64 shrink-0 flex-col border-r border-slate-800/80 bg-slate-950/92 backdrop-blur-xl">
-      {/* Compact Header */}
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-3.5 py-3">
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400 ring-1 ring-cyan-500/30">
-            <Layers className="h-3.5 w-3.5" />
-          </div>
-          <div>
-            <h1 className="text-sm font-semibold tracking-tight text-slate-100 leading-tight">
-              Z-Anatomy 3D
-            </h1>
-            <p className="text-[10px] text-slate-400">
-              {gender === 'male' ? 'Male Clinical Atlas' : 'Female Clinical Atlas'}
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={onResetCamera}
-          title="Reset camera view"
-          aria-label="Reset camera view"
-          className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 transition hover:border-slate-700 hover:text-cyan-300"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-        </button>
-      </div>
-
-      {/* Main Controls */}
-      <div className="flex-1 space-y-4 overflow-y-auto px-3.5 py-3.5">
-        {/* Model Switcher — Male / Female */}
-        <div className="grid grid-cols-2 gap-1 rounded-lg border border-slate-800 bg-slate-900/90 p-1">
-          {(['male', 'female'] as Gender[]).map((g) => {
-            const active = gender === g;
-            return (
-              <button
-                key={g}
-                type="button"
-                onClick={() => onGenderChange(g)}
-                aria-pressed={active}
-                className={`rounded-md py-1.5 text-xs font-medium capitalize transition ${
-                  active
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
-                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
-                }`}
-              >
-                {g}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Language Mode Selector — EN / EN + SO / SO */}
+    <>
+      {mobileOpen && (
         <div
-          className="grid grid-cols-3 gap-1 rounded-lg border border-slate-800 bg-slate-900/90 p-1"
-          role="group"
-          aria-label="Language mode"
-        >
-          {LANGUAGE_OPTIONS.map((opt) => {
-            const active = languageMode === opt.mode;
-            return (
-              <button
-                key={opt.mode}
-                type="button"
-                onClick={() => onLanguageModeChange(opt.mode)}
-                aria-pressed={active}
-                title={opt.title}
-                className={`rounded-md py-1 text-[11px] font-medium transition ${
-                  active
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
-                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Simple Search */}
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search part…"
-            className="w-full rounded-lg border border-slate-800 bg-slate-900/90 py-1.5 pl-8 pr-7 text-xs text-slate-100 placeholder-slate-500 outline-none transition focus:border-cyan-500/60"
-          />
-          {query && (
+          aria-hidden="true"
+          onClick={onCloseMobile}
+          className="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs lg:hidden"
+        />
+      )}
+      <aside
+        data-testid="layers-sidebar"
+        aria-label="Anatomy layers and search"
+        className={`fixed inset-y-0 left-0 z-40 flex h-full w-72 max-w-[85vw] shrink-0 flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl transition-transform duration-200 lg:static lg:z-20 lg:w-64 lg:shadow-none ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        } ${desktopOpen ? 'lg:translate-x-0' : 'lg:hidden'}`}
+      >
+        {/* Compact Clinical Header */}
+        <div className="flex items-center justify-between border-b border-[var(--border-default)] px-3.5 py-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+              <Layers className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-xs font-semibold tracking-tight text-[var(--text-primary)] leading-tight truncate">
+                Anatomy Layers
+              </h2>
+              <p className="text-[11px] text-[var(--text-muted)] truncate">
+                {gender === 'male' ? 'Male Clinical Atlas' : 'Female Clinical Atlas'}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+              onClick={onResetCamera}
+              title="Reset camera view"
+              aria-label="Reset camera view"
+              className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] transition hover:text-[var(--accent-primary)]"
             >
-              <X className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" />
             </button>
-          )}
+            {onCloseMobile && (
+              <button
+                type="button"
+                onClick={onCloseMobile}
+                aria-label="Close layers drawer"
+                className="inline-flex lg:hidden min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
 
-          {query.trim() && (
-            <div className="mt-1.5 max-h-52 overflow-y-auto rounded-lg border border-slate-800 bg-slate-900/98 divide-y divide-slate-800/70">
-              {searchResults.length === 0 ? (
-                <div className="px-3 py-2.5 text-center text-xs text-slate-500">
-                  No matching parts.
-                </div>
-              ) : (
-                searchResults.map((item) => {
-                  const sys = SYSTEM_MAP[item.system];
-                  const isSelected = selectedId === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        onSelectFromSearch(item);
-                        setQuery('');
-                      }}
-                      className={`flex w-full items-center justify-between gap-2 px-2.5 py-2 text-left transition hover:bg-slate-800/80 ${
-                        isSelected ? 'bg-cyan-500/15' : ''
-                      }`}
-                    >
-                      <span className="truncate text-xs font-medium text-slate-100">
-                        {item.name}
-                      </span>
-                      <span
-                        className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium"
-                        style={{
-                          backgroundColor: `${sys.color}20`,
-                          color: sys.color,
+        {/* Main Controls */}
+        <div className="flex-1 space-y-4 overflow-y-auto px-3.5 py-3.5 pb-16 lg:pb-4">
+          {/* Model Switcher — Male / Female */}
+          <div className="grid grid-cols-2 gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-1">
+            {(['male', 'female'] as Gender[]).map((g) => {
+              const active = gender === g;
+              return (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => onGenderChange(g)}
+                  aria-pressed={active}
+                  className={`min-h-[34px] rounded-md py-1.5 text-xs font-semibold capitalize transition ${
+                    active
+                      ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {g}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Language Mode Selector — EN / EN + SO / SO */}
+          <div
+            className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-1"
+            role="group"
+            aria-label="Language mode"
+          >
+            {LANGUAGE_OPTIONS.map((opt) => {
+              const active = languageMode === opt.mode;
+              return (
+                <button
+                  key={opt.mode}
+                  type="button"
+                  onClick={() => onLanguageModeChange(opt.mode)}
+                  aria-pressed={active}
+                  title={opt.title}
+                  className={`min-h-[32px] rounded-md py-1 text-xs font-medium transition ${
+                    active
+                      ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Accessible Search */}
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search anatomical structures"
+              placeholder="Search anatomical part…"
+              className="w-full min-h-[38px] rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] py-1.5 pl-8 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition focus:border-[var(--accent-primary)]"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            {query.trim() && (
+              <div className="mt-1.5 max-h-52 overflow-y-auto rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] divide-y divide-[var(--border-default)] shadow-lg">
+                {searchResults.length === 0 ? (
+                  <div className="px-3 py-2.5 text-center text-xs text-[var(--text-muted)]">
+                    No matching parts.
+                  </div>
+                ) : (
+                  searchResults.map((item) => {
+                    const sys = SYSTEM_MAP[item.system];
+                    const isSelected = selectedId === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectFromSearch(item);
+                          setQuery('');
+                          onCloseMobile?.();
                         }}
+                        className={`flex w-full min-h-[36px] items-center justify-between gap-2 px-2.5 py-2 text-left transition hover:bg-[var(--bg-subtle)] ${
+                          isSelected ? 'bg-[var(--accent-soft)]' : ''
+                        }`}
                       >
-                        {sys.shortLabel}
-                      </span>
-                    </button>
-                  );
-                })
-              )}
+                        <span className="truncate text-xs font-medium text-[var(--text-primary)]">
+                          {item.name}
+                        </span>
+                        <span
+                          className="shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium"
+                          style={{
+                            backgroundColor: `${sys.color}20`,
+                            color: sys.color,
+                          }}
+                        >
+                          {sys.shortLabel}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Body Systems */}
+          <section className="space-y-1.5">
+            <div className="px-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Body Systems
             </div>
+
+            {SYSTEM_CONFIGS.map((cfg) => {
+              const isVisible = layerVisibility[cfg.key];
+              const opacity = layerOpacity[cfg.key];
+              const pct = Math.round(opacity * 100);
+
+              return (
+                <div
+                  key={cfg.key}
+                  className={`rounded-lg border transition ${
+                    isVisible
+                      ? 'border-[var(--border-default)] bg-[var(--bg-subtle)]'
+                      : 'border-transparent bg-transparent hover:bg-[var(--bg-subtle)]/60'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onToggleLayer(cfg.key)}
+                    aria-pressed={isVisible}
+                    className="flex w-full min-h-[38px] items-center justify-between px-3 py-2 text-left"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{
+                          backgroundColor: cfg.color,
+                          opacity: isVisible ? 1 : 0.35,
+                        }}
+                      />
+                      <span
+                        className={`text-xs font-medium ${
+                          isVisible ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {cfg.shortLabel}
+                      </span>
+                    </span>
+
+                    <span
+                      className={`h-2.5 w-2.5 rounded-full transition ${
+                        isVisible ? 'bg-[var(--accent-primary)]' : 'bg-[var(--border-strong)]'
+                      }`}
+                    />
+                  </button>
+
+                  {isVisible && (
+                    <div className="space-y-2 px-3 pb-2.5">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="range"
+                          min={0}
+                          max={1}
+                          step={0.01}
+                          value={opacity}
+                          aria-label={`${cfg.shortLabel} opacity`}
+                          onChange={(e) =>
+                            onOpacityChange(cfg.key, parseFloat(e.target.value))
+                          }
+                          className="clinical-slider flex-1"
+                        />
+                        <span className="w-8 text-right font-mono text-[11px] text-[var(--text-muted)]">
+                          {pct}%
+                        </span>
+                      </div>
+
+                      {gender === 'male' && cfg.key === 'muscles' && (
+                        <details className="pt-0.5">
+                          <summary className="cursor-pointer text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                            Structure categories (5)
+                          </summary>
+                          <div
+                            className="mt-1.5 flex flex-wrap gap-1"
+                            aria-label="Male muscular structure categories"
+                          >
+                            {MUSCLE_SUBCATEGORIES.map((sub) => {
+                              const subOn = muscleSubcategoryVisibility[sub.key];
+                              return (
+                                <button
+                                  key={sub.key}
+                                  type="button"
+                                  onClick={() => onToggleMuscleSubcategory(sub.key)}
+                                  aria-pressed={subOn}
+                                  title={`${sub.label} (${sub.count})`}
+                                  className={`rounded border px-2 py-0.5 text-[11px] font-medium transition ${
+                                    subOn
+                                      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                                      : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                                  }`}
+                                >
+                                  {sub.shortLabel}{' '}
+                                  <span className="font-mono text-[10px] opacity-75">
+                                    {sub.count}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+
+          {/* Active Dissection Reset */}
+          {(hiddenIds.size > 0 || isolatedId !== null) && (
+            <section className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-2.5 space-y-1.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+                Dissection Active
+              </div>
+              {isolatedId && (
+                <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-primary)]">
+                  <span className="truncate">
+                    {structures[isolatedId]?.name ?? isolatedId}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onExitIsolation}
+                    className="shrink-0 rounded bg-amber-500/20 px-2 py-1 text-[11px] font-medium text-amber-700 dark:text-amber-200"
+                  >
+                    Exit
+                  </button>
+                </div>
+              )}
+              {hiddenIds.size > 0 && (
+                <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-primary)]">
+                  <span>{hiddenIds.size} hidden</span>
+                  <button
+                    type="button"
+                    onClick={onRestoreAllHidden}
+                    className="shrink-0 rounded bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--accent-text)]"
+                  >
+                    Restore
+                  </button>
+                </div>
+              )}
+            </section>
           )}
         </div>
 
-        {/* Simple System Buttons */}
-        <section className="space-y-1.5">
-          <div className="px-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            Systems
-          </div>
-
-          {SYSTEM_CONFIGS.map((cfg) => {
-            const isVisible = layerVisibility[cfg.key];
-            const opacity = layerOpacity[cfg.key];
-            const pct = Math.round(opacity * 100);
-
-            return (
-              <div
-                key={cfg.key}
-                className={`rounded-lg border transition ${
-                  isVisible
-                    ? 'border-slate-800 bg-slate-900/80'
-                    : 'border-transparent bg-slate-900/35 hover:bg-slate-900/60'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => onToggleLayer(cfg.key)}
-                  aria-pressed={isVisible}
-                  className="flex w-full items-center justify-between px-3 py-2 text-left"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{
-                        backgroundColor: cfg.color,
-                        opacity: isVisible ? 1 : 0.35,
-                      }}
-                    />
-                    <span
-                      className={`text-xs font-medium ${
-                        isVisible ? 'text-slate-100' : 'text-slate-400'
-                      }`}
-                    >
-                      {cfg.shortLabel}
-                    </span>
-                  </span>
-
-                  <span
-                    className={`h-2 w-2 rounded-full transition ${
-                      isVisible ? 'bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.8)]' : 'bg-slate-700'
-                    }`}
-                  />
-                </button>
-
-                {isVisible && (
-                  <div className="space-y-2 px-3 pb-2">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="range"
-                        min={0}
-                        max={1}
-                        step={0.01}
-                        value={opacity}
-                        aria-label={`${cfg.shortLabel} opacity`}
-                        onChange={(e) =>
-                          onOpacityChange(cfg.key, parseFloat(e.target.value))
-                        }
-                        className="clinical-slider flex-1"
-                      />
-                      <span className="w-7 text-right font-mono text-[10px] text-slate-400">
-                        {pct}%
-                      </span>
-                    </div>
-
-                    {gender === 'male' && cfg.key === 'muscles' && (
-                      <div
-                        className="flex flex-wrap gap-1 pt-0.5"
-                        aria-label="Male muscular structure categories"
-                      >
-                        {MUSCLE_SUBCATEGORIES.map((sub) => {
-                          const subOn = muscleSubcategoryVisibility[sub.key];
-                          return (
-                            <button
-                              key={sub.key}
-                              type="button"
-                              onClick={() => onToggleMuscleSubcategory(sub.key)}
-                              aria-pressed={subOn}
-                              title={`${sub.label} (${sub.count})`}
-                              className={`rounded border px-1.5 py-0.5 text-[10px] font-medium transition ${
-                                subOn
-                                  ? 'border-rose-500/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25'
-                                  : 'border-slate-800 bg-slate-950/60 text-slate-500 hover:text-slate-300'
-                              }`}
-                            >
-                              {sub.shortLabel}{' '}
-                              <span className="font-mono text-[9px] opacity-75">
-                                {sub.count}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </section>
-
-        {/* Active Dissection Reset */}
-        {(hiddenIds.size > 0 || isolatedId !== null) && (
-          <section className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 space-y-1.5">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-300">
-              Dissection Active
-            </div>
-            {isolatedId && (
-              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-200">
-                <span className="truncate">
-                  {structures[isolatedId]?.name ?? isolatedId}
-                </span>
-                <button
-                  type="button"
-                  onClick={onExitIsolation}
-                  className="shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-medium text-amber-200 hover:bg-amber-500/30"
-                >
-                  Exit
-                </button>
-              </div>
-            )}
-            {hiddenIds.size > 0 && (
-              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-200">
-                <span>{hiddenIds.size} hidden</span>
-                <button
-                  type="button"
-                  onClick={onRestoreAllHidden}
-                  className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300 hover:bg-slate-700"
-                >
-                  Restore
-                </button>
-              </div>
-            )}
-          </section>
-        )}
-      </div>
-
-      {/* Footer: Terminology Review & About */}
-      <div className="space-y-1.5 border-t border-slate-800/80 p-3">
-        <button
-          type="button"
-          onClick={onOpenReviewQueue}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-[11px] font-medium text-slate-300 transition hover:border-cyan-500/40 hover:bg-slate-800 hover:text-cyan-200"
-        >
-          <ClipboardCheck className="h-3.5 w-3.5 text-cyan-400" />
-          Terminology Review
-        </button>
-        <button
-          type="button"
-          onClick={onOpenAbout}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-500/40 hover:bg-slate-800 hover:text-cyan-200"
-        >
-          <Info className="h-3.5 w-3.5 text-cyan-400" />
-          About &amp; Licences
-        </button>
-      </div>
-    </aside>
+        {/* Footer: About & Reviewer Tools */}
+        <div className="space-y-1.5 border-t border-[var(--border-default)] p-3">
+          <button
+            type="button"
+            onClick={onOpenAbout}
+            className="flex w-full min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+          >
+            <Info className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            About &amp; Licences
+          </button>
+          <button
+            type="button"
+            onClick={onOpenReviewQueue}
+            className="flex w-full min-h-[34px] items-center justify-center gap-1.5 rounded-lg border border-transparent px-3 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" />
+            Terminology Review (Internal)
+          </button>
+        </div>
+      </aside>
+    </>
   );
 });
 

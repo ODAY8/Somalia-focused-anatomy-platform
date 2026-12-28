@@ -1,0 +1,29 @@
+{
+  "phase": "UX-B",
+  "timestamp": "2026-12-28T16:24:44.673Z",
+  "homeDark": {
+    "theme": "dark",
+    "hasHome": true,
+    "hasDesktopNav": true,
+    "navLandmarks": 2
+  },
+  "homeLight": {
+    "theme": "light",
+    "bodyBg": "rgb(248, 250, 252)"
+  },
+  "exploreLight": {
+    "theme": "light",
+    "canvasWidth": 1194,
+    "toolbarHeight": 47,
+    "toolbarChildren": 3
+  },
+  "mobileExplore": {
+    "viewportWidth": 390,
+    "canvasWidth": 390,
+    "canvasPercentWidth": 100,
+    "mobileBottomNavVisible": true,
+    "toolbarHeight": 47,
+    "horizontalOverflowPx": 0
+  },
+  "allChecksPassed": true
+}
