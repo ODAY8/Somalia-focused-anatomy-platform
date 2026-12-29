@@ -185,7 +185,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
       setAuthSubmitting(false);
       setAuthMessage(
         res.ok
-          ? 'Password reset email requested (check local Mailpit at port 55324 in dev).'
+          ? 'Password reset email requested. Please check your inbox for the reset link.'
           : res.error ?? 'Password reset failed.'
       );
     };
