@@ -2,6 +2,7 @@ import {
   parseLearningProgressSafe,
   type AnatomyLearningProgress,
 } from '../utils/anatomyLearningProgress';
+import { mergeRevisionRecord } from '../utils/anatomyRevisionEngine';
 
 export const BACKUP_FORMAT_ID = 'virtual_anatomy_lab_progress_backup';
 export const BACKUP_FORMAT_VERSION = '1.0.0';
@@ -137,27 +138,35 @@ export function mergeProgressBackup(
 ): AnatomyLearningProgress {
   const unionArr = (a: string[], b: string[]) => Array.from(new Set([...a, ...b]));
 
-  // Deduplicate structured assessment attempts by attemptId
+  // Deduplicate structured assessment attempts by attemptId (preserve all; sort newest-first)
   const attMap = new Map(
     (current.structuredAssessmentAttempts ?? []).map((a) => [a.attemptId, a])
   );
   for (const a of imported.structuredAssessmentAttempts ?? []) {
-    if (!attMap.has(a.attemptId)) attMap.set(a.attemptId, a);
+    if (a?.attemptId && !attMap.has(a.attemptId)) attMap.set(a.attemptId, a);
   }
+  const mergedStructuredAttempts = Array.from(attMap.values()).sort(
+    (a, b) =>
+      (b.completedAt || '').localeCompare(a.completedAt || '') ||
+      (a.attemptId || '').localeCompare(b.attemptId || '')
+  );
 
-  // Deduplicate exam history by examId
+  // Deduplicate exam history by examId (preserve all; sort newest-first)
   const examMap = new Map((current.examHistory ?? []).map((e) => [e.examId, e]));
   for (const e of imported.examHistory ?? []) {
-    if (!examMap.has(e.examId)) examMap.set(e.examId, e);
+    if (e?.examId && !examMap.has(e.examId)) examMap.set(e.examId, e);
   }
+  const mergedExamHistory = Array.from(examMap.values()).sort(
+    (a, b) =>
+      (b.completedAt || '').localeCompare(a.completedAt || '') ||
+      (a.examId || '').localeCompare(b.examId || '')
+  );
 
-  // Merge spaced repetition records: keep latest lastReviewedAt
+  // Merge spaced repetition records via canonical mergeRevisionRecord() (preserves both review histories)
   const revMerged = { ...(current.revisionRecords ?? {}) };
   for (const [cid, rec] of Object.entries(imported.revisionRecords ?? {})) {
     const existing = revMerged[cid];
-    if (!existing || (rec.lastReviewedAt && (!existing.lastReviewedAt || rec.lastReviewedAt > existing.lastReviewedAt))) {
-      revMerged[cid] = rec;
-    }
+    revMerged[cid] = existing ? mergeRevisionRecord(existing, rec) : rec;
   }
 
   return {
@@ -180,8 +189,8 @@ export function mergeProgressBackup(
       ...(imported.caseProgressById ?? {}),
       ...(current.caseProgressById ?? {}),
     },
-    structuredAssessmentAttempts: Array.from(attMap.values()).slice(0, 50),
-    examHistory: Array.from(examMap.values()).slice(0, 25),
+    structuredAssessmentAttempts: mergedStructuredAttempts,
+    examHistory: mergedExamHistory,
     revisionRecords: revMerged,
     completedStudyPlanItemIds: unionArr(
       current.completedStudyPlanItemIds ?? [],

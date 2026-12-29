@@ -2369,7 +2369,8 @@ test('Phase 5B-24E: Durable background sync outbox, deterministic IDs, bounded b
   assert.match(swSrc, /addEventListener\('sync'/);
   assert.match(swSrc, /VAL_BACKGROUND_SYNC_TRIGGER/);
   assert.match(appSrc, /enqueueLearningOutboxOperations/);
-  assert.match(appSrc, /processPendingOutbox/);
+  assert.match(appSrc, /synchronizeAccountCycle/);
+  assert.match(syncSrc, /export async function processPendingOutbox/);
   assert.match(appSrc, /visibilitychange/);
   assert.match(accountSrc, /Authentication required/);
   assert.equal(Object.keys(locSo.entries).length, 0);
@@ -2431,7 +2432,7 @@ test('Phase 5B-24F: Cross-device cloud download, lossless deterministic reconcil
   assert.match(platSrc, /\.eq\('user_id', userId\)/);
 
   // 2. Lossless field-level & spaced-repetition reviewHistory reconciliation
-  assert.match(crossSrc, /export function mergeRevisionRecord/);
+  assert.match(crossSrc, /mergeRevisionRecord/);
   assert.match(crossSrc, /export function reconcileLearningProgress/);
   assert.match(crossSrc, /reviewHistory/);
   assert.match(crossSrc, /hasProgressChanged/);
@@ -2441,10 +2442,11 @@ test('Phase 5B-24F: Cross-device cloud download, lossless deterministic reconcil
   assert.match(crossSrc, /supabase\.auth\.getSession\(\)/);
   assert.match(crossSrc, /verifiedUserId !== activeUserId/);
   assert.match(crossSrc, /aborted_account_switch/);
-  assert.match(crossSrc, /storageAdapter\.writeProgress\(reconciled, userScopeId\)/);
+  assert.match(crossSrc, /storage\.writeProgress\(reconciled, userScopeId\)/);
 
-  // 4. Wired cleanly into App.tsx on startup/sign-in & manual sync without infinite re-enqueue loop
-  assert.match(appSrc, /reconcileAccountFromCloud/);
+  // 4. Wired cleanly into App.tsx via ordered Pull-Reconcile-Before-Push without infinite re-enqueue loop
+  assert.match(appSrc, /synchronizeAccountCycle/);
+  assert.match(crossSrc, /reconcileAccountFromCloud/);
   assert.match(appSrc, /suppressNextOutboxEnqueueRef/);
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
@@ -2497,4 +2499,41 @@ test('Phase UX-C3A: Semantic Light/Dark theme coverage for Profile, Account, Aut
 
   // 4. App-level offline & unknown-route banners use semantic tokens
   assert.doesNotMatch(appSrc, /unknown-route-banner[\s\S]{0,200}bg-slate-950/);
+});
+
+test('Phase 5B-24G-B1: Ordered Pull-Reconcile-Before-Push, local_write_failed check, canonical revision replay & untruncated history', () => {
+  const crossSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'crossDeviceSyncService.ts'), 'utf8');
+  const revSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyRevisionEngine.ts'), 'utf8');
+  const bakSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'progressBackup.ts'), 'utf8');
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  // F-01: Per-account single-flight Pull-Reconcile-Before-Push orchestrator
+  assert.match(crossSrc, /activeSyncCyclesByScope = new Map/);
+  assert.match(crossSrc, /export async function synchronizeAccountCycle/);
+  assert.match(crossSrc, /pushSkippedDueToReconciliationFailure/);
+  assert.match(appSrc, /synchronizeAccountCycle/);
+
+  // F-02: Local storage write result explicitly checked in reconcileAccountFromCloud
+  assert.match(crossSrc, /local_write_failed/);
+  assert.match(crossSrc, /const writeRes = await storage\.writeProgress\(reconciled, userScopeId\)/);
+  assert.match(crossSrc, /if \(!writeRes\.ok\)/);
+
+  // F-03 & F-05: Canonical newest-first reviewHistory, commutative tie-breaking & deterministic replay
+  assert.match(revSrc, /export function getRevisionEventKey/);
+  assert.match(revSrc, /export function compareRevisionEventsAsc/);
+  assert.match(revSrc, /export function replayRevisionHistory/);
+  assert.match(revSrc, /export function mergeRevisionRecord/);
+  assert.doesNotMatch(revSrc, /\.slice\(0,\s*30\)/);
+
+  // F-06: Unified backup & anonymous migration revision merge
+  assert.match(bakSrc, /import \{ mergeRevisionRecord \} from '\.\.\/utils\/anatomyRevisionEngine'/);
+  assert.match(bakSrc, /mergeRevisionRecord\(existing, rec\)/);
+
+  // F-04: No destructive 50-attempt or 25-exam truncation
+  assert.doesNotMatch(crossSrc, /\.slice\(0,\s*50\)/);
+  assert.doesNotMatch(bakSrc, /\.slice\(0,\s*50\)/);
+  assert.doesNotMatch(bakSrc, /\.slice\(0,\s*25\)/);
+  assert.doesNotMatch(progSrc, /\.slice\(0,\s*50\)/);
+  assert.doesNotMatch(progSrc, /\.slice\(0,\s*25\)/);
 });

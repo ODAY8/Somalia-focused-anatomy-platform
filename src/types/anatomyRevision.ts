@@ -5,6 +5,7 @@ export type RecallRating = 'again' | 'difficult' | 'good' | 'easy';
 export type RecallDifficulty = 'easy' | 'normal' | 'hard';
 
 export interface RevisionHistoryEntry {
+  eventId?: string;
   reviewedAt: string;
   rating: RecallRating;
   previousIntervalDays: number;

@@ -3,15 +3,25 @@ import type {
   KnowledgeCheckAttemptRecord,
 } from '../utils/anatomyLearningProgress';
 import type { StructuredAssessmentAttemptRecord } from '../types/anatomyAssessment';
-import type {
-  AnatomyRevisionRecord,
-  RevisionHistoryEntry,
-} from '../types/anatomyRevision';
+import type { AnatomyRevisionRecord } from '../types/anatomyRevision';
+import type { SyncStatus } from '../types/platform';
+import {
+  mergeRevisionRecord,
+  replayRevisionHistory,
+} from '../utils/anatomyRevisionEngine';
 import { mergeProgressBackup } from './progressBackup';
 import { ANONYMOUS_USER_SCOPE, storageAdapter } from './storageAdapter';
 import { supabase } from './supabaseClient';
 import { fetchCloudLearningBundle } from './platformService';
-import { classifySyncError } from './backgroundSyncService';
+import {
+  classifySyncError,
+  enqueueLearningOutboxOperations,
+  getOutboxSummaryForUser,
+  processPendingOutbox,
+  type ProcessOutboxResult,
+} from './backgroundSyncService';
+
+export { mergeRevisionRecord, replayRevisionHistory };
 
 export type ReconciliationStatus =
   | 'reconciled'
@@ -19,6 +29,7 @@ export type ReconciliationStatus =
   | 'offline'
   | 'auth_required'
   | 'server_unavailable'
+  | 'local_write_failed'
   | 'aborted_account_switch';
 
 export interface ReconciliationResult {
@@ -26,73 +37,21 @@ export interface ReconciliationResult {
   status: ReconciliationStatus;
   reconciledProgress: AnatomyLearningProgress | null;
   changed: boolean;
+  quotaExceeded?: boolean;
   error?: string;
+}
+
+export interface AccountSyncCycleResult {
+  ok: boolean;
+  syncStatus: SyncStatus;
+  reconciliation: ReconciliationResult;
+  outbox: ProcessOutboxResult | null;
+  pushSkippedDueToReconciliationFailure: boolean;
+  joinedInFlightCycle: boolean;
 }
 
 function unionStrings(a: readonly string[] = [], b: readonly string[] = []): string[] {
   return Array.from(new Set([...a, ...b]));
-}
-
-/**
- * Losslessly merges two spaced-repetition records for the same canonicalConceptId.
- * - Preserves ALL distinct reviewHistory entries (deduped by reviewedAt|rating|nextIntervalDays,
- *   sorted chronologically ascending) so concurrent device reviews are never erased.
- * - Keeps the earliest firstStudiedAt.
- * - Uses the chronologically latest review's schedule (nextReviewAt, currentIntervalDays,
- *   recallDifficulty, revisionStatus, consecutiveCorrectCount).
- * - Recomputes reviewCount / correctRecallCount / incorrectRecallCount non-destructively.
- */
-export function mergeRevisionRecord(
-  localRec: AnatomyRevisionRecord,
-  cloudRec: AnatomyRevisionRecord
-): AnatomyRevisionRecord {
-  const historyMap = new Map<string, RevisionHistoryEntry>();
-  for (const h of [...(localRec.reviewHistory ?? []), ...(cloudRec.reviewHistory ?? [])]) {
-    const key = `${h.reviewedAt}|${h.rating}|${h.nextIntervalDays}`;
-    if (!historyMap.has(key)) {
-      historyMap.set(key, h);
-    }
-  }
-  const mergedHistory = Array.from(historyMap.values()).sort((x, y) =>
-    x.reviewedAt.localeCompare(y.reviewedAt)
-  );
-
-  const localLast = localRec.lastReviewedAt ?? '';
-  const cloudLast = cloudRec.lastReviewedAt ?? '';
-  const latestSource = cloudLast > localLast ? cloudRec : localRec;
-
-  const firstStudiedAt =
-    localRec.firstStudiedAt && cloudRec.firstStudiedAt
-      ? localRec.firstStudiedAt < cloudRec.firstStudiedAt
-        ? localRec.firstStudiedAt
-        : cloudRec.firstStudiedAt
-      : localRec.firstStudiedAt || cloudRec.firstStudiedAt;
-
-  const historyCorrect = mergedHistory.filter((h) => h.rating !== 'again').length;
-  const historyIncorrect = mergedHistory.filter((h) => h.rating === 'again').length;
-
-  return {
-    canonicalConceptId: localRec.canonicalConceptId,
-    firstStudiedAt,
-    lastReviewedAt: latestSource.lastReviewedAt,
-    nextReviewAt: latestSource.nextReviewAt,
-    reviewCount: Math.max(localRec.reviewCount, cloudRec.reviewCount, mergedHistory.length),
-    correctRecallCount: Math.max(
-      localRec.correctRecallCount,
-      cloudRec.correctRecallCount,
-      historyCorrect
-    ),
-    incorrectRecallCount: Math.max(
-      localRec.incorrectRecallCount,
-      cloudRec.incorrectRecallCount,
-      historyIncorrect
-    ),
-    consecutiveCorrectCount: latestSource.consecutiveCorrectCount,
-    currentIntervalDays: latestSource.currentIntervalDays,
-    recallDifficulty: latestSource.recallDifficulty,
-    revisionStatus: latestSource.revisionStatus,
-    reviewHistory: mergedHistory,
-  };
 }
 
 /**
@@ -101,8 +60,9 @@ export function mergeRevisionRecord(
  *
  * Guarantees:
  * - Completed concepts & lessons never disappear when an older snapshot is merged.
- * - Assessment attempts preserve original attemptIds with zero duplicates.
- * - Spaced-repetition reviewHistory events from both devices are preserved.
+ * - Assessment attempts & exam history preserve all distinct IDs (no destructive slicing).
+ * - Spaced-repetition reviewHistory events from both devices are preserved in canonical
+ *   newest-first order and deterministically replayed via mergeRevisionRecord().
  * - Repeated reconciliation with the same inputs produces identical output.
  */
 export function reconcileLearningProgress(
@@ -189,7 +149,7 @@ export function reconcileLearningProgress(
     }
   }
 
-  // 4. Lossless spaced-repetition merge (preserves reviewHistory from both devices)
+  // 4. Canonical lossless spaced-repetition merge + deterministic replay
   const mergedRevision: Record<string, AnatomyRevisionRecord> = {
     ...(local.revisionRecords ?? {}),
   };
@@ -199,6 +159,7 @@ export function reconcileLearningProgress(
   }
 
   // 5. Deduplicated assessment attempts across local + cloud snapshot + cloud assessment_attempts rows
+  //    (no destructive 50-item truncation; sorted deterministically newest-first)
   const attMap = new Map<string, StructuredAssessmentAttemptRecord>();
   for (const att of [
     ...(local.structuredAssessmentAttempts ?? []),
@@ -209,11 +170,26 @@ export function reconcileLearningProgress(
       attMap.set(att.attemptId, att);
     }
   }
-  const mergedAttempts = Array.from(attMap.values())
-    .sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''))
-    .slice(0, 50);
+  const mergedAttempts = Array.from(attMap.values()).sort(
+    (a, b) =>
+      (b.completedAt || '').localeCompare(a.completedAt || '') ||
+      (a.attemptId || '').localeCompare(b.attemptId || '')
+  );
 
-  // 6. Deterministic lessonCompletedAt (keep earliest completion timestamp for each lesson)
+  // 6. Deduplicated exam history (no destructive 25-item truncation; sorted newest-first)
+  const examMap = new Map((local.examHistory ?? []).map((e) => [e.examId, e]));
+  for (const e of cloud?.examHistory ?? []) {
+    if (e?.examId && !examMap.has(e.examId)) {
+      examMap.set(e.examId, e);
+    }
+  }
+  const mergedExamHistory = Array.from(examMap.values()).sort(
+    (a, b) =>
+      (b.completedAt || '').localeCompare(a.completedAt || '') ||
+      (a.examId || '').localeCompare(b.examId || '')
+  );
+
+  // 7. Deterministic lessonCompletedAt (keep earliest completion timestamp for each lesson)
   const mergedLessonCompletedAt: Record<string, string> = { ...(local.lessonCompletedAt ?? {}) };
   for (const [lid, ts] of Object.entries(cloud?.lessonCompletedAt ?? {})) {
     if (!mergedLessonCompletedAt[lid] || ts < mergedLessonCompletedAt[lid]) {
@@ -221,7 +197,7 @@ export function reconcileLearningProgress(
     }
   }
 
-  // 7. Deterministic lastUpdated (strictly idempotent: max of local & cloud, never wall-clock now())
+  // 8. Deterministic lastUpdated (strictly idempotent: max of local & cloud, never wall-clock now())
   const localTs = local.lastUpdated || '';
   const cloudTs = cloud?.lastUpdated || '';
   const deterministicLastUpdated = cloudTs > localTs ? cloudTs : localTs;
@@ -236,6 +212,7 @@ export function reconcileLearningProgress(
     caseProgressById: mergedCases,
     revisionRecords: mergedRevision,
     structuredAssessmentAttempts: mergedAttempts,
+    examHistory: mergedExamHistory,
     lessonCompletedAt: mergedLessonCompletedAt,
     lastUpdated: deterministicLastUpdated,
   };
@@ -248,22 +225,37 @@ export function hasProgressChanged(
   return JSON.stringify(before) !== JSON.stringify(after);
 }
 
+export interface ReconcileAccountOptions {
+  activeUserId: string | null | undefined;
+  getCurrentUserId?: () => string | null | undefined;
+  /** Optional overrides strictly for deterministic unit testing of storage/network failures */
+  storage?: Pick<typeof storageAdapter, 'readProgress' | 'writeProgress'>;
+  fetchBundle?: typeof fetchCloudLearningBundle;
+  getSessionUserId?: () => Promise<{ userId: string | null; error?: string }>;
+}
+
 /**
  * Downloads the verified active user's cloud progress & assessment attempts from Supabase,
  * reconciles them deterministically with the user's local IndexedDB scope, and commits
  * atomically via LocalFirstStorageAdapter.
  *
- * Security invariants:
+ * Security & Storage Integrity invariants:
  * - Never runs for anonymous scope.
  * - Verifies active Supabase session matches activeUserId before download AND before local write.
- * - Never reads or modifies anonymous localStorage/IndexedDB or another user's scope.
+ * - Checks writeProgress() result and NEVER reports 'reconciled' if local commit failed.
  * - Preserves pending sync_outbox entries intact.
  */
-export async function reconcileAccountFromCloud(options: {
-  activeUserId: string | null | undefined;
-  getCurrentUserId?: () => string | null | undefined;
-}): Promise<ReconciliationResult> {
-  const { activeUserId, getCurrentUserId } = options;
+export async function reconcileAccountFromCloud(
+  options: ReconcileAccountOptions
+): Promise<ReconciliationResult> {
+  const {
+    activeUserId,
+    getCurrentUserId,
+    storage = storageAdapter,
+    fetchBundle = fetchCloudLearningBundle,
+    getSessionUserId,
+  } = options;
+
   if (!activeUserId) {
     return { ok: false, status: 'auth_required', reconciledProgress: null, changed: false };
   }
@@ -277,7 +269,7 @@ export async function reconcileAccountFromCloud(options: {
     return { ok: false, status: 'offline', reconciledProgress: null, changed: false };
   }
 
-  if (!supabase) {
+  if (!getSessionUserId && !supabase) {
     return {
       ok: false,
       status: 'server_unavailable',
@@ -288,20 +280,39 @@ export async function reconcileAccountFromCloud(options: {
   }
 
   // 1. Validate active Supabase session matches activeUserId
-  const { data: sessData, error: sessErr } = await supabase.auth.getSession();
-  const verifiedUserId = sessData?.session?.user?.id ?? null;
-  if (sessErr || !verifiedUserId || verifiedUserId !== activeUserId) {
-    return {
-      ok: false,
-      status: 'auth_required',
-      reconciledProgress: null,
-      changed: false,
-      error: 'Authentication session expired or identity mismatch.',
-    };
+  let verifiedUserId: string | null = null;
+  if (getSessionUserId) {
+    const sess = await getSessionUserId();
+    if (sess.error || !sess.userId || sess.userId !== activeUserId) {
+      return {
+        ok: false,
+        status: 'auth_required',
+        reconciledProgress: null,
+        changed: false,
+        error: sess.error ?? 'Authentication session expired or identity mismatch.',
+      };
+    }
+    verifiedUserId = sess.userId;
+  } else if (supabase) {
+    const { data: sessData, error: sessErr } = await supabase.auth.getSession();
+    verifiedUserId = sessData?.session?.user?.id ?? null;
+    if (sessErr || !verifiedUserId || verifiedUserId !== activeUserId) {
+      return {
+        ok: false,
+        status: 'auth_required',
+        reconciledProgress: null,
+        changed: false,
+        error: 'Authentication session expired or identity mismatch.',
+      };
+    }
+  }
+
+  if (!verifiedUserId) {
+    return { ok: false, status: 'auth_required', reconciledProgress: null, changed: false };
   }
 
   // 2. Fetch user-scoped cloud progress + assessment_attempts (RLS-enforced)
-  const bundle = await fetchCloudLearningBundle(verifiedUserId);
+  const bundle = await fetchBundle(verifiedUserId);
   if (!bundle.ok) {
     const kind = classifySyncError(bundle.error, bundle.statusCode);
     return {
@@ -333,7 +344,7 @@ export async function reconcileAccountFromCloud(options: {
   }
 
   // 4. Read local user-scoped progress & reconcile deterministically
-  const localProgress = await storageAdapter.readProgress(userScopeId);
+  const localProgress = await storage.readProgress(userScopeId);
   const reconciled = reconcileLearningProgress(
     localProgress,
     bundle.progress,
@@ -352,7 +363,17 @@ export async function reconcileAccountFromCloud(options: {
   }
 
   if (changed) {
-    await storageAdapter.writeProgress(reconciled, userScopeId);
+    const writeRes = await storage.writeProgress(reconciled, userScopeId);
+    if (!writeRes.ok) {
+      return {
+        ok: false,
+        status: 'local_write_failed',
+        reconciledProgress: null,
+        changed: false,
+        quotaExceeded: Boolean(writeRes.quotaExceeded),
+        error: writeRes.error ?? 'Failed to persist reconciled progress to local storage.',
+      };
+    }
   }
 
   return {
@@ -360,5 +381,189 @@ export async function reconcileAccountFromCloud(options: {
     status: 'reconciled',
     reconciledProgress: reconciled,
     changed,
+  };
+}
+
+/**
+ * Per-account single-flight lock table keyed strictly by userScopeId (`user:<uid>`).
+ * Prevents competing startup/reconnect/visibility/manual sync cycles for the same account
+ * while keeping distinct accounts completely isolated.
+ */
+const activeSyncCyclesByScope = new Map<string, Promise<AccountSyncCycleResult>>();
+
+export interface SynchronizeAccountCycleOptions {
+  activeUserId: string | null | undefined;
+  institutionId: string | null;
+  forceManual?: boolean;
+  getCurrentUserId?: () => string | null | undefined;
+  /** Optional overrides for deterministic unit testing */
+  reconcileFn?: typeof reconcileAccountFromCloud;
+  processOutboxFn?: typeof processPendingOutbox;
+  getOutboxSummaryFn?: typeof getOutboxSummaryForUser;
+  enqueueOutboxFn?: typeof enqueueLearningOutboxOperations;
+  storage?: Pick<typeof storageAdapter, 'readProgress' | 'writeProgress'>;
+}
+
+/**
+ * Authoritative Pull-Reconcile-Before-Push synchronization cycle for an authenticated user:
+ * 1. Enforces per-account single-flight lock (no concurrent pull/push races).
+ * 2. Downloads & reconciles cloud progress locally FIRST via reconcileAccountFromCloud().
+ * 3. Aborts immediately (never pushes!) if reconciliation fails or local write fails.
+ * 4. If reconciliation merged cloud changes and outbox has pending work (or manual Sync),
+ *    refreshes the queued primary progress snapshot with the reconciled result before pushing.
+ * 5. Revalidates active user identity, then processes pending outbox operations.
+ */
+export async function synchronizeAccountCycle(
+  options: SynchronizeAccountCycleOptions
+): Promise<AccountSyncCycleResult> {
+  const { activeUserId } = options;
+  if (!activeUserId) {
+    return {
+      ok: false,
+      syncStatus: 'local_only',
+      reconciliation: {
+        ok: false,
+        status: 'auth_required',
+        reconciledProgress: null,
+        changed: false,
+      },
+      outbox: null,
+      pushSkippedDueToReconciliationFailure: true,
+      joinedInFlightCycle: false,
+    };
+  }
+
+  const userScopeId = `user:${activeUserId}`;
+  const existing = activeSyncCyclesByScope.get(userScopeId);
+  if (existing) {
+    const joinedResult = await existing;
+    return { ...joinedResult, joinedInFlightCycle: true };
+  }
+
+  const cyclePromise = runSynchronizeAccountCycleInternal(options, userScopeId).finally(() => {
+    if (activeSyncCyclesByScope.get(userScopeId) === cyclePromise) {
+      activeSyncCyclesByScope.delete(userScopeId);
+    }
+  });
+
+  activeSyncCyclesByScope.set(userScopeId, cyclePromise);
+  return cyclePromise;
+}
+
+async function runSynchronizeAccountCycleInternal(
+  options: SynchronizeAccountCycleOptions,
+  userScopeId: string
+): Promise<AccountSyncCycleResult> {
+  const {
+    activeUserId,
+    institutionId,
+    forceManual = false,
+    getCurrentUserId,
+    reconcileFn = reconcileAccountFromCloud,
+    processOutboxFn = processPendingOutbox,
+    getOutboxSummaryFn = getOutboxSummaryForUser,
+    enqueueOutboxFn = enqueueLearningOutboxOperations,
+    storage = storageAdapter,
+  } = options;
+
+  // Step 1-4: Pull & Reconcile FIRST (includes session verification & local IDB commit check)
+  const rec = await reconcileFn({
+    activeUserId,
+    getCurrentUserId,
+    storage,
+  });
+
+  if (!rec.ok) {
+    const syncStatus: SyncStatus =
+      rec.status === 'offline'
+        ? 'offline'
+        : rec.status === 'auth_required'
+          ? 'auth_required'
+          : rec.status === 'aborted_account_switch'
+            ? 'local_only'
+            : 'sync_failed';
+
+    return {
+      ok: false,
+      syncStatus,
+      reconciliation: rec,
+      outbox: null,
+      pushSkippedDueToReconciliationFailure: true,
+      joinedInFlightCycle: false,
+    };
+  }
+
+  // Revalidate active account before preparing or pushing outbox operations
+  if (getCurrentUserId && getCurrentUserId() !== activeUserId) {
+    return {
+      ok: false,
+      syncStatus: 'local_only',
+      reconciliation: {
+        ok: false,
+        status: 'aborted_account_switch',
+        reconciledProgress: null,
+        changed: false,
+      },
+      outbox: null,
+      pushSkippedDueToReconciliationFailure: true,
+      joinedInFlightCycle: false,
+    };
+  }
+
+  // Step 5: If outbox already has pending work or user clicked manual Sync, ensure the queued
+  // primary learning_progress payload reflects the RECONCILED state (never an older snapshot!)
+  const preSummary = await getOutboxSummaryFn(activeUserId);
+  if (forceManual || preSummary.totalCount > 0) {
+    const latestReconciled = rec.reconciledProgress ?? (await storage.readProgress(userScopeId));
+    await enqueueOutboxFn({
+      userId: activeUserId,
+      institutionId,
+      progress: latestReconciled,
+    });
+  }
+
+  // Revalidate active account once more immediately before push
+  if (getCurrentUserId && getCurrentUserId() !== activeUserId) {
+    return {
+      ok: false,
+      syncStatus: 'local_only',
+      reconciliation: {
+        ok: false,
+        status: 'aborted_account_switch',
+        reconciledProgress: null,
+        changed: false,
+      },
+      outbox: null,
+      pushSkippedDueToReconciliationFailure: true,
+      joinedInFlightCycle: false,
+    };
+  }
+
+  // Step 6: Push ONLY if there is pending outbox work or manual Sync was requested
+  const postSummary = await getOutboxSummaryFn(activeUserId);
+  if (!forceManual && postSummary.totalCount === 0) {
+    return {
+      ok: true,
+      syncStatus: 'synced',
+      reconciliation: rec,
+      outbox: null,
+      pushSkippedDueToReconciliationFailure: false,
+      joinedInFlightCycle: false,
+    };
+  }
+
+  const outboxRes = await processOutboxFn({
+    activeUserId,
+    forceManual,
+    getCurrentUserId,
+  });
+
+  return {
+    ok: outboxRes.syncStatus === 'synced',
+    syncStatus: outboxRes.syncStatus,
+    reconciliation: rec,
+    outbox: outboxRes,
+    pushSkippedDueToReconciliationFailure: false,
+    joinedInFlightCycle: false,
   };
 }

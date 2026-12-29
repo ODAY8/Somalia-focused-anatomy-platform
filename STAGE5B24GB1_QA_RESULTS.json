@@ -1,0 +1,253 @@
+{
+  "phase": "5B-24G-B1",
+  "timestamp": "2026-12-29T05:31:41.125Z",
+  "allChecksPassed": true,
+  "realBrowserTestsCount": 4,
+  "realBrowserTestsPassed": 4,
+  "deterministicUnitTestsCount": 15,
+  "deterministicUnitTestsPassed": 15,
+  "runtimeExceptions": [],
+  "realBrowserTests": [
+    {
+      "id": "B1-CD1",
+      "name": "Device A (Profile A) uploads newer cloud progress & assessment attempt to live local Supabase",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "progStatus": 201,
+        "asmtStatus": 201
+      }
+    },
+    {
+      "id": "B1-CD2",
+      "name": "Device B reconnect with pending older outbox pulls & reconciles FIRST, replays interleaved revision history, and pushes reconciled snapshot",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "seeded": true,
+        "localLessons": [
+          "lesson_b1_dev_b_older",
+          "lesson_b1_dev_a_newer"
+        ],
+        "cloudLessons": [
+          "lesson_b1_dev_b_older",
+          "lesson_b1_dev_a_newer"
+        ],
+        "localAttempts": [
+          "att_b1_a_01",
+          "att_b1_b_02"
+        ],
+        "cloudAttempts": [
+          "att_b1_a_01",
+          "att_b1_b_02"
+        ],
+        "localExamIds": [
+          "exam_b1_a_1",
+          "exam_b1_b_2"
+        ],
+        "heartReviewCount": 3,
+        "heartConsecutive": 3,
+        "heartIntervalDays": 7,
+        "heartNewestFirstTs": [
+          "2026-12-22T10:00:00.000Z",
+          "2026-12-21T10:00:00.000Z",
+          "2026-12-20T09:00:00.000Z"
+        ],
+        "outboxRemainingCount": 0,
+        "outboxRemainingDetails": []
+      }
+    },
+    {
+      "id": "B1-CD3",
+      "name": "Device B full Chrome restart preserves reconciled history with zero duplicates & strict anonymous isolation",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "s1Lessons": [
+          "lesson_b1_dev_b_older",
+          "lesson_b1_dev_a_newer"
+        ],
+        "s1HeartReviews": 3,
+        "s1Attempts": [
+          "att_b1_a_01",
+          "att_b1_b_02"
+        ],
+        "anonLessons": [
+          "lesson_b1_anon_only"
+        ]
+      }
+    },
+    {
+      "id": "B1-CD4",
+      "name": "Live Supabase RLS blocks Student 2 from reading Student 1 cloud progress or assessment attempts",
+      "type": "real_live_supabase_rls",
+      "status": "PASS",
+      "evidence": {
+        "stu2ProgRows": 0,
+        "stu2AsmtRows": 0
+      }
+    }
+  ],
+  "deterministicUnitTests": [
+    {
+      "id": "A",
+      "name": "Pull/reconcile completes before push and pushes reconciled state",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "callOrder": [
+          "pull_reconcile",
+          "refresh_outbox_with_reconciled",
+          "push_outbox"
+        ],
+        "pushedLessons": [
+          "lesson_device_b",
+          "lesson_device_a"
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "name": "Per-account single-flight lock prevents competing sync cycles while isolating distinct users",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "userARuns": 1,
+        "userBRuns": 1,
+        "r2Joined": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "Generic storage error returns local_write_failed and skips push",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "status": "local_write_failed",
+        "pushCalled": false
+      }
+    },
+    {
+      "id": "D",
+      "name": "QuotaExceededError returns local_write_failed with quotaExceeded=true",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "status": "local_write_failed",
+        "quotaExceeded": true
+      }
+    },
+    {
+      "id": "E",
+      "name": "Aborted local transaction returns local_write_failed without reporting reconciled",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "status": "local_write_failed",
+        "error": "IndexedDB transactional progress write aborted."
+      }
+    },
+    {
+      "id": "F",
+      "name": "Canonical reviewHistory ordering is newest-first across scheduleNextRevision and mergeRevisionRecord",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "order": [
+          "2026-12-22T10:00:00.000Z",
+          "2026-12-20T10:00:00.000Z"
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "name": "Revision history deduplicates identical events by eventId or content fallback",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "count": 1
+      }
+    },
+    {
+      "id": "H",
+      "name": "Equal timestamp events resolve deterministically and commutatively (merge(A,B) === merge(B,A))",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "commutative": true,
+        "ratingsNewestFirst": [
+          "good",
+          "again"
+        ]
+      }
+    },
+    {
+      "id": "I",
+      "name": "Interleaved offline revision sessions replay deterministically via scheduleNextRevision()",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "reviewHistoryCount": 3,
+        "consecutiveCorrectCount": 3,
+        "currentIntervalDays": 7
+      }
+    },
+    {
+      "id": "J",
+      "name": "Repeated reconciliation is strictly idempotent",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "idempotent": true
+      }
+    },
+    {
+      "id": "K",
+      "name": "Backup import preserves all 4 interleaved review events (A,C + B,D) with zero duplicates on repeat",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "afterFirstImport": 4,
+        "afterSecondImport": 4
+      }
+    },
+    {
+      "id": "L",
+      "name": "Anonymous-to-account migration path preserves both review histories via mergeProgressBackup",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "survivingEvents": 2
+      }
+    },
+    {
+      "id": "M",
+      "name": "Preserves >30 revision events losslessly in newest-first order",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "retainedEvents": 35,
+        "newest": "2026-11-04T10:00:00.000Z"
+      }
+    },
+    {
+      "id": "N",
+      "name": "Preserves >50 structured assessment attempts without truncation across merge & reconcile",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "retainedAttempts": 65
+      }
+    },
+    {
+      "id": "O",
+      "name": "Preserves >25 exam history entries sorted chronologically newest-first",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "retainedExams": 33,
+        "newestExamId": "exam_cloud_15"
+      }
+    }
+  ]
+}

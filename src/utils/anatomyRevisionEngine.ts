@@ -5,6 +5,7 @@ import type {
   RecallDifficulty,
   RecallRating,
   RevisionDashboardSummary,
+  RevisionHistoryEntry,
   RevisionRecommendation,
   RevisionScheduleConfig,
   RevisionStatus,
@@ -147,7 +148,187 @@ export function scheduleNextRevision(
     currentIntervalDays: nextIntervalDays,
     recallDifficulty: nextDifficulty,
     revisionStatus: nextStatus,
-    reviewHistory: [historyEntry, ...base.reviewHistory].slice(0, 30),
+    // Canonical reviewHistory order: newest-first, lossless (no destructive 30-item truncation)
+    reviewHistory: [historyEntry, ...base.reviewHistory],
+  };
+}
+
+const RATING_ORDER: Record<RecallRating, number> = {
+  again: 0,
+  difficult: 1,
+  good: 2,
+  easy: 3,
+};
+
+function isValidRecallRating(value: unknown): value is RecallRating {
+  return value === 'again' || value === 'difficult' || value === 'good' || value === 'easy';
+}
+
+function isValidIsoTimestamp(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0 && !Number.isNaN(Date.parse(value));
+}
+
+/**
+ * Stable deduplication identity for a review event.
+ * Uses explicit eventId when present; otherwise falls back to the immutable
+ * event tuple (reviewedAt, rating) — never derived interval outputs that change
+ * when interleaved offline history is replayed.
+ */
+export function getRevisionEventKey(entry: RevisionHistoryEntry): string {
+  if (typeof entry.eventId === 'string' && entry.eventId.trim().length > 0) {
+    return `id:${entry.eventId.trim()}`;
+  }
+  return `ts:${entry.reviewedAt}|${entry.rating}`;
+}
+
+/**
+ * Strictly commutative ascending comparator for reviewHistory events.
+ * Resolves identical timestamps deterministically using immutable fields only.
+ */
+export function compareRevisionEventsAsc(
+  a: RevisionHistoryEntry,
+  b: RevisionHistoryEntry
+): number {
+  const tsCmp = (a.reviewedAt || '').localeCompare(b.reviewedAt || '');
+  if (tsCmp !== 0) return tsCmp;
+  const rankA = isValidRecallRating(a.rating) ? RATING_ORDER[a.rating] : 99;
+  const rankB = isValidRecallRating(b.rating) ? RATING_ORDER[b.rating] : 99;
+  if (rankA !== rankB) return rankA - rankB;
+  return (a.eventId ?? '').localeCompare(b.eventId ?? '');
+}
+
+export interface RevisionReplayOutcome {
+  record: AnatomyRevisionRecord;
+  replayedEventCount: number;
+  unreplayableEventCount: number;
+}
+
+/**
+ * Replays a merged set of reviewHistory events chronologically through the existing
+ * scheduleNextRevision() engine without fabricating missing ratings or timestamps.
+ * Stores the resulting reviewHistory in canonical newest-first order.
+ */
+export function replayRevisionHistory(
+  canonicalConceptId: string,
+  firstStudiedAt: string,
+  events: readonly RevisionHistoryEntry[],
+  config: RevisionScheduleConfig = DEFAULT_REVISION_CONFIG
+): RevisionReplayOutcome {
+  const dedupedMap = new Map<string, RevisionHistoryEntry>();
+  for (const ev of events) {
+    if (!ev || typeof ev !== 'object') continue;
+    const key = getRevisionEventKey(ev);
+    if (!dedupedMap.has(key)) {
+      dedupedMap.set(key, ev);
+    }
+  }
+
+  const sortedAsc = Array.from(dedupedMap.values()).sort(compareRevisionEventsAsc);
+  const replayable: RevisionHistoryEntry[] = [];
+  const unreplayable: RevisionHistoryEntry[] = [];
+
+  for (const ev of sortedAsc) {
+    if (isValidIsoTimestamp(ev.reviewedAt) && isValidRecallRating(ev.rating)) {
+      replayable.push(ev);
+    } else {
+      unreplayable.push(ev);
+    }
+  }
+
+  let current = createInitialRevisionRecord(canonicalConceptId, firstStudiedAt);
+  const replayedEntries: RevisionHistoryEntry[] = [];
+
+  for (const ev of replayable) {
+    const next = scheduleNextRevision(current, canonicalConceptId, ev.rating, ev.reviewedAt, config);
+    const computedEntry = next.reviewHistory[0];
+    replayedEntries.push(
+      ev.eventId ? { ...computedEntry, eventId: ev.eventId } : computedEntry
+    );
+    current = next;
+  }
+
+  // Canonical newest-first order: newest replayed events first, followed by any preserved unreplayable events
+  const canonicalNewestFirst = [...replayedEntries].reverse().concat(unreplayable);
+
+  return {
+    record: {
+      ...current,
+      firstStudiedAt,
+      reviewHistory: canonicalNewestFirst,
+    },
+    replayedEventCount: replayable.length,
+    unreplayableEventCount: unreplayable.length,
+  };
+}
+
+/**
+ * Canonical, commutative, idempotent merge of two spaced-repetition records.
+ * - Preserves earliest valid firstStudiedAt.
+ * - Preserves every distinct reviewHistory event from both devices in canonical newest-first order.
+ * - Replays valid chronological history via scheduleNextRevision() so interleaved offline
+ *   sessions converge identically regardless of which device is local.
+ * - Preserves monotonic baseline counts if historical records predate full reviewHistory retention.
+ */
+export function mergeRevisionRecord(
+  localRec: AnatomyRevisionRecord,
+  cloudRec: AnatomyRevisionRecord,
+  config: RevisionScheduleConfig = DEFAULT_REVISION_CONFIG
+): AnatomyRevisionRecord {
+  const firstStudiedAt =
+    localRec.firstStudiedAt && cloudRec.firstStudiedAt
+      ? localRec.firstStudiedAt < cloudRec.firstStudiedAt
+        ? localRec.firstStudiedAt
+        : cloudRec.firstStudiedAt
+      : localRec.firstStudiedAt || cloudRec.firstStudiedAt;
+
+  const combinedEvents = [
+    ...(localRec.reviewHistory ?? []),
+    ...(cloudRec.reviewHistory ?? []),
+  ];
+
+  const replay = replayRevisionHistory(
+    localRec.canonicalConceptId,
+    firstStudiedAt,
+    combinedEvents,
+    config
+  );
+
+  if (replay.replayedEventCount > 0) {
+    const rec = replay.record;
+    return {
+      ...rec,
+      firstStudiedAt,
+      reviewCount: Math.max(rec.reviewCount, localRec.reviewCount, cloudRec.reviewCount),
+      correctRecallCount: Math.max(
+        rec.correctRecallCount,
+        localRec.correctRecallCount,
+        cloudRec.correctRecallCount
+      ),
+      incorrectRecallCount: Math.max(
+        rec.incorrectRecallCount,
+        localRec.incorrectRecallCount,
+        cloudRec.incorrectRecallCount
+      ),
+    };
+  }
+
+  // Fallback when neither record has replayable reviewHistory events: commutative deterministic pick
+  const pickCloud =
+    (cloudRec.lastReviewedAt ?? '').localeCompare(localRec.lastReviewedAt ?? '') > 0 ||
+    ((cloudRec.lastReviewedAt ?? '') === (localRec.lastReviewedAt ?? '') &&
+      (cloudRec.reviewCount > localRec.reviewCount ||
+        (cloudRec.reviewCount === localRec.reviewCount &&
+          cloudRec.currentIntervalDays > localRec.currentIntervalDays)));
+  const winner = pickCloud ? cloudRec : localRec;
+
+  return {
+    ...winner,
+    canonicalConceptId: localRec.canonicalConceptId,
+    firstStudiedAt,
+    reviewCount: Math.max(localRec.reviewCount, cloudRec.reviewCount),
+    correctRecallCount: Math.max(localRec.correctRecallCount, cloudRec.correctRecallCount),
+    incorrectRecallCount: Math.max(localRec.incorrectRecallCount, cloudRec.incorrectRecallCount),
+    reviewHistory: replay.record.reviewHistory,
   };
 }
 

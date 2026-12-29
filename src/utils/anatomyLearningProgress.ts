@@ -280,7 +280,10 @@ export function recordExamAttempt(
   for (const sys of summary.missedSystems) {
     nextMissed[sys] = (nextMissed[sys] ?? 0) + 1;
   }
-  const nextHistory = [summary, ...(progress.examHistory ?? [])].slice(0, 25);
+  const existing = progress.examHistory ?? [];
+  const nextHistory = existing.some((e) => e.examId === summary.examId)
+    ? existing
+    : [summary, ...existing];
   return {
     ...progress,
     examHistory: nextHistory,
@@ -596,7 +599,11 @@ export function recordStructuredAssessmentAttempt(
   progress: AnatomyLearningProgress,
   attempt: StructuredAssessmentAttemptRecord
 ): AnatomyLearningProgress {
-  const nextAttempts = [attempt, ...(progress.structuredAssessmentAttempts ?? [])].slice(0, 50);
+  const existing = progress.structuredAssessmentAttempts ?? [];
+  // Append-only: never overwrite an already submitted attempt with the same attemptId
+  const nextAttempts = existing.some((a) => a.attemptId === attempt.attemptId)
+    ? existing
+    : [attempt, ...existing];
   return {
     ...progress,
     structuredAssessmentAttempts: nextAttempts,

@@ -57,9 +57,8 @@ import { useOfflineStatusManager } from './services/offlineStatus';
 import {
   enqueueLearningOutboxOperations,
   getOutboxSummaryForUser,
-  processPendingOutbox,
 } from './services/backgroundSyncService';
-import { reconcileAccountFromCloud } from './services/crossDeviceSyncService';
+import { synchronizeAccountCycle } from './services/crossDeviceSyncService';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -455,7 +454,7 @@ export const App: React.FC = () => {
     offlineStatus.snapshot.networkState,
   ]);
 
-  // Phase 5B-24E: Event-driven durable sync triggers (startup, online, visibilitychange, SW sync message — zero polling!)
+  // Phase 5B-24E + 5B-24G-B1: Pull-Reconcile-Before-Push single-flight sync orchestrator (zero polling!)
   const runDurableOutboxSync = useCallback(
     async (forceManual = false) => {
       const uid = auth.user?.id;
@@ -465,16 +464,50 @@ export const App: React.FC = () => {
         return;
       }
       setSyncStatus('syncing');
-      const res = await processPendingOutbox({
+      const cycle = await synchronizeAccountCycle({
         activeUserId: uid,
+        institutionId: auth.profile?.institution_id ?? null,
         forceManual,
         getCurrentUserId: () => activeUserIdRef.current,
       });
-      setPendingOutboxCount(res.remainingPendingCount + res.needsAttentionCount);
-      setSyncStatus(res.syncStatus);
-      offlineStatus.reportServerUnreachable(res.syncStatus === 'sync_failed');
+
+      if (activeUserIdRef.current !== uid) return;
+
+      if (cycle.reconciliation.status === 'local_write_failed') {
+        offlineStatus.reportLocalSaveResult({
+          ok: false,
+          quotaExceeded: cycle.reconciliation.quotaExceeded,
+          error: cycle.reconciliation.error,
+        });
+      }
+
+      if (
+        cycle.reconciliation.ok &&
+        cycle.reconciliation.changed &&
+        cycle.reconciliation.reconciledProgress
+      ) {
+        suppressNextOutboxEnqueueRef.current = true;
+        setLearningProgress(cycle.reconciliation.reconciledProgress);
+      }
+
+      if (cycle.outbox) {
+        setPendingOutboxCount(
+          cycle.outbox.remainingPendingCount + cycle.outbox.needsAttentionCount
+        );
+      } else {
+        const summary = await getOutboxSummaryForUser(uid);
+        if (activeUserIdRef.current === uid) {
+          setPendingOutboxCount(summary.totalCount);
+        }
+      }
+
+      setSyncStatus(cycle.syncStatus);
+      offlineStatus.reportServerUnreachable(
+        cycle.syncStatus === 'sync_failed' &&
+          cycle.reconciliation.status !== 'local_write_failed'
+      );
     },
-    [auth.user?.id, offlineStatus.reportServerUnreachable]
+    [auth.user?.id, auth.profile?.institution_id, offlineStatus.reportLocalSaveResult, offlineStatus.reportServerUnreachable]
   );
 
   useEffect(() => {
@@ -487,25 +520,11 @@ export const App: React.FC = () => {
     void getOutboxSummaryForUser(uid).then((summary) => {
       if (!active) return;
       setPendingOutboxCount(summary.totalCount);
-      if (summary.totalCount > 0 && navigator.onLine !== false) {
-        void runDurableOutboxSync(false);
-      }
     });
 
-    // Phase 5B-24F: Pull & deterministically reconcile cloud learning history on sign-in / startup
+    // Phase 5B-24G-B1: Single ordered Pull-Reconcile-Before-Push cycle on sign-in / startup
     if (navigator.onLine !== false) {
-      void reconcileAccountFromCloud({
-        activeUserId: uid,
-        getCurrentUserId: () => activeUserIdRef.current,
-      }).then((rec) => {
-        if (!active) return;
-        if (rec.status === 'auth_required') {
-          setSyncStatus('auth_required');
-        } else if (rec.ok && rec.changed && rec.reconciledProgress) {
-          suppressNextOutboxEnqueueRef.current = true;
-          setLearningProgress(rec.reconciledProgress);
-        }
-      });
+      void runDurableOutboxSync(false);
     }
 
     const onOnline = () => void runDurableOutboxSync(false);
@@ -1990,20 +2009,7 @@ export const App: React.FC = () => {
           onDismissAnonymousMigration={() => setPendingMigrationPreview(null)}
           onSyncNow={async () => {
             if (!auth.user) return;
-            await enqueueLearningOutboxOperations({
-              userId: auth.user.id,
-              institutionId: auth.profile?.institution_id ?? null,
-              progress: learningProgress,
-            });
             await runDurableOutboxSync(true);
-            const rec = await reconcileAccountFromCloud({
-              activeUserId: auth.user.id,
-              getCurrentUserId: () => activeUserIdRef.current,
-            });
-            if (rec.ok && rec.changed && rec.reconciledProgress) {
-              suppressNextOutboxEnqueueRef.current = true;
-              setLearningProgress(rec.reconciledProgress);
-            }
           }}
           onNavigateRoute={(r) => {
             navigateToRoute(r);
