@@ -2,6 +2,14 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import type { Session, User } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from '../services/supabaseClient';
 import type { UserProfileRecord } from '../types/platform';
+import {
+  formatAuthErrorMessage,
+  getAuthRedirectUrl,
+  parseAuthCallbackError,
+  scrubAuthParamsFromUrl,
+  validateNewPassword,
+  type AuthCallbackError,
+} from '../utils/authFlowHelpers';
 
 interface AuthContextValue {
   isConfigured: boolean;
@@ -10,15 +18,23 @@ interface AuthContextValue {
   profile: UserProfileRecord | null;
   loading: boolean;
   error: string | null;
+  isPasswordRecovery: boolean;
+  callbackError: AuthCallbackError | null;
   clearError: () => void;
+  clearCallbackError: () => void;
   signIn: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   signUp: (
     email: string,
     password: string,
     displayName: string
   ) => Promise<{ ok: boolean; needsEmailVerification?: boolean; error?: string }>;
+  resendVerificationEmail: (email: string) => Promise<{ ok: boolean; error?: string }>;
   signOut: () => Promise<void>;
   requestPasswordReset: (email: string) => Promise<{ ok: boolean; error?: string }>;
+  updatePassword: (
+    newPassword: string,
+    confirmPassword: string
+  ) => Promise<{ ok: boolean; error?: string }>;
   updateOwnProfile: (updates: {
     display_name?: string;
     preferred_language?: 'en' | 'en+so' | 'so';
@@ -34,6 +50,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<UserProfileRecord | null>(null);
   const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
   const [error, setError] = useState<string | null>(null);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(false);
+  const [callbackError, setCallbackError] = useState<AuthCallbackError | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return parseAuthCallbackError(window.location.search, window.location.hash);
+  });
+
+  const scrubBrowserAuthUrl = useCallback(() => {
+    if (typeof window === 'undefined' || !window.history?.replaceState) return;
+    const cleaned = scrubAuthParamsFromUrl({
+      pathname: window.location.pathname,
+      search: window.location.search,
+      hash: window.location.hash,
+    });
+    if (cleaned !== null) {
+      window.history.replaceState(window.history.state, '', cleaned);
+    }
+  }, []);
 
   const loadProfileForUser = useCallback(async (userId: string) => {
     if (!supabase) return;
@@ -49,6 +82,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setProfile((data as UserProfileRecord | null) ?? null);
     }
   }, []);
+
+  useEffect(() => {
+    // Scrub callback error fragments immediately if present (no valid session token to consume)
+    if (callbackError) {
+      scrubBrowserAuthUrl();
+    }
+  }, [callbackError, scrubBrowserAuthUrl]);
 
   useEffect(() => {
     if (!supabase) {
@@ -70,6 +110,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (currentSession?.user) {
           void loadProfileForUser(currentSession.user.id);
         }
+        scrubBrowserAuthUrl();
         setLoading(false);
       })
       .catch(() => {
@@ -79,15 +120,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Single authoritative session listener
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!active) return;
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(Boolean(nextSession?.user));
+        setCallbackError(null);
+      } else if (event === 'SIGNED_OUT') {
+        setIsPasswordRecovery(false);
+      }
       if (nextSession?.user) {
         void loadProfileForUser(nextSession.user.id);
       } else {
         setProfile(null);
       }
+      scrubBrowserAuthUrl();
       setLoading(false);
     });
 
@@ -95,19 +143,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       active = false;
       subscription.unsubscribe();
     };
-  }, [loadProfileForUser]);
+  }, [loadProfileForUser, scrubBrowserAuthUrl]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     if (!supabase) return { ok: false, error: 'Authentication service is not configured.' };
     setError(null);
+    setCallbackError(null);
     const { error: err } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
     });
     if (err) {
-      setError(err.message);
-      return { ok: false, error: err.message };
+      const friendly = formatAuthErrorMessage(err.message, 'sign_in');
+      setError(friendly);
+      return { ok: false, error: friendly };
     }
+    setIsPasswordRecovery(false);
     return { ok: true };
   }, []);
 
@@ -115,26 +166,59 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signUp = useCallback(async (email: string, password: string, displayName: string) => {
     if (!supabase) return { ok: false, error: 'Authentication service is not configured.' };
     setError(null);
+    setCallbackError(null);
     const { data, error: err } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
+        emailRedirectTo: getAuthRedirectUrl('/account'),
         data: {
           display_name: displayName.trim() || 'Student',
         },
       },
     });
     if (err) {
-      setError(err.message);
-      return { ok: false, error: err.message };
+      const friendly = formatAuthErrorMessage(err.message, 'sign_up');
+      setError(friendly);
+      return { ok: false, error: friendly };
+    }
+    // Supabase returns an empty identities array when email confirmation is enabled and the email already exists
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      const duplicateMsg =
+        'An account with this email address already exists. Please sign in or reset your password.';
+      setError(duplicateMsg);
+      return { ok: false, error: duplicateMsg };
     }
     const needsVerification = Boolean(data.user && !data.session);
     return { ok: true, needsEmailVerification: needsVerification };
   }, []);
 
+  const resendVerificationEmail = useCallback(async (email: string) => {
+    if (!supabase) return { ok: false, error: 'Authentication service is not configured.' };
+    const trimmed = email.trim();
+    if (!trimmed) {
+      return { ok: false, error: 'Please enter your email address first.' };
+    }
+    setError(null);
+    const { error: err } = await supabase.auth.resend({
+      type: 'signup',
+      email: trimmed,
+      options: {
+        emailRedirectTo: getAuthRedirectUrl('/account'),
+      },
+    });
+    if (err) {
+      const friendly = formatAuthErrorMessage(err.message, 'resend');
+      setError(friendly);
+      return { ok: false, error: friendly };
+    }
+    return { ok: true };
+  }, []);
+
   const signOut = useCallback(async () => {
     if (!supabase) return;
     setError(null);
+    setIsPasswordRecovery(false);
     await supabase.auth.signOut();
     setSession(null);
     setUser(null);
@@ -144,15 +228,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const requestPasswordReset = useCallback(async (email: string) => {
     if (!supabase) return { ok: false, error: 'Authentication service is not configured.' };
     setError(null);
+    setCallbackError(null);
     const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/account`,
+      redirectTo: getAuthRedirectUrl('/account'),
     });
     if (err) {
-      setError(err.message);
-      return { ok: false, error: err.message };
+      const friendly = formatAuthErrorMessage(err.message, 'reset');
+      setError(friendly);
+      return { ok: false, error: friendly };
     }
     return { ok: true };
   }, []);
+
+  const updatePassword = useCallback(
+    async (newPassword: string, confirmPassword: string) => {
+      if (!supabase) return { ok: false, error: 'Authentication service is not configured.' };
+      if (!session || !user) {
+        const unauthErr =
+          'Your recovery session is missing or expired. Please request a new password reset email.';
+        setError(unauthErr);
+        return { ok: false, error: unauthErr };
+      }
+      const validation = validateNewPassword(newPassword, confirmPassword);
+      if (!validation.valid) {
+        setError(validation.error ?? 'Invalid password.');
+        return { ok: false, error: validation.error };
+      }
+      setError(null);
+      const { error: err } = await supabase.auth.updateUser({ password: newPassword });
+      if (err) {
+        const friendly = formatAuthErrorMessage(err.message, 'update_password');
+        setError(friendly);
+        return { ok: false, error: friendly };
+      }
+      setIsPasswordRecovery(false);
+      return { ok: true };
+    },
+    [session, user]
+  );
 
   const updateOwnProfile = useCallback(
     async (updates: { display_name?: string; preferred_language?: 'en' | 'en+so' | 'so' }) => {
@@ -189,11 +302,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         profile,
         loading,
         error,
+        isPasswordRecovery,
+        callbackError,
         clearError: () => setError(null),
+        clearCallbackError: () => setCallbackError(null),
         signIn,
         signUp,
+        resendVerificationEmail,
         signOut,
         requestPasswordReset,
+        updatePassword,
         updateOwnProfile,
         refreshProfile,
       }}

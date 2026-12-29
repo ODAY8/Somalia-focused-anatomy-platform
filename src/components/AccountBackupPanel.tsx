@@ -5,9 +5,11 @@ import {
   Clock,
   Cloud,
   Download,
+  KeyRound,
   Laptop,
   LogIn,
   LogOut,
+  Mail,
   RefreshCw,
   Shield,
   Upload,
@@ -27,6 +29,7 @@ import {
 import type { AnonymousMigrationPreview } from '../services/accountSyncService';
 import type { AppRouteKey } from '../utils/appRouter';
 import { useAuth } from '../contexts/AuthContext';
+import { MIN_PASSWORD_LENGTH, validateNewPassword } from '../utils/authFlowHelpers';
 import type { PwaCapabilities, PwaInstallStatus } from '../services/pwaCapabilities';
 import type {
   CacheStorageDiagnostics,
@@ -151,6 +154,16 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
     const [authMessage, setAuthMessage] = useState<string | null>(null);
     const [authSubmitting, setAuthSubmitting] = useState(false);
 
+    const [pendingVerificationEmail, setPendingVerificationEmail] = useState<string | null>(null);
+    const [resendingVerification, setResendingVerification] = useState(false);
+    const [resendMessage, setResendMessage] = useState<string | null>(null);
+
+    const [newPassword, setNewPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [recoverySubmitting, setRecoverySubmitting] = useState(false);
+    const [recoveryError, setRecoveryError] = useState<string | null>(null);
+    const [recoverySuccess, setRecoverySuccess] = useState<string | null>(null);
+
     const [editName, setEditName] = useState(auth.profile?.display_name ?? '');
     const [profileSaved, setProfileSaved] = useState(false);
 
@@ -185,22 +198,73 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
 
     const handleSignUp = async (e: React.FormEvent) => {
       e.preventDefault();
+      if (authSubmitting) return;
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        setAuthMessage(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`);
+        return;
+      }
       setAuthSubmitting(true);
       setAuthMessage(null);
-      const res = await auth.signUp(email, password, displayName);
+      setResendMessage(null);
+      const submittedEmail = email.trim();
+      const res = await auth.signUp(submittedEmail, password, displayName);
       setAuthSubmitting(false);
       if (res.ok) {
         setEmail('');
         setPassword('');
         setDisplayName('');
         if (res.needsEmailVerification) {
-          setAuthMessage('Account created. Please check your email to verify your address.');
+          setPendingVerificationEmail(submittedEmail);
+          setAuthMessage(
+            'Account created. Please check your email and click the verification link to activate your account.'
+          );
         } else {
+          setPendingVerificationEmail(null);
           setAuthMessage('Account created and signed in.');
           onNavigateRoute('account');
         }
       } else {
         setAuthMessage(res.error ?? 'Registration failed.');
+      }
+    };
+
+    const handleResendVerification = async (targetEmail: string) => {
+      if (resendingVerification) return;
+      const trimmed = targetEmail.trim();
+      if (!trimmed) {
+        setResendMessage('Please enter your email address first.');
+        return;
+      }
+      setResendingVerification(true);
+      setResendMessage(null);
+      const res = await auth.resendVerificationEmail(trimmed);
+      setResendingVerification(false);
+      setResendMessage(
+        res.ok
+          ? 'Verification email sent. Please check your inbox and spam folder.'
+          : res.error ?? 'Could not resend verification email.'
+      );
+    };
+
+    const handleUpdateRecoveredPassword = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (recoverySubmitting) return;
+      const validation = validateNewPassword(newPassword, confirmPassword);
+      if (!validation.valid) {
+        setRecoveryError(validation.error ?? 'Invalid password.');
+        return;
+      }
+      setRecoverySubmitting(true);
+      setRecoveryError(null);
+      setRecoverySuccess(null);
+      const res = await auth.updatePassword(newPassword, confirmPassword);
+      setRecoverySubmitting(false);
+      setNewPassword('');
+      setConfirmPassword('');
+      if (res.ok) {
+        setRecoverySuccess('Your password has been updated. You are signed in with your new password.');
+      } else {
+        setRecoveryError(res.error ?? 'Could not update your password.');
       }
     };
 
@@ -336,6 +400,146 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
         </div>
 
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 pb-20 lg:pb-4 space-y-3.5 text-xs">
+          {/* Auth Callback Error Banner (expired/invalid verification or recovery links) */}
+          {auth.callbackError && (
+            <div
+              role="alert"
+              data-testid="auth-callback-error-banner"
+              className="rounded-xl border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] p-3.5 space-y-2.5 text-[var(--status-danger-text)] shadow-sm"
+            >
+              <div className="flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="space-y-1 min-w-0">
+                  <div className="text-xs font-semibold">
+                    {auth.callbackError.isExpired
+                      ? 'Authentication Link Expired'
+                      : 'Authentication Link Invalid'}
+                  </div>
+                  <p className="text-[11px] leading-relaxed break-words">
+                    {auth.callbackError.userMessage}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-testid="callback-error-return-signin-btn"
+                  onClick={() => {
+                    auth.clearCallbackError();
+                    setAuthMessage(null);
+                    onNavigateRoute('sign_in');
+                  }}
+                  className="min-h-[38px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)]"
+                >
+                  Return to Sign In
+                </button>
+                <button
+                  type="button"
+                  data-testid="callback-error-dismiss-btn"
+                  onClick={() => auth.clearCallbackError()}
+                  className="min-h-[38px] rounded-lg px-2.5 py-1.5 text-[11px] font-medium underline hover:opacity-80"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Recovery Password Updated Confirmation */}
+          {recoverySuccess && (
+            <div
+              role="status"
+              data-testid="recovery-success-banner"
+              className="rounded-xl border border-[var(--status-success-border)] bg-[var(--status-success-bg)] p-3.5 flex items-start gap-2 text-[var(--status-success-text)] shadow-sm"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="flex-1 text-[11px] leading-relaxed">{recoverySuccess}</div>
+              <button
+                type="button"
+                aria-label="Dismiss password update confirmation"
+                onClick={() => setRecoverySuccess(null)}
+                className="text-[11px] underline shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Set New Password Form — strictly gated to active authenticated PASSWORD_RECOVERY session */}
+          {auth.isPasswordRecovery && auth.session && auth.user && (
+            <form
+              data-testid="password-recovery-form"
+              onSubmit={handleUpdateRecoveredPassword}
+              className="rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)] p-4 space-y-3 shadow-sm"
+            >
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                <KeyRound className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
+                Set New Password
+              </div>
+              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                Choose a new password for your account ({auth.user.email}). Your password must be at
+                least {MIN_PASSWORD_LENGTH} characters long.
+              </p>
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-recovery-new-password"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  New password
+                </label>
+                <input
+                  id="val-recovery-new-password"
+                  type="password"
+                  required
+                  minLength={MIN_PASSWORD_LENGTH}
+                  autoComplete="new-password"
+                  data-testid="recovery-new-password-input"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder={`New password (min ${MIN_PASSWORD_LENGTH} characters)`}
+                  className={inputClass}
+                />
+              </div>
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-recovery-confirm-password"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  Confirm new password
+                </label>
+                <input
+                  id="val-recovery-confirm-password"
+                  type="password"
+                  required
+                  minLength={MIN_PASSWORD_LENGTH}
+                  autoComplete="new-password"
+                  data-testid="recovery-confirm-password-input"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm new password"
+                  className={inputClass}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={recoverySubmitting}
+                data-testid="recovery-submit-btn"
+                className="w-full min-h-[44px] rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105 disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                {recoverySubmitting ? 'Updating password…' : 'Update Password'}
+              </button>
+              {recoveryError && (
+                <div
+                  role="alert"
+                  data-testid="recovery-error-msg"
+                  className="rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] p-2.5 text-[11px] text-[var(--status-danger-text)] break-words"
+                >
+                  {recoveryError}
+                </div>
+              )}
+            </form>
+          )}
+
           {/* Sign In View */}
           {route === 'sign_in' ? (
             <form
@@ -405,15 +609,35 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               >
                 {authSubmitting ? 'Signing in…' : 'Sign In'}
               </button>
-              <button
-                type="button"
-                data-testid="password-reset-btn"
-                onClick={handlePasswordReset}
-                disabled={authSubmitting || !auth.isConfigured}
-                className="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[var(--accent-text)] hover:underline disabled:opacity-45"
-              >
-                Forgot password? Send reset email
-              </button>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  data-testid="password-reset-btn"
+                  onClick={handlePasswordReset}
+                  disabled={authSubmitting || !auth.isConfigured}
+                  className="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[var(--accent-text)] hover:underline disabled:opacity-45"
+                >
+                  Forgot password? Send reset email
+                </button>
+                <button
+                  type="button"
+                  data-testid="signin-resend-verification-btn"
+                  onClick={() => void handleResendVerification(email)}
+                  disabled={resendingVerification || !auth.isConfigured}
+                  className="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline disabled:opacity-45"
+                >
+                  {resendingVerification ? 'Sending…' : 'Resend verification email'}
+                </button>
+              </div>
+              {resendMessage && (
+                <div
+                  role="status"
+                  data-testid="resend-feedback-msg"
+                  className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-2.5 text-[11px] text-[var(--accent-text)] break-words"
+                >
+                  {resendMessage}
+                </div>
+              )}
               {(authMessage || auth.error) && (
                 <div
                   role="alert"
@@ -482,18 +706,18 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                   htmlFor="val-register-password"
                   className="block text-[11px] font-medium text-[var(--text-secondary)]"
                 >
-                  Password (min 6 characters)
+                  Password (min {MIN_PASSWORD_LENGTH} characters)
                 </label>
                 <input
                   id="val-register-password"
                   type="password"
                   required
-                  minLength={6}
+                  minLength={MIN_PASSWORD_LENGTH}
                   autoComplete="new-password"
                   data-testid="register-password-input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password (min 6 characters)"
+                  placeholder={`Password (min ${MIN_PASSWORD_LENGTH} characters)`}
                   className={inputClass}
                 />
               </div>
@@ -505,6 +729,36 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               >
                 {authSubmitting ? 'Creating account…' : 'Create Student Account'}
               </button>
+              {pendingVerificationEmail && (
+                <div
+                  role="status"
+                  data-testid="verification-pending-box"
+                  className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 space-y-2 text-[11px] text-[var(--accent-text)]"
+                >
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Verification Email Sent
+                  </div>
+                  <p className="leading-relaxed">
+                    We sent a verification link to <strong>{pendingVerificationEmail}</strong>.
+                    Didn&apos;t receive it?
+                  </p>
+                  <button
+                    type="button"
+                    data-testid="resend-verification-btn"
+                    disabled={resendingVerification || !auth.isConfigured}
+                    onClick={() => void handleResendVerification(pendingVerificationEmail)}
+                    className="min-h-[38px] rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--accent-text)] transition hover:brightness-105 disabled:opacity-45"
+                  >
+                    {resendingVerification ? 'Resending…' : 'Resend verification email'}
+                  </button>
+                  {resendMessage && (
+                    <div data-testid="resend-feedback-msg" className="text-[11px] break-words">
+                      {resendMessage}
+                    </div>
+                  )}
+                </div>
+              )}
               {(authMessage || auth.error) && (
                 <div
                   role="alert"

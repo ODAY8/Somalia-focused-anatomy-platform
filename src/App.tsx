@@ -156,6 +156,18 @@ export const App: React.FC = () => {
     const r = getCurrentAppRoute();
     return r === 'account' || r === 'sign_in' || r === 'register';
   });
+
+  // PR-07B: Automatically open the Account panel when a PASSWORD_RECOVERY event or auth callback error arrives
+  useEffect(() => {
+    if (auth.isPasswordRecovery || auth.callbackError) {
+      setAccountPanelOpen(true);
+      setHomeOpen(false);
+      if (appRoute !== 'account') {
+        setAppRoute('account');
+        navigateToRoute('account');
+      }
+    }
+  }, [auth.isPasswordRecovery, auth.callbackError, appRoute]);
   const [storageDiagnostics, setStorageDiagnostics] = useState<StorageDiagnostics>(() =>
     storageAdapter.getDiagnostics()
   );
