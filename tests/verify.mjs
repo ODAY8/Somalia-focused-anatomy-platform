@@ -2596,3 +2596,24 @@ test('Phase 5B-24G-B3: F-07 missedCount/lastVisited merge, F-13 schema version, 
   assert.match(storSrc, /inFlightWritesByScope/);
   assert.match(appSrc, /storageAdapter\.clearMemoryScope/);
 });
+
+test('Phase UX-C4: Student-facing Account & Study Data UI hides developer diagnostics by default while preserving all functionality', () => {
+  const acctSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AccountBackupPanel.tsx'), 'utf8');
+  const pwaSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'PwaInstallCard.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  // 1. Developer diagnostics strictly require import.meta.env.DEV + explicit flag
+  assert.match(acctSrc, /if \(!import\.meta\.env\.DEV\) return false/);
+  assert.match(acctSrc, /isDeveloperDiagnosticsEnabled/);
+  assert.match(acctSrc, /showDeveloperDiagnostics &&/);
+  assert.match(pwaSrc, /import\.meta\.env\.DEV && showDeveloperDiagnostics &&/);
+
+  // 2. Student-friendly headings & real lastSyncedAt support
+  assert.match(acctSrc, /Account & Study Data/);
+  assert.match(acctSrc, /Learning Progress &amp; Sync/);
+  assert.match(acctSrc, /Backup &amp; Restore Progress/);
+  assert.match(acctSrc, /last-synced-at/);
+  assert.match(pwaSrc, /Offline Access &amp; App/);
+  assert.match(pwaSrc, /Clear Downloaded Models/);
+  assert.match(appSrc, /lastSyncedAt=\{lastSyncedAt\}/);
+});

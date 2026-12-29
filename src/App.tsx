@@ -161,6 +161,7 @@ export const App: React.FC = () => {
   );
   const [activeProgressScope, setActiveProgressScope] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local_only');
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [pendingOutboxCount, setPendingOutboxCount] = useState<number>(0);
   const activeUserIdRef = useRef<string | null>(null);
   activeUserIdRef.current = auth.user?.id ?? null;
@@ -393,6 +394,7 @@ export const App: React.FC = () => {
     const prevScope = prevAuthScopeRef.current;
     if (prevScope && prevScope !== 'anonymous' && prevScope !== targetScope) {
       storageAdapter.clearMemoryScope(prevScope);
+      setLastSyncedAt(null);
     }
     prevAuthScopeRef.current = targetScope;
     setActiveProgressScope(null);
@@ -524,6 +526,9 @@ export const App: React.FC = () => {
       }
 
       setSyncStatus(cycle.syncStatus);
+      if (cycle.ok && cycle.syncStatus === 'synced') {
+        setLastSyncedAt(new Date().toISOString());
+      }
       offlineStatus.reportServerUnreachable(
         cycle.syncStatus === 'sync_failed' &&
           cycle.reconciliation.status !== 'local_write_failed'
@@ -2013,6 +2018,7 @@ export const App: React.FC = () => {
           progress={learningProgress}
           diagnostics={storageDiagnostics}
           syncStatus={syncStatus}
+          lastSyncedAt={lastSyncedAt}
           pendingOutboxCount={pendingOutboxCount}
           pendingMigrationPreview={pendingMigrationPreview}
           onConfirmAnonymousMigration={async () => {

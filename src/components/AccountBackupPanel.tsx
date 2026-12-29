@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  Clock,
   Cloud,
-  Database,
   Download,
+  Laptop,
   LogIn,
   LogOut,
   RefreshCw,
@@ -38,6 +39,7 @@ interface AccountBackupPanelProps {
   progress: AnatomyLearningProgress;
   diagnostics: StorageDiagnostics;
   syncStatus: SyncStatus;
+  lastSyncedAt?: string | null;
   pendingOutboxCount?: number;
   pendingMigrationPreview: AnonymousMigrationPreview | null;
   onConfirmAnonymousMigration: () => Promise<void>;
@@ -88,12 +90,38 @@ function getSyncStatusTextClass(status: SyncStatus): string {
   }
 }
 
+function formatRoleLabel(role: string | null | undefined): string {
+  if (role === 'institution_admin') return 'Institution Admin';
+  if (role === 'teacher') return 'Teacher';
+  return 'Student';
+}
+
+function formatLastSynced(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function isDeveloperDiagnosticsEnabled(): boolean {
+  if (!import.meta.env.DEV) return false;
+  if (typeof window === 'undefined') return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('devDiagnostics') === '1') return true;
+    return window.localStorage.getItem('val_dev_diagnostics') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
   ({
     route,
     progress,
     diagnostics,
     syncStatus,
+    lastSyncedAt = null,
     pendingOutboxCount = 0,
     pendingMigrationPreview,
     onConfirmAnonymousMigration,
@@ -116,6 +144,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
     onClose,
   }) => {
     const auth = useAuth();
+    const showDeveloperDiagnostics = isDeveloperDiagnosticsEnabled();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [displayName, setDisplayName] = useState('');
@@ -165,9 +194,9 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
         setPassword('');
         setDisplayName('');
         if (res.needsEmailVerification) {
-          setAuthMessage('Account created (Student role). Please check your email to verify.');
+          setAuthMessage('Account created. Please check your email to verify your address.');
         } else {
-          setAuthMessage('Account created and signed in with Student role.');
+          setAuthMessage('Account created and signed in.');
           onNavigateRoute('account');
         }
       } else {
@@ -232,13 +261,15 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
       setRawInput('');
     };
 
+    const formattedLastSync = formatLastSynced(lastSyncedAt);
+
     const inputClass =
       'w-full min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-app)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition focus:border-[var(--accent-primary)]';
 
     return (
       <aside
         data-testid="account-backup-panel"
-        aria-label="Account, Authentication & Local Storage"
+        aria-label="Account and Study Data"
         className="w-full md:w-[420px] max-w-full bg-[var(--bg-app)] border-l border-[var(--border-default)] flex flex-col h-full overflow-hidden text-[var(--text-primary)] shrink-0 z-20 shadow-xl"
       >
         <div className="px-4 py-3 border-b border-[var(--border-default)] flex items-center justify-between gap-2 bg-[var(--bg-surface)]">
@@ -248,12 +279,12 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
             </div>
             <div className="min-w-0">
               <h2 className="text-sm font-semibold tracking-tight text-[var(--text-primary)] truncate">
-                {auth.user ? auth.profile?.display_name ?? auth.user.email : 'Account & Local Storage'}
+                {auth.user ? auth.profile?.display_name ?? auth.user.email : 'Account & Study Data'}
               </h2>
               <p className="text-[11px] text-[var(--text-muted)] truncate">
                 {auth.user
-                  ? `Role: ${auth.profile?.role ?? 'student'} · ${SYNC_STATUS_LABELS[syncStatus]}`
-                  : 'Anonymous offline mode · Local Supabase Auth ready'}
+                  ? `${formatRoleLabel(auth.profile?.role)} · ${SYNC_STATUS_LABELS[syncStatus]}`
+                  : 'Progress saved on this device'}
               </p>
             </div>
           </div>
@@ -275,7 +306,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
           className="grid grid-cols-3 border-b border-[var(--border-default)] bg-[var(--bg-subtle)] text-xs"
         >
           {[
-            { id: 'account' as const, label: auth.user ? 'Profile & Sync' : 'Backup & Storage' },
+            { id: 'account' as const, label: auth.user ? 'Profile & Sync' : 'Study Data' },
             { id: 'sign_in' as const, label: 'Sign In' },
             { id: 'register' as const, label: 'Register' },
           ].map((t) => {
@@ -314,15 +345,18 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
             >
               <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
                 <LogIn className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
-                Sign In to Virtual Anatomy Lab
+                Sign In to Sync Your Progress
               </div>
+              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                Sign in to access your study progress, lessons, and quiz history across devices.
+              </p>
               {!auth.isConfigured && (
                 <div
                   role="status"
                   className="rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-2.5 text-[11px] text-[var(--status-warning-text)]"
                 >
-                  Supabase environment variables are not configured. Anonymous offline study remains
-                  fully available.
+                  Cloud sign-in is currently unavailable in this environment. You can continue
+                  studying freely with all progress saved on this device.
                 </div>
               )}
               <div className="space-y-1">
@@ -402,16 +436,15 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 Create Student Account
               </div>
               <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                Public registration always creates an active <strong>Student</strong> account via
-                trusted server-side provisioning. Teacher and Institution Admin roles are granted
-                only by authorized institutional administrators.
+                Create a free student account to save and sync your anatomy progress across devices.
+                Institutional teacher and admin access is assigned by your university administrator.
               </p>
               <div className="space-y-1">
                 <label
                   htmlFor="val-register-name"
                   className="block text-[11px] font-medium text-[var(--text-secondary)]"
                 >
-                  Display name
+                  Full name
                 </label>
                 <input
                   id="val-register-name"
@@ -421,7 +454,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                   data-testid="register-name-input"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Display name"
+                  placeholder="Your name"
                   className={inputClass}
                 />
               </div>
@@ -488,12 +521,12 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               {auth.user && (
                 <div
                   data-testid="authenticated-profile-card"
-                  className="rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)] p-3.5 space-y-3 shadow-sm"
+                  className="rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)] p-4 space-y-3 shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
                       <Shield className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
-                      Signed-In Profile
+                      Your Account
                     </div>
                     <span
                       data-testid="profile-role-badge"
@@ -502,14 +535,14 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       {auth.profile?.role ?? 'student'}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)] break-all">{auth.user.email}</div>
+                  <div className="text-xs text-[var(--text-muted)] break-all">{auth.user.email}</div>
 
                   <div className="space-y-1">
                     <label
                       htmlFor="val-profile-display-name"
                       className="block text-[11px] font-medium text-[var(--text-secondary)]"
                     >
-                      Profile display name
+                      Display name
                     </label>
                     <div className="flex gap-2">
                       <input
@@ -535,7 +568,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       role="status"
                       className="text-[11px] font-medium text-[var(--status-success-text)]"
                     >
-                      Profile display name saved.
+                      Display name saved.
                     </div>
                   )}
 
@@ -559,7 +592,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       onClick={() => void onSyncNow()}
                       className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
                     >
-                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> Sync
+                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> Sync Now
                     </button>
                     <button
                       type="button"
@@ -573,27 +606,26 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 </div>
               )}
 
-              {/* Anonymous-to-Account Migration Prompt (Preview Before Merge!) */}
+              {/* Previous Device Study Progress Migration Prompt */}
               {auth.user && pendingMigrationPreview?.hasData && (
                 <div
                   role="region"
-                  aria-label="Local Anonymous Progress Detected"
+                  aria-label="Merge Progress Saved on This Device"
                   data-testid="anonymous-migration-prompt"
-                  className="rounded-xl border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-3.5 space-y-2.5 text-xs text-[var(--status-warning-text)]"
+                  className="rounded-xl border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-4 space-y-2.5 text-xs text-[var(--status-warning-text)]"
                 >
                   <div className="font-semibold flex items-center gap-1.5">
                     <Cloud className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Local Anonymous Progress Detected
+                    Earlier Progress Found on This Device
                   </div>
                   <p className="text-[11px] leading-relaxed">
-                    Would you like to merge your local anonymous study progress into your account?
-                    Existing account data will never be overwritten, and your local backup is
-                    retained.
+                    Would you like to add your earlier study progress from this device to your
+                    account? Your existing account progress will never be overwritten.
                   </p>
                   <ul className="list-disc pl-4 text-[11px] space-y-0.5">
-                    <li>Explored concepts: {pendingMigrationPreview.exploredConcepts}</li>
+                    <li>Explored structures: {pendingMigrationPreview.exploredConcepts}</li>
                     <li>Completed lessons: {pendingMigrationPreview.completedLessons}</li>
-                    <li>Assessment attempts: {pendingMigrationPreview.assessmentAttempts}</li>
+                    <li>Completed quizzes &amp; exams: {pendingMigrationPreview.assessmentAttempts}</li>
                     <li>
                       Cases / Simulations: {pendingMigrationPreview.casesStarted} /{' '}
                       {pendingMigrationPreview.simulationsStarted}
@@ -606,7 +638,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       onClick={() => void onConfirmAnonymousMigration()}
                       className="flex-1 min-h-[44px] rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] px-3 py-2 text-xs font-semibold text-[var(--status-success-text)] transition hover:brightness-105"
                     >
-                      Merge &amp; Sync to Account
+                      Add to My Account
                     </button>
                     <button
                       type="button"
@@ -620,43 +652,103 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 </div>
               )}
 
-              {/* Storage & Sync Diagnostics */}
+              {/* Student-Friendly Learning Progress & Sync Card */}
               <div
                 data-testid="storage-diagnostics-card"
-                className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 space-y-2 shadow-sm"
+                className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 space-y-3 shadow-sm"
               >
-                <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
-                  <Database className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
-                  Local-First Storage &amp; Sync Status
+                <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                  <Laptop className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
+                  Learning Progress &amp; Sync
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[var(--text-secondary)] pt-0.5">
-                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2">
-                    Backend:{' '}
-                    <strong className="text-[var(--accent-text)]">{diagnostics.activeBackend}</strong>
+
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-2.5">
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 mt-0.5 text-[var(--status-success-text)]"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-0.5">
+                      <div className="font-medium text-[var(--text-primary)]">
+                        Saved automatically on this device
+                      </div>
+                      <p className="text-[11px] text-[var(--text-secondary)]">
+                        Your explored structures, completed lessons, and quiz results are stored
+                        locally as you study.
+                      </p>
+                    </div>
                   </div>
-                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2">
-                    Migration:{' '}
-                    <strong className="text-[var(--status-success-text)]">
-                      {diagnostics.migrationState}
-                    </strong>
+
+                  <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-2.5">
+                    <Cloud
+                      className="h-4 w-4 shrink-0 mt-0.5 text-[var(--accent-primary)]"
+                      aria-hidden="true"
+                    />
+                    <div className="flex-1 min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-medium text-[var(--text-primary)]">
+                          Cloud synchronization
+                        </span>
+                        <strong
+                          data-testid="sync-status-badge"
+                          className={`text-[11px] ${getSyncStatusTextClass(syncStatus)}`}
+                        >
+                          {SYNC_STATUS_LABELS[syncStatus]}
+                          {pendingOutboxCount > 0 ? ` (${pendingOutboxCount})` : ''}
+                        </strong>
+                      </div>
+                      <p className="text-[11px] text-[var(--text-secondary)]">
+                        {auth.user
+                          ? auth.isConfigured
+                            ? 'Signed in — your progress syncs automatically when you are online.'
+                            : 'Cloud sync is unavailable in this environment; progress remains saved on this device.'
+                          : auth.isConfigured
+                            ? 'Not signed in — sign in or create a free account to sync progress across devices.'
+                            : 'Studying on this device without cloud sync.'}
+                      </p>
+                      {auth.user && formattedLastSync && (
+                        <div
+                          data-testid="last-synced-at"
+                          className="inline-flex items-center gap-1 pt-0.5 text-[11px] text-[var(--text-muted)]"
+                        >
+                          <Clock className="h-3 w-3" aria-hidden="true" />
+                          Last synced at {formattedLastSync}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2 truncate">
-                    Scope: <strong className="text-[var(--text-primary)]">{diagnostics.userScopeId}</strong>
-                  </div>
-                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2">
-                    Sync:{' '}
-                    <strong
-                      data-testid="sync-status-badge"
-                      className={getSyncStatusTextClass(syncStatus)}
+
+                  {!auth.user && auth.isConfigured && (
+                    <button
+                      type="button"
+                      onClick={() => onNavigateRoute('sign_in')}
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105"
                     >
-                      {SYNC_STATUS_LABELS[syncStatus]}
-                      {pendingOutboxCount > 0 ? ` (${pendingOutboxCount})` : ''}
-                    </strong>
-                  </div>
+                      <LogIn className="h-4 w-4" aria-hidden="true" />
+                      Sign In to Enable Cloud Sync
+                    </button>
+                  )}
                 </div>
+
+                {/* Explicit Developer-Only Storage Diagnostics (Dead-code eliminated in production builds) */}
+                {import.meta.env.DEV && showDeveloperDiagnostics && (
+                  <details
+                    data-testid="developer-storage-diagnostics"
+                    className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-app)] p-2.5 text-[11px]"
+                  >
+                    <summary className="cursor-pointer font-semibold text-[var(--text-secondary)]">
+                      Developer Diagnostics (Local Storage)
+                    </summary>
+                    <div className="grid grid-cols-2 gap-1.5 pt-2 text-[var(--text-secondary)]">
+                      <div>Backend: {diagnostics.activeBackend}</div>
+                      <div>Migration: {diagnostics.migrationState}</div>
+                      <div className="col-span-2 truncate">Scope: {diagnostics.userScopeId}</div>
+                    </div>
+                  </details>
+                )}
               </div>
 
-              {/* PWA Foundation, Service Worker & Offline Cache */}
+              {/* Offline Access & App Installation */}
               <PwaInstallCard
                 capabilities={pwaCapabilities}
                 installStatus={pwaInstallStatus}
@@ -669,13 +761,21 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 onApplySwUpdate={onApplySwUpdate}
                 onRefreshCacheDiagnostics={onRefreshCacheDiagnostics}
                 onClearAnatomyCaches={onClearAnatomyCaches}
+                showDeveloperDiagnostics={showDeveloperDiagnostics}
               />
 
-              {/* Export Backup */}
-              <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 space-y-2.5 shadow-sm">
-                <div className="font-semibold text-[var(--text-primary)]">
-                  Export Study Progress Backup
+              {/* Backup & Restore Progress */}
+              <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 space-y-3 shadow-sm">
+                <div className="space-y-0.5">
+                  <div className="text-sm font-semibold text-[var(--text-primary)]">
+                    Backup &amp; Restore Progress
+                  </div>
+                  <p className="text-[11px] text-[var(--text-secondary)]">
+                    Download a personal copy of your study history or restore from a previous
+                    backup without losing existing progress.
+                  </p>
                 </div>
+
                 <button
                   type="button"
                   data-testid="export-backup-btn"
@@ -683,96 +783,95 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                   className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  Export Progress JSON
+                  Download Progress Backup
                 </button>
-              </div>
 
-              {/* Import & Non-Destructive Merge */}
-              <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 space-y-2.5 shadow-sm">
-                <div className="font-semibold text-[var(--text-primary)]">
-                  Import &amp; Merge Backup
-                </div>
-                <label className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer transition hover:border-[var(--accent-border)] focus-within:outline-2 focus-within:outline-[var(--focus-ring)]">
-                  <Upload className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-                  Choose Backup JSON File
-                  <input
-                    type="file"
-                    accept="application/json,.json"
-                    onChange={handleFileUpload}
-                    className="sr-only"
-                  />
-                </label>
-                <div className="space-y-1">
-                  <label
-                    htmlFor="val-import-backup-json"
-                    className="block text-[11px] font-medium text-[var(--text-secondary)]"
-                  >
-                    Backup JSON payload
+                <div className="border-t border-[var(--border-default)] pt-3 space-y-2.5">
+                  <div className="text-xs font-semibold text-[var(--text-primary)]">
+                    Restore from Backup
+                  </div>
+                  <label className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer transition hover:border-[var(--accent-border)] focus-within:outline-2 focus-within:outline-[var(--focus-ring)]">
+                    <Upload className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                    Choose Backup File
+                    <input
+                      type="file"
+                      accept="application/json,.json"
+                      onChange={handleFileUpload}
+                      className="sr-only"
+                    />
                   </label>
-                  <textarea
-                    id="val-import-backup-json"
-                    data-testid="import-backup-textarea"
-                    aria-label="Paste backup JSON to preview"
-                    rows={3}
-                    value={rawInput}
-                    onChange={(e) => setRawInput(e.target.value)}
-                    placeholder="Or paste Virtual Anatomy Lab backup JSON here…"
-                    className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-app)] p-2.5 text-[11px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] font-mono"
-                  />
-                </div>
-                <button
-                  type="button"
-                  data-testid="preview-import-btn"
-                  disabled={!rawInput.trim()}
-                  onClick={() => {
-                    setPreview(parseAndPreviewBackup(rawInput, progress));
-                    setImportSuccess(false);
-                  }}
-                  className="min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)] disabled:opacity-45 disabled:cursor-not-allowed"
-                >
-                  Validate &amp; Preview Import
-                </button>
-                {preview && !preview.valid && (
-                  <div
-                    role="alert"
-                    data-testid="import-preview-error"
-                    className="rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] p-2.5 text-[11px] text-[var(--status-danger-text)] flex items-start gap-2"
-                  >
-                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span className="break-words">{preview.error}</span>
-                  </div>
-                )}
-                {preview?.valid && preview.counts && (
-                  <div
-                    data-testid="import-preview-valid"
-                    className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 space-y-2 text-[11px] text-[var(--accent-text)]"
-                  >
-                    <div className="font-semibold">Valid Backup — Ready to Merge:</div>
-                    <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-primary)]">
-                      <li>New explored concepts: {preview.counts.newExploredConcepts}</li>
-                      <li>New completed lessons: {preview.counts.newCompletedLessons}</li>
-                      <li>New assessment attempts: {preview.counts.newAssessmentAttempts}</li>
-                    </ul>
-                    <button
-                      type="button"
-                      data-testid="confirm-import-merge-btn"
-                      onClick={handleConfirmMerge}
-                      className="w-full min-h-[44px] rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] py-2 text-xs font-semibold text-[var(--status-success-text)] transition hover:brightness-105"
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="val-import-backup-json"
+                      className="block text-[11px] font-medium text-[var(--text-secondary)]"
                     >
-                      Confirm Non-Destructive Merge
-                    </button>
+                      Or paste backup file contents
+                    </label>
+                    <textarea
+                      id="val-import-backup-json"
+                      data-testid="import-backup-textarea"
+                      aria-label="Paste backup JSON to preview"
+                      rows={3}
+                      value={rawInput}
+                      onChange={(e) => setRawInput(e.target.value)}
+                      placeholder="Paste your saved backup file contents here…"
+                      className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-app)] p-2.5 text-[11px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] font-mono"
+                    />
                   </div>
-                )}
-                {importSuccess && (
-                  <div
-                    role="status"
-                    data-testid="import-merge-success"
-                    className="rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] p-2.5 text-[11px] text-[var(--status-success-text)] flex items-center gap-2"
+                  <button
+                    type="button"
+                    data-testid="preview-import-btn"
+                    disabled={!rawInput.trim()}
+                    onClick={() => {
+                      setPreview(parseAndPreviewBackup(rawInput, progress));
+                      setImportSuccess(false);
+                    }}
+                    className="min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)] disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Backup merged safely without deleting existing local progress.</span>
-                  </div>
-                )}
+                    Preview Restore
+                  </button>
+                  {preview && !preview.valid && (
+                    <div
+                      role="alert"
+                      data-testid="import-preview-error"
+                      className="rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] p-2.5 text-[11px] text-[var(--status-danger-text)] flex items-start gap-2"
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span className="break-words">{preview.error}</span>
+                    </div>
+                  )}
+                  {preview?.valid && preview.counts && (
+                    <div
+                      data-testid="import-preview-valid"
+                      className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 space-y-2 text-[11px] text-[var(--accent-text)]"
+                    >
+                      <div className="font-semibold">Ready to Add to Your Progress:</div>
+                      <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-primary)]">
+                        <li>New explored structures: {preview.counts.newExploredConcepts}</li>
+                        <li>New completed lessons: {preview.counts.newCompletedLessons}</li>
+                        <li>New quiz &amp; exam results: {preview.counts.newAssessmentAttempts}</li>
+                      </ul>
+                      <button
+                        type="button"
+                        data-testid="confirm-import-merge-btn"
+                        onClick={handleConfirmMerge}
+                        className="w-full min-h-[44px] rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] py-2 text-xs font-semibold text-[var(--status-success-text)] transition hover:brightness-105"
+                      >
+                        Restore &amp; Keep Existing Progress
+                      </button>
+                    </div>
+                  )}
+                  {importSuccess && (
+                    <div
+                      role="status"
+                      data-testid="import-merge-success"
+                      className="rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] p-2.5 text-[11px] text-[var(--status-success-text)] flex items-center gap-2"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Backup restored safely without removing your existing progress.</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </>
           )}
