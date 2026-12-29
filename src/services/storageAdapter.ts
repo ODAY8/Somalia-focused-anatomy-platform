@@ -89,6 +89,32 @@ export class LocalFirstStorageAdapter {
   private lastVerifiedAt: string | null = null;
   private legacyBackupPreserved = false;
   private memoryFallback: Record<string, AnatomyLearningProgress> = {};
+  private inFlightWritesByScope = new Map<string, number>();
+  private pendingMemoryClearScopes = new Set<string>();
+
+  /**
+   * Clears account-owned in-memory fallback state on sign-out or account switch (F-15).
+   * - Never clears anonymous progress or another authenticated user's scope.
+   * - If a write is currently in flight for userScopeId, defers clearing until that write settles.
+   */
+  clearMemoryScope(userScopeId: string): { cleared: boolean; deferred: boolean } {
+    if (!userScopeId || userScopeId === ANONYMOUS_USER_SCOPE) {
+      return { cleared: false, deferred: false };
+    }
+    const activeWrites = this.inFlightWritesByScope.get(userScopeId) ?? 0;
+    if (activeWrites > 0) {
+      this.pendingMemoryClearScopes.add(userScopeId);
+      return { cleared: false, deferred: true };
+    }
+    const existed = Object.prototype.hasOwnProperty.call(this.memoryFallback, userScopeId);
+    delete this.memoryFallback[userScopeId];
+    this.pendingMemoryClearScopes.delete(userScopeId);
+    return { cleared: existed, deferred: false };
+  }
+
+  hasMemoryScope(userScopeId: string): boolean {
+    return Object.prototype.hasOwnProperty.call(this.memoryFallback, userScopeId);
+  }
 
   async initializeAndMigrate(
     userScopeId: string = ANONYMOUS_USER_SCOPE
@@ -222,12 +248,30 @@ export class LocalFirstStorageAdapter {
       }
     }
     this.memoryFallback[userScopeId] = progress;
+    this.inFlightWritesByScope.set(
+      userScopeId,
+      (this.inFlightWritesByScope.get(userScopeId) ?? 0) + 1
+    );
+
+    const finalizeWriteScope = () => {
+      const remaining = (this.inFlightWritesByScope.get(userScopeId) ?? 1) - 1;
+      if (remaining <= 0) {
+        this.inFlightWritesByScope.delete(userScopeId);
+        if (this.pendingMemoryClearScopes.has(userScopeId)) {
+          delete this.memoryFallback[userScopeId];
+          this.pendingMemoryClearScopes.delete(userScopeId);
+        }
+      } else {
+        this.inFlightWritesByScope.set(userScopeId, remaining);
+      }
+    };
 
     if (!isIndexedDbAvailable()) {
       this.activeBackend =
         userScopeId === ANONYMOUS_USER_SCOPE && !localStorageError
           ? 'localstorage_fallback'
           : 'memory_fallback';
+      finalizeWriteScope();
       return {
         ok: userScopeId === ANONYMOUS_USER_SCOPE && !localStorageError,
         backend: this.activeBackend,
@@ -260,6 +304,8 @@ export class LocalFirstStorageAdapter {
         error: errMsg,
         quotaExceeded,
       };
+    } finally {
+      finalizeWriteScope();
     }
   }
 

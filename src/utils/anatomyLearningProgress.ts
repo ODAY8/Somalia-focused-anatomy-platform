@@ -5,11 +5,18 @@ import type { CaseProgressRecord, CaseSystemId } from '../types/anatomyCase';
 import type { StructuredAssessmentAttemptRecord } from '../types/anatomyAssessment';
 import { scheduleNextRevision } from './anatomyRevisionEngine';
 
+export interface KnowledgeCheckAttemptEvent {
+  answeredAt: string;
+  correct: boolean;
+}
+
 export interface KnowledgeCheckAttemptRecord {
   attempts: number;
   correctCount: number;
   lastCorrect: boolean;
   lastAnsweredAt: string;
+  /** Optional chronological attempt events for lossless, idempotent multi-device deduplication */
+  attemptEvents?: KnowledgeCheckAttemptEvent[];
 }
 
 export interface ExamAttemptSummary {
@@ -31,6 +38,7 @@ export interface LastVisitedLessonRef {
   courseId: string;
   moduleId: string;
   lessonId: string;
+  visitedAt?: string;
 }
 
 export interface AnatomyLearningProgress {
@@ -72,10 +80,11 @@ export interface LearningDashboardMetrics {
 
 const STORAGE_KEY = 'virtual_anatomy_lab_study_progress_v1';
 const MAX_RECENT = 10;
+export const CURRENT_PROGRESS_SCHEMA_VERSION = '1.7.0-stage5b20';
 
 export function createEmptyLearningProgress(): AnatomyLearningProgress {
   return {
-    version: '1.3.0-stage5b14',
+    version: CURRENT_PROGRESS_SCHEMA_VERSION,
     exploredConceptIds: [],
     completedSectionsByConcept: {},
     attemptsByQuestionId: {},
@@ -113,7 +122,7 @@ export function parseLearningProgressSafe(raw: string | null | undefined): Anato
     const parsed = JSON.parse(raw) as Partial<AnatomyLearningProgress>;
     if (!parsed || typeof parsed !== 'object') return createEmptyLearningProgress();
     return {
-      version: '1.7.0-stage5b20',
+      version: CURRENT_PROGRESS_SCHEMA_VERSION,
       exploredConceptIds: Array.isArray(parsed.exploredConceptIds) ? parsed.exploredConceptIds : [],
       completedSectionsByConcept:
         parsed.completedSectionsByConcept && typeof parsed.completedSectionsByConcept === 'object'
@@ -256,11 +265,22 @@ export function recordKnowledgeCheckAttempt(
   isCorrect: boolean
 ): AnatomyLearningProgress {
   const prev = progress.attemptsByQuestionId[questionId];
+  const nowIso = new Date().toISOString();
+  const prevEvents: KnowledgeCheckAttemptEvent[] = Array.isArray(prev?.attemptEvents)
+    ? prev.attemptEvents
+    : prev?.lastAnsweredAt
+      ? [{ answeredAt: prev.lastAnsweredAt, correct: prev.lastCorrect }]
+      : [];
+  const nextEvents = [...prevEvents, { answeredAt: nowIso, correct: isCorrect }];
   const nextRecord: KnowledgeCheckAttemptRecord = {
-    attempts: (prev?.attempts ?? 0) + 1,
-    correctCount: (prev?.correctCount ?? 0) + (isCorrect ? 1 : 0),
+    attempts: Math.max((prev?.attempts ?? 0) + 1, nextEvents.length),
+    correctCount: Math.max(
+      (prev?.correctCount ?? 0) + (isCorrect ? 1 : 0),
+      nextEvents.filter((e) => e.correct).length
+    ),
     lastCorrect: isCorrect,
-    lastAnsweredAt: new Date().toISOString(),
+    lastAnsweredAt: nowIso,
+    attemptEvents: nextEvents,
   };
   return {
     ...progress,
@@ -268,7 +288,7 @@ export function recordKnowledgeCheckAttempt(
       ...progress.attemptsByQuestionId,
       [questionId]: nextRecord,
     },
-    lastUpdated: new Date().toISOString(),
+    lastUpdated: nowIso,
   };
 }
 
@@ -303,12 +323,13 @@ export function recordLessonVisited(
     ? progress.startedCourseIds
     : [...progress.startedCourseIds, ref.courseId];
 
+  const nowIso = new Date().toISOString();
   return {
     ...progress,
     startedPathwayIds: startedPathways,
     startedCourseIds: startedCourses,
-    lastVisitedLesson: ref,
-    lastUpdated: new Date().toISOString(),
+    lastVisitedLesson: { ...ref, visitedAt: ref.visitedAt ?? nowIso },
+    lastUpdated: nowIso,
   };
 }
 

@@ -22,7 +22,7 @@ export const MAX_SYNC_RETRY_ATTEMPTS = 6;
 export const BASE_RETRY_DELAY_MS = 2000;
 export const MAX_RETRY_DELAY_MS = 300_000; // 5 minutes cap
 
-export type SyncFailureKind = 'transient' | 'auth_required' | 'permanent';
+export type SyncFailureKind = 'transient' | 'auth_required' | 'conflict' | 'permanent';
 
 export interface OutboxSummary {
   pendingCount: number;
@@ -38,6 +38,8 @@ export interface ProcessOutboxResult {
   remainingPendingCount: number;
   needsAttentionCount: number;
   authRequired: boolean;
+  conflictDetected?: boolean;
+  recoverableConflictDetected?: boolean;
   lastError: string | null;
 }
 
@@ -56,6 +58,22 @@ export function computeNextRetryDelayMs(retryCount: number): number {
   return Math.min(BASE_RETRY_DELAY_MS * Math.pow(2, exp), MAX_RETRY_DELAY_MS);
 }
 
+export function isRecoverableConflict(
+  entityType: 'learning_progress' | 'assessment_attempt',
+  errorMessage?: string
+): boolean {
+  const msg = (errorMessage || '').toLowerCase();
+  if (
+    msg.includes('violates foreign key') ||
+    msg.includes('violates check constraint') ||
+    msg.includes('non_recoverable') ||
+    msg.includes('immutable')
+  ) {
+    return false;
+  }
+  return entityType === 'learning_progress';
+}
+
 export function classifySyncError(errorMessage?: string, statusCode?: number): SyncFailureKind {
   const msg = (errorMessage || '').toLowerCase();
   if (
@@ -69,6 +87,13 @@ export function classifySyncError(errorMessage?: string, statusCode?: number): S
     msg.includes('row-level security')
   ) {
     return 'auth_required';
+  }
+  if (
+    statusCode === 409 ||
+    msg.includes('duplicate key') ||
+    msg.includes('conflict')
+  ) {
+    return 'conflict';
   }
   if (
     statusCode === 400 ||
@@ -283,6 +308,8 @@ export async function processPendingOutbox(options: {
   let processedCount = 0;
   let acknowledgedCount = 0;
   let authRequired = false;
+  let conflictDetected = false;
+  let recoverableConflictDetected = false;
   let lastError: string | null = null;
 
   try {
@@ -356,6 +383,12 @@ export async function processPendingOutbox(options: {
         lastError = res.error ?? 'Synchronization failed.';
         const nextRetryCount = rec.retryCount + 1;
         const exhausted = nextRetryCount >= MAX_SYNC_RETRY_ATTEMPTS;
+        const isConflict = failureKind === 'conflict';
+        const recoverableConflict = isConflict && isRecoverableConflict(rec.entityType, res.error);
+        if (isConflict) {
+          conflictDetected = true;
+          if (recoverableConflict) recoverableConflictDetected = true;
+        }
 
         const updatedRec: SyncOutboxRecord = {
           ...rec,
@@ -368,13 +401,17 @@ export async function processPendingOutbox(options: {
               ? new Date(Date.now() + computeNextRetryDelayMs(nextRetryCount)).toISOString()
               : null,
           status:
-            failureKind === 'permanent' || exhausted ? 'needs_attention' : 'pending',
+            failureKind === 'permanent' ||
+            (isConflict && !recoverableConflict) ||
+            exhausted
+              ? 'needs_attention'
+              : 'pending',
         };
         await idbPutOutboxRecord(updatedRec);
 
-        if (failureKind === 'auth_required') {
-          authRequired = true;
-          break; // Do not retry auth failures indefinitely
+        if (failureKind === 'auth_required' || isConflict) {
+          if (failureKind === 'auth_required') authRequired = true;
+          break; // Stop loop immediately on auth expiry or conflict so pull-reconcile can resolve
         }
       }
     }
@@ -395,6 +432,8 @@ export async function processPendingOutbox(options: {
       remainingPendingCount: summary.pendingCount,
       needsAttentionCount: summary.needsAttentionCount,
       authRequired,
+      conflictDetected,
+      recoverableConflictDetected,
       lastError,
     };
   } finally {

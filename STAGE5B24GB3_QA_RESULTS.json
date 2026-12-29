@@ -1,0 +1,160 @@
+{
+  "phase": "5B-24G-B3",
+  "timestamp": "2026-12-29T12:31:17.401Z",
+  "allChecksPassed": true,
+  "realBrowserTestsCount": 2,
+  "realBrowserTestsPassed": 2,
+  "deterministicUnitTestsCount": 11,
+  "deterministicUnitTestsPassed": 11,
+  "runtimeExceptions": [],
+  "realBrowserTests": [
+    {
+      "id": "B3-CD1",
+      "name": "Live Chrome + Supabase reconciliation merges missedCountBySystem, newer cloud lastVisitedLesson & independent KC attempts cleanly",
+      "type": "real_browser_live_supabase",
+      "status": "PASS",
+      "evidence": {
+        "dbVersion": 1,
+        "schemaVersion": "1.7.0-stage5b20",
+        "missedCountBySystem": {
+          "cardiovascular": 2,
+          "nervous": 1
+        },
+        "lastVisitedLessonId": "les_b3_cloud_newer",
+        "kcAttempts": 2,
+        "kcCorrect": 1,
+        "kcLastCorrect": true
+      }
+    },
+    {
+      "id": "B3-CD2",
+      "name": "Real Chrome Student 1 sign-out -> Student 2 sign-in preserves isolation & live RLS blocks cross-student reads",
+      "type": "real_browser_live_supabase",
+      "status": "PASS",
+      "evidence": {
+        "s2SignedIn": true,
+        "rlsBlockedStu2Rows": 0
+      }
+    }
+  ],
+  "deterministicUnitTests": [
+    {
+      "id": "B3-U1",
+      "name": "F-07: Independent offline exams on Device A & Device B accumulate missedCountBySystem accurately",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "missedCountBySystem": {
+          "cardiovascular": 2,
+          "respiratory": 1,
+          "nervous": 1
+        }
+      }
+    },
+    {
+      "id": "B3-U2",
+      "name": "F-07: Repeated missed-count reconciliation is strictly idempotent",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "afterOnce": {
+          "cardiovascular": 1
+        },
+        "afterTwice": {
+          "cardiovascular": 1
+        }
+      }
+    },
+    {
+      "id": "B3-U3",
+      "name": "F-07: Newer cloud lastVisitedLesson, lastVisitedSimulationId & lastVisitedCaseId win over older local",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "lesson": "les_new",
+        "sim": "sim_new",
+        "case": "case_new"
+      }
+    },
+    {
+      "id": "B3-U4",
+      "name": "F-07: Newer local lastVisited* timestamps are preserved over older cloud values",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "lesson": "les_local_newer"
+      }
+    },
+    {
+      "id": "B3-U5",
+      "name": "F-07: Missing and invalid timestamps fall back safely with commutative tie-breaking",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "tieBreakWinner": "sim_b"
+      }
+    },
+    {
+      "id": "B3-U6",
+      "name": "F-13: createEmptyLearningProgress() uses CURRENT_PROGRESS_SCHEMA_VERSION (1.7.0-stage5b20)",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "emptyVersion": "1.7.0-stage5b20",
+        "parsedVersion": "1.7.0-stage5b20"
+      }
+    },
+    {
+      "id": "B3-U7",
+      "name": "F-13: Legacy v1.0 / 1.3.0-stage5b14 backup imports cleanly and upgrades to 1.7.0-stage5b20",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "valid": true,
+        "upgradedVersion": "1.7.0-stage5b20"
+      }
+    },
+    {
+      "id": "B3-U8",
+      "name": "F-14: HTTP 409 recoverable conflict triggers single bounded pull-reconcile retry and succeeds",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "reconcileCalls": 2,
+        "pushCalls": 2,
+        "syncStatus": "synced"
+      }
+    },
+    {
+      "id": "B3-U9",
+      "name": "F-14: HTTP 409 non-recoverable conflict stops cleanly with needs_attention (zero infinite loop)",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "pushCalls": 1,
+        "conflictRecoveryAttempted": false
+      }
+    },
+    {
+      "id": "B3-U10",
+      "name": "F-15: clearMemoryScope clears Account A while preserving Account B & anonymous and deferring in-flight writes",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "anonPreserved": true,
+        "accountACleared": true,
+        "deferredClearSettled": true
+      }
+    },
+    {
+      "id": "B3-U11",
+      "name": "F-16: Two independent offline knowledge-check attempts merge to 2; duplicate sync & repeat import stay 2 (zero double-counting)",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "attemptsAfterMerge": 2,
+        "attemptsAfterRepeatImport": 2
+      }
+    }
+  ]
+}

@@ -383,11 +383,18 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Phase 5B-22 + 5B-24D: Strict userScopeId isolation on startup, sign-in, sign-out & account switch.
-  // Never leaks anonymous or previous-user progress into a newly signed-in account.
+  // Phase 5B-22 + 5B-24D + 5B-24G-B3 (F-15): Strict userScopeId isolation on startup, sign-in, sign-out & account switch.
+  // Never leaks anonymous or previous-user progress into a newly signed-in account, and clears
+  // account-owned in-memory fallback state when leaving an authenticated scope.
+  const prevAuthScopeRef = useRef<string | null>(null);
   useEffect(() => {
     let active = true;
     const targetScope = getUserScopeId(auth.user?.id);
+    const prevScope = prevAuthScopeRef.current;
+    if (prevScope && prevScope !== 'anonymous' && prevScope !== targetScope) {
+      storageAdapter.clearMemoryScope(prevScope);
+    }
+    prevAuthScopeRef.current = targetScope;
     setActiveProgressScope(null);
 
     if (targetScope === 'anonymous') {

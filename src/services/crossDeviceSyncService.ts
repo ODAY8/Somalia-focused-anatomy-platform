@@ -9,7 +9,13 @@ import {
   mergeRevisionRecord,
   replayRevisionHistory,
 } from '../utils/anatomyRevisionEngine';
-import { mergeProgressBackup } from './progressBackup';
+import {
+  mergeKnowledgeCheckAttemptRecord,
+  mergeMissedCountBySystem,
+  mergeProgressBackup,
+  pickLatestVisit,
+  resolveLastVisitedLesson,
+} from './progressBackup';
 import { ANONYMOUS_USER_SCOPE, storageAdapter } from './storageAdapter';
 import { supabase } from './supabaseClient';
 import { fetchCloudLearningBundle } from './platformService';
@@ -48,6 +54,7 @@ export interface AccountSyncCycleResult {
   outbox: ProcessOutboxResult | null;
   pushSkippedDueToReconciliationFailure: boolean;
   joinedInFlightCycle: boolean;
+  conflictRecoveryAttempted?: boolean;
 }
 
 function unionStrings(a: readonly string[] = [], b: readonly string[] = []): string[] {
@@ -78,23 +85,13 @@ export function reconcileLearningProgress(
     mergedSections[cid] = unionStrings(mergedSections[cid] ?? [], secs ?? []);
   }
 
-  // 2. Field-level merge of attemptsByQuestionId
+  // 2. Field-level merge of attemptsByQuestionId (F-16: lossless deduplicated attemptEvents)
   const mergedQAttempts: Record<string, KnowledgeCheckAttemptRecord> = {
     ...(local.attemptsByQuestionId ?? {}),
   };
   for (const [qid, rec] of Object.entries(cloud?.attemptsByQuestionId ?? {})) {
     const cur = mergedQAttempts[qid];
-    if (!cur) {
-      mergedQAttempts[qid] = rec;
-    } else {
-      mergedQAttempts[qid] = {
-        attempts: Math.max(cur.attempts, rec.attempts),
-        correctCount: Math.max(cur.correctCount, rec.correctCount),
-        lastCorrect: cur.lastAnsweredAt >= rec.lastAnsweredAt ? cur.lastCorrect : rec.lastCorrect,
-        lastAnsweredAt:
-          cur.lastAnsweredAt >= rec.lastAnsweredAt ? cur.lastAnsweredAt : rec.lastAnsweredAt,
-      };
-    }
+    mergedQAttempts[qid] = cur ? mergeKnowledgeCheckAttemptRecord(cur, rec) : rec;
   }
 
   // 3. Field-level union of dissection, simulation, and case progress records
@@ -189,7 +186,37 @@ export function reconcileLearningProgress(
       (a.examId || '').localeCompare(b.examId || '')
   );
 
-  // 7. Deterministic lessonCompletedAt (keep earliest completion timestamp for each lesson)
+  // 7. Deterministic missedCountBySystem & lastVisited* (F-07)
+  const mergedMissed = mergeMissedCountBySystem(
+    local.missedCountBySystem,
+    cloud?.missedCountBySystem,
+    mergedExamHistory
+  );
+  const mergedLastLesson = resolveLastVisitedLesson(local, cloud);
+  const mergedLastSim = pickLatestVisit(
+    local.lastVisitedSimulationId,
+    (local.lastVisitedSimulationId
+      ? mergedSims[local.lastVisitedSimulationId]?.lastVisitedAt
+      : undefined) ?? local.lastUpdated,
+    cloud?.lastVisitedSimulationId,
+    (cloud?.lastVisitedSimulationId
+      ? mergedSims[cloud.lastVisitedSimulationId]?.lastVisitedAt
+      : undefined) ?? cloud?.lastUpdated,
+    (s) => s
+  );
+  const mergedLastCase = pickLatestVisit(
+    local.lastVisitedCaseId,
+    (local.lastVisitedCaseId
+      ? mergedCases[local.lastVisitedCaseId]?.lastVisitedAt
+      : undefined) ?? local.lastUpdated,
+    cloud?.lastVisitedCaseId,
+    (cloud?.lastVisitedCaseId
+      ? mergedCases[cloud.lastVisitedCaseId]?.lastVisitedAt
+      : undefined) ?? cloud?.lastUpdated,
+    (s) => s
+  );
+
+  // 8. Deterministic lessonCompletedAt (keep earliest completion timestamp for each lesson)
   const mergedLessonCompletedAt: Record<string, string> = { ...(local.lessonCompletedAt ?? {}) };
   for (const [lid, ts] of Object.entries(cloud?.lessonCompletedAt ?? {})) {
     if (!mergedLessonCompletedAt[lid] || ts < mergedLessonCompletedAt[lid]) {
@@ -197,7 +224,7 @@ export function reconcileLearningProgress(
     }
   }
 
-  // 8. Deterministic lastUpdated (strictly idempotent: max of local & cloud, never wall-clock now())
+  // 9. Deterministic lastUpdated (strictly idempotent: max of local & cloud, never wall-clock now())
   const localTs = local.lastUpdated || '';
   const cloudTs = cloud?.lastUpdated || '';
   const deterministicLastUpdated = cloudTs > localTs ? cloudTs : localTs;
@@ -209,11 +236,15 @@ export function reconcileLearningProgress(
     attemptsByQuestionId: mergedQAttempts,
     dissectionProgressByLesson: mergedDissection,
     simulationProgressById: mergedSims,
+    lastVisitedSimulationId: mergedLastSim,
     caseProgressById: mergedCases,
+    lastVisitedCaseId: mergedLastCase,
     revisionRecords: mergedRevision,
     structuredAssessmentAttempts: mergedAttempts,
     examHistory: mergedExamHistory,
+    missedCountBySystem: mergedMissed,
     lessonCompletedAt: mergedLessonCompletedAt,
+    lastVisitedLesson: mergedLastLesson,
     lastUpdated: deterministicLastUpdated,
   };
 }
@@ -560,18 +591,47 @@ async function runSynchronizeAccountCycleInternal(
     };
   }
 
-  const outboxRes = await processOutboxFn({
+  let outboxRes = await processOutboxFn({
     activeUserId,
     forceManual,
     getCurrentUserId,
   });
 
+  // F-14: Bounded single-pass HTTP 409 conflict recovery (at most 1 pull-reconcile retry per cycle — zero infinite loops!)
+  let conflictRecoveryAttempted = false;
+  let finalRec = rec;
+  if (outboxRes.recoverableConflictDetected) {
+    conflictRecoveryAttempted = true;
+    const retryRec = await reconcileFn({
+      activeUserId,
+      getCurrentUserId,
+      storage,
+    });
+    if (retryRec.ok) {
+      finalRec = retryRec;
+      if (!getCurrentUserId || getCurrentUserId() === activeUserId) {
+        const refreshed = retryRec.reconciledProgress ?? (await storage.readProgress(userScopeId));
+        await enqueueOutboxFn({
+          userId: activeUserId,
+          institutionId,
+          progress: refreshed,
+        });
+        outboxRes = await processOutboxFn({
+          activeUserId,
+          forceManual: true,
+          getCurrentUserId,
+        });
+      }
+    }
+  }
+
   return {
     ok: outboxRes.syncStatus === 'synced',
     syncStatus: outboxRes.syncStatus,
-    reconciliation: rec,
+    reconciliation: finalRec,
     outbox: outboxRes,
     pushSkippedDueToReconciliationFailure: false,
     joinedInFlightCycle: false,
+    conflictRecoveryAttempted,
   };
 }

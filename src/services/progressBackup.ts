@@ -1,8 +1,148 @@
 import {
   parseLearningProgressSafe,
   type AnatomyLearningProgress,
+  type ExamAttemptSummary,
+  type KnowledgeCheckAttemptEvent,
+  type KnowledgeCheckAttemptRecord,
+  type LastVisitedLessonRef,
 } from '../utils/anatomyLearningProgress';
 import { mergeRevisionRecord } from '../utils/anatomyRevisionEngine';
+
+function isValidIso(ts: string | null | undefined): ts is string {
+  return typeof ts === 'string' && ts.trim().length > 0 && !Number.isNaN(Date.parse(ts));
+}
+
+/**
+ * Deterministic, idempotent merge for KnowledgeCheckAttemptRecord (F-16).
+ * Preserves independent offline retries via deduplicated attemptEvents while
+ * preventing double-counting of the same synchronized or re-imported attempt.
+ */
+export function mergeKnowledgeCheckAttemptRecord(
+  a: KnowledgeCheckAttemptRecord,
+  b: KnowledgeCheckAttemptRecord
+): KnowledgeCheckAttemptRecord {
+  const rawEventsA: KnowledgeCheckAttemptEvent[] = Array.isArray(a.attemptEvents)
+    ? a.attemptEvents
+    : isValidIso(a.lastAnsweredAt)
+      ? [{ answeredAt: a.lastAnsweredAt, correct: a.lastCorrect }]
+      : [];
+  const rawEventsB: KnowledgeCheckAttemptEvent[] = Array.isArray(b.attemptEvents)
+    ? b.attemptEvents
+    : isValidIso(b.lastAnsweredAt)
+      ? [{ answeredAt: b.lastAnsweredAt, correct: b.lastCorrect }]
+      : [];
+
+  const evMap = new Map<string, KnowledgeCheckAttemptEvent>();
+  for (const ev of [...rawEventsA, ...rawEventsB]) {
+    if (!ev || !isValidIso(ev.answeredAt)) continue;
+    const key = `${ev.answeredAt}|${ev.correct ? '1' : '0'}`;
+    if (!evMap.has(key)) evMap.set(key, { answeredAt: ev.answeredAt, correct: Boolean(ev.correct) });
+  }
+  const mergedEvents = Array.from(evMap.values()).sort(
+    (x, y) =>
+      x.answeredAt.localeCompare(y.answeredAt) || (x.correct === y.correct ? 0 : x.correct ? 1 : -1)
+  );
+
+  const eventCorrect = mergedEvents.filter((e) => e.correct).length;
+  const latestEvent = mergedEvents.length > 0 ? mergedEvents[mergedEvents.length - 1] : null;
+
+  const tsA = isValidIso(a.lastAnsweredAt) ? a.lastAnsweredAt : '';
+  const tsB = isValidIso(b.lastAnsweredAt) ? b.lastAnsweredAt : '';
+  const pickB = tsB > tsA || (tsB === tsA && b.lastCorrect && !a.lastCorrect);
+
+  return {
+    attempts: Math.max(a.attempts ?? 0, b.attempts ?? 0, mergedEvents.length),
+    correctCount: Math.max(a.correctCount ?? 0, b.correctCount ?? 0, eventCorrect),
+    lastCorrect: latestEvent ? latestEvent.correct : pickB ? b.lastCorrect : a.lastCorrect,
+    lastAnsweredAt: latestEvent
+      ? latestEvent.answeredAt
+      : pickB
+        ? b.lastAnsweredAt
+        : a.lastAnsweredAt,
+    attemptEvents: mergedEvents,
+  };
+}
+
+/**
+ * Deterministic, idempotent merge for missedCountBySystem (F-07).
+ * Recomputes exact per-system missed counts from deduplicated mergedExamHistory
+ * and takes Math.max with legacy monotonic counters so independent offline exams
+ * accumulate accurately while duplicate snapshots never double-count.
+ */
+export function mergeMissedCountBySystem(
+  localCounts: Record<string, number> | undefined,
+  cloudCounts: Record<string, number> | undefined,
+  mergedExamHistory: readonly ExamAttemptSummary[]
+): Record<string, number> {
+  const fromExams: Record<string, number> = {};
+  for (const ex of mergedExamHistory) {
+    for (const sys of ex.missedSystems ?? []) {
+      if (typeof sys === 'string' && sys.length > 0) {
+        fromExams[sys] = (fromExams[sys] ?? 0) + 1;
+      }
+    }
+  }
+  const allSystems = new Set([
+    ...Object.keys(localCounts ?? {}),
+    ...Object.keys(cloudCounts ?? {}),
+    ...Object.keys(fromExams),
+  ]);
+  const merged: Record<string, number> = {};
+  for (const sys of allSystems) {
+    const val = Math.max(
+      typeof localCounts?.[sys] === 'number' && localCounts[sys] >= 0 ? localCounts[sys] : 0,
+      typeof cloudCounts?.[sys] === 'number' && cloudCounts[sys] >= 0 ? cloudCounts[sys] : 0,
+      fromExams[sys] ?? 0
+    );
+    if (val > 0) merged[sys] = val;
+  }
+  return merged;
+}
+
+/**
+ * Picks the chronologically latest valid visit value (F-07) with safe null/invalid handling
+ * and strictly commutative tie-breaking on equal timestamps.
+ */
+export function pickLatestVisit<T>(
+  localVal: T | null | undefined,
+  localTs: string | null | undefined,
+  cloudVal: T | null | undefined,
+  cloudTs: string | null | undefined,
+  tieBreakKey: (v: T) => string
+): T | null {
+  if (localVal == null && cloudVal == null) return null;
+  if (localVal != null && cloudVal == null) return localVal;
+  if (localVal == null && cloudVal != null) return cloudVal;
+
+  const validLocalTs = isValidIso(localTs) ? localTs : '';
+  const validCloudTs = isValidIso(cloudTs) ? cloudTs : '';
+  if (validCloudTs && !validLocalTs) return cloudVal as T;
+  if (validLocalTs && !validCloudTs) return localVal as T;
+  if (validCloudTs > validLocalTs) return cloudVal as T;
+  if (validLocalTs > validCloudTs) return localVal as T;
+
+  // Equal or both-invalid timestamps: deterministic commutative tie-break
+  return tieBreakKey(cloudVal as T).localeCompare(tieBreakKey(localVal as T)) > 0
+    ? (cloudVal as T)
+    : (localVal as T);
+}
+
+export function resolveLastVisitedLesson(
+  local: AnatomyLearningProgress,
+  cloud: AnatomyLearningProgress | null
+): LastVisitedLessonRef | null {
+  const lRef = local.lastVisitedLesson ?? null;
+  const cRef = cloud?.lastVisitedLesson ?? null;
+  const lTs =
+    lRef?.visitedAt ??
+    (lRef?.lessonId ? local.lessonCompletedAt?.[lRef.lessonId] : undefined) ??
+    local.lastUpdated;
+  const cTs =
+    cRef?.visitedAt ??
+    (cRef?.lessonId ? cloud?.lessonCompletedAt?.[cRef.lessonId] : undefined) ??
+    cloud?.lastUpdated;
+  return pickLatestVisit(lRef, lTs, cRef, cTs, (r) => r.lessonId);
+}
 
 export const BACKUP_FORMAT_ID = 'virtual_anatomy_lab_progress_backup';
 export const BACKUP_FORMAT_VERSION = '1.0.0';
@@ -169,28 +309,74 @@ export function mergeProgressBackup(
     revMerged[cid] = existing ? mergeRevisionRecord(existing, rec) : rec;
   }
 
+  // Merge knowledge-check attempts via canonical F-16 merger
+  const mergedQAttempts: Record<string, KnowledgeCheckAttemptRecord> = {
+    ...(current.attemptsByQuestionId ?? {}),
+  };
+  for (const [qid, rec] of Object.entries(imported.attemptsByQuestionId ?? {})) {
+    const existing = mergedQAttempts[qid];
+    mergedQAttempts[qid] = existing ? mergeKnowledgeCheckAttemptRecord(existing, rec) : rec;
+  }
+
+  // Merge missedCountBySystem & lastVisited* via canonical F-07 rules
+  const mergedMissed = mergeMissedCountBySystem(
+    current.missedCountBySystem,
+    imported.missedCountBySystem,
+    mergedExamHistory
+  );
+  const mergedSims = {
+    ...(imported.simulationProgressById ?? {}),
+    ...(current.simulationProgressById ?? {}),
+  };
+  const mergedCases = {
+    ...(imported.caseProgressById ?? {}),
+    ...(current.caseProgressById ?? {}),
+  };
+  const mergedLastLesson = resolveLastVisitedLesson(current, imported);
+  const mergedLastSim = pickLatestVisit(
+    current.lastVisitedSimulationId,
+    (current.lastVisitedSimulationId
+      ? mergedSims[current.lastVisitedSimulationId]?.lastVisitedAt
+      : undefined) ?? current.lastUpdated,
+    imported.lastVisitedSimulationId,
+    (imported.lastVisitedSimulationId
+      ? mergedSims[imported.lastVisitedSimulationId]?.lastVisitedAt
+      : undefined) ?? imported.lastUpdated,
+    (s) => s
+  );
+  const mergedLastCase = pickLatestVisit(
+    current.lastVisitedCaseId,
+    (current.lastVisitedCaseId
+      ? mergedCases[current.lastVisitedCaseId]?.lastVisitedAt
+      : undefined) ?? current.lastUpdated,
+    imported.lastVisitedCaseId,
+    (imported.lastVisitedCaseId
+      ? mergedCases[imported.lastVisitedCaseId]?.lastVisitedAt
+      : undefined) ?? imported.lastUpdated,
+    (s) => s
+  );
+
   return {
     ...current,
     exploredConceptIds: unionArr(current.exploredConceptIds, imported.exploredConceptIds),
+    attemptsByQuestionId: mergedQAttempts,
     startedPathwayIds: unionArr(current.startedPathwayIds, imported.startedPathwayIds),
     startedCourseIds: unionArr(current.startedCourseIds, imported.startedCourseIds),
     completedLessonIds: unionArr(current.completedLessonIds, imported.completedLessonIds),
     lessonCompletedAt: { ...(imported.lessonCompletedAt ?? {}), ...(current.lessonCompletedAt ?? {}) },
+    lastVisitedLesson: mergedLastLesson,
     exploredRegionIds: unionArr(current.exploredRegionIds ?? [], imported.exploredRegionIds ?? []),
     dissectionProgressByLesson: {
       ...(imported.dissectionProgressByLesson ?? {}),
       ...(current.dissectionProgressByLesson ?? {}),
     },
-    simulationProgressById: {
-      ...(imported.simulationProgressById ?? {}),
-      ...(current.simulationProgressById ?? {}),
-    },
-    caseProgressById: {
-      ...(imported.caseProgressById ?? {}),
-      ...(current.caseProgressById ?? {}),
-    },
+    simulationProgressById: mergedSims,
+    lastVisitedSimulationId: mergedLastSim,
+    caseProgressById: mergedCases,
+    lastVisitedCaseId: mergedLastCase,
     structuredAssessmentAttempts: mergedStructuredAttempts,
     examHistory: mergedExamHistory,
+    missedCountBySystem: mergedMissed,
     revisionRecords: revMerged,
     completedStudyPlanItemIds: unionArr(
       current.completedStudyPlanItemIds ?? [],

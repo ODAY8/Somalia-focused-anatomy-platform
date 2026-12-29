@@ -2565,3 +2565,34 @@ test('Phase 5B-24G-B2: App write closure race guard, anonymous migration auth/sw
   assert.match(platSrc, /export async function fetchCloudProgressResult/);
   assert.match(platSrc, /partialFailure:\s*true/);
 });
+
+test('Phase 5B-24G-B3: F-07 missedCount/lastVisited merge, F-13 schema version, F-14 HTTP 409 conflict, F-15 memory hygiene & F-16 attemptEvents', () => {
+  const progSrc = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'anatomyLearningProgress.ts'), 'utf8');
+  const bakSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'progressBackup.ts'), 'utf8');
+  const crossSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'crossDeviceSyncService.ts'), 'utf8');
+  const syncSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'backgroundSyncService.ts'), 'utf8');
+  const storSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'storageAdapter.ts'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  // F-13: Unified schema version constant across empty & parsed records
+  assert.match(progSrc, /export const CURRENT_PROGRESS_SCHEMA_VERSION = '1\.7\.0-stage5b20'/);
+  assert.doesNotMatch(progSrc, /version:\s*'1\.3\.0-stage5b14'/);
+
+  // F-07 & F-16: Deterministic merge helpers wired into both progressBackup & crossDeviceSyncService
+  assert.match(bakSrc, /export function mergeKnowledgeCheckAttemptRecord/);
+  assert.match(bakSrc, /export function mergeMissedCountBySystem/);
+  assert.match(bakSrc, /export function pickLatestVisit/);
+  assert.match(crossSrc, /mergeMissedCountBySystem/);
+  assert.match(crossSrc, /mergeKnowledgeCheckAttemptRecord/);
+  assert.match(crossSrc, /resolveLastVisitedLesson/);
+
+  // F-14: Explicit HTTP 409 conflict classification & bounded single-pass recovery
+  assert.match(syncSrc, /export function isRecoverableConflict/);
+  assert.match(syncSrc, /statusCode === 409/);
+  assert.match(crossSrc, /conflictRecoveryAttempted/);
+
+  // F-15: Sign-out memory fallback hygiene with in-flight write protection
+  assert.match(storSrc, /clearMemoryScope/);
+  assert.match(storSrc, /inFlightWritesByScope/);
+  assert.match(appSrc, /storageAdapter\.clearMemoryScope/);
+});

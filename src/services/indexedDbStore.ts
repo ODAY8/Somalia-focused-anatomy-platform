@@ -68,7 +68,7 @@ export interface SyncOutboxRecord {
   retryCount: number;
   nextRetryAt?: string | null;
   lastError?: string | null;
-  failureKind?: 'transient' | 'auth_required' | 'permanent' | null;
+  failureKind?: 'transient' | 'auth_required' | 'conflict' | 'permanent' | null;
   status: 'pending' | 'needs_attention';
 }
 
