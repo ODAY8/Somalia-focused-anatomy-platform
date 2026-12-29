@@ -1,0 +1,92 @@
+{
+  "phase": "5B-24F",
+  "timestamp": "2026-12-29T03:19:06.756Z",
+  "totalTests": 5,
+  "passedTests": 5,
+  "failedTests": 0,
+  "runtimeExceptions": [],
+  "allChecksPassed": true,
+  "browserTests": [
+    {
+      "id": "CD1",
+      "name": "Device A (Profile A) completes lesson/concept/assessment and syncs to live local Supabase",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "progUploadStatus": 201,
+        "asmtUploadStatus": 201
+      }
+    },
+    {
+      "id": "CD2",
+      "name": "Device B (Profile B) downloads cloud progress, reconciles with local history & preserves both devices",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "cloudDownloaded": true,
+        "mergedLessons": [
+          "lesson_device_b_neuro",
+          "lesson_device_a_thorax"
+        ],
+        "mergedConcepts": [
+          "nerves:brainstem",
+          "organs:heart"
+        ],
+        "mergedSectionsHeart": [
+          "location",
+          "overview",
+          "function"
+        ],
+        "mergedAttemptIds": [
+          "att_device_b_002",
+          "att_device_a_001"
+        ],
+        "mergedRevisionHistoryCount": 2,
+        "idempotent": true,
+        "rlsBlockedStu2ProgCount": 0,
+        "rlsBlockedStu2AsmtCount": 0
+      }
+    },
+    {
+      "id": "CD3",
+      "name": "Live Supabase RLS blocks Student 2 from reading Student 1 cloud progress or assessment attempts",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "stu2ProgRows": 0,
+        "stu2AsmtRows": 0
+      }
+    },
+    {
+      "id": "CD4",
+      "name": "Device B full Chrome restart preserves reconciled history & keeps anonymous completely isolated",
+      "type": "real_browser_dual_profile_cdp",
+      "status": "PASS",
+      "evidence": {
+        "s1Lessons": [
+          "lesson_device_b_neuro",
+          "lesson_device_a_thorax"
+        ],
+        "s1Attempts": [
+          "att_device_b_002",
+          "att_device_a_001"
+        ],
+        "s1RevisionEvents": 2,
+        "anonLessons": [
+          "lesson_anon_device_b_only"
+        ]
+      }
+    }
+  ],
+  "policyUnitTests": [
+    {
+      "id": "P1",
+      "name": "Offline download, expired session, account switch abort & server unavailable guards",
+      "type": "deterministic_policy_check",
+      "status": "PASS",
+      "evidence": {
+        "verifiedGuards": 5
+      }
+    }
+  ]
+}

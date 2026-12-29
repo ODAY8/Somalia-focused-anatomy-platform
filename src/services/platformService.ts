@@ -167,6 +167,14 @@ export async function deleteAssignment(assignmentId: string): Promise<{ ok: bool
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
+export interface CloudDownloadBundleResult {
+  ok: boolean;
+  progress: AnatomyLearningProgress | null;
+  assessmentAttempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>;
+  error?: string;
+  statusCode?: number;
+}
+
 export async function fetchCloudProgress(userId: string): Promise<AnatomyLearningProgress | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
@@ -177,6 +185,79 @@ export async function fetchCloudProgress(userId: string): Promise<AnatomyLearnin
     .maybeSingle();
   if (error || !data?.payload) return null;
   return parseLearningProgressSafe(JSON.stringify(data.payload));
+}
+
+export async function fetchCloudAssessmentAttempts(
+  userId: string
+): Promise<{
+  ok: boolean;
+  attempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>;
+  error?: string;
+  statusCode?: number;
+}> {
+  if (!supabase) return { ok: false, attempts: [], error: 'Not configured' };
+  const { data, error, status } = await supabase
+    .from('assessment_attempts')
+    .select('payload')
+    .eq('user_id', userId)
+    .order('completed_at', { ascending: false });
+  if (error) {
+    return { ok: false, attempts: [], error: error.message, statusCode: status };
+  }
+  const attempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']> = [];
+  for (const row of (data as Array<{ payload?: unknown }> | null) ?? []) {
+    if (row?.payload && typeof row.payload === 'object' && 'attemptId' in row.payload) {
+      attempts.push(
+        row.payload as NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>[number]
+      );
+    }
+  }
+  return { ok: true, attempts };
+}
+
+export async function fetchCloudLearningBundle(
+  userId: string
+): Promise<CloudDownloadBundleResult> {
+  if (!supabase) {
+    return { ok: false, progress: null, assessmentAttempts: [], error: 'Not configured' };
+  }
+  const { data: progRow, error: progErr, status: progStatus } = await supabase
+    .from('learning_progress')
+    .select('payload')
+    .eq('user_id', userId)
+    .eq('client_record_id', `primary:${userId}`)
+    .maybeSingle();
+
+  if (progErr) {
+    return {
+      ok: false,
+      progress: null,
+      assessmentAttempts: [],
+      error: progErr.message,
+      statusCode: progStatus,
+    };
+  }
+
+  const attemptsRes = await fetchCloudAssessmentAttempts(userId);
+  if (!attemptsRes.ok) {
+    return {
+      ok: false,
+      progress: null,
+      assessmentAttempts: [],
+      error: attemptsRes.error,
+      statusCode: attemptsRes.statusCode,
+    };
+  }
+
+  const parsedProgress = progRow?.payload
+    ? parseLearningProgressSafe(JSON.stringify(progRow.payload))
+    : null;
+
+  return {
+    ok: true,
+    progress: parsedProgress,
+    assessmentAttempts: attemptsRes.attempts,
+  };
 }
 
 export interface CloudWriteResult {
@@ -223,7 +304,7 @@ export async function upsertCloudProgress(
     }));
     const { error: attErr, status: attStatus } = await supabase
       .from('assessment_attempts')
-      .upsert(rows, { onConflict: 'user_id,client_attempt_id' });
+      .upsert(rows, { onConflict: 'user_id,client_attempt_id', ignoreDuplicates: true });
     if (attErr) return { ok: false, error: attErr.message, statusCode: attStatus };
   }
 
@@ -251,7 +332,7 @@ export async function upsertSingleAssessmentAttempt(
       completed_at: attempt.completedAt,
       updated_at: new Date().toISOString(),
     },
-    { onConflict: 'user_id,client_attempt_id' }
+    { onConflict: 'user_id,client_attempt_id', ignoreDuplicates: true }
   );
   if (error) return { ok: false, error: error.message, statusCode: status };
   return { ok: true };

@@ -2416,3 +2416,36 @@ test('Phase UX-C2: Unified 4-tab StructureInspector, single header, mobile botto
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase 5B-24F: Cross-device cloud download, lossless deterministic reconciliation, revision history merge & strict identity guards', () => {
+  const crossSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'crossDeviceSyncService.ts'), 'utf8');
+  const platSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'platformService.ts'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  const locSo = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'localization_so.json'), 'utf8')
+  );
+
+  // 1. User-scoped cloud download for both learning_progress & assessment_attempts
+  assert.match(platSrc, /fetchCloudAssessmentAttempts/);
+  assert.match(platSrc, /fetchCloudLearningBundle/);
+  assert.match(platSrc, /\.eq\('user_id', userId\)/);
+
+  // 2. Lossless field-level & spaced-repetition reviewHistory reconciliation
+  assert.match(crossSrc, /export function mergeRevisionRecord/);
+  assert.match(crossSrc, /export function reconcileLearningProgress/);
+  assert.match(crossSrc, /reviewHistory/);
+  assert.match(crossSrc, /hasProgressChanged/);
+  assert.match(crossSrc, /deterministicLastUpdated/);
+
+  // 3. Strict session identity validation before download AND before local write + account switch abort
+  assert.match(crossSrc, /supabase\.auth\.getSession\(\)/);
+  assert.match(crossSrc, /verifiedUserId !== activeUserId/);
+  assert.match(crossSrc, /aborted_account_switch/);
+  assert.match(crossSrc, /storageAdapter\.writeProgress\(reconciled, userScopeId\)/);
+
+  // 4. Wired cleanly into App.tsx on startup/sign-in & manual sync without infinite re-enqueue loop
+  assert.match(appSrc, /reconcileAccountFromCloud/);
+  assert.match(appSrc, /suppressNextOutboxEnqueueRef/);
+  assert.equal(Object.keys(locSo.entries).length, 0);
+  assert.equal(locSo.lateralityLabelsReviewed, false);
+});

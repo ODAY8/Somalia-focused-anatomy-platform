@@ -59,6 +59,7 @@ import {
   getOutboxSummaryForUser,
   processPendingOutbox,
 } from './services/backgroundSyncService';
+import { reconcileAccountFromCloud } from './services/crossDeviceSyncService';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -164,6 +165,7 @@ export const App: React.FC = () => {
   const [pendingOutboxCount, setPendingOutboxCount] = useState<number>(0);
   const activeUserIdRef = useRef<string | null>(null);
   activeUserIdRef.current = auth.user?.id ?? null;
+  const suppressNextOutboxEnqueueRef = useRef<boolean>(false);
   const offlineStatus = useOfflineStatusManager({
     activeBackend: storageDiagnostics.activeBackend,
     indexedDbAvailable: storageDiagnostics.indexedDbAvailable,
@@ -416,6 +418,12 @@ export const App: React.FC = () => {
     const scopeId = getUserScopeId(auth.user?.id);
     if (activeProgressScope !== scopeId) return;
 
+    // Avoid re-enqueuing cloud-reconciled state that was just committed via crossDeviceSyncService
+    if (suppressNextOutboxEnqueueRef.current) {
+      suppressNextOutboxEnqueueRef.current = false;
+      return;
+    }
+
     void storageAdapter.writeProgress(learningProgress, scopeId).then(async (res) => {
       offlineStatus.reportLocalSaveResult(res);
       setStorageDiagnostics(storageAdapter.getDiagnostics(scopeId));
@@ -483,6 +491,22 @@ export const App: React.FC = () => {
         void runDurableOutboxSync(false);
       }
     });
+
+    // Phase 5B-24F: Pull & deterministically reconcile cloud learning history on sign-in / startup
+    if (navigator.onLine !== false) {
+      void reconcileAccountFromCloud({
+        activeUserId: uid,
+        getCurrentUserId: () => activeUserIdRef.current,
+      }).then((rec) => {
+        if (!active) return;
+        if (rec.status === 'auth_required') {
+          setSyncStatus('auth_required');
+        } else if (rec.ok && rec.changed && rec.reconciledProgress) {
+          suppressNextOutboxEnqueueRef.current = true;
+          setLearningProgress(rec.reconciledProgress);
+        }
+      });
+    }
 
     const onOnline = () => void runDurableOutboxSync(false);
     const onVisibility = () => {
@@ -1968,6 +1992,14 @@ export const App: React.FC = () => {
               progress: learningProgress,
             });
             await runDurableOutboxSync(true);
+            const rec = await reconcileAccountFromCloud({
+              activeUserId: auth.user.id,
+              getCurrentUserId: () => activeUserIdRef.current,
+            });
+            if (rec.ok && rec.changed && rec.reconciledProgress) {
+              suppressNextOutboxEnqueueRef.current = true;
+              setLearningProgress(rec.reconciledProgress);
+            }
           }}
           onNavigateRoute={(r) => {
             navigateToRoute(r);
