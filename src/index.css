@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /*
  * Virtual Anatomy Lab — Premium Clinical Design System Tokens (Phase UX-B)
@@ -24,6 +25,15 @@
   --accent-border: rgba(34, 211, 238, 0.42);
   --accent-text: #cffafe;
   --focus-ring: #38bdf8;
+  --status-success-bg: rgba(16, 185, 129, 0.14);
+  --status-success-border: rgba(16, 185, 129, 0.42);
+  --status-success-text: #a7f3d0;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-warning-border: rgba(245, 158, 11, 0.42);
+  --status-warning-text: #fde68a;
+  --status-danger-bg: rgba(244, 63, 94, 0.14);
+  --status-danger-border: rgba(244, 63, 94, 0.42);
+  --status-danger-text: #fecdd3;
   --scrollbar-track: rgba(15, 23, 42, 0.45);
   --scrollbar-thumb: rgba(100, 116, 139, 0.55);
   --scrollbar-thumb-hover: rgba(148, 163, 184, 0.78);
@@ -47,6 +57,15 @@
   --accent-border: #7dd3fc;
   --accent-text: #0369a1;
   --focus-ring: #0284c7;
+  --status-success-bg: #ecfdf5;
+  --status-success-border: #6ee7b7;
+  --status-success-text: #065f46;
+  --status-warning-bg: #fffbeb;
+  --status-warning-border: #fcd34d;
+  --status-warning-text: #92400e;
+  --status-danger-bg: #fff1f2;
+  --status-danger-border: #fda4af;
+  --status-danger-text: #9f1239;
   --scrollbar-track: rgba(226, 232, 240, 0.65);
   --scrollbar-thumb: rgba(148, 163, 184, 0.7);
   --scrollbar-thumb-hover: rgba(100, 116, 139, 0.9);

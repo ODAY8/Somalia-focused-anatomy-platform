@@ -1,0 +1,223 @@
+{
+  "phase": "UX-C3A",
+  "executedAt": "2026-12-29T04:10:42.983Z",
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "light": {
+        "label": "1440x900_light",
+        "theme": "light",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(248, 250, 252)",
+        "panelColor": "rgb(15, 23, 42)",
+        "diagBg": "rgb(255, 255, 255)",
+        "pwaBg": "rgb(255, 255, 255)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      },
+      "dark": {
+        "label": "1440x900_dark",
+        "theme": "dark",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(9, 14, 26)",
+        "panelColor": "rgb(248, 250, 252)",
+        "diagBg": "rgb(17, 24, 39)",
+        "pwaBg": "rgb(17, 24, 39)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "light": {
+        "label": "1366x768_light",
+        "theme": "light",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(248, 250, 252)",
+        "panelColor": "rgb(15, 23, 42)",
+        "diagBg": "rgb(255, 255, 255)",
+        "pwaBg": "rgb(255, 255, 255)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      },
+      "dark": {
+        "label": "1366x768_dark",
+        "theme": "dark",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(9, 14, 26)",
+        "panelColor": "rgb(248, 250, 252)",
+        "diagBg": "rgb(17, 24, 39)",
+        "pwaBg": "rgb(17, 24, 39)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "light": {
+        "label": "768x1024_light",
+        "theme": "light",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(248, 250, 252)",
+        "panelColor": "rgb(15, 23, 42)",
+        "diagBg": "rgb(255, 255, 255)",
+        "pwaBg": "rgb(255, 255, 255)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      },
+      "dark": {
+        "label": "768x1024_dark",
+        "theme": "dark",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(9, 14, 26)",
+        "panelColor": "rgb(248, 250, 252)",
+        "diagBg": "rgb(17, 24, 39)",
+        "pwaBg": "rgb(17, 24, 39)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      }
+    },
+    {
+      "viewport": "390x844",
+      "light": {
+        "label": "390x844_light",
+        "theme": "light",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(248, 250, 252)",
+        "panelColor": "rgb(15, 23, 42)",
+        "diagBg": "rgb(255, 255, 255)",
+        "pwaBg": "rgb(255, 255, 255)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      },
+      "dark": {
+        "label": "390x844_dark",
+        "theme": "dark",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(9, 14, 26)",
+        "panelColor": "rgb(248, 250, 252)",
+        "diagBg": "rgb(17, 24, 39)",
+        "pwaBg": "rgb(17, 24, 39)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      }
+    },
+    {
+      "viewport": "360x800",
+      "light": {
+        "label": "360x800_light",
+        "theme": "light",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(248, 250, 252)",
+        "panelColor": "rgb(15, 23, 42)",
+        "diagBg": "rgb(255, 255, 255)",
+        "pwaBg": "rgb(255, 255, 255)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      },
+      "dark": {
+        "label": "360x800_dark",
+        "theme": "dark",
+        "panelPresent": true,
+        "tablistPresent": true,
+        "tabCount": 3,
+        "closeAriaLabel": "Close Account Panel",
+        "docOverflowPx": 0,
+        "panelOverflowPx": 0,
+        "panelBg": "rgb(9, 14, 26)",
+        "panelColor": "rgb(248, 250, 252)",
+        "diagBg": "rgb(17, 24, 39)",
+        "pwaBg": "rgb(17, 24, 39)",
+        "interactiveCount": 11,
+        "undersizedTouchTargets": []
+      }
+    }
+  ],
+  "themeSwitchCheck": {
+    "darkToggle": {
+      "ok": true,
+      "theme": "dark",
+      "hasDarkClass": true
+    },
+    "lightToggle": {
+      "ok": true,
+      "theme": "light",
+      "hasDarkClass": false
+    },
+    "darkPanelBg": "rgb(9, 14, 26)",
+    "lightPanelBg": "rgb(248, 250, 252)",
+    "darkDiagBg": "rgb(17, 24, 39)",
+    "lightDiagBg": "rgb(255, 255, 255)",
+    "darkPwaBg": "rgb(17, 24, 39)",
+    "lightPwaBg": "rgb(255, 255, 255)",
+    "themeColorsDistinct": true
+  },
+  "authFormsAndBackupCheck": {
+    "importErrorVisible": true,
+    "importTextareaLabel": true,
+    "signinPresent": true,
+    "signinBg": "rgb(255, 255, 255)",
+    "signinLabelsOk": true,
+    "registerPresent": true,
+    "registerBg": "rgb(255, 255, 255)",
+    "registerLabelsOk": true
+  },
+  "keyboardEscapeCheck": {
+    "closedAfterEsc": true
+  },
+  "screenshots": [
+    "asset_evaluation/ux_c3a/screenshots/01_uxc3a_desktop_1440_dark_account.png",
+    "asset_evaluation/ux_c3a/screenshots/02_uxc3a_desktop_1440_light_account.png",
+    "asset_evaluation/ux_c3a/screenshots/03_uxc3a_desktop_1440_light_signin.png",
+    "asset_evaluation/ux_c3a/screenshots/04_uxc3a_tablet_768_light_account.png",
+    "asset_evaluation/ux_c3a/screenshots/05_uxc3a_mobile_390_light_account.png",
+    "asset_evaluation/ux_c3a/screenshots/06_uxc3a_mobile_390_dark_account.png"
+  ],
+  "runtimeExceptions": [],
+  "allChecksPassed": true
+}

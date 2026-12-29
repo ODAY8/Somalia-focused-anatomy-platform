@@ -2449,3 +2449,52 @@ test('Phase 5B-24F: Cross-device cloud download, lossless deterministic reconcil
   assert.equal(Object.keys(locSo.entries).length, 0);
   assert.equal(locSo.lateralityLabelsReviewed, false);
 });
+
+test('Phase UX-C3A: Semantic Light/Dark theme coverage for Profile, Account, Auth, Backup, PWA & Role Dashboard', () => {
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8');
+  const acctSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'AccountBackupPanel.tsx'), 'utf8');
+  const pwaSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'PwaInstallCard.tsx'), 'utf8');
+  const roleSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'RolePlatformDashboard.tsx'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+
+  // 1. Tailwind v4 class/data-theme dark variant & clinical status tokens
+  assert.match(cssSrc, /@custom-variant dark/);
+  assert.match(cssSrc, /--status-success-bg/);
+  assert.match(cssSrc, /--status-warning-bg/);
+  assert.match(cssSrc, /--status-danger-bg/);
+
+  // 2. Zero hardcoded dark-only slate/white/neon classes in migrated UX-C3A components
+  for (const [name, src] of [
+    ['AccountBackupPanel.tsx', acctSrc],
+    ['PwaInstallCard.tsx', pwaSrc],
+    ['RolePlatformDashboard.tsx', roleSrc],
+  ]) {
+    assert.doesNotMatch(src, /\bbg-slate-9/, `${name} must not hardcode bg-slate-9*`);
+    assert.doesNotMatch(src, /\btext-slate-/, `${name} must not hardcode text-slate-*`);
+    assert.doesNotMatch(src, /\bborder-slate-/, `${name} must not hardcode border-slate-*`);
+    assert.doesNotMatch(src, /\btext-white\b/, `${name} must not hardcode text-white`);
+    assert.match(src, /var\(--bg-surface\)/, `${name} must use --bg-surface`);
+    assert.match(src, /var\(--text-primary\)/, `${name} must use --text-primary`);
+    assert.match(src, /min-h-\[44px\]/, `${name} must enforce >=44px touch targets`);
+  }
+
+  // 3. Honest 7-state sync labels & accessibility labels preserved in AccountBackupPanel
+  for (const label of [
+    'Saved locally',
+    'Synchronization pending',
+    'Synchronizing…',
+    'Synchronized',
+    'Synchronization failed',
+    'Authentication required',
+    'Offline',
+  ]) {
+    assert.ok(acctSrc.includes(label), `Missing honest sync status label: ${label}`);
+  }
+  assert.match(acctSrc, /role="tablist"/);
+  assert.match(acctSrc, /htmlFor="val-signin-email"/);
+  assert.match(acctSrc, /htmlFor="val-register-email"/);
+  assert.match(acctSrc, /htmlFor="val-import-backup-json"/);
+
+  // 4. App-level offline & unknown-route banners use semantic tokens
+  assert.doesNotMatch(appSrc, /unknown-route-banner[\s\S]{0,200}bg-slate-950/);
+});

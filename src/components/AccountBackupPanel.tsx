@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -70,6 +70,24 @@ const SYNC_STATUS_LABELS: Record<SyncStatus, string> = {
   offline: 'Offline',
 };
 
+function getSyncStatusTextClass(status: SyncStatus): string {
+  switch (status) {
+    case 'synced':
+      return 'text-[var(--status-success-text)]';
+    case 'sync_failed':
+      return 'text-[var(--status-danger-text)]';
+    case 'syncing':
+      return 'text-[var(--accent-text)]';
+    case 'sync_pending':
+    case 'auth_required':
+    case 'offline':
+      return 'text-[var(--status-warning-text)]';
+    case 'local_only':
+    default:
+      return 'text-[var(--text-primary)]';
+  }
+}
+
 export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
   ({
     route,
@@ -110,6 +128,16 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
     const [rawInput, setRawInput] = useState<string>('');
     const [preview, setPreview] = useState<BackupImportPreview | null>(null);
     const [importSuccess, setImportSuccess] = useState<boolean>(false);
+
+    useEffect(() => {
+      const onKeyDown = (ev: KeyboardEvent) => {
+        if (ev.key === 'Escape') {
+          onClose();
+        }
+      };
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
+    }, [onClose]);
 
     const handleSignIn = async (e: React.FormEvent) => {
       e.preventDefault();
@@ -204,20 +232,25 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
       setRawInput('');
     };
 
+    const inputClass =
+      'w-full min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-app)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition focus:border-[var(--accent-primary)]';
+
     return (
       <aside
         data-testid="account-backup-panel"
         aria-label="Account, Authentication & Local Storage"
-        className="w-full md:w-[420px] max-w-full bg-slate-950/95 border-l border-slate-800 flex flex-col h-full overflow-hidden text-slate-100 shrink-0 z-20"
+        className="w-full md:w-[420px] max-w-full bg-[var(--bg-app)] border-l border-[var(--border-default)] flex flex-col h-full overflow-hidden text-[var(--text-primary)] shrink-0 z-20 shadow-xl"
       >
-        <div className="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between gap-2 bg-slate-900/80">
-          <div className="flex items-center gap-2 min-w-0">
-            <User className="h-4 w-4 text-cyan-400 shrink-0" />
+        <div className="px-4 py-3 border-b border-[var(--border-default)] flex items-center justify-between gap-2 bg-[var(--bg-surface)]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]">
+              <User className="h-4 w-4" aria-hidden="true" />
+            </div>
             <div className="min-w-0">
-              <h2 className="text-xs font-bold tracking-tight text-white truncate">
+              <h2 className="text-sm font-semibold tracking-tight text-[var(--text-primary)] truncate">
                 {auth.user ? auth.profile?.display_name ?? auth.user.email : 'Account & Local Storage'}
               </h2>
-              <p className="text-[10px] text-slate-400 truncate">
+              <p className="text-[11px] text-[var(--text-muted)] truncate">
                 {auth.user
                   ? `Role: ${auth.profile?.role ?? 'student'} · ${SYNC_STATUS_LABELS[syncStatus]}`
                   : 'Anonymous offline mode · Local Supabase Auth ready'}
@@ -229,80 +262,112 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
             data-testid="close-account-panel-btn"
             aria-label="Close Account Panel"
             onClick={onClose}
-            className="rounded border border-slate-700 bg-slate-900 p-1 text-slate-300 hover:text-white"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Sub-route Navigation */}
-        <div className="grid grid-cols-3 border-b border-slate-800 bg-slate-900/50 text-[10px]">
+        <div
+          role="tablist"
+          aria-label="Account sections"
+          className="grid grid-cols-3 border-b border-[var(--border-default)] bg-[var(--bg-subtle)] text-xs"
+        >
           {[
             { id: 'account' as const, label: auth.user ? 'Profile & Sync' : 'Backup & Storage' },
             { id: 'sign_in' as const, label: 'Sign In' },
             { id: 'register' as const, label: 'Register' },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              data-testid={`account-route-tab-${t.id}`}
-              onClick={() => {
-                setAuthMessage(null);
-                auth.clearError();
-                onNavigateRoute(t.id);
-              }}
-              className={`py-2 font-medium transition ${
-                route === t.id
-                  ? 'text-cyan-300 border-b-2 border-cyan-400 bg-slate-900/70'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+          ].map((t) => {
+            const active = route === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                data-testid={`account-route-tab-${t.id}`}
+                onClick={() => {
+                  setAuthMessage(null);
+                  auth.clearError();
+                  onNavigateRoute(t.id);
+                }}
+                className={`min-h-[44px] px-2 py-2.5 font-medium transition ${
+                  active
+                    ? 'border-b-2 border-[var(--accent-primary)] bg-[var(--bg-surface)] text-[var(--accent-text)] font-semibold'
+                    : 'border-b-2 border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]/60 hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 pb-20 lg:pb-4 space-y-3.5 text-xs">
           {/* Sign In View */}
           {route === 'sign_in' ? (
             <form
               data-testid="auth-signin-form"
               onSubmit={handleSignIn}
-              className="rounded-lg border border-slate-800 bg-slate-900/80 p-3 space-y-2.5"
+              className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 space-y-3 shadow-sm"
             >
-              <div className="flex items-center gap-1.5 text-cyan-200 font-semibold">
-                <LogIn className="h-4 w-4 text-cyan-400" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                <LogIn className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                 Sign In to Virtual Anatomy Lab
               </div>
               {!auth.isConfigured && (
-                <div className="rounded border border-amber-500/40 bg-amber-500/10 p-2 text-[10px] text-amber-200">
+                <div
+                  role="status"
+                  className="rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-2.5 text-[11px] text-[var(--status-warning-text)]"
+                >
                   Supabase environment variables are not configured. Anonymous offline study remains
                   fully available.
                 </div>
               )}
-              <input
-                type="email"
-                required
-                data-testid="signin-email-input"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email address"
-                className="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] text-slate-100"
-              />
-              <input
-                type="password"
-                required
-                data-testid="signin-password-input"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-                className="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] text-slate-100"
-              />
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-signin-email"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  Email address
+                </label>
+                <input
+                  id="val-signin-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  data-testid="signin-email-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email address"
+                  className={inputClass}
+                />
+              </div>
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-signin-password"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  Password
+                </label>
+                <input
+                  id="val-signin-password"
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  data-testid="signin-password-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password"
+                  className={inputClass}
+                />
+              </div>
               <button
                 type="submit"
                 disabled={authSubmitting || !auth.isConfigured}
                 data-testid="signin-submit-btn"
-                className="w-full rounded border border-cyan-500/50 bg-cyan-500/20 py-1.5 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30 disabled:opacity-40"
+                className="w-full min-h-[44px] rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105 disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {authSubmitting ? 'Signing in…' : 'Sign In'}
               </button>
@@ -311,14 +376,15 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 data-testid="password-reset-btn"
                 onClick={handlePasswordReset}
                 disabled={authSubmitting || !auth.isConfigured}
-                className="text-[10px] text-cyan-300 hover:underline"
+                className="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[var(--accent-text)] hover:underline disabled:opacity-45"
               >
                 Forgot password? Send reset email
               </button>
               {(authMessage || auth.error) && (
                 <div
+                  role="alert"
                   data-testid="auth-feedback-msg"
-                  className="rounded border border-slate-700 bg-slate-950 p-2 text-[10px] text-amber-200"
+                  className="rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-2.5 text-[11px] text-[var(--status-warning-text)] break-words"
                 >
                   {authMessage || auth.error}
                 </div>
@@ -329,57 +395,88 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
             <form
               data-testid="auth-register-form"
               onSubmit={handleSignUp}
-              className="rounded-lg border border-slate-800 bg-slate-900/80 p-3 space-y-2.5"
+              className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 space-y-3 shadow-sm"
             >
-              <div className="flex items-center gap-1.5 text-cyan-200 font-semibold">
-                <UserPlus className="h-4 w-4 text-cyan-400" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                <UserPlus className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                 Create Student Account
               </div>
-              <p className="text-[10px] text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                 Public registration always creates an active <strong>Student</strong> account via
                 trusted server-side provisioning. Teacher and Institution Admin roles are granted
                 only by authorized institutional administrators.
               </p>
-              <input
-                type="text"
-                required
-                data-testid="register-name-input"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Display name"
-                className="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] text-slate-100"
-              />
-              <input
-                type="email"
-                required
-                data-testid="register-email-input"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email address"
-                className="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] text-slate-100"
-              />
-              <input
-                type="password"
-                required
-                minLength={6}
-                data-testid="register-password-input"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password (min 6 characters)"
-                className="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] text-slate-100"
-              />
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-register-name"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  Display name
+                </label>
+                <input
+                  id="val-register-name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  data-testid="register-name-input"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  placeholder="Display name"
+                  className={inputClass}
+                />
+              </div>
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-register-email"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  Email address
+                </label>
+                <input
+                  id="val-register-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  data-testid="register-email-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email address"
+                  className={inputClass}
+                />
+              </div>
+              <div className="space-y-1">
+                <label
+                  htmlFor="val-register-password"
+                  className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  Password (min 6 characters)
+                </label>
+                <input
+                  id="val-register-password"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  data-testid="register-password-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password (min 6 characters)"
+                  className={inputClass}
+                />
+              </div>
               <button
                 type="submit"
                 disabled={authSubmitting || !auth.isConfigured}
                 data-testid="register-submit-btn"
-                className="w-full rounded border border-cyan-500/50 bg-cyan-500/20 py-1.5 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30 disabled:opacity-40"
+                className="w-full min-h-[44px] rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105 disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {authSubmitting ? 'Creating account…' : 'Create Student Account'}
               </button>
               {(authMessage || auth.error) && (
                 <div
+                  role="alert"
                   data-testid="auth-feedback-msg"
-                  className="rounded border border-slate-700 bg-slate-950 p-2 text-[10px] text-amber-200"
+                  className="rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-2.5 text-[11px] text-[var(--status-warning-text)] break-words"
                 >
                   {authMessage || auth.error}
                 </div>
@@ -391,49 +488,63 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               {auth.user && (
                 <div
                   data-testid="authenticated-profile-card"
-                  className="rounded-lg border border-cyan-500/40 bg-slate-900/90 p-3 space-y-2.5"
+                  className="rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)] p-3.5 space-y-3 shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 font-semibold text-white">
-                      <Shield className="h-4 w-4 text-cyan-400" />
+                    <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                      <Shield className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                       Signed-In Profile
                     </div>
                     <span
                       data-testid="profile-role-badge"
-                      className="rounded-full border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 text-[9px] uppercase text-cyan-200"
+                      className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--accent-text)]"
                     >
                       {auth.profile?.role ?? 'student'}
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-400">{auth.user.email}</div>
+                  <div className="text-[11px] text-[var(--text-muted)] break-all">{auth.user.email}</div>
 
-                  <div className="flex gap-1.5">
-                    <input
-                      type="text"
-                      data-testid="profile-display-name-input"
-                      value={editName || auth.profile?.display_name || ''}
-                      onChange={(e) => setEditName(e.target.value)}
-                      className="flex-1 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] text-slate-100"
-                    />
-                    <button
-                      type="button"
-                      data-testid="profile-save-btn"
-                      onClick={handleSaveProfile}
-                      className="rounded border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 text-[10px] text-cyan-100"
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="val-profile-display-name"
+                      className="block text-[11px] font-medium text-[var(--text-secondary)]"
                     >
-                      Save
-                    </button>
+                      Profile display name
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="val-profile-display-name"
+                        type="text"
+                        data-testid="profile-display-name-input"
+                        value={editName || auth.profile?.display_name || ''}
+                        onChange={(e) => setEditName(e.target.value)}
+                        className="flex-1 min-w-0 min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-app)] px-3 py-2 text-xs text-[var(--text-primary)]"
+                      />
+                      <button
+                        type="button"
+                        data-testid="profile-save-btn"
+                        onClick={handleSaveProfile}
+                        className="min-h-[44px] shrink-0 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105"
+                      >
+                        Save
+                      </button>
+                    </div>
                   </div>
                   {profileSaved && (
-                    <div className="text-[10px] text-emerald-300">Profile display name saved.</div>
+                    <div
+                      role="status"
+                      className="text-[11px] font-medium text-[var(--status-success-text)]"
+                    >
+                      Profile display name saved.
+                    </div>
                   )}
 
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     <button
                       type="button"
                       data-testid="open-role-dashboard-btn"
                       onClick={onOpenRoleDashboard}
-                      className="flex-1 rounded border border-cyan-500/50 bg-cyan-500/20 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                      className="flex-1 min-w-[160px] min-h-[44px] rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105"
                     >
                       Open{' '}
                       {auth.profile?.role === 'institution_admin'
@@ -446,17 +557,17 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       type="button"
                       data-testid="sync-now-btn"
                       onClick={() => void onSyncNow()}
-                      className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[10px] text-slate-200 hover:border-cyan-500/40"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
                     >
-                      <RefreshCw className="h-3 w-3" /> Sync
+                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> Sync
                     </button>
                     <button
                       type="button"
                       data-testid="signout-btn"
                       onClick={() => void auth.signOut()}
-                      className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/15 px-2.5 py-1.5 text-[10px] text-rose-200 hover:bg-rose-500/25"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-2 text-xs font-medium text-[var(--status-danger-text)] transition hover:brightness-105"
                     >
-                      <LogOut className="h-3 w-3" /> Sign Out
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" /> Sign Out
                     </button>
                   </div>
                 </div>
@@ -465,30 +576,35 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               {/* Anonymous-to-Account Migration Prompt (Preview Before Merge!) */}
               {auth.user && pendingMigrationPreview?.hasData && (
                 <div
+                  role="region"
+                  aria-label="Local Anonymous Progress Detected"
                   data-testid="anonymous-migration-prompt"
-                  className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 space-y-2 text-[11px] text-amber-100"
+                  className="rounded-xl border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-3.5 space-y-2.5 text-xs text-[var(--status-warning-text)]"
                 >
                   <div className="font-semibold flex items-center gap-1.5">
-                    <Cloud className="h-4 w-4 text-amber-400" />
+                    <Cloud className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Local Anonymous Progress Detected
                   </div>
-                  <p className="text-[10px] text-amber-100/90">
+                  <p className="text-[11px] leading-relaxed">
                     Would you like to merge your local anonymous study progress into your account?
                     Existing account data will never be overwritten, and your local backup is
                     retained.
                   </p>
-                  <ul className="list-disc pl-4 text-[10px] space-y-0.5">
+                  <ul className="list-disc pl-4 text-[11px] space-y-0.5">
                     <li>Explored concepts: {pendingMigrationPreview.exploredConcepts}</li>
                     <li>Completed lessons: {pendingMigrationPreview.completedLessons}</li>
                     <li>Assessment attempts: {pendingMigrationPreview.assessmentAttempts}</li>
-                    <li>Cases / Simulations: {pendingMigrationPreview.casesStarted} / {pendingMigrationPreview.simulationsStarted}</li>
+                    <li>
+                      Cases / Simulations: {pendingMigrationPreview.casesStarted} /{' '}
+                      {pendingMigrationPreview.simulationsStarted}
+                    </li>
                   </ul>
-                  <div className="flex gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     <button
                       type="button"
                       data-testid="confirm-anon-migration-btn"
                       onClick={() => void onConfirmAnonymousMigration()}
-                      className="flex-1 rounded border border-emerald-500/50 bg-emerald-500/20 py-1 text-[10px] font-semibold text-emerald-100"
+                      className="flex-1 min-h-[44px] rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] px-3 py-2 text-xs font-semibold text-[var(--status-success-text)] transition hover:brightness-105"
                     >
                       Merge &amp; Sync to Account
                     </button>
@@ -496,7 +612,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       type="button"
                       data-testid="dismiss-anon-migration-btn"
                       onClick={onDismissAnonymousMigration}
-                      className="rounded border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] text-slate-300"
+                      className="min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)]"
                     >
                       Keep Separate
                     </button>
@@ -507,25 +623,32 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               {/* Storage & Sync Diagnostics */}
               <div
                 data-testid="storage-diagnostics-card"
-                className="rounded-lg border border-slate-800 bg-slate-900/80 p-3 space-y-1.5"
+                className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 space-y-2 shadow-sm"
               >
-                <div className="flex items-center gap-1.5 font-semibold text-white">
-                  <Database className="h-3.5 w-3.5 text-cyan-400" />
+                <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                  <Database className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                   Local-First Storage &amp; Sync Status
                 </div>
-                <div className="grid grid-cols-2 gap-1.5 text-[10px] text-slate-300 pt-1">
-                  <div className="rounded border border-slate-800 bg-slate-950 px-2 py-1">
-                    Backend: <strong className="text-cyan-300">{diagnostics.activeBackend}</strong>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[var(--text-secondary)] pt-0.5">
+                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2">
+                    Backend:{' '}
+                    <strong className="text-[var(--accent-text)]">{diagnostics.activeBackend}</strong>
                   </div>
-                  <div className="rounded border border-slate-800 bg-slate-950 px-2 py-1">
-                    Migration: <strong className="text-emerald-300">{diagnostics.migrationState}</strong>
+                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2">
+                    Migration:{' '}
+                    <strong className="text-[var(--status-success-text)]">
+                      {diagnostics.migrationState}
+                    </strong>
                   </div>
-                  <div className="rounded border border-slate-800 bg-slate-950 px-2 py-1 truncate">
-                    Scope: <strong>{diagnostics.userScopeId}</strong>
+                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2 truncate">
+                    Scope: <strong className="text-[var(--text-primary)]">{diagnostics.userScopeId}</strong>
                   </div>
-                  <div className="rounded border border-slate-800 bg-slate-950 px-2 py-1">
+                  <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-2">
                     Sync:{' '}
-                    <strong data-testid="sync-status-badge" className="text-amber-300">
+                    <strong
+                      data-testid="sync-status-badge"
+                      className={getSyncStatusTextClass(syncStatus)}
+                    >
                       {SYNC_STATUS_LABELS[syncStatus]}
                       {pendingOutboxCount > 0 ? ` (${pendingOutboxCount})` : ''}
                     </strong>
@@ -549,36 +672,54 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
               />
 
               {/* Export Backup */}
-              <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-3 space-y-2">
-                <div className="font-semibold text-white">Export Study Progress Backup</div>
+              <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 space-y-2.5 shadow-sm">
+                <div className="font-semibold text-[var(--text-primary)]">
+                  Export Study Progress Backup
+                </div>
                 <button
                   type="button"
                   data-testid="export-backup-btn"
                   onClick={handleExportJson}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-cyan-500/50 bg-cyan-500/20 px-3 py-1.5 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   Export Progress JSON
                 </button>
               </div>
 
               {/* Import & Non-Destructive Merge */}
-              <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-3 space-y-2">
-                <div className="font-semibold text-white">Import &amp; Merge Backup</div>
-                <label className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] text-slate-200 cursor-pointer hover:border-cyan-500/40">
-                  <Upload className="h-3 w-3 text-cyan-400" />
+              <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5 space-y-2.5 shadow-sm">
+                <div className="font-semibold text-[var(--text-primary)]">
+                  Import &amp; Merge Backup
+                </div>
+                <label className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer transition hover:border-[var(--accent-border)] focus-within:outline-2 focus-within:outline-[var(--focus-ring)]">
+                  <Upload className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                   Choose Backup JSON File
-                  <input type="file" accept="application/json,.json" onChange={handleFileUpload} className="hidden" />
+                  <input
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={handleFileUpload}
+                    className="sr-only"
+                  />
                 </label>
-                <textarea
-                  data-testid="import-backup-textarea"
-                  aria-label="Paste backup JSON to preview"
-                  rows={3}
-                  value={rawInput}
-                  onChange={(e) => setRawInput(e.target.value)}
-                  placeholder="Or paste Virtual Anatomy Lab backup JSON here…"
-                  className="w-full rounded border border-slate-800 bg-slate-950 p-2 text-[10px] text-slate-200 font-mono"
-                />
+                <div className="space-y-1">
+                  <label
+                    htmlFor="val-import-backup-json"
+                    className="block text-[11px] font-medium text-[var(--text-secondary)]"
+                  >
+                    Backup JSON payload
+                  </label>
+                  <textarea
+                    id="val-import-backup-json"
+                    data-testid="import-backup-textarea"
+                    aria-label="Paste backup JSON to preview"
+                    rows={3}
+                    value={rawInput}
+                    onChange={(e) => setRawInput(e.target.value)}
+                    placeholder="Or paste Virtual Anatomy Lab backup JSON here…"
+                    className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-app)] p-2.5 text-[11px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] font-mono"
+                  />
+                </div>
                 <button
                   type="button"
                   data-testid="preview-import-btn"
@@ -587,26 +728,27 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                     setPreview(parseAndPreviewBackup(rawInput, progress));
                     setImportSuccess(false);
                   }}
-                  className="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] text-slate-200 disabled:opacity-40"
+                  className="min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)] disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   Validate &amp; Preview Import
                 </button>
                 {preview && !preview.valid && (
                   <div
+                    role="alert"
                     data-testid="import-preview-error"
-                    className="rounded border border-rose-500/40 bg-rose-500/15 p-2 text-[10px] text-rose-100 flex items-start gap-1.5"
+                    className="rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] p-2.5 text-[11px] text-[var(--status-danger-text)] flex items-start gap-2"
                   >
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-400" />
-                    <span>{preview.error}</span>
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span className="break-words">{preview.error}</span>
                   </div>
                 )}
                 {preview?.valid && preview.counts && (
                   <div
                     data-testid="import-preview-valid"
-                    className="rounded border border-cyan-500/40 bg-cyan-500/10 p-2.5 space-y-2 text-[10px] text-cyan-100"
+                    className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3 space-y-2 text-[11px] text-[var(--accent-text)]"
                   >
                     <div className="font-semibold">Valid Backup — Ready to Merge:</div>
-                    <ul className="list-disc pl-4 space-y-0.5 text-slate-200">
+                    <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-primary)]">
                       <li>New explored concepts: {preview.counts.newExploredConcepts}</li>
                       <li>New completed lessons: {preview.counts.newCompletedLessons}</li>
                       <li>New assessment attempts: {preview.counts.newAssessmentAttempts}</li>
@@ -615,7 +757,7 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                       type="button"
                       data-testid="confirm-import-merge-btn"
                       onClick={handleConfirmMerge}
-                      className="w-full rounded border border-emerald-500/50 bg-emerald-500/20 py-1.5 text-[11px] font-semibold text-emerald-100"
+                      className="w-full min-h-[44px] rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] py-2 text-xs font-semibold text-[var(--status-success-text)] transition hover:brightness-105"
                     >
                       Confirm Non-Destructive Merge
                     </button>
@@ -623,11 +765,12 @@ export const AccountBackupPanel: React.FC<AccountBackupPanelProps> = React.memo(
                 )}
                 {importSuccess && (
                   <div
+                    role="status"
                     data-testid="import-merge-success"
-                    className="rounded border border-emerald-500/40 bg-emerald-500/15 p-2 text-[10px] text-emerald-100 flex items-center gap-1.5"
+                    className="rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] p-2.5 text-[11px] text-[var(--status-success-text)] flex items-center gap-2"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                    Backup merged safely without deleting existing local progress.
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Backup merged safely without deleting existing local progress.</span>
                   </div>
                 )}
               </div>

@@ -1191,7 +1191,10 @@ export const App: React.FC = () => {
 
       <main className="relative flex-1 overflow-hidden val-stage-bg pb-14 lg:pb-0">
         {dbError && (
-          <div className="absolute left-4 top-4 z-30 rounded-lg border border-red-500/40 bg-red-950/90 px-3 py-2 text-xs text-red-200">
+          <div
+            role="alert"
+            className="absolute left-4 top-4 z-30 rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-2 text-xs text-[var(--status-danger-text)] shadow-lg"
+          >
             Failed to load anatomy terminology database: {dbError}
           </div>
         )}
@@ -1228,7 +1231,7 @@ export const App: React.FC = () => {
             data-testid="offline-status-banner"
             role="status"
             aria-live="polite"
-            className="pointer-events-auto absolute bottom-16 left-3 right-3 z-30 mx-auto max-w-xl rounded-xl border border-amber-500/40 bg-[var(--bg-surface)]/95 px-3.5 py-2 text-xs text-[var(--text-primary)] shadow-lg backdrop-blur-md flex items-center justify-between gap-2 lg:bottom-4"
+            className="pointer-events-auto absolute bottom-16 left-3 right-3 z-30 mx-auto max-w-xl rounded-xl border border-[var(--status-warning-border)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 text-xs text-[var(--text-primary)] shadow-lg backdrop-blur-md flex items-center justify-between gap-2 lg:bottom-4"
           >
             <div className="space-y-0.5">
               {offlineStatus.snapshot.networkState === 'offline' && (
@@ -1240,13 +1243,13 @@ export const App: React.FC = () => {
                 </div>
               )}
               {offlineStatus.snapshot.unavailableOfflineModels.length > 0 && (
-                <div data-testid="offline-model-unavailable-msg" className="text-amber-600 dark:text-amber-300 font-medium">
+                <div data-testid="offline-model-unavailable-msg" className="text-[var(--status-warning-text)] font-medium">
                   This anatomy model has not been downloaded yet:{' '}
                   {offlineStatus.snapshot.unavailableOfflineModels.join(', ')}.
                 </div>
               )}
               {offlineStatus.snapshot.lastSaveState === 'save_failed' && (
-                <div data-testid="local-save-error-msg" className="text-rose-600 dark:text-rose-300 font-medium">
+                <div data-testid="local-save-error-msg" className="text-[var(--status-danger-text)] font-medium">
                   {offlineStatus.snapshot.lastSaveError}
                 </div>
               )}
@@ -1256,7 +1259,7 @@ export const App: React.FC = () => {
                 type="button"
                 onClick={offlineStatus.clearUnavailableModels}
                 aria-label="Dismiss offline notice"
-                className="rounded border border-[var(--border-default)] px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
+                className="min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
               >
                 Dismiss
               </button>
@@ -1930,8 +1933,9 @@ export const App: React.FC = () => {
 
       {appRoute === 'not_found' && (
         <div
+          role="status"
           data-testid="unknown-route-banner"
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-lg border border-amber-500/40 bg-slate-950/95 px-4 py-2 text-xs text-amber-100 shadow-xl flex items-center gap-3"
+          className="fixed bottom-16 lg:bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-xl border border-[var(--status-warning-border)] bg-[var(--bg-surface)]/95 px-4 py-2.5 text-xs text-[var(--text-primary)] shadow-xl backdrop-blur-md flex items-center gap-3"
         >
           <span>Unknown route — showing anonymous 3D Anatomy Lab.</span>
           <button
@@ -1940,7 +1944,7 @@ export const App: React.FC = () => {
               navigateToRoute('anatomy_lab');
               setAppRoute('anatomy_lab');
             }}
-            className="rounded border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 text-[11px] text-cyan-200 hover:bg-cyan-500/25"
+            className="min-h-[44px] rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-text)] transition hover:brightness-105 shrink-0"
           >
             Go to Anatomy Lab
           </button>
