@@ -2537,3 +2537,31 @@ test('Phase 5B-24G-B1: Ordered Pull-Reconcile-Before-Push, local_write_failed ch
   assert.doesNotMatch(progSrc, /\.slice\(0,\s*50\)/);
   assert.doesNotMatch(progSrc, /\.slice\(0,\s*25\)/);
 });
+
+test('Phase 5B-24G-B2: App write closure race guard, anonymous migration auth/switch guards, IDB v1 scoped assessment ownership & cloud payload/error hardening', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+  const acctSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'accountSyncService.ts'), 'utf8');
+  const idbSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'indexedDbStore.ts'), 'utf8');
+  const platSrc = fs.readFileSync(path.join(ROOT, 'src', 'services', 'platformService.ts'), 'utf8');
+
+  // F-08: Captured scope & cancellation guard on writeProgress().then()
+  assert.match(appSrc, /capturedUserId/);
+  assert.match(appSrc, /isScopeStillActive/);
+  assert.match(appSrc, /let cancelled = false/);
+
+  // F-09: Anonymous migration session & account-switch guards
+  assert.match(acctSrc, /supabase\.auth\.getSession\(\)/);
+  assert.match(acctSrc, /getCurrentUserId\(\) !== userId/);
+  assert.match(acctSrc, /fetchCloudProgressResult/);
+
+  // F-10: Compatible IDB v1 scoped assessment ownership without schema version bump
+  assert.match(idbSrc, /IDB_DATABASE_VERSION = 1/);
+  assert.match(idbSrc, /resolveScopedAssessmentRecordForPut/);
+  assert.match(idbSrc, /originalAttemptId/);
+
+  // F-11 & F-12: Payload validation, SQL fallback, partialFailure & typed error classification
+  assert.match(platSrc, /export function classifyCloudError/);
+  assert.match(platSrc, /export function validateAndNormalizeCloudAssessmentRow/);
+  assert.match(platSrc, /export async function fetchCloudProgressResult/);
+  assert.match(platSrc, /partialFailure:\s*true/);
+});

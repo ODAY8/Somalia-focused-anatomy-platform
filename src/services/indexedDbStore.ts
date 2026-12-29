@@ -26,6 +26,33 @@ export interface StoredMetadataRecord {
 
 export interface StoredAssessmentRecord extends StructuredAssessmentAttemptRecord {
   userScopeId: string;
+  /** Preserves canonical attemptId if stored under a scope-prefixed key to avoid v1 cross-scope collision */
+  originalAttemptId?: string;
+}
+
+/**
+ * Compatible v1 ownership guard for `assessment_records` (which uses keyPath `attemptId`).
+ * If another userScopeId already owns `att.attemptId`, stores the incoming record under a
+ * deterministic scoped key `${att.userScopeId}::${att.attemptId}` with `originalAttemptId`
+ * preserved, so neither account's record is ever overwritten without bumping IDB_DATABASE_VERSION.
+ */
+export function resolveScopedAssessmentRecordForPut(
+  incoming: StoredAssessmentRecord,
+  existingAtCanonicalKey: StoredAssessmentRecord | undefined
+): StoredAssessmentRecord {
+  const canonicalId = incoming.originalAttemptId ?? incoming.attemptId;
+  if (
+    existingAtCanonicalKey &&
+    existingAtCanonicalKey.userScopeId &&
+    existingAtCanonicalKey.userScopeId !== incoming.userScopeId
+  ) {
+    return {
+      ...incoming,
+      attemptId: `${incoming.userScopeId}::${canonicalId}`,
+      originalAttemptId: canonicalId,
+    };
+  }
+  return incoming;
 }
 
 export interface SyncOutboxRecord {
@@ -162,7 +189,13 @@ export async function idbWriteProgressBundle(
     if (assessments.length > 0) {
       const asmtStore = tx.objectStore(IDB_STORES.ASSESSMENT_RECORDS);
       for (const att of assessments) {
-        asmtStore.put(att);
+        const canonicalId = att.originalAttemptId ?? att.attemptId;
+        const getReq = asmtStore.get(canonicalId);
+        getReq.onsuccess = () => {
+          const existing = getReq.result as StoredAssessmentRecord | undefined;
+          const recordToPut = resolveScopedAssessmentRecordForPut(att, existing);
+          asmtStore.put(recordToPut);
+        };
       }
     }
 
@@ -190,7 +223,16 @@ export async function idbGetAssessmentsByScope(
     const store = tx.objectStore(IDB_STORES.ASSESSMENT_RECORDS);
     const index = store.index('by_userScopeId');
     const req = index.getAll(userScopeId);
-    req.onsuccess = () => resolve((req.result as StoredAssessmentRecord[] | undefined) ?? []);
+    req.onsuccess = () => {
+      const raw = (req.result as StoredAssessmentRecord[] | undefined) ?? [];
+      resolve(
+        raw.map((rec) =>
+          rec.originalAttemptId
+            ? { ...rec, attemptId: rec.originalAttemptId }
+            : rec
+        )
+      );
+    };
     req.onerror = () =>
       reject(req.error ?? new Error('IndexedDB assessment query by userScopeId failed.'));
     tx.oncomplete = () => db.close();

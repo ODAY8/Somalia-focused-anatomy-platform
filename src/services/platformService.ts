@@ -167,74 +167,359 @@ export async function deleteAssignment(assignmentId: string): Promise<{ ok: bool
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
+export type CloudErrorKind =
+  | 'offline'
+  | 'authentication'
+  | 'authorization'
+  | 'validation'
+  | 'conflict'
+  | 'server'
+  | 'not_configured'
+  | 'unknown';
+
+export function classifyCloudError(
+  errorMessage?: string,
+  statusCode?: number,
+  thrownError?: unknown
+): CloudErrorKind {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return 'offline';
+  }
+  const rawMsg =
+    errorMessage ||
+    (thrownError instanceof Error ? thrownError.message : String(thrownError ?? ''));
+  const msg = rawMsg.toLowerCase();
+
+  if (
+    statusCode === 401 ||
+    msg.includes('jwt') ||
+    msg.includes('expired') ||
+    msg.includes('invalid claim') ||
+    msg.includes('auth session') ||
+    msg.includes('not authenticated')
+  ) {
+    return 'authentication';
+  }
+  if (statusCode === 403 || msg.includes('row-level security') || msg.includes('permission denied')) {
+    return 'authorization';
+  }
+  if (statusCode === 409 || msg.includes('duplicate key') || msg.includes('conflict')) {
+    return 'conflict';
+  }
+  if (
+    statusCode === 400 ||
+    statusCode === 422 ||
+    msg.includes('invalid input syntax') ||
+    msg.includes('violates check constraint') ||
+    msg.includes('violates foreign key')
+  ) {
+    return 'validation';
+  }
+  if (
+    (typeof statusCode === 'number' && statusCode >= 500) ||
+    msg.includes('failed to fetch') ||
+    msg.includes('networkerror') ||
+    msg.includes('network request failed') ||
+    msg.includes('load failed') ||
+    msg.includes('econnrefused') ||
+    msg.includes('timeout')
+  ) {
+    return 'server';
+  }
+  return 'unknown';
+}
+
+export interface CloudProgressFetchResult {
+  ok: boolean;
+  progress: AnatomyLearningProgress | null;
+  error?: string;
+  errorKind?: CloudErrorKind;
+  statusCode?: number;
+}
+
+export interface CloudAttemptsFetchResult {
+  ok: boolean;
+  attempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>;
+  invalidRowCount: number;
+  error?: string;
+  errorKind?: CloudErrorKind;
+  statusCode?: number;
+}
+
 export interface CloudDownloadBundleResult {
   ok: boolean;
   progress: AnatomyLearningProgress | null;
   assessmentAttempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>;
+  invalidAttemptRowCount?: number;
   error?: string;
+  errorKind?: CloudErrorKind;
   statusCode?: number;
 }
 
+export interface RawCloudAssessmentRow {
+  client_attempt_id?: unknown;
+  assessment_id?: unknown;
+  assessment_type?: unknown;
+  total_questions?: unknown;
+  correct_count?: unknown;
+  accuracy_percent?: unknown;
+  time_spent_seconds?: unknown;
+  completed_at?: unknown;
+  payload?: unknown;
+}
+
+function isFiniteNonNegative(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
+}
+
+function isValidTimestampStr(v: unknown): v is string {
+  return typeof v === 'string' && v.trim().length > 0 && !Number.isNaN(Date.parse(v));
+}
+
+const VALID_ASSESSMENT_TYPES = new Set([
+  'practice',
+  'topic_assessment',
+  'regional_assessment',
+  'system_assessment',
+  'comprehensive_revision',
+]);
+
+/**
+ * Validates a cloud `assessment_attempts` row and normalizes optional metadata safely.
+ * Falls back to trusted SQL columns only when their semantics & numeric bounds are confirmed.
+ * Returns null if the row lacks a valid attemptId, assessmentId, completedAt, or valid score bounds.
+ */
+export function validateAndNormalizeCloudAssessmentRow(
+  row: RawCloudAssessmentRow | null | undefined
+): NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>[number] | null {
+  if (!row || typeof row !== 'object') return null;
+  const p =
+    row.payload && typeof row.payload === 'object' && !Array.isArray(row.payload)
+      ? (row.payload as Record<string, unknown>)
+      : {};
+
+  const attemptId =
+    typeof p.attemptId === 'string' && p.attemptId.trim().length > 0
+      ? p.attemptId.trim()
+      : typeof row.client_attempt_id === 'string' && row.client_attempt_id.trim().length > 0
+        ? row.client_attempt_id.trim()
+        : null;
+  if (!attemptId) return null;
+
+  const assessmentId =
+    typeof p.assessmentId === 'string' && p.assessmentId.trim().length > 0
+      ? p.assessmentId.trim()
+      : typeof row.assessment_id === 'string' && row.assessment_id.trim().length > 0
+        ? row.assessment_id.trim()
+        : null;
+  if (!assessmentId) return null;
+
+  const rawType =
+    typeof p.assessmentType === 'string' && VALID_ASSESSMENT_TYPES.has(p.assessmentType)
+      ? p.assessmentType
+      : typeof row.assessment_type === 'string' && VALID_ASSESSMENT_TYPES.has(row.assessment_type)
+        ? row.assessment_type
+        : 'practice';
+
+  const completedAt = isValidTimestampStr(p.completedAt)
+    ? p.completedAt
+    : isValidTimestampStr(row.completed_at)
+      ? row.completed_at
+      : null;
+  if (!completedAt) return null;
+
+  const totalQuestions = isFiniteNonNegative(p.totalQuestions)
+    ? p.totalQuestions
+    : isFiniteNonNegative(row.total_questions)
+      ? row.total_questions
+      : null;
+  const correctCount = isFiniteNonNegative(p.correctCount)
+    ? p.correctCount
+    : isFiniteNonNegative(row.correct_count)
+      ? row.correct_count
+      : null;
+  const accuracyPercent =
+    isFiniteNonNegative(p.accuracyPercent) && p.accuracyPercent <= 100
+      ? p.accuracyPercent
+      : isFiniteNonNegative(row.accuracy_percent) && row.accuracy_percent <= 100
+        ? row.accuracy_percent
+        : null;
+
+  if (totalQuestions === null || correctCount === null || accuracyPercent === null) return null;
+  if (correctCount > totalQuestions) return null;
+
+  const timeSpentSeconds = isFiniteNonNegative(p.timeSpentSeconds)
+    ? p.timeSpentSeconds
+    : isFiniteNonNegative(row.time_spent_seconds)
+      ? row.time_spent_seconds
+      : 0;
+
+  const incorrectCount = isFiniteNonNegative(p.incorrectCount)
+    ? p.incorrectCount
+    : Math.max(0, totalQuestions - correctCount);
+  const unansweredCount = isFiniteNonNegative(p.unansweredCount) ? p.unansweredCount : 0;
+
+  const responses =
+    p.responses && typeof p.responses === 'object' && !Array.isArray(p.responses)
+      ? (p.responses as Record<string, string>)
+      : {};
+  const flaggedQuestionIds = Array.isArray(p.flaggedQuestionIds)
+    ? p.flaggedQuestionIds.filter((x): x is string => typeof x === 'string')
+    : [];
+  const bySystem =
+    p.bySystem && typeof p.bySystem === 'object' && !Array.isArray(p.bySystem)
+      ? (p.bySystem as NonNullable<
+          AnatomyLearningProgress['structuredAssessmentAttempts']
+        >[number]['bySystem'])
+      : {};
+  const byQuestionType =
+    p.byQuestionType && typeof p.byQuestionType === 'object' && !Array.isArray(p.byQuestionType)
+      ? (p.byQuestionType as NonNullable<
+          AnatomyLearningProgress['structuredAssessmentAttempts']
+        >[number]['byQuestionType'])
+      : {};
+
+  return {
+    attemptId,
+    assessmentId,
+    assessmentTitle:
+      typeof p.assessmentTitle === 'string' && p.assessmentTitle.trim().length > 0
+        ? p.assessmentTitle
+        : assessmentId,
+    assessmentType: rawType as NonNullable<
+      AnatomyLearningProgress['structuredAssessmentAttempts']
+    >[number]['assessmentType'],
+    anatomicalSystem:
+      typeof p.anatomicalSystem === 'string' && p.anatomicalSystem.trim().length > 0
+        ? p.anatomicalSystem
+        : 'general',
+    completedAt,
+    totalQuestions,
+    correctCount,
+    incorrectCount,
+    unansweredCount,
+    accuracyPercent,
+    timeSpentSeconds,
+    responses,
+    flaggedQuestionIds,
+    bySystem,
+    byQuestionType,
+  };
+}
+
+export async function fetchCloudProgressResult(userId: string): Promise<CloudProgressFetchResult> {
+  if (!supabase) {
+    return { ok: false, progress: null, error: 'Not configured', errorKind: 'not_configured' };
+  }
+  try {
+    const { data, error, status } = await supabase
+      .from('learning_progress')
+      .select('payload')
+      .eq('user_id', userId)
+      .eq('client_record_id', `primary:${userId}`)
+      .maybeSingle();
+    if (error) {
+      return {
+        ok: false,
+        progress: null,
+        error: error.message,
+        errorKind: classifyCloudError(error.message, status),
+        statusCode: status,
+      };
+    }
+    const parsed = data?.payload ? parseLearningProgressSafe(JSON.stringify(data.payload)) : null;
+    return { ok: true, progress: parsed };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Network error fetching cloud progress.';
+    return {
+      ok: false,
+      progress: null,
+      error: msg,
+      errorKind: classifyCloudError(msg, undefined, err),
+    };
+  }
+}
+
 export async function fetchCloudProgress(userId: string): Promise<AnatomyLearningProgress | null> {
-  if (!supabase) return null;
-  const { data, error } = await supabase
-    .from('learning_progress')
-    .select('payload')
-    .eq('user_id', userId)
-    .eq('client_record_id', `primary:${userId}`)
-    .maybeSingle();
-  if (error || !data?.payload) return null;
-  return parseLearningProgressSafe(JSON.stringify(data.payload));
+  const res = await fetchCloudProgressResult(userId);
+  return res.ok ? res.progress : null;
 }
 
 export async function fetchCloudAssessmentAttempts(
   userId: string
-): Promise<{
-  ok: boolean;
-  attempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>;
-  error?: string;
-  statusCode?: number;
-}> {
-  if (!supabase) return { ok: false, attempts: [], error: 'Not configured' };
-  const { data, error, status } = await supabase
-    .from('assessment_attempts')
-    .select('payload')
-    .eq('user_id', userId)
-    .order('completed_at', { ascending: false });
-  if (error) {
-    return { ok: false, attempts: [], error: error.message, statusCode: status };
+): Promise<CloudAttemptsFetchResult> {
+  if (!supabase) {
+    return {
+      ok: false,
+      attempts: [],
+      invalidRowCount: 0,
+      error: 'Not configured',
+      errorKind: 'not_configured',
+    };
   }
-  const attempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']> = [];
-  for (const row of (data as Array<{ payload?: unknown }> | null) ?? []) {
-    if (row?.payload && typeof row.payload === 'object' && 'attemptId' in row.payload) {
-      attempts.push(
-        row.payload as NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>[number]
-      );
+  try {
+    const { data, error, status } = await supabase
+      .from('assessment_attempts')
+      .select(
+        'client_attempt_id, assessment_id, assessment_type, total_questions, correct_count, accuracy_percent, time_spent_seconds, completed_at, payload'
+      )
+      .eq('user_id', userId)
+      .order('completed_at', { ascending: false });
+    if (error) {
+      return {
+        ok: false,
+        attempts: [],
+        invalidRowCount: 0,
+        error: error.message,
+        errorKind: classifyCloudError(error.message, status),
+        statusCode: status,
+      };
     }
+    const attempts: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']> = [];
+    let invalidRowCount = 0;
+    for (const row of (data as RawCloudAssessmentRow[] | null) ?? []) {
+      const normalized = validateAndNormalizeCloudAssessmentRow(row);
+      if (normalized) {
+        attempts.push(normalized);
+      } else {
+        invalidRowCount += 1;
+      }
+    }
+    return { ok: true, attempts, invalidRowCount };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Network error fetching assessment attempts.';
+    return {
+      ok: false,
+      attempts: [],
+      invalidRowCount: 0,
+      error: msg,
+      errorKind: classifyCloudError(msg, undefined, err),
+    };
   }
-  return { ok: true, attempts };
 }
 
 export async function fetchCloudLearningBundle(
   userId: string
 ): Promise<CloudDownloadBundleResult> {
   if (!supabase) {
-    return { ok: false, progress: null, assessmentAttempts: [], error: 'Not configured' };
-  }
-  const { data: progRow, error: progErr, status: progStatus } = await supabase
-    .from('learning_progress')
-    .select('payload')
-    .eq('user_id', userId)
-    .eq('client_record_id', `primary:${userId}`)
-    .maybeSingle();
-
-  if (progErr) {
     return {
       ok: false,
       progress: null,
       assessmentAttempts: [],
-      error: progErr.message,
-      statusCode: progStatus,
+      error: 'Not configured',
+      errorKind: 'not_configured',
+    };
+  }
+
+  const progRes = await fetchCloudProgressResult(userId);
+  if (!progRes.ok) {
+    return {
+      ok: false,
+      progress: null,
+      assessmentAttempts: [],
+      error: progRes.error,
+      errorKind: progRes.errorKind,
+      statusCode: progRes.statusCode,
     };
   }
 
@@ -245,25 +530,27 @@ export async function fetchCloudLearningBundle(
       progress: null,
       assessmentAttempts: [],
       error: attemptsRes.error,
+      errorKind: attemptsRes.errorKind,
       statusCode: attemptsRes.statusCode,
     };
   }
 
-  const parsedProgress = progRow?.payload
-    ? parseLearningProgressSafe(JSON.stringify(progRow.payload))
-    : null;
-
   return {
     ok: true,
-    progress: parsedProgress,
+    progress: progRes.progress,
     assessmentAttempts: attemptsRes.attempts,
+    invalidAttemptRowCount: attemptsRes.invalidRowCount,
   };
 }
 
 export interface CloudWriteResult {
   ok: boolean;
   error?: string;
+  errorKind?: CloudErrorKind;
   statusCode?: number;
+  partialFailure?: boolean;
+  progressSaved?: boolean;
+  attemptsSaved?: boolean;
 }
 
 export async function upsertCloudProgress(
@@ -271,44 +558,76 @@ export async function upsertCloudProgress(
   institutionId: string | null,
   progress: AnatomyLearningProgress
 ): Promise<CloudWriteResult> {
-  if (!supabase) return { ok: false, error: 'Not configured' };
-  const { error, status } = await supabase.from('learning_progress').upsert(
-    {
-      user_id: userId,
-      institution_id: institutionId,
-      client_record_id: `primary:${userId}`,
-      schema_version: progress.version,
-      payload: progress,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: 'user_id,client_record_id' }
-  );
-  if (error) return { ok: false, error: error.message, statusCode: status };
+  if (!supabase) return { ok: false, error: 'Not configured', errorKind: 'not_configured' };
+  try {
+    const { error, status } = await supabase.from('learning_progress').upsert(
+      {
+        user_id: userId,
+        institution_id: institutionId,
+        client_record_id: `primary:${userId}`,
+        schema_version: progress.version,
+        payload: progress,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id,client_record_id' }
+    );
+    if (error) {
+      return {
+        ok: false,
+        error: error.message,
+        errorKind: classifyCloudError(error.message, status),
+        statusCode: status,
+        partialFailure: false,
+        progressSaved: false,
+        attemptsSaved: false,
+      };
+    }
 
-  // Also upsert structured assessment attempts with dedup key (user_id, client_attempt_id)
-  const attempts = progress.structuredAssessmentAttempts ?? [];
-  if (attempts.length > 0) {
-    const rows = attempts.map((att) => ({
-      user_id: userId,
-      institution_id: institutionId,
-      client_attempt_id: att.attemptId,
-      assessment_id: att.assessmentId,
-      assessment_type: att.assessmentType,
-      total_questions: att.totalQuestions,
-      correct_count: att.correctCount,
-      accuracy_percent: att.accuracyPercent,
-      time_spent_seconds: att.timeSpentSeconds,
-      payload: att,
-      completed_at: att.completedAt,
-      updated_at: new Date().toISOString(),
-    }));
-    const { error: attErr, status: attStatus } = await supabase
-      .from('assessment_attempts')
-      .upsert(rows, { onConflict: 'user_id,client_attempt_id', ignoreDuplicates: true });
-    if (attErr) return { ok: false, error: attErr.message, statusCode: attStatus };
+    // Also upsert structured assessment attempts with dedup key (user_id, client_attempt_id)
+    const attempts = progress.structuredAssessmentAttempts ?? [];
+    if (attempts.length > 0) {
+      const rows = attempts.map((att) => ({
+        user_id: userId,
+        institution_id: institutionId,
+        client_attempt_id: att.attemptId,
+        assessment_id: att.assessmentId,
+        assessment_type: att.assessmentType,
+        total_questions: att.totalQuestions,
+        correct_count: att.correctCount,
+        accuracy_percent: att.accuracyPercent,
+        time_spent_seconds: att.timeSpentSeconds,
+        payload: att,
+        completed_at: att.completedAt,
+        updated_at: new Date().toISOString(),
+      }));
+      const { error: attErr, status: attStatus } = await supabase
+        .from('assessment_attempts')
+        .upsert(rows, { onConflict: 'user_id,client_attempt_id', ignoreDuplicates: true });
+      if (attErr) {
+        return {
+          ok: false,
+          error: attErr.message,
+          errorKind: classifyCloudError(attErr.message, attStatus),
+          statusCode: attStatus,
+          partialFailure: true,
+          progressSaved: true,
+          attemptsSaved: false,
+        };
+      }
+    }
+
+    return { ok: true, partialFailure: false, progressSaved: true, attemptsSaved: true };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Network error uploading cloud progress.';
+    return {
+      ok: false,
+      error: msg,
+      errorKind: classifyCloudError(msg, undefined, err),
+      partialFailure: false,
+      progressSaved: false,
+      attemptsSaved: false,
+    };
   }
-
-  return { ok: true };
 }
 
 export async function upsertSingleAssessmentAttempt(
@@ -316,26 +635,44 @@ export async function upsertSingleAssessmentAttempt(
   institutionId: string | null,
   attempt: NonNullable<AnatomyLearningProgress['structuredAssessmentAttempts']>[number]
 ): Promise<CloudWriteResult> {
-  if (!supabase) return { ok: false, error: 'Not configured' };
-  const { error, status } = await supabase.from('assessment_attempts').upsert(
-    {
-      user_id: userId,
-      institution_id: institutionId,
-      client_attempt_id: attempt.attemptId,
-      assessment_id: attempt.assessmentId,
-      assessment_type: attempt.assessmentType,
-      total_questions: attempt.totalQuestions,
-      correct_count: attempt.correctCount,
-      accuracy_percent: attempt.accuracyPercent,
-      time_spent_seconds: attempt.timeSpentSeconds,
-      payload: attempt,
-      completed_at: attempt.completedAt,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: 'user_id,client_attempt_id', ignoreDuplicates: true }
-  );
-  if (error) return { ok: false, error: error.message, statusCode: status };
-  return { ok: true };
+  if (!supabase) return { ok: false, error: 'Not configured', errorKind: 'not_configured' };
+  try {
+    const { error, status } = await supabase.from('assessment_attempts').upsert(
+      {
+        user_id: userId,
+        institution_id: institutionId,
+        client_attempt_id: attempt.attemptId,
+        assessment_id: attempt.assessmentId,
+        assessment_type: attempt.assessmentType,
+        total_questions: attempt.totalQuestions,
+        correct_count: attempt.correctCount,
+        accuracy_percent: attempt.accuracyPercent,
+        time_spent_seconds: attempt.timeSpentSeconds,
+        payload: attempt,
+        completed_at: attempt.completedAt,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id,client_attempt_id', ignoreDuplicates: true }
+    );
+    if (error) {
+      return {
+        ok: false,
+        error: error.message,
+        errorKind: classifyCloudError(error.message, status),
+        statusCode: status,
+        attemptsSaved: false,
+      };
+    }
+    return { ok: true, attemptsSaved: true };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Network error uploading assessment attempt.';
+    return {
+      ok: false,
+      error: msg,
+      errorKind: classifyCloudError(msg, undefined, err),
+      attemptsSaved: false,
+    };
+  }
 }
 
 export async function fetchStudentProgressSummariesForTeacher(): Promise<

@@ -1,0 +1,138 @@
+{
+  "phase": "5B-24G-B2",
+  "timestamp": "2026-12-29T05:38:25.455Z",
+  "allChecksPassed": true,
+  "realBrowserTestsCount": 3,
+  "realBrowserTestsPassed": 3,
+  "deterministicUnitTestsCount": 8,
+  "deterministicUnitTestsPassed": 8,
+  "runtimeExceptions": [],
+  "realBrowserTests": [
+    {
+      "id": "B2-CD1",
+      "name": "Real Chrome IndexedDB v1 preserves duplicate attemptId across Student 1 (100%) and Student 2 (60%) without cross-scope overwrite",
+      "type": "real_browser_cdp",
+      "status": "PASS",
+      "evidence": {
+        "dbVersion": 1,
+        "totalAssessmentRowsInIdb": 2,
+        "s1AsmtAccuracy": 100,
+        "s2AsmtAccuracy": 60,
+        "s2ScopedKey": "user:5d48565c-01e5-454c-b8a6-602f9e14f175::att_b2_shared_001",
+        "s2OriginalAttemptId": "att_b2_shared_001",
+        "s1ProgAttemptAccuracy": 100,
+        "s2ProgAttemptAccuracy": 60
+      }
+    },
+    {
+      "id": "B2-CD2",
+      "name": "Live Supabase sparse assessment payload normalized via confirmed SQL columns & RLS blocks cross-student reads",
+      "type": "real_browser_live_supabase",
+      "status": "PASS",
+      "evidence": {
+        "s1SignedIn": true,
+        "s1NormalizedAccuracy": 100,
+        "rlsBlockedStu2Rows": 0
+      }
+    },
+    {
+      "id": "B2-CD3",
+      "name": "Real Chrome Student 1 sign-out -> Student 2 sign-in on same browser keeps scopes strictly isolated",
+      "type": "real_browser_cdp",
+      "status": "PASS",
+      "evidence": {
+        "s2SignedIn": true,
+        "s1Accuracy": 100,
+        "s2Accuracy": 60
+      }
+    }
+  ],
+  "deterministicUnitTests": [
+    {
+      "id": "B2-U1",
+      "name": "F-08: Account A logout while writeProgress is pending blocks stale enqueue & UI update",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "enqueued": false,
+        "uiUpdated": false
+      }
+    },
+    {
+      "id": "B2-U2",
+      "name": "F-08: Account B login before Account A write resolves prevents cross-account UI/outbox bleed",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "enqueued": false,
+        "syncStatusForB": "synced"
+      }
+    },
+    {
+      "id": "B2-U3",
+      "name": "F-09: Anonymous migration with expired session returns auth_required and preserves anonymous & account data",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "syncStatus": "auth_required",
+        "localWriteCalled": false,
+        "cloudUpsertCalled": false
+      }
+    },
+    {
+      "id": "B2-U4",
+      "name": "F-09: Account switch during migration aborts safely before local or cloud write",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "aborted": true,
+        "localWriteCalled": false,
+        "cloudUpsertCalled": false
+      }
+    },
+    {
+      "id": "B2-U5",
+      "name": "F-10: Duplicate attemptId across two account scopes preserves both records without cross-scope overwrite",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "scopedKeyForB": "user:stu-b::att_shared_001",
+        "originalAttemptId": "att_shared_001"
+      }
+    },
+    {
+      "id": "B2-U6",
+      "name": "F-11: Invalid assessment payload rejected cleanly; missing optional metadata normalized via confirmed SQL columns",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "invalidRejected": true,
+        "normalizedAccuracy": 80
+      }
+    },
+    {
+      "id": "B2-U7",
+      "name": "F-11: Partial cloud upsert failure returns ok=false and sync_failed (never falsely synced)",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "ok": false,
+        "syncStatus": "sync_failed"
+      }
+    },
+    {
+      "id": "B2-U8",
+      "name": "F-12: Classifies thrown network errors and HTTP 401, 403, 409, 422, 5xx accurately",
+      "type": "deterministic_unit_test",
+      "status": "PASS",
+      "evidence": {
+        "401": "authentication",
+        "403": "authorization",
+        "409": "conflict",
+        "422": "validation",
+        "503": "server",
+        "networkThrow": "server"
+      }
+    }
+  ]
+}

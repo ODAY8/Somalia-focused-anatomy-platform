@@ -314,10 +314,18 @@ export async function reconcileAccountFromCloud(
   // 2. Fetch user-scoped cloud progress + assessment_attempts (RLS-enforced)
   const bundle = await fetchBundle(verifiedUserId);
   if (!bundle.ok) {
-    const kind = classifySyncError(bundle.error, bundle.statusCode);
+    const syncKind = classifySyncError(bundle.error, bundle.statusCode);
+    const status: ReconciliationStatus =
+      bundle.errorKind === 'offline'
+        ? 'offline'
+        : bundle.errorKind === 'authentication' ||
+            bundle.errorKind === 'authorization' ||
+            syncKind === 'auth_required'
+          ? 'auth_required'
+          : 'server_unavailable';
     return {
       ok: false,
-      status: kind === 'auth_required' ? 'auth_required' : 'server_unavailable',
+      status,
       reconciledProgress: null,
       changed: false,
       error: bundle.error,

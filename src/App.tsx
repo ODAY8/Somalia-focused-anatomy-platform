@@ -412,9 +412,12 @@ export const App: React.FC = () => {
   }, [auth.user?.id]);
 
   // Persist progress strictly within the verified activeProgressScope (zero cross-account leakage)
-  // and enqueue durable outbox operations for authenticated users (never anonymous)
+  // and enqueue durable outbox operations for authenticated users (never anonymous).
+  // Phase 5B-24G-B2 (F-08): Captures account scope & revalidates activeUserIdRef before enqueue/UI updates.
   useEffect(() => {
-    const scopeId = getUserScopeId(auth.user?.id);
+    const capturedUserId = auth.user?.id ?? null;
+    const capturedInstitutionId = auth.profile?.institution_id ?? null;
+    const scopeId = getUserScopeId(capturedUserId);
     if (activeProgressScope !== scopeId) return;
 
     // Avoid re-enqueuing cloud-reconciled state that was just committed via crossDeviceSyncService
@@ -423,15 +426,23 @@ export const App: React.FC = () => {
       return;
     }
 
+    let cancelled = false;
+    const isScopeStillActive = () =>
+      !cancelled &&
+      activeUserIdRef.current === capturedUserId &&
+      getUserScopeId(activeUserIdRef.current) === scopeId;
+
     void storageAdapter.writeProgress(learningProgress, scopeId).then(async (res) => {
+      if (!isScopeStillActive()) return;
       offlineStatus.reportLocalSaveResult(res);
       setStorageDiagnostics(storageAdapter.getDiagnostics(scopeId));
-      if (auth.user?.id && res.ok) {
+      if (capturedUserId && res.ok) {
         const enq = await enqueueLearningOutboxOperations({
-          userId: auth.user.id,
-          institutionId: auth.profile?.institution_id ?? null,
+          userId: capturedUserId,
+          institutionId: capturedInstitutionId,
           progress: learningProgress,
         });
+        if (!isScopeStillActive()) return;
         setPendingOutboxCount(enq.summary.totalCount);
         if (offlineStatus.snapshot.networkState !== 'online') {
           setSyncStatus('offline');
@@ -441,10 +452,14 @@ export const App: React.FC = () => {
       }
     });
 
-    if (!auth.user) {
+    if (!capturedUserId) {
       setPendingOutboxCount(0);
       setSyncStatus('local_only');
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [
     learningProgress,
     auth.user,
@@ -1995,13 +2010,16 @@ export const App: React.FC = () => {
           pendingMigrationPreview={pendingMigrationPreview}
           onConfirmAnonymousMigration={async () => {
             if (!auth.user) return;
+            const targetUserId = auth.user.id;
             setSyncStatus('syncing');
             const anonProg = await storageAdapter.readProgress('anonymous');
             const res = await migrateAnonymousProgressToAccount(
-              auth.user.id,
+              targetUserId,
               auth.profile?.institution_id ?? null,
-              anonProg
+              anonProg,
+              { getCurrentUserId: () => activeUserIdRef.current }
             );
+            if (activeUserIdRef.current !== targetUserId || res.aborted) return;
             setLearningProgress(res.mergedProgress);
             setSyncStatus(res.syncStatus);
             if (res.ok) setPendingMigrationPreview(null);
