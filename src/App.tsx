@@ -60,6 +60,11 @@ import {
 } from './services/backgroundSyncService';
 import { synchronizeAccountCycle } from './services/crossDeviceSyncService';
 import {
+  resolveAnatomicalContext,
+  resolveMeshForCanonicalIdInGender,
+  type AnatomicalResolutionStatus,
+} from './utils/anatomicalContextResolver';
+import {
   AnatomyViewControls,
   type CameraViewPreset,
   type SpatialExplorationPreset,
@@ -234,6 +239,8 @@ export const App: React.FC = () => {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedSystem, setSelectedSystem] = useState<SystemKey | null>(null);
+  const [preservedCanonicalId, setPreservedCanonicalId] = useState<string | null>(null);
+  const [, setGenderSwitchResolutionStatus] = useState<AnatomicalResolutionStatus | null>(null);
   const [selectedAnchorWorld, setSelectedAnchorWorld] = useState<[number, number, number] | null>(null);
   const [showCallout, setShowCallout] = useState<boolean>(true);
   const [showExplanation, setShowExplanation] = useState<boolean>(true);
@@ -670,14 +677,47 @@ export const App: React.FC = () => {
     };
   }, [languageMode]);
 
-  const handleGenderChange = useCallback((nextGender: Gender) => {
-    setGender(nextGender);
-    setSelectedId(null);
-    setSelectedSystem(null);
-    setSelectedAnchorWorld(null);
-    setIsolatedId(null);
-    setHiddenIds(new Set());
-  }, []);
+  const handleGenderChange = useCallback(
+    (nextGender: Gender) => {
+      setGender(nextGender);
+      setSelectedAnchorWorld(null);
+      setIsolatedId(null);
+      setHiddenIds(new Set());
+
+      const activeCanonical =
+        (selectedId ? registryRecords[selectedId]?.canonicalConceptId : null) ??
+        preservedCanonicalId;
+      if (!activeCanonical) {
+        setSelectedId(null);
+        setSelectedSystem(null);
+        setGenderSwitchResolutionStatus(null);
+        return;
+      }
+
+      const activeSide = selectedId ? registryRecords[selectedId]?.side ?? null : null;
+      const mapped = resolveMeshForCanonicalIdInGender({
+        canonicalConceptId: activeCanonical,
+        gender: nextGender,
+        preferredSide: activeSide,
+        preferredMeshId: selectedId,
+        concepts: registryConcepts,
+        records: registryRecords,
+        structures: db?.structures ?? {},
+      });
+
+      setPreservedCanonicalId(activeCanonical);
+      if (mapped.status === 'mapped' && mapped.meshId && mapped.structure) {
+        setSelectedId(mapped.meshId);
+        setSelectedSystem(mapped.structure.system);
+        setGenderSwitchResolutionStatus('resolved');
+      } else {
+        setSelectedId(null);
+        setSelectedSystem(null);
+        setGenderSwitchResolutionStatus('missing_model_mapping');
+      }
+    },
+    [selectedId, preservedCanonicalId, registryRecords, registryConcepts, db?.structures]
+  );
 
   const handleToggleLayer = useCallback((system: SystemKey) => {
     setLayerVisibility((prev) => ({ ...prev, [system]: !prev[system] }));
@@ -698,16 +738,20 @@ export const App: React.FC = () => {
     (id: string, system: SystemKey, worldPoint?: [number, number, number]) => {
       setSelectedId(id);
       setSelectedSystem(system);
+      setPreservedCanonicalId(registryRecords[id]?.canonicalConceptId ?? null);
+      setGenderSwitchResolutionStatus(null);
       setSelectedAnchorWorld(worldPoint ?? null);
       setLearningPanelMode('study');
       setShowExplanation(true);
     },
-    []
+    [registryRecords]
   );
 
   const handleClearSelection = useCallback(() => {
     setSelectedId(null);
     setSelectedSystem(null);
+    setPreservedCanonicalId(null);
+    setGenderSwitchResolutionStatus(null);
     setSelectedAnchorWorld(null);
     setHighlightedRelatedConceptId(null);
     setOriginConceptId(null);
@@ -855,6 +899,36 @@ export const App: React.FC = () => {
   const selectedQuestion = selectedCanonicalId
     ? questionsByConcept[selectedCanonicalId] ?? null
     : null;
+
+  // PR-11C: Single authoritative resolved anatomical context shared across Learn, Practice, Assessment & 3D Exam
+  const resolvedAnatomicalContext = React.useMemo(() => {
+    const activeCid = selectedCanonicalId ?? preservedCanonicalId;
+    if (!selectedId && !activeCid) return null;
+    return resolveAnatomicalContext({
+      meshId: selectedId,
+      canonicalConceptId: selectedId ? undefined : activeCid,
+      gender,
+      structures,
+      records: registryRecords,
+      concepts: registryConcepts,
+      explanationsMap,
+      knowledgeChecks: Object.values(questionsById),
+      examQuestions: assessmentBank,
+      questionBank: questionBankDb?.questions ?? [],
+    });
+  }, [
+    selectedId,
+    selectedCanonicalId,
+    preservedCanonicalId,
+    gender,
+    structures,
+    registryRecords,
+    registryConcepts,
+    explanationsMap,
+    questionsById,
+    assessmentBank,
+    questionBankDb,
+  ]);
 
   // Persist anonymous legacy localStorage mirror ONLY when in anonymous scope (never leak auth progress!)
   useEffect(() => {
@@ -1034,11 +1108,18 @@ export const App: React.FC = () => {
     []
   );
 
-  // Navigate to an authored canonical concept ONLY if a mesh exists in the active gender's model
+  // Navigate to an authored canonical concept ONLY if a mesh exists in the active gender's model.
+  // When a specific preferredMeshId has already been resolved (e.g., PR-11G ventricular parent),
+  // use that exact mesh and never silently fall back to bindings[0].
   const handleNavigateToConcept = useCallback(
-    (canonicalConceptId: string) => {
+    (canonicalConceptId: string, preferredMeshId?: string | null) => {
       const concept = registryConcepts[canonicalConceptId];
       const bindings = concept?.meshBindings?.[gender] ?? [];
+      if (preferredMeshId) {
+        if (!bindings.includes(preferredMeshId) || !structures[preferredMeshId]) return;
+        handleSelectFromSearch(structures[preferredMeshId]);
+        return;
+      }
       const meshId = bindings.find((id) => Boolean(structures[id]));
       if (!meshId) return;
       handleSelectFromSearch(structures[meshId]);
@@ -1185,6 +1266,17 @@ export const App: React.FC = () => {
       } else if (dest === 'learn') {
         setHomeOpen(false);
         setCurriculumOpen(true);
+        if (resolvedAnatomicalContext?.layerSystem) {
+          const targetLayer = resolvedAnatomicalContext.layerSystem;
+          setLayerVisibility((prev) => (prev[targetLayer] ? prev : { ...prev, [targetLayer]: true }));
+          if (targetLayer === 'muscles' && resolvedAnatomicalContext.meshId) {
+            const cat = classifyMuscularStructure(resolvedAnatomicalContext.meshId);
+            setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
+          }
+          if (targetLayer !== 'skin') {
+            setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
+          }
+        }
         navigateToRoute('learning');
         setAppRoute('learning');
       } else if (dest === 'assess') {
@@ -1689,10 +1781,19 @@ export const App: React.FC = () => {
                 <AnatomyCurriculumDashboard
                   curriculum={curriculumDb}
                   progress={learningProgress}
+                  selectedContext={resolvedAnatomicalContext}
                   onSelectCourse={(pw, crs) => {
                     setActivePathway(pw);
                     setActiveCourse(crs);
                   }}
+                  onOpenLesson={(pw, crs, mod, lsn) =>
+                    handleOpenCurriculumLesson(pw, crs, mod, lsn)
+                  }
+                  onOpenIn3DModel={(cid, meshId) => {
+                    setCurriculumOpen(false);
+                    handleNavigateToConcept(cid, meshId);
+                  }}
+                  onClearSelectedContext={handleClearSelection}
                   onContinueLearning={handleContinueLearning}
                 />
               )}
@@ -1729,6 +1830,7 @@ export const App: React.FC = () => {
           <AnatomyExamMode
             questionsBank={assessmentBank}
             availableCanonicalIdsForGender={availableCanonicalIdsForGender}
+            selectedContext={resolvedAnatomicalContext}
             onFocusQuestionStructure={handleFocusExamStructure}
             onInspectMistakeStructure={(cid) => {
               setExamModeOpen(false);
@@ -1958,6 +2060,8 @@ export const App: React.FC = () => {
           casesDb={casesDb}
           simulationsDb={simulationsDb}
           progress={learningProgress}
+          selectedContext={resolvedAnatomicalContext}
+          onClearSelectedContext={handleClearSelection}
           onRecordAttempt={(attempt) => {
             setLearningProgress((prev) => {
               const next = recordStructuredAssessmentAttempt(prev, attempt);

@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Crosshair,
   Flag,
   GraduationCap,
   X,
@@ -15,6 +16,10 @@ import type {
   ExamScoreBreakdown,
   ExamSizePreset,
 } from '../types/anatomyAssessment';
+import {
+  extractQuestionConceptIds,
+  type ResolvedAnatomicalContext,
+} from '../utils/anatomicalContextResolver';
 import { AnatomyIdentificationExam } from './AnatomyIdentificationExam';
 import { AnatomyExamResults } from './AnatomyExamResults';
 
@@ -22,6 +27,7 @@ interface AnatomyExamModeProps {
   questionsBank: AnatomyAssessmentQuestion[];
   /** Canonical IDs that have at least one active mesh in the currently selected gender's 3D model. */
   availableCanonicalIdsForGender: Set<string>;
+  selectedContext?: ResolvedAnatomicalContext | null;
   onFocusQuestionStructure: (canonicalConceptId: string | null) => void;
   onInspectMistakeStructure: (canonicalConceptId: string) => void;
   onExamCompleted: (payload: {
@@ -99,6 +105,7 @@ export function computeExamScore(
 export const AnatomyExamMode: React.FC<AnatomyExamModeProps> = ({
   questionsBank,
   availableCanonicalIdsForGender,
+  selectedContext = null,
   onFocusQuestionStructure,
   onInspectMistakeStructure,
   onExamCompleted,
@@ -106,8 +113,23 @@ export const AnatomyExamMode: React.FC<AnatomyExamModeProps> = ({
 }) => {
   const [phase, setPhase] = useState<'setup' | 'active' | 'results'>('setup');
   const [sizePreset, setSizePreset] = useState<ExamSizePreset>(5);
+  const [scopeMode, setScopeMode] = useState<'focused' | 'parent' | 'broader'>('focused');
   const [systemFilter, setSystemFilter] = useState<EducationalDomainSystem | 'all'>('all');
   const [timed, setTimed] = useState<boolean>(true);
+
+  const hasSelectedConcept = Boolean(selectedContext?.canonicalConceptId);
+  const isFocusedActive = hasSelectedConcept && scopeMode === 'focused';
+  const isParentActive =
+    hasSelectedConcept && scopeMode === 'parent' && Boolean(selectedContext?.parentConceptId);
+  const structureLabel = selectedContext?.displayName ?? selectedContext?.canonicalConceptId ?? '';
+
+  // Reset scope mode when the selected structure changes so stale structure context never lingers
+  useEffect(() => {
+    setScopeMode('focused');
+    if (phase !== 'active') {
+      setPhase('setup');
+    }
+  }, [selectedContext?.canonicalConceptId]);
 
   const [examQuestions, setExamQuestions] = useState<AnatomyAssessmentQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -117,10 +139,20 @@ export const AnatomyExamMode: React.FC<AnatomyExamModeProps> = ({
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [finalScore, setFinalScore] = useState<ExamScoreBreakdown | null>(null);
 
-  // Filter bank strictly to questions whose 3D target (for identify_structure) exists in the active gender's model
+  // Filter bank strictly by canonicalConceptId in Focused mode, validated parentConceptId in Parent mode, or systemFilter in Broader mode
   const eligibleQuestions = useMemo(() => {
     return questionsBank.filter((q) => {
-      if (systemFilter !== 'all' && q.anatomicalSystem !== systemFilter) return false;
+      if (isFocusedActive && selectedContext?.canonicalConceptId) {
+        if (!extractQuestionConceptIds(q).includes(selectedContext.canonicalConceptId)) {
+          return false;
+        }
+      } else if (isParentActive && selectedContext?.parentConceptId) {
+        if (!extractQuestionConceptIds(q).includes(selectedContext.parentConceptId)) {
+          return false;
+        }
+      } else if (systemFilter !== 'all' && q.anatomicalSystem !== systemFilter) {
+        return false;
+      }
       if (
         q.questionType === 'identify_structure' &&
         !availableCanonicalIdsForGender.has(q.canonicalConceptId)
@@ -129,7 +161,15 @@ export const AnatomyExamMode: React.FC<AnatomyExamModeProps> = ({
       }
       return true;
     });
-  }, [questionsBank, systemFilter, availableCanonicalIdsForGender]);
+  }, [
+    questionsBank,
+    isFocusedActive,
+    isParentActive,
+    selectedContext?.canonicalConceptId,
+    selectedContext?.parentConceptId,
+    systemFilter,
+    availableCanonicalIdsForGender,
+  ]);
 
   const insufficientBank = eligibleQuestions.length < sizePreset;
   const timeLimitSeconds = sizePreset * 60; // 1 min per question when timed
@@ -254,6 +294,92 @@ export const AnatomyExamMode: React.FC<AnatomyExamModeProps> = ({
       {/* PHASE 1: SETUP */}
       {phase === 'setup' && (
         <div data-testid="exam-setup-view" className="mt-3 space-y-3.5 text-xs">
+          {/* PR-11C Focused / Broader Exam Mode Banner */}
+          {hasSelectedConcept && selectedContext && (
+            <div
+              data-testid="exam-focused-context-banner"
+              className="rounded-lg border border-cyan-500/45 bg-cyan-500/10 p-2.5 space-y-2 text-[11px]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-cyan-100 min-w-0 truncate">
+                  <Crosshair className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                  Focused on: {structureLabel}
+                </span>
+                <div className="inline-flex rounded-md border border-cyan-500/40 bg-slate-950 p-0.5 text-[10px]">
+                  <button
+                    type="button"
+                    data-testid="exam-mode-focused-btn"
+                    onClick={() => setScopeMode('focused')}
+                    className={`rounded px-2 py-0.5 font-medium ${
+                      scopeMode === 'focused' ? 'bg-cyan-500/25 text-cyan-100' : 'text-slate-400'
+                    }`}
+                  >
+                    Focused
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="exam-mode-broader-btn"
+                    onClick={() => setScopeMode('broader')}
+                    className={`rounded px-2 py-0.5 font-medium ${
+                      scopeMode === 'broader' ? 'bg-cyan-500/25 text-cyan-100' : 'text-slate-400'
+                    }`}
+                  >
+                    Broader
+                  </button>
+                </div>
+              </div>
+
+              {scopeMode === 'broader' ? (
+                <div
+                  data-testid="exam-broader-mode-banner"
+                  className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-1 text-[10px] text-amber-100"
+                >
+                  Broader mode active — this exam is no longer restricted to{' '}
+                  <strong>{structureLabel}</strong>.
+                </div>
+              ) : isParentActive && selectedContext.parentContext ? (
+                <div
+                  data-testid="exam-parent-mode-banner"
+                  className="rounded border border-indigo-500/40 bg-indigo-500/15 px-2 py-1 text-[10px] text-indigo-100"
+                >
+                  Parent-context mode — questions target validated parent{' '}
+                  <strong>{selectedContext.parentContext.parentDisplayName}</strong> (not
+                  child-specific to {structureLabel}).
+                </div>
+              ) : eligibleQuestions.length === 0 ? (
+                <div
+                  data-testid="exam-focused-empty-state"
+                  className="rounded border border-amber-500/35 bg-amber-500/10 p-2 text-[10px] text-amber-100 space-y-1.5"
+                >
+                  <div>
+                    No 3D exam questions are authored specifically for{' '}
+                    <strong>{structureLabel}</strong> yet. Unrelated systems are not substituted.
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedContext.parentContext &&
+                      selectedContext.parentContext.parentExamQuestions.length > 0 && (
+                        <button
+                          type="button"
+                          data-testid="exam-parent-context-btn"
+                          onClick={() => setScopeMode('parent')}
+                          className="rounded border border-indigo-400/50 bg-indigo-500/20 px-2 py-1 text-[10px] font-semibold text-indigo-100 hover:bg-indigo-500/30"
+                        >
+                          Use Parent Context ({selectedContext.parentContext.parentDisplayName})
+                        </button>
+                      )}
+                    <button
+                      type="button"
+                      onClick={() => setScopeMode('broader')}
+                      className="rounded border border-amber-400/50 bg-slate-950 px-2 py-1 text-[10px] font-semibold text-amber-100 hover:bg-slate-900"
+                    >
+                      Switch to Broader Exam Mode
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          )}
+
           <div className="space-y-1.5">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               Examination Length
@@ -280,23 +406,25 @@ export const AnatomyExamMode: React.FC<AnatomyExamModeProps> = ({
             </div>
           </div>
 
-          <label className="block space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Anatomical System Filter
-            </span>
-            <select
-              data-testid="exam-system-select"
-              value={systemFilter}
-              onChange={(e) => setSystemFilter(e.target.value as EducationalDomainSystem | 'all')}
-              className="w-full rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-cyan-500/60"
-            >
-              {SYSTEM_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          {!isFocusedActive && !isParentActive && (
+            <label className="block space-y-1">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Anatomical System Filter
+              </span>
+              <select
+                data-testid="exam-system-select"
+                value={systemFilter}
+                onChange={(e) => setSystemFilter(e.target.value as EducationalDomainSystem | 'all')}
+                className="w-full rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-cyan-500/60"
+              >
+                {SYSTEM_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
 
           <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2">
             <span className="inline-flex items-center gap-1.5 text-xs text-slate-200">

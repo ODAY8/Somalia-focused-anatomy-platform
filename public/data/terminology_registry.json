@@ -1286,7 +1286,7 @@
       "canonicalConceptId": "organs:anterior_lateral_segment_of_liver_vi",
       "preferredEnglishName": "Anterior lateral segment of liver (VI)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -1320,7 +1320,7 @@
       "canonicalConceptId": "organs:anterior_medial_segment_of_liver_v",
       "preferredEnglishName": "Anterior medial segment of liver (V)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -1354,7 +1354,7 @@
       "canonicalConceptId": "vessels:anterior_papillary_muscle_of_right_ventricle",
       "preferredEnglishName": "Anterior papillary muscle of right ventricle",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "vessels:ventricle",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -1804,7 +1804,7 @@
       "canonicalConceptId": "nerves:aqueduct_of_midbrain",
       "preferredEnglishName": "Aqueduct of midbrain",
       "system": "nerves",
-      "parentConceptId": null,
+      "parentConceptId": "nerves:midbrain",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -7810,7 +7810,7 @@
       "canonicalConceptId": "vessels:inferior_papillary_muscle_of_left_ventricle",
       "preferredEnglishName": "Inferior papillary muscle of left ventricle",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "vessels:ventricle",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -7826,7 +7826,7 @@
       "canonicalConceptId": "vessels:inferior_papillary_muscle_of_right_ventricle",
       "preferredEnglishName": "Inferior papillary muscle of right ventricle",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "vessels:ventricle",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -8792,7 +8792,7 @@
       "canonicalConceptId": "vessels:intrarenal_arteries_of_left_kidney",
       "preferredEnglishName": "Intrarenal arteries of left kidney",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "organs:kidney",
       "granularity": "group",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -8808,7 +8808,7 @@
       "canonicalConceptId": "vessels:intrarenal_arteries_of_right_kidney",
       "preferredEnglishName": "Intrarenal arteries of right kidney",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "organs:kidney",
       "granularity": "group",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -8824,7 +8824,7 @@
       "canonicalConceptId": "vessels:intrarenal_veins_of_left_kidney",
       "preferredEnglishName": "Intrarenal veins of left kidney",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "organs:kidney",
       "granularity": "group",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -8840,7 +8840,7 @@
       "canonicalConceptId": "vessels:intrarenal_veins_of_right_kidney",
       "preferredEnglishName": "Intrarenal veins of right kidney",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "organs:kidney",
       "granularity": "group",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -9848,7 +9848,7 @@
       "canonicalConceptId": "organs:anterior_lateral_segment_of_liver_iii",
       "preferredEnglishName": "Left anterior lateral segment of liver (III)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -10078,7 +10078,7 @@
       "canonicalConceptId": "organs:medial_segment_of_liver_iv",
       "preferredEnglishName": "Left medial segment of liver (IV)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -10094,7 +10094,7 @@
       "canonicalConceptId": "organs:posterior_lateral_segment_of_liver_ii",
       "preferredEnglishName": "Left posterior lateral segment of liver (II)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -15523,7 +15523,7 @@
       "canonicalConceptId": "organs:posterior_lateral_segment_of_liver_vii",
       "preferredEnglishName": "Posterior lateral segment of liver (VII)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -15573,7 +15573,7 @@
       "canonicalConceptId": "organs:posterior_medial_segment_of_liver_viii",
       "preferredEnglishName": "Posterior medial segment of liver (VIII)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -15697,7 +15697,7 @@
       "canonicalConceptId": "organs:posterior_segment_of_liver_i",
       "preferredEnglishName": "Posterior segment of liver (I)",
       "system": "organs",
-      "parentConceptId": null,
+      "parentConceptId": "organs:liver",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -16467,7 +16467,7 @@
       "canonicalConceptId": "nerves:pyramid_of_medulla_oblongata",
       "preferredEnglishName": "Pyramid of medulla oblongata",
       "system": "nerves",
-      "parentConceptId": null,
+      "parentConceptId": "nerves:medulla_oblongata",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {
@@ -17523,7 +17523,7 @@
       "canonicalConceptId": "vessels:septal_papillary_muscle_of_right_ventricle",
       "preferredEnglishName": "Septal papillary muscle of right ventricle",
       "system": "vessels",
-      "parentConceptId": null,
+      "parentConceptId": "vessels:ventricle",
       "granularity": "individual",
       "anatomicalVariant": false,
       "meshBindings": {

@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Award, CheckCircle2, Clock, Play, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Award, CheckCircle2, Clock, Crosshair, Play, X } from 'lucide-react';
 import type {
   AnatomyQuestionBankDatabase,
   StructuredAssessmentAttemptRecord,
@@ -9,6 +9,10 @@ import type {
 import type { AnatomyCasesDatabase } from '../types/anatomyCase';
 import type { AnatomySimulationsDatabase } from '../types/anatomySimulation';
 import type { AnatomyLearningProgress } from '../utils/anatomyLearningProgress';
+import {
+  filterAssessmentsForCanonicalId,
+  type ResolvedAnatomicalContext,
+} from '../utils/anatomicalContextResolver';
 import {
   filterStructuredAssessments,
   resolveAssessmentQuestions,
@@ -30,6 +34,8 @@ interface AnatomyAssessmentDashboardProps {
   casesDb: AnatomyCasesDatabase | null;
   simulationsDb: AnatomySimulationsDatabase | null;
   progress: AnatomyLearningProgress;
+  selectedContext?: ResolvedAnatomicalContext | null;
+  onClearSelectedContext?: () => void;
   onRecordAttempt: (attempt: StructuredAssessmentAttemptRecord) => void;
   onDismissRecommendation: (recommendationId: string) => void;
   onToggleStudyPlanTarget: (targetId: string) => void;
@@ -46,6 +52,8 @@ export const AnatomyAssessmentDashboard: React.FC<AnatomyAssessmentDashboardProp
     casesDb,
     simulationsDb,
     progress,
+    selectedContext = null,
+    onClearSelectedContext,
     onRecordAttempt,
     onDismissRecommendation,
     onToggleStudyPlanTarget,
@@ -54,32 +62,134 @@ export const AnatomyAssessmentDashboard: React.FC<AnatomyAssessmentDashboardProp
   }) => {
     const [tab, setTab] = useState<CentreTab>('assessments');
     const [activeAssessmentId, setActiveAssessmentId] = useState<string | null>(null);
+    const [focusedPracticeActive, setFocusedPracticeActive] = useState<boolean>(false);
+    const [parentPracticeActive, setParentPracticeActive] = useState<boolean>(false);
+    const [scopeMode, setScopeMode] = useState<'focused' | 'broader'>('focused');
     const [systemFilter, setSystemFilter] = useState<string>('all');
     const [difficultyFilter, setDifficultyFilter] = useState<string>('all');
     const [typeFilter, setTypeFilter] = useState<StructuredAssessmentType | 'all'>('all');
     const [completionFilter, setCompletionFilter] = useState<'all' | 'completed' | 'not_started'>('all');
 
+    const hasSelectedConcept = Boolean(selectedContext?.canonicalConceptId);
+    const isFocusedActive = hasSelectedConcept && scopeMode === 'focused';
+    const structureLabel = selectedContext?.displayName ?? selectedContext?.canonicalConceptId ?? '';
+
+    // Reset scope mode and active focused practice whenever the selected canonical structure changes
+    useEffect(() => {
+      setScopeMode('focused');
+      setFocusedPracticeActive(false);
+      setParentPracticeActive(false);
+    }, [selectedContext?.canonicalConceptId]);
+
     const attempts = progress.structuredAssessmentAttempts ?? [];
 
-    const filteredAssessments = useMemo(
+    const { matchingAssessments: focusedAssessments, matchingQuestions: focusedQuestions } = useMemo(
       () =>
-        filterStructuredAssessments(assessments, attempts, {
-          system: systemFilter,
-          difficulty: difficultyFilter,
-          assessmentType: typeFilter,
-          completion: completionFilter,
-        }),
-      [assessments, attempts, systemFilter, difficultyFilter, typeFilter, completionFilter]
+        filterAssessmentsForCanonicalId(
+          assessments,
+          questionBank,
+          selectedContext?.canonicalConceptId ?? null
+        ),
+      [assessments, questionBank, selectedContext?.canonicalConceptId]
     );
 
+    const filteredAssessments = useMemo(() => {
+      const source = isFocusedActive ? focusedAssessments : assessments;
+      return filterStructuredAssessments(source, attempts, {
+        system: isFocusedActive ? 'all' : systemFilter,
+        difficulty: difficultyFilter,
+        assessmentType: typeFilter,
+        completion: completionFilter,
+      });
+    }, [
+      isFocusedActive,
+      focusedAssessments,
+      assessments,
+      attempts,
+      systemFilter,
+      difficultyFilter,
+      typeFilter,
+      completionFilter,
+    ]);
+
+    const { matchingQuestions: parentQuestions } = useMemo(
+      () =>
+        filterAssessmentsForCanonicalId(
+          assessments,
+          questionBank,
+          selectedContext?.parentConceptId ?? null
+        ),
+      [assessments, questionBank, selectedContext?.parentConceptId]
+    );
+
+    const focusedSyntheticAssessment: StructuredAssessmentDefinition | null = useMemo(() => {
+      if (parentPracticeActive && selectedContext?.parentContext && parentQuestions.length > 0) {
+        const pLabel = selectedContext.parentContext.parentDisplayName;
+        return {
+          assessmentId: `parent-context-${selectedContext.parentContext.parentConceptId}`,
+          title: `Parent-Context Practice: ${pLabel} (selected: ${structureLabel})`,
+          description: `Parent-level questions for ${pLabel}. Explicitly scoped to parent context — not child-specific to ${structureLabel}.`,
+          anatomicalSystem: selectedContext.parentContext.parentEducationalDomain ?? 'multi_system',
+          assessmentType: 'practice',
+          difficulty: 'foundational',
+          learningObjectives: [`Practice parent-context questions for ${pLabel}.`],
+          estimatedDuration: Math.max(2, parentQuestions.length * 2),
+          genderAvailability: 'both',
+          evidenceReferences: [],
+          reviewStatus: 'pending_clinical_review',
+          limitations: [`Parent-level context (${pLabel}); not child-specific to ${structureLabel}.`],
+          questionIds: parentQuestions.map((q) => q.questionId),
+        };
+      }
+      if (!focusedPracticeActive || !selectedContext?.canonicalConceptId || focusedQuestions.length === 0) {
+        return null;
+      }
+      return {
+        assessmentId: `focused-${selectedContext.canonicalConceptId}`,
+        title: `Focused Practice: ${structureLabel}`,
+        description: `Structure-specific questions strictly linked to ${structureLabel}.`,
+        anatomicalSystem: selectedContext.educationalDomain ?? 'multi_system',
+        assessmentType: 'practice',
+        difficulty: 'foundational',
+        learningObjectives: [`Practice anatomical questions specifically mapped to ${structureLabel}.`],
+        estimatedDuration: Math.max(2, focusedQuestions.length * 2),
+        genderAvailability: 'both',
+        evidenceReferences: [],
+        reviewStatus: 'pending_clinical_review',
+        limitations: ['Structure-focused practice subset derived from existing curated bank items.'],
+        questionIds: focusedQuestions.map((q) => q.questionId),
+      };
+    }, [
+      parentPracticeActive,
+      parentQuestions,
+      focusedPracticeActive,
+      selectedContext,
+      focusedQuestions,
+      structureLabel,
+    ]);
+
     const activeAssessment = useMemo(
-      () => assessments.find((a) => a.assessmentId === activeAssessmentId) ?? null,
-      [assessments, activeAssessmentId]
+      () =>
+        focusedSyntheticAssessment ??
+        (assessments.find((a) => a.assessmentId === activeAssessmentId) ?? null),
+      [focusedSyntheticAssessment, assessments, activeAssessmentId]
     );
 
     const activeQuestions = useMemo(
-      () => resolveAssessmentQuestions(activeAssessment, questionBank),
-      [activeAssessment, questionBank]
+      () =>
+        parentPracticeActive && focusedSyntheticAssessment
+          ? parentQuestions
+          : focusedSyntheticAssessment
+            ? focusedQuestions
+            : resolveAssessmentQuestions(activeAssessment, questionBank),
+      [
+        parentPracticeActive,
+        parentQuestions,
+        focusedSyntheticAssessment,
+        focusedQuestions,
+        activeAssessment,
+        questionBank,
+      ]
     );
 
     const analytics = useMemo(() => computeStudentAnalytics(progress), [progress]);
@@ -164,7 +274,11 @@ export const AnatomyAssessmentDashboard: React.FC<AnatomyAssessmentDashboardProp
               assessment={activeAssessment}
               questions={activeQuestions}
               onCompleted={onRecordAttempt}
-              onBackToCentre={() => setActiveAssessmentId(null)}
+              onBackToCentre={() => {
+                setActiveAssessmentId(null);
+                setFocusedPracticeActive(false);
+                setParentPracticeActive(false);
+              }}
             />
           ) : tab === 'analytics' ? (
             <AnatomyPerformanceDashboard analytics={analytics} />
@@ -187,6 +301,111 @@ export const AnatomyAssessmentDashboard: React.FC<AnatomyAssessmentDashboardProp
                 browser practice is separate from proctored formal examination and does not certify
                 medical competency.
               </div>
+
+              {/* PR-11C Focused / Broader Context Banner */}
+              {hasSelectedConcept && selectedContext && (
+                <div
+                  data-testid="assessment-focused-context-banner"
+                  className="rounded-lg border border-cyan-500/45 bg-cyan-500/10 p-2.5 space-y-2 text-[11px]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <Crosshair className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                      <span className="font-semibold text-cyan-100 truncate">
+                        Focused on: {structureLabel}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <div className="inline-flex rounded-md border border-cyan-500/40 bg-slate-950 p-0.5 text-[10px]">
+                        <button
+                          type="button"
+                          data-testid="assessment-mode-focused-btn"
+                          onClick={() => setScopeMode('focused')}
+                          className={`rounded px-2 py-0.5 font-medium ${
+                            scopeMode === 'focused' ? 'bg-cyan-500/25 text-cyan-100' : 'text-slate-400'
+                          }`}
+                        >
+                          Focused
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="assessment-mode-broader-btn"
+                          onClick={() => setScopeMode('broader')}
+                          className={`rounded px-2 py-0.5 font-medium ${
+                            scopeMode === 'broader' ? 'bg-cyan-500/25 text-cyan-100' : 'text-slate-400'
+                          }`}
+                        >
+                          Broader
+                        </button>
+                      </div>
+                      {onClearSelectedContext && (
+                        <button
+                          type="button"
+                          onClick={onClearSelectedContext}
+                          className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-400 hover:text-slate-200"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {scopeMode === 'broader' ? (
+                    <div
+                      data-testid="assessment-broader-mode-banner"
+                      className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-1 text-[10px] text-amber-100"
+                    >
+                      Broader mode active — assessments are no longer restricted to{' '}
+                      <strong>{structureLabel}</strong>.
+                    </div>
+                  ) : focusedQuestions.length > 0 ? (
+                    <button
+                      type="button"
+                      data-testid="assessment-start-focused-practice-btn"
+                      onClick={() => setFocusedPracticeActive(true)}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-md border border-cyan-500/50 bg-cyan-500/20 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                    >
+                      <Play className="h-3 w-3" />
+                      Practice {focusedQuestions.length} Question
+                      {focusedQuestions.length === 1 ? '' : 's'} for {structureLabel}
+                    </button>
+                  ) : (
+                    <div
+                      data-testid="assessment-focused-empty-state"
+                      className="rounded border border-amber-500/30 bg-amber-500/10 p-2 text-[10px] text-amber-100 space-y-1.5"
+                    >
+                      <div>
+                        No practice questions are authored specifically for{' '}
+                        <strong>{structureLabel}</strong> yet.
+                        {!selectedContext.explanation
+                          ? ' (Curated explanation is also not yet authored.)'
+                          : ' (Curated explanation is available in Explore/Learn.)'}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedContext.parentContext && parentQuestions.length > 0 && (
+                          <button
+                            type="button"
+                            data-testid="assessment-parent-context-btn"
+                            onClick={() => setParentPracticeActive(true)}
+                            className="rounded border border-indigo-400/50 bg-indigo-500/20 px-2 py-1 text-[10px] font-semibold text-indigo-100 hover:bg-indigo-500/30"
+                          >
+                            Practice {parentQuestions.length} Parent-Context Question
+                            {parentQuestions.length === 1 ? '' : 's'} (
+                            {selectedContext.parentContext.parentDisplayName})
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setScopeMode('broader')}
+                          className="rounded border border-amber-400/50 bg-slate-950 px-2 py-1 text-[10px] font-semibold text-amber-100 hover:bg-slate-900"
+                        >
+                          Switch to Broader Multi-System Practice
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Filter Bar */}
               <div className="grid grid-cols-2 gap-1.5">
