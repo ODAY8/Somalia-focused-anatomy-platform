@@ -1,4 +1,5 @@
 export type AppRouteKey =
+  | 'landing'
   | 'home'
   | 'anatomy_lab'
   | 'learning'
@@ -9,7 +10,8 @@ export type AppRouteKey =
   | 'not_found';
 
 export const APP_ROUTE_PATHS: Record<Exclude<AppRouteKey, 'not_found'>, string> = {
-  home: '/',
+  landing: '/',
+  home: '/app',
   anatomy_lab: '/anatomy-lab',
   learning: '/learning',
   assessments: '/assessments',
@@ -18,10 +20,14 @@ export const APP_ROUTE_PATHS: Record<Exclude<AppRouteKey, 'not_found'>, string> 
   register: '/register',
 };
 
+export const APP_ROUTE_CHANGE_EVENT = 'val:routechange';
+
 export function resolveRouteFromPath(pathname: string): AppRouteKey {
   const clean = (pathname || '/').replace(/\/+$/, '') || '/';
   switch (clean) {
     case '/':
+      return 'landing';
+    case '/app':
       return 'home';
     case '/anatomy-lab':
       return 'anatomy_lab';
@@ -40,8 +46,12 @@ export function resolveRouteFromPath(pathname: string): AppRouteKey {
   }
 }
 
+export function isWorkspaceRoute(route: AppRouteKey): boolean {
+  return route !== 'landing' && route !== 'not_found';
+}
+
 export function getCurrentAppRoute(): AppRouteKey {
-  if (typeof window === 'undefined') return 'home';
+  if (typeof window === 'undefined') return 'landing';
   return resolveRouteFromPath(window.location.pathname);
 }
 
@@ -50,5 +60,6 @@ export function navigateToRoute(route: Exclude<AppRouteKey, 'not_found'>): void 
   const targetPath = APP_ROUTE_PATHS[route];
   if (window.location.pathname !== targetPath) {
     window.history.pushState({ route }, '', targetPath);
+    window.dispatchEvent(new CustomEvent(APP_ROUTE_CHANGE_EVENT, { detail: { route } }));
   }
 }
