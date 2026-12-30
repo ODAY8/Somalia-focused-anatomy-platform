@@ -175,6 +175,12 @@ input[type="range"].clinical-slider::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
 
+/* Dynamic viewport height with 100vh fallback for older browsers (PR-10B) */
+.val-viewport-h {
+  height: 100vh;
+  height: 100dvh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

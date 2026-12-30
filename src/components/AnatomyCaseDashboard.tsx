@@ -130,7 +130,7 @@ export const AnatomyCaseDashboard: React.FC<AnatomyCaseDashboardProps> = React.m
         </div>
 
         {/* Case Cards */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-3 space-y-2.5">
           <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-2 text-[10px] text-amber-100 leading-relaxed">
             <strong>Fictional educational cases only</strong> (pending clinical review). Not a
             diagnostic, treatment, or clinical competency platform.

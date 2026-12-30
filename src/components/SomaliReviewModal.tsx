@@ -335,7 +335,7 @@ export const SomaliReviewModal: React.FC<SomaliReviewModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-slate-950/98 text-slate-100 backdrop-blur-xl"
+      className="fixed inset-0 z-50 flex flex-col bg-slate-950/98 text-slate-100 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
       role="dialog"
       aria-label="Somali Terminology Review Console"
     >

@@ -1206,7 +1206,7 @@ export const App: React.FC = () => {
   );
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)]">
+    <div className="flex val-viewport-h w-full overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)]">
       <AppShellNav
         activeDestination={activeNavDestination}
         onSelectDestination={handleSelectNavDestination}

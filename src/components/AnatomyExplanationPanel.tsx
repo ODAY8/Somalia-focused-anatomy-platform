@@ -158,10 +158,10 @@ export const AnatomyExplanationPanel: React.FC<AnatomyExplanationPanelProps> = R
         data-canonical-id={canonicalConceptId ?? selectedId}
         data-has-explanation={explanationRecord ? 'true' : 'false'}
         aria-label="Structure Explanation Panel"
-        className="pointer-events-auto absolute bottom-3 left-3 right-3 z-30 max-h-[46vh] overflow-y-auto rounded-xl border border-slate-700/80 bg-slate-950/95 p-4 text-slate-100 shadow-2xl backdrop-blur-xl sm:bottom-4 sm:left-4 sm:right-auto sm:w-[390px] sm:max-h-[54vh]"
+        className="pointer-events-auto absolute bottom-[calc(4rem+env(safe-area-inset-bottom))] left-3 right-3 z-30 flex max-h-[calc(100dvh-10rem-env(safe-area-inset-bottom))] flex-col overflow-hidden rounded-xl border border-slate-700/80 bg-slate-950/95 text-slate-100 shadow-2xl backdrop-blur-xl sm:left-4 sm:right-auto sm:w-[390px] lg:bottom-4 lg:max-h-[54dvh]"
       >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-2.5">
+        {/* Header (always visible) */}
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-800/80 px-4 pt-3.5 pb-2.5">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
               <BookOpen className="h-3.5 w-3.5 shrink-0" />
@@ -194,12 +194,14 @@ export const AnatomyExplanationPanel: React.FC<AnatomyExplanationPanelProps> = R
             type="button"
             onClick={onClose}
             aria-label="Close explanation panel"
-            className="rounded-lg border border-slate-800 bg-slate-900 p-1 text-slate-400 transition hover:border-slate-700 hover:text-slate-100"
+            className="shrink-0 rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 transition hover:border-slate-700 hover:text-slate-100"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
+        {/* Dedicated vertical scroll area */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-4">
         {/* Classification Grid */}
         <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
           <div className="rounded-lg border border-slate-800/80 bg-slate-900/60 p-2">
@@ -377,6 +379,7 @@ export const AnatomyExplanationPanel: React.FC<AnatomyExplanationPanelProps> = R
             <ShieldCheck className="h-3 w-3" />
             Terminology: {VERIFICATION_LABEL[terminologyStatus].text}
           </span>
+        </div>
         </div>
       </section>
     );

@@ -290,7 +290,7 @@ export const AnatomyDissectionWorkspace: React.FC<AnatomyDissectionWorkspaceProp
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-3 space-y-3">
           {/* Governance Notice */}
           <div className="rounded-md border border-slate-800 bg-slate-900/60 px-2.5 py-1.5 text-[10px] text-slate-400 leading-relaxed">
             Educational activity only (not an accredited medical training or clinical competency

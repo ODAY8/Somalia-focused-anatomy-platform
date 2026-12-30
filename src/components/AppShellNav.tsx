@@ -159,7 +159,7 @@ export const AppShellNav: React.FC<AppShellNavProps> = React.memo(
         <nav
           aria-label="Mobile primary navigation"
           data-testid="mobile-bottom-nav"
-          className="fixed inset-x-0 bottom-0 z-40 flex lg:hidden h-14 items-center justify-around border-t border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-1"
+          className="fixed inset-x-0 bottom-0 z-40 flex lg:hidden min-h-14 items-center justify-around border-t border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-1 pb-[env(safe-area-inset-bottom)]"
         >
           {navItems.slice(0, 5).map((item) => {
             const active = activeDestination === item.id;

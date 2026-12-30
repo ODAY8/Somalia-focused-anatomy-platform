@@ -128,19 +128,19 @@ export const AnatomyRevisionDashboard: React.FC<AnatomyRevisionDashboardProps> =
     <section
       data-testid="anatomy-revision-panel"
       aria-label="Personalized Revision & Spaced Repetition"
-      className="pointer-events-auto absolute bottom-3 left-3 right-3 z-30 max-h-[56vh] overflow-y-auto rounded-xl border border-slate-700/90 bg-slate-950/96 p-4 text-slate-100 shadow-2xl backdrop-blur-xl sm:bottom-4 sm:left-4 sm:right-auto sm:w-[430px] sm:max-h-[78vh]"
+      className="pointer-events-auto absolute bottom-[calc(4rem+env(safe-area-inset-bottom))] left-3 right-3 z-30 flex max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom))] flex-col overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950/96 text-slate-100 shadow-2xl backdrop-blur-xl sm:left-4 sm:right-auto sm:w-[430px] lg:bottom-4 lg:max-h-[78dvh]"
     >
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-500/30">
+      {/* Header (always visible) */}
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800 px-4 pt-3.5 pb-2.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-500/30">
             <Brain className="h-4 w-4" />
           </div>
-          <div>
-            <h2 className="text-xs font-semibold text-slate-100">
+          <div className="min-w-0">
+            <h2 className="text-xs font-semibold text-slate-100 truncate">
               Personalized Revision &amp; Spaced Repetition
             </h2>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-slate-400 truncate">
               Local deterministic schedule · Practice aid only (not clinical certification)
             </p>
           </div>
@@ -152,12 +152,14 @@ export const AnatomyRevisionDashboard: React.FC<AnatomyRevisionDashboardProps> =
             onClose();
           }}
           aria-label="Close revision dashboard"
-          className="rounded-lg border border-slate-800 bg-slate-900 p-1 text-slate-400 hover:border-slate-700 hover:text-slate-100"
+          className="shrink-0 rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 hover:border-slate-700 hover:text-slate-100"
         >
           <X className="h-3.5 w-3.5" />
         </button>
       </div>
 
+      {/* Dedicated vertical scroll area */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-4">
       {/* ACTIVE SESSION CARD */}
       {activeConceptId && explanations[activeConceptId] ? (
         <div className="mt-3 space-y-3">
@@ -335,6 +337,7 @@ export const AnatomyRevisionDashboard: React.FC<AnatomyRevisionDashboardProps> =
           )}
         </div>
       )}
+      </div>
     </section>
   );
 };

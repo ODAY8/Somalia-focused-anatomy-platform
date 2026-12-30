@@ -7,7 +7,7 @@ interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onClose }) => {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/98 text-slate-100 backdrop-blur-xl overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/98 text-slate-100 backdrop-blur-xl overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
       {/* Top Bar */}
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800/90 bg-slate-950/90 px-6 py-4 backdrop-blur-md">
         <div className="flex items-center gap-3">
