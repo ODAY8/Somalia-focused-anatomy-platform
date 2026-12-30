@@ -64,6 +64,7 @@ import {
   resolveMeshForCanonicalIdInGender,
   type AnatomicalResolutionStatus,
 } from './utils/anatomicalContextResolver';
+import { buildSystemFocusLayerState } from './utils/systemLayerFocus';
 import {
   AnatomyViewControls,
   type CameraViewPreset,
@@ -734,8 +735,19 @@ export const App: React.FC = () => {
     }));
   }, []);
 
+  const applySystemFocus = useCallback((targetSystem: SystemKey) => {
+    const focusState = buildSystemFocusLayerState(targetSystem);
+    setLayerVisibility(focusState.visibility);
+    setLayerOpacity(focusState.opacity);
+  }, []);
+
   const handleSelectMesh = useCallback(
     (id: string, system: SystemKey, worldPoint?: [number, number, number]) => {
+      applySystemFocus(system);
+      if (system === 'muscles') {
+        const cat = classifyMuscularStructure(id);
+        setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
+      }
       setSelectedId(id);
       setSelectedSystem(system);
       setPreservedCanonicalId(registryRecords[id]?.canonicalConceptId ?? null);
@@ -744,7 +756,7 @@ export const App: React.FC = () => {
       setLearningPanelMode('study');
       setShowExplanation(true);
     },
-    [registryRecords]
+    [applySystemFocus, registryRecords]
   );
 
   const handleClearSelection = useCallback(() => {
@@ -804,57 +816,38 @@ export const App: React.FC = () => {
       setLayerOpacity(INITIAL_OPACITY);
       return;
     }
-    const vis: Record<SystemKey, boolean> = {
-      skin: false,
-      skeleton: preset === 'skeletal',
-      muscles: preset === 'muscular',
-      organs: preset === 'organs',
-      vessels: preset === 'cardiovascular',
-      nerves: preset === 'nervous',
-    };
-    // Keep subtle transparent skeleton context for deep vessels/nerves/organs orientation
-    if (preset === 'cardiovascular' || preset === 'nervous' || preset === 'organs') {
-      vis.skeleton = true;
-    }
-    setLayerVisibility(vis);
-    setLayerOpacity({
-      ...INITIAL_OPACITY,
-      skeleton: preset === 'skeletal' ? 1 : 0.22,
-      muscles: preset === 'muscular' ? 1 : INITIAL_OPACITY.muscles,
-      organs: 1,
-      vessels: 1,
-      nerves: 1,
-    });
+    const focusState = buildSystemFocusLayerState(preset);
+    setLayerVisibility(focusState.visibility);
+    setLayerOpacity(focusState.opacity);
   }, []);
 
-  const handleSelectFromSearch = useCallback((structure: AnatomyStructure) => {
-    setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
-    if (structure.system === 'muscles') {
-      const cat = classifyMuscularStructure(structure.id);
-      setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
-    }
-    // If selecting an internal structure while Skin is at 100%, switch Skin to 25% X-Ray so it's visible
-    if (structure.system !== 'skin') {
-      setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
-    }
-    setHiddenIds((prev) => {
-      if (!prev.has(structure.id)) return prev;
-      const next = new Set(prev);
-      next.delete(structure.id);
-      return next;
-    });
-    setIsolatedId(null);
-    setSelectedId(structure.id);
-    setSelectedSystem(structure.system);
-    setSelectedAnchorWorld(null);
-    setLearningPanelMode('study');
-    setShowExplanation(true);
-    setCameraFocusTarget({
-      target: structure.center,
-      distance: 0.55,
-      nonce: Date.now(),
-    });
-  }, []);
+  const handleSelectFromSearch = useCallback(
+    (structure: AnatomyStructure) => {
+      applySystemFocus(structure.system);
+      if (structure.system === 'muscles') {
+        const cat = classifyMuscularStructure(structure.id);
+        setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
+      }
+      setHiddenIds((prev) => {
+        if (!prev.has(structure.id)) return prev;
+        const next = new Set(prev);
+        next.delete(structure.id);
+        return next;
+      });
+      setIsolatedId(null);
+      setSelectedId(structure.id);
+      setSelectedSystem(structure.system);
+      setSelectedAnchorWorld(null);
+      setLearningPanelMode('study');
+      setShowExplanation(true);
+      setCameraFocusTarget({
+        target: structure.center,
+        distance: 0.55,
+        nonce: Date.now(),
+      });
+    },
+    [applySystemFocus]
+  );
 
   const handleToggleHide = useCallback((id: string) => {
     setHiddenIds((prev) => {
@@ -1030,13 +1023,10 @@ export const App: React.FC = () => {
       if (!meshId) return;
       const structure = structures[meshId];
       setExamBlindfoldActive(true);
-      setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+      applySystemFocus(structure.system);
       if (structure.system === 'muscles') {
         const cat = classifyMuscularStructure(structure.id);
         setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
-      }
-      if (structure.system !== 'skin') {
-        setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
       }
       setIsolatedId(null);
       setSelectedId(structure.id);
@@ -1048,7 +1038,7 @@ export const App: React.FC = () => {
         nonce: Date.now(),
       });
     },
-    [registryConcepts, gender, structures]
+    [registryConcepts, gender, structures, applySystemFocus]
   );
 
   const handleFocusRevisionStructure = useCallback(
@@ -1063,13 +1053,10 @@ export const App: React.FC = () => {
       if (!meshId) return;
       const structure = structures[meshId];
       setExamBlindfoldActive(blindfolded);
-      setLayerVisibility((prev) => ({ ...prev, [structure.system]: true }));
+      applySystemFocus(structure.system);
       if (structure.system === 'muscles') {
         const cat = classifyMuscularStructure(structure.id);
         setMuscleSubcategoryVisibility((prev) => (prev[cat] ? prev : { ...prev, [cat]: true }));
-      }
-      if (structure.system !== 'skin') {
-        setLayerOpacity((prev) => (prev.skin >= 0.99 ? { ...prev, skin: 0.25 } : prev));
       }
       setIsolatedId(null);
       setSelectedId(structure.id);
@@ -1081,7 +1068,7 @@ export const App: React.FC = () => {
         nonce: Date.now(),
       });
     },
-    [registryConcepts, gender, structures]
+    [registryConcepts, gender, structures, applySystemFocus]
   );
 
   const handleExamCompleted = useCallback(
